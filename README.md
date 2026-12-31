@@ -28,22 +28,25 @@ flowchart TD
     R -->|Optional AI| P["Privacy review"]
     P -->|Send approved choices| J["Private Java backend"]
     J --> O["Agent orchestrator"]
-    O -->|Look up public sources| S["MCP adapter"]
-    O -->|Generate with evidence| M["Amazon Bedrock"]
-    S --> F["Fact checker"]
-    M --> F
-    F -->|Supported| D["Answer with citations"]
-    F -->|Unverified| H["Fallback and advocacy"]
-    O -->|Unavailable| H
-    O -.->|Outcome counts only| T["Aggregate telemetry"]
+    O -->|Approved ID| S["MCP source lookup"]
+    S -->|Metadata| E["Resolve passage and edition"]
+    E -->|Reviewed material| M["Amazon Bedrock"]
+    E -->|Evidence| F["Fact checker"]
+    M -->|Draft| F
+    F -->|Checked result or refusal| U["Browser checks active request"]
+    O -->|Service unavailable| U
+    U -->|Accepted| D["Answer with citations"]
+    U -->|Rejected or unavailable| H["Fallback and advocacy"]
+    U -.->|Completed outcomes only| T["Aggregate telemetry"]
 ```
 
 **How to read the diagram.** The site delivers a versioned bundle. Once loaded, the browser can find a
 source, select prepared wording or show a single sentence without sending the typed question. An availability
 probe carries no question. If the visitor chooses AI, the browser sends reviewed choices and a count preference.
 Even these choices can reveal sensitive interests. The answer service and browser check the reply before display.
-MCP means Model Context Protocol. The diagram shows logical handoffs. The orchestrator coordinates retrieval,
-generation and checks. Accepted responses return through the Java service to the browser.
+MCP means Model Context Protocol. The orchestrator uses source metadata to locate the reviewed passage and edition.
+It supplies that evidence to both generation and checking. Results return through the Java service to the browser.
+Only the browser knows whether a reply is still current. It discards cancelled work without counting an outcome.
 
 **A separate boundary protects private work.** The companion site has its own entry and access controls.
 No private records feed the public guide, search index or question preview by design. The public engineering

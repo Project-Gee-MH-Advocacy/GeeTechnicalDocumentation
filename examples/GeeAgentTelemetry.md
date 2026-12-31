@@ -13,7 +13,7 @@ The public repository starts empty. The schema, examples and checks below are pr
 sequenceDiagram
     accTitle: Accepting or dropping a proposed count
     accDescr: Optional counts require permission. Only valid observations increment a counter.
-    participant App as Application
+    participant App as Browser
     participant Gate as Contract checks
     participant Totals as Aggregate counts
     App->>Gate: Propose one observation
@@ -49,9 +49,14 @@ This synthetic JSON object represents one observation. Require exactly three fie
 | `operational` | `unavailable` | One completed request without a displayable answer |
 | `optional`    | `rephrased`   | One deliberate switch to alternate wording         |
 
-Count a completed request once, including any internal retries. Exclude cancelled requests. Redisplaying an answer
-must not increment the request count. These totals measure events. They cannot establish how many people received help
-or whether an answer was accurate.
+**The browser owns this count.** Start with an explicit request for an optional answer. Count it once when the
+active view accepts the checked reply (`ready`) or reaches an error, validation failure or timeout (`unavailable`).
+Showing prepared help after an error does not turn that error into a success. A service response alone cannot
+establish that a reply passed the browser's final checks.
+
+Exclude readiness probes, prepared-only interactions, internal retries and requests cancelled before completion.
+A late result after cancellation, a retry inside one request or redisplaying the same answer adds no second event.
+These totals cannot establish how many people received help or whether an answer was accurate.
 
 ## 3. Calculate availability
 

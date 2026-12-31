@@ -42,6 +42,10 @@ Return a synthetic reply with duplicate citations.
 Expect an unavailable message, a link to advocacy and the original prepared answer.
 Reject any display of the unverified reply, including in the sentence view.
 
+For the proposed [telemetry contract](../examples/GeeAgentTelemetry.md), expect one unavailable outcome even
+if prepared help remains visible. Run a second case with cancellation before the reply. Expect no new outcome.
+No service-side success may increment these browser counts.
+
 ## 6. Frontend performance
 
 Compare five cold loads of `/rights` per build under identical mobile throttling.

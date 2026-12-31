@@ -63,7 +63,8 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | Testing platform     | Isolated fixtures and reproducible verification             | Authority to release                             |
 | Infrastructure       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
 
-The [package directory](../README.md) links each responsibility to a draft README or a maintained repository.
+The [package directory](../README.md#3-work-in-a-gee-package) links each responsibility
+to a draft README or a maintained repository.
 The engineering prompt library supports contributor work. Patient-facing guidance requires a separate content review.
 
 ## 3. Trace an optional answer
@@ -85,8 +86,9 @@ engineers can test the mechanics without creating a factual claim about patient 
    If the source says “by appointment”, a draft promising unrestricted entry must be withheld.
 6. **Display.** Accept only a current response with recognized source references. Present its qualifications
    alongside the claim. Keep the selected sentence separate from the rest of the screen.
-7. **Count.** Record the permitted outcome independently of answer delivery. A failed count cannot trigger
-   another answer request. Cancellation invalidates a late reply.
+7. **Count.** The browser records the final outcome of an active optional request once, after its own checks.
+   A failed count cannot trigger another answer request. Cancellation invalidates a late reply and excludes it
+   from completed outcomes.
 
 ## 4. Design for a dependency failure
 

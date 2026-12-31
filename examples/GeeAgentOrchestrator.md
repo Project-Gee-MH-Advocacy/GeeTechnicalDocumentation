@@ -64,6 +64,7 @@ Apply one deadline across the entire request. Allow at most one retry of a trans
 the remaining time. Require fresh approval for another external request. Stop on a failed stage or timeout.
 On cancellation, stop outstanding work where possible and discard late replies.
 
-Use [GeeAgentTelemetry](GeeAgentTelemetry.md) version 1. Count each completed request once as `operational` with
-outcome `ready` or `unavailable`. Exclude cancellations. Send no wording, subjects or source IDs with counts.
-A failed counter must leave the answer unchanged.
+The orchestrator reports a result to its caller. It must not count a successful service response as a displayed
+answer. Only the browser can check that the request is current and the answer is usable. It records the outcome
+once under [GeeAgentTelemetry](GeeAgentTelemetry.md). A cancelled request produces no answer outcome.
+Send no wording, subjects or source IDs with counts. A failed counter must leave the answer unchanged.
