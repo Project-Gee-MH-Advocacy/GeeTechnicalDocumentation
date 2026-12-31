@@ -49,9 +49,10 @@ reveals just the selected words and the control to return. The full explanation 
 
 ## 3. What crosses the browser boundary
 
-The reference frontend can show a prepared answer locally. When optional AI is available for a question, the person
-can review a generalised version, change the subject or remove a suggested topic. Only an explicit send requests an AI
-answer. Skipping that step leaves the local experience available.
+The [website](https://projectgee.com/rights/how-it-works) can use AI immediately when the reader chooses
+**Send** for a supported question. Turn on **Customize topics and answer style before sending** to review a
+general question first. The diagram follows that [preview path](data-boundaries.md#2-one-decision-to-send),
+which the offline example also uses.
 
 ```mermaid
 sequenceDiagram

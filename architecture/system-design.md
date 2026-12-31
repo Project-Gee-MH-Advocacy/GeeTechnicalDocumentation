@@ -38,7 +38,7 @@ sequenceDiagram
     end
 ```
 
-The reference renderer runs on AWS Lambda. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
+The reference renderer runs on AWS Lambda using Python. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
 aggregate counters. The template may already be cached. A page response includes a per-response content security
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
@@ -68,6 +68,27 @@ show the proposed public website after migration. The companion site has its own
 The reference evidence includes the patient site and regional stack definitions, the answer handler and browser
 bridge, and the patient release candidate. Do not infer which version is live from a diagram, version string or
 repository name. The [web experience](web-experience.md) identifies the candidate under discussion.
+
+### 1.2 How the reference service uses Amazon Bedrock
+
+The [public explanation](https://projectgee.com/rights/how-it-works) in site build `v8e8e45c` describes the same-model check.
+The Python answer function uses a reviewed bundle. It does not call the Java development handler.
+
+1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
+   **Customize** lets the reader inspect or change those codes first. A status check carries no question.
+2. The service validates the selection and checks the readiness record for the current model and edition.
+   EventBridge schedules a synthetic probe every 30 minutes. The service checks model availability,
+   permitted destinations and logging settings. When no profile is ready, the prepared guide remains usable.
+3. With a fixed answer plan, a model on Bedrock chooses a reviewed follow-up or declines. For other supported
+   requests it drafts from selected excerpts. The service checks the structure and references before the audit.
+4. A separate call to the same model checks claims against the original evidence and evaluates safety and relevance.
+   The service withholds a failed draft. The browser checks the citations, supporting passages and active question.
+   A model can repeat its own mistake, so readers still need access to the original material.
+
+The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.
+The private development stack runs the libraries with a simulated model. The
+[confidence meter](../README.md#what-confidence-means) in the website release candidate grades source support
+separately from Java evidence coverage. None of these checks establishes which build a visitor received.
 
 ## 2. Target architecture by responsibility
 
@@ -113,7 +134,7 @@ defines the handoff.
 The orchestrator reads reviewed passages from up to seven sources in one local catalogue edition.
 The proposed [Model Context Protocol (MCP) adapter](../examples/GeeAgentMCP.md) identifies approved sources by ID. Metadata alone cannot support a claim.
 The generator supplies Amazon Bedrock with the general question and reviewed passages. The draft needs one to
-three distinct, relevant citations. The checker compares an independent audit with the same draft and evidence.
+three distinct, relevant citations. [GeeFactCheckerOracle](../examples/GeeFactCheckerOracle.md) compares a separate audit with the draft and evidence.
 Unsupported numbers, omitted qualifications and unresolved conflicts block the reply. The browser still checks
 that the selection is current and the required supporting passages are present.
 
@@ -143,7 +164,7 @@ availability checks are separate operations. Neither increments the Ask Gee atte
    Resolve approved [source metadata](../examples/GeeAgentMCP.md) to the exact passage and edition.
    A title or link alone is insufficient.
 5. **Generate and check.** The orchestrator supplies Amazon Bedrock with a general question and reviewed material.
-   The [evidence check](../examples/GeeFactCheckerOracle.md) compares the candidate with the passage.
+   [GeeFactCheckerOracle](../examples/GeeFactCheckerOracle.md) compares the draft and audit with the passage.
    If the source says “by appointment”, a draft promising unrestricted entry must be withheld.
 6. **Display.** Accept only a current response with recognized source references. Present its qualifications
    alongside the claim. Keep the selected sentence separate from the rest of the screen.

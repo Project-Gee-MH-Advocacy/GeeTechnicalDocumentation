@@ -1,16 +1,22 @@
 # Sources and search
 
 A citation should open the exact record. A topic search should narrow the list.
-The two reviewed builds of **Forms and sources** handle those tasks differently. The numbers below describe
+The reviewed builds of **Forms and sources** handle those tasks differently. The numbers below describe
 snapshots. Identify the build and catalogue edition before comparing results with a live site.
 
 ## 1. Know what each count measures
 
 | Local material         | Scope                               | What to verify                                  |
 | ---------------------- | ----------------------------------- | ----------------------------------------------- |
-| Patient site candidate | 8 reviewed entries                  | Direct citations and one topic filter at a time |
-| Catalogue expansion    | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
-| Optional answer input  | 234 concepts and 87 references      | Which public material can support an answer     |
+| Offline browser fixture | 8 reviewed entries                  | Direct citations and one topic filter at a time |
+| Earlier catalogue expansion | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
+| Earlier answer input | 234 concepts and 87 references | Which public material can support an answer |
+| Shared browser catalogue | 229 entries across 201 primary URLs | 12 topics and 22 source types |
+| Matching service snapshot | 256 general topics and 81 focused goals | 87 general source keys plus 14 additional keys |
+
+The last two rows describe the application snapshot reviewed on 31 December 2026, separate from the web fixture.
+Count catalogue rows, distinct primary URLs and the union of source keys separately. The 101 keys identify
+answer evidence. They do not measure the number of records a visitor can search.
 
 Counting distinct URLs misses entries that share a destination.
 A concept in the optional answer input can draw on several references. Neither count measures catalogue coverage.
@@ -27,7 +33,7 @@ Keep original search text out of links, analytics and Ask Gee. Use synthetic que
 | `topics`, `tags`            | Arrays of topic keys and source type labels. Keep values unique per array.  |
 | `keywords`, `related`       | Curated search terms and an array of related label and HTTPS URL pairs.     |
 
-The snapshot contains 154 entries with an asset and sequence. Of these, 60 also have a public reference.
+The earlier 181-entry snapshot contains 154 entries with an asset and sequence. Of these, 60 also have a public reference.
 The other 27 entries rely on a public reference alone. Preserve sequence zero as a valid value.
 A shared asset can cover several sections. Check the passage and destination before merging similar titles.
 

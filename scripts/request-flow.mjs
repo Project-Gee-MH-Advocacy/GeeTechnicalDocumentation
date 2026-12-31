@@ -47,13 +47,13 @@ function render(layout) {
     5: ['DynamoDB', 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0'],
     6: ['Local catalogue', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
     7: ['Amazon Bedrock', 'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6'],
-    8: ['Fact checker', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
+    8: ['GeeFactCheckerOracle', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
   }
 
   let y
   let last = null
   function step(n, title, description, stop) {
-    const colour = n <= 3 ? mint : n <= 8 ? iris : blue
+    const colour = n <= 3 ? mint : n === 8 ? '#9CD3FF' : n <= 7 ? iris : blue
     const cy = y - size(8, 6)
     if (last !== null) {
       const mid = Math.round((last + cy) / 2)
@@ -102,7 +102,7 @@ function render(layout) {
   step(1, 'Find the topic', 'Match the question to the review hearing topic.')
   step(2, 'Show Form 7', 'Verify the guidance and show the Board’s link.',
     'AI offline? Keep the Form 7 link.')
-  step(3, 'Preview the optional AI request', '“How can someone ask for review hearings in B.C.?”')
+  step(3, 'Preview the AI request', '“How can someone ask for review hearings in B.C.?”')
 
   const boundary = y - size(22, 14)
   last = null
@@ -110,13 +110,13 @@ function render(layout) {
   label(width - margin, boundary + size(51, 38), 'ATTEMPT 2  ·  AI', size(15, 11.5, 12.5), iris, 650, 1.3, 'end')
   y = boundary + size(109, 86, 87)
   step(4, 'Send confirmed choices', 'POST /gee-answer validates intent, topics and style.')
-  step(5, 'Check readiness', 'Confirm the budget, then start the orchestrator.',
+  step(5, 'Check readiness', 'Check the budget. Start GeeAgentOrchestrator.',
     'Timeout? Stop without retrying.')
   step(6, 'Match the evidence', 'Match passages and editions from up to 7 sources.')
-  step(7, 'Draft the reply', 'Use the previewed question and reviewed passages.')
-  step(8, 'Verify each claim', 'Check facts and numbers against 1–3 citations.',
-    'Unsupported? Withhold the draft.')
-  step(9, 'Show the reply', 'Only the active request can show an answer.',
+  step(7, 'Draft and audit', 'Cite 1–3 sources. Audit the draft separately.')
+  step(8, 'Verify each claim', 'Compare the audit with the cited passages.',
+    'Any gap? Withhold the draft.')
+  step(9, 'Show the reply', 'Check the proof and the active request.',
     'Cancelled? Discard late replies.')
 
   const metrics = y - size(20, 12)
@@ -129,7 +129,7 @@ function render(layout) {
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Bedrock drafts from reviewed evidence and the fact checker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>

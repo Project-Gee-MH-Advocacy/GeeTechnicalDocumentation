@@ -33,7 +33,9 @@ Ask Gee opens in place from Home. A starter opens one answer in a single tap.
 Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
 
-**Follow a hearing request.** Ask “How do I request an MHRB hearing?” in Ask Gee. The prepared answer
+**Follow a hearing request.** Turn on **Customize topics and answer style before sending** to reproduce the
+[preview](data-boundaries.md#2-one-decision-to-send). By default **Send** can use AI immediately when available.
+Ask “How do I request an MHRB hearing?” in Ask Gee. The prepared answer
 offers Form 7 even if AI is unavailable. Compare the link with the form reached through the hearing page
 and the [source catalogue](sources-and-search.md#3-match-numbers-and-preserve-links). The reader can open
 the form or find an advocate without confirming an AI request.

@@ -1,8 +1,10 @@
 # Data boundaries and consent
 
 Opening the guide, asking a local question and requesting an AI answer are different actions.
-This chapter follows the patient-site reference candidate. The [privacy guide](../examples/GeePrivacySafeguards.md)
-describes checks for each boundary.
+The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
+presses **Send** for a supported topic and AI is ready. **Customize topics and answer style before sending**
+adds a preview. The [offline example](../README.md#run-the-example) and [target design](service-contract.md)
+use the preview path. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
 
 ## 1. What leaves the browser
 
@@ -11,9 +13,9 @@ describes checks for each boundary.
 | Load a page                | Public route and ordinary web request metadata    | Unsent questions and private records           |
 | Search the loaded index    | No search request                                 | Query, keystrokes and chosen text              |
 | Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
-| Ask a question locally     | No request for an AI answer                       | Original wording and draft                     |
-| Review suggested topics    | No answer request until explicit confirmation     | Rejected topics and original wording           |
-| Send the reviewed question | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
+| Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
+| Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
+| Send an eligible question with or without preview | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
@@ -27,6 +29,8 @@ The reference notice explains that Amazon Bedrock may process the general questi
 or the United States. Verify the actual destinations against the current service configuration before any release.
 
 ## 2. One decision to send
+
+This sequence follows the preview path. A reader can open the rights guide without sending any question.
 
 ```mermaid
 sequenceDiagram
@@ -76,7 +80,7 @@ A failed report should be visible to its sender. A failed background counter mus
 **Target metrics.** Every explicit question and each confirmed optional Send increments a local start counter
 before validation. A separate count captures the first observed result, including cancellation, timeout or
 interruption. An abrupt exit can leave the outcome unknown. Emit no request for an individual local observation.
-The proposed `POST /answer-metrics` route accepts aggregate batches separately from question handling.
+The reference `POST /answer-metrics` route accepts numeric reports. The target design sends aggregate batches instead.
 Exclude text, topics, identifiers, timestamps and URLs. Keep monitoring private and separate by site.
 
 The [Java telemetry collector](../examples/GeeAgentTelemetry.md) keeps client and service observations separate.

@@ -1,5 +1,6 @@
 // Run with Node 24 from any directory. Only repository links are checked.
 import { readFileSync, readdirSync } from 'node:fs'
+import { renderArchitecture } from './system-architecture.mjs'
 import { dirname, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -92,13 +93,14 @@ const readme = pages.get('README.md').body
 const routes = ['POST /gee-answer', 'POST /answer-metrics']
 const question = 'How do I request an MHRB hearing?'
 const branding = 'Powered by AWS'
+const answerComponents = ['Amazon Bedrock', 'GeeFactCheckerOracle', 'GeeAgentOrchestrator']
 function requireLabels(file, text, labels) {
   for (const label of labels) {
     if (!text.includes(label)) errors.push(`${file} → missing “${label}”`)
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence'])
 // The fresh checkout and fixture links must use the same test revision as CI.
 const workflow = read('.github/workflows/documentation.yml')
 const revision = workflow.match(/repository: Project-Gee-MH-Advocacy\/GeeTestingPlatform\s+ref: ([a-f0-9]{40})\b/)?.[1]
@@ -126,7 +128,10 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
-  requireLabels(file, visible, ['TARGET DESIGN', ...labels, ...routes])
+  requireLabels(file, visible, ['TARGET DESIGN', ...labels, ...routes, ...answerComponents])
+  if (name.startsWith('system-') && svg !== renderArchitecture(name.slice('system-'.length))) {
+    errors.push(`${file} → regenerate with node scripts/system-architecture.mjs`)
+  }
   if (name.startsWith('request')) {
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
     if (steps.length !== 9 || steps.some(([, x, y], i) =>

@@ -29,6 +29,11 @@ Fail if both receive the same answer or either opens a document automatically.
 
 ## 4. Privacy before sending
 
+**Website default.** Use a simulated service. With **Customize** off and AI ready, send an eligible
+hearing question. Expect one coded answer request without an extra confirmation. Check that original wording
+and conversation history stay out of the request. Repeat with AI offline and expect no answer request.
+
+**Preview path.** Enable **Customize topics and answer style before sending** or use the offline fixture.
 Ask “How do I request an MHRB hearing?” with optional AI available. Expect a local hearing answer and a Form 7 link.
 Open the preview. Expect only the question-free status check so far. Confirm the hearing topic with the default
 answer style and tally off. Check that the service receives the approved codes once and that the reply includes
@@ -50,7 +55,7 @@ Simulate an unavailable service at startup. Ask “Can I request a hearing?”
 Expect a prepared answer with working source details. No AI send control should appear.
 Distinguish a readiness check from an answer request.
 
-In a fresh session with AI available, choose the hearing starter and confirm the preview.
+In a fresh session with AI and **Customize** enabled, choose the hearing starter and confirm the preview.
 Return a synthetic reply with duplicate citations.
 Expect an unavailable message, a link to advocacy and the original prepared answer.
 Reject any display of the unverified reply, including in the sentence view.
@@ -143,6 +148,25 @@ The browser must stay clear.
 **Split delivery.** Export a start while the attempt is pending, then finish it during delivery. Expect the
 outcome in the next batch. If the first delivery is uncertain, record a gap and continue with fresh counts.
 Never replay that batch or repeat the question.
+
+## 15. Oracle confidence and evidence coverage
+
+Use separate fixtures for the [website meter and Java library](../README.md#what-confidence-means).
+The documentation workflow exercises the earlier web fixture. Run the meter and Java tests separately.
+
+| Fixture | Input | Expected result |
+| --- | --- | --- |
+| Website candidate | Prepared wording and all claims supported | High |
+| Website candidate | Each generated sentence matches its cited passage after normalising whitespace | High |
+| Website candidate | All claims supported, with different wording | Moderate |
+| Website candidate | No factual claims, or a valid earlier reply without a grade | Not scored |
+| Website candidate | Paraphrase labelled High, invalid grade or missing proof | Suppress the generated answer and retain local help |
+| Java Oracle | One supported and one unsupported factual row | 50% coverage and a withheld draft |
+| Java Oracle | Only neutral requests | No factual coverage and no accepted answer |
+| Java Oracle | Full support but a separate safety check fails | Withhold the draft |
+
+Verify the visible grade and its accessible name. Clear the chat while the check is pending.
+Neither a late reply nor its meter may restore the cleared conversation.
 
 ---
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="520" height="1152" viewBox="0 0 520 1152">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Bedrock drafts from reviewed evidence and the fact checker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
@@ -39,7 +39,7 @@
     <path d="M35 313l5 5 5-5" fill="none" stroke="#7DEAD8" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="40" cy="364" r="16" fill="#7DEAD8"/>
     <text x="40" y="369" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">3</text>
-    <text x="74" y="370" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Preview the optional AI request</text>
+    <text x="74" y="370" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Preview the AI request</text>
     <text x="74" y="395" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">“How can someone ask for review hearings in B.C.?”</text>
     <path transform="translate(24 451) scale(0.9)" d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2" stroke="#C2B5FF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     <text x="55" y="467" fill="#C2B5FF" font-size="13" font-weight="650" letter-spacing="1.4" text-anchor="start">AFTER CONSENT</text>
@@ -57,7 +57,7 @@
     <text x="74" y="612" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Check readiness</text>
     <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(301 597) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="326" y="612" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">DynamoDB</text>
-    <text x="74" y="637" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Confirm the budget, then start the orchestrator.</text>
+    <text x="74" y="637" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the budget. Start GeeAgentOrchestrator.</text>
     <path d="M74 652v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
     <text x="90" y="661" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Timeout? Stop without retrying.</text>
     <path d="M40 626V683" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
@@ -72,20 +72,20 @@
     <path d="M35 737l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="40" cy="776" r="16" fill="#C2B5FF"/>
     <text x="40" y="781" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">7</text>
-    <text x="74" y="782" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Draft the reply</text>
+    <text x="74" y="782" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Draft and audit</text>
     <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" transform="translate(301 767) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="326" y="782" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Amazon Bedrock</text>
-    <text x="74" y="807" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Use the previewed question and reviewed passages.</text>
-    <path d="M40 796V829" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 810l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="849" r="16" fill="#C2B5FF"/>
+    <text x="74" y="807" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Cite 1–3 sources. Audit the draft separately.</text>
+    <path d="M40 796V829" stroke="#9CD3FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 810l5 5 5-5" fill="none" stroke="#9CD3FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="849" r="16" fill="#9CD3FF"/>
     <text x="40" y="854" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">8</text>
     <text x="74" y="855" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Verify each claim</text>
-    <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(301 840) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="855" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Fact checker</text>
-    <text x="74" y="880" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check facts and numbers against 1–3 citations.</text>
+    <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(301 840) scale(0.8)" stroke="#9CD3FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="855" fill="#9CD3FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">GeeFactCheckerOracle</text>
+    <text x="74" y="880" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Compare the audit with the cited passages.</text>
     <path d="M74 895v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
-    <text x="90" y="904" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Unsupported? Withhold the draft.</text>
+    <text x="90" y="904" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Any gap? Withhold the draft.</text>
     <path d="M40 869V926" stroke="#93C9FF" stroke-opacity=".4" stroke-width="1.6"/>
     <path d="M35 895l5 5 5-5" fill="none" stroke="#93C9FF" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="40" cy="946" r="16" fill="#93C9FF"/>
@@ -93,7 +93,7 @@
     <text x="74" y="952" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Show the reply</text>
     <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25" transform="translate(301 937) scale(0.8)" stroke="#93C9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="326" y="952" fill="#93C9FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Browser</text>
-    <text x="74" y="977" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Only the active request can show an answer.</text>
+    <text x="74" y="977" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the proof and the active request.</text>
     <path d="M74 992v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
     <text x="90" y="1001" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Cancelled? Discard late replies.</text>
     <path transform="translate(24 1060) scale(0.9)" d="M1 13h5l4-10 4.5 18L18 13h5" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
