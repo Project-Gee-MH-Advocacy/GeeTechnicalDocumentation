@@ -6,7 +6,7 @@
       <stop stop-color="#12294A"/><stop offset="1" stop-color="#0A1429"/>
     </linearGradient>
     <linearGradient id="bar" x2="1" y2=".35">
-      <stop stop-color="#132C55"/><stop offset="1" stop-color="#173F72"/>
+      <stop stop-color="#102642"/><stop offset="1" stop-color="#18426B"/>
     </linearGradient>
   </defs>
   <rect x=".75" y=".75" width="1058.5" height="774.5" rx="23" fill="url(#base)" stroke="#1A3453" stroke-width="1.5"/>
@@ -35,20 +35,20 @@
     <text x="49" y="150" font-size="17" fill="#6CE4CF" font-weight="650">01</text>
     <text x="85" y="151" font-size="21" fill="#fff" font-weight="650">Ask Gee</text>
     <path transform="translate(289,131) scale(0.9583)" d="M4 3.5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM2 9h20M6 6.2h.3M9 6.2h.3M12 6.2h.3" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="49" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Probe AI availability.</text>
+    <text x="49" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Check AI availability.</text>
     <text x="49" y="215" font-size="18.5" fill="#E2EBFA" font-weight="400">Keep the question local.</text>
     <rect x="379" y="114" width="302" height="128" rx="16" fill="#133948" stroke="#35766F" stroke-width="1.4"/>
     <text x="397" y="150" font-size="17" fill="#6CE4CF" font-weight="650">02</text>
     <text x="433" y="151" font-size="21" fill="#fff" font-weight="650">Routing Logic</text>
     <path transform="translate(637,131) scale(0.9583)" d="M4 20v-3a5 5 0 0 1 5-5h5a5 5 0 0 0 5-5V3m-4 4 4-4 4 4M11 12h4a4 4 0 0 1 4 4v5l-4-4m4 4 4-4" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="397" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Match review hearings.</text>
+    <text x="397" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Find the hearing topic.</text>
     <text x="397" y="215" font-size="18.5" fill="#E2EBFA" font-weight="400">Show Form 7 and sources.</text>
     <rect x="727" y="114" width="302" height="128" rx="16" fill="#133948" stroke="#35766F" stroke-width="1.4"/>
     <text x="745" y="150" font-size="17" fill="#6CE4CF" font-weight="650">03</text>
     <text x="781" y="151" font-size="21" fill="#fff" font-weight="650">Privacy review</text>
     <path transform="translate(985,131) scale(0.9583)" d="M12 2Q8 5 3.5 6v6q0 6 8.5 10 8.5-4 8.5-10V6Q16 5 12 2ZM8 12l3 3 5-6" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="745" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Review topic and style.</text>
-    <text x="745" y="215" font-size="18.5" fill="#E2EBFA" font-weight="400">Stop here or choose Send.</text>
+    <text x="745" y="189" font-size="18.5" fill="#E2EBFA" font-weight="400">Review the topic and style.</text>
+    <text x="745" y="215" font-size="18.5" fill="#E2EBFA" font-weight="400">Send only if you choose.</text>
     <rect x="727" y="274" width="302" height="128" rx="16" fill="#142F53" stroke="#395E8E" stroke-width="1.4"/>
     <text x="745" y="310" font-size="17" fill="#81BBFF" font-weight="650">04</text>
     <text x="781" y="311" font-size="21" fill="#fff" font-weight="650">Private Java API</text>
@@ -83,7 +83,7 @@
     <text x="745" y="470" font-size="17" fill="#C5AEFF" font-weight="650">09</text>
     <text x="781" y="471" font-size="21" fill="#fff" font-weight="650">Browser</text>
     <path transform="translate(985,451) scale(0.9583)" d="M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm-5 10 3.5 3.5 6-7" fill="none" stroke="#C5AEFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="745" y="509" font-size="18.5" fill="#E2EBFA" font-weight="400">Check the reply is current.</text>
+    <text x="745" y="509" font-size="18.5" fill="#E2EBFA" font-weight="400">Reject outdated replies.</text>
     <text x="745" y="535" font-size="18.5" fill="#E2EBFA" font-weight="400">Show wording and sources.</text>
     <text x="858" y="264" font-size="15" fill="#81BBFF" font-weight="600" text-anchor="end">Send approved choices</text>
     <text x="198" y="424" font-size="15" fill="#C5AEFF" font-weight="600">Reviewed passages</text>
@@ -101,6 +101,6 @@
     <rect x="29" y="683" width="1002" height="69" rx="14" fill="#1B3250" stroke="#365575" stroke-width="1.4"/>
     <path transform="translate(48,704) scale(1.1667)" d="M1 13h5l4-10 4.5 18L18 13h5" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="92" y="711" font-size="19" fill="#fff" font-weight="650">Every attempt emits metrics</text>
-    <text x="92" y="736" font-size="17.5" fill="#CEDBF0" font-weight="400">Count each local question and AI send at the start. Record the first known outcome, if any.</text>
+    <text x="92" y="736" font-size="17.5" fill="#CEDBF0" font-weight="400">Count local questions and AI requests separately when they start. Record the first known outcome.</text>
   </g>
 </svg>

@@ -6,7 +6,7 @@
       <stop stop-color="#12294A"/><stop offset="1" stop-color="#0A1429"/>
     </linearGradient>
     <linearGradient id="bar" x2="1" y2=".35">
-      <stop stop-color="#132C55"/><stop offset="1" stop-color="#173F72"/>
+      <stop stop-color="#102642"/><stop offset="1" stop-color="#18426B"/>
     </linearGradient>
   </defs>
   <rect x=".75" y=".75" width="398.5" height="884.5" rx="23" fill="url(#base)" stroke="#1A3453" stroke-width="1.5"/>
@@ -19,7 +19,7 @@
     <text x="35" y="95" font-size="14" fill="#6CE4CF" font-weight="700" text-anchor="middle">01</text>
     <text x="63" y="95" font-size="17.4" fill="#6CE4CF" font-weight="650">Ask Gee</text>
     <path transform="translate(355,80) scale(0.7083)" d="M4 3.5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM2 9h20M6 6.2h.3M9 6.2h.3M12 6.2h.3" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="63" y="118" font-size="14" fill="#E5EEFC" font-weight="400">Check availability. Keep the question local.</text>
+    <text x="63" y="118" font-size="14" fill="#E5EEFC" font-weight="400">Check AI status. Keep the question local.</text>
     <circle cx="35" cy="154" r="16" fill="#154B51"/>
     <text x="35" y="159" font-size="14" fill="#6CE4CF" font-weight="700" text-anchor="middle">02</text>
     <text x="63" y="159" font-size="17.4" fill="#6CE4CF" font-weight="650">Routing Logic</text>
@@ -29,7 +29,7 @@
     <text x="35" y="223" font-size="14" fill="#6CE4CF" font-weight="700" text-anchor="middle">03</text>
     <text x="63" y="223" font-size="17.4" fill="#6CE4CF" font-weight="650">Privacy review</text>
     <path transform="translate(355,208) scale(0.7083)" d="M12 2Q8 5 3.5 6v6q0 6 8.5 10 8.5-4 8.5-10V6Q16 5 12 2ZM8 12l3 3 5-6" fill="none" stroke="#6CE4CF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="63" y="246" font-size="14" fill="#E5EEFC" font-weight="400">Edit topic and style. Stop or choose Send.</text>
+    <text x="63" y="246" font-size="14" fill="#E5EEFC" font-weight="400">Review the selection. Send only if you choose.</text>
     <circle cx="35" cy="282" r="16" fill="#19416C"/>
     <text x="35" y="287" font-size="14" fill="#81BBFF" font-weight="700" text-anchor="middle">04</text>
     <text x="63" y="287" font-size="17.4" fill="#81BBFF" font-weight="650">Private Java API</text>
@@ -59,7 +59,7 @@
     <text x="35" y="607" font-size="14" fill="#C5AEFF" font-weight="700" text-anchor="middle">09</text>
     <text x="63" y="607" font-size="17.4" fill="#C5AEFF" font-weight="650">Browser</text>
     <path transform="translate(355,592) scale(0.7083)" d="M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm-5 10 3.5 3.5 6-7" fill="none" stroke="#C5AEFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="63" y="630" font-size="14" fill="#E5EEFC" font-weight="400">Check the reply is current. Show cited text.</text>
+    <text x="63" y="630" font-size="14" fill="#E5EEFC" font-weight="400">Reject outdated replies. Show cited text.</text>
     <path d="M20 658H380" fill="none" stroke="#405673" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(21,674) scale(0.7917)" d="M3 10h12a6 6 0 0 1 0 12h-3M9 4l-6 6 6 6" fill="none" stroke="#FFCE83" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="51" y="690" font-size="16" fill="#FFCE83" font-weight="650">Unavailable or unsupported</text>

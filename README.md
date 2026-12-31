@@ -1,37 +1,44 @@
-# Project Gee <img align="right" width="146" src="assets/hosted-on-aws.svg" alt="Hosted on AWS">
+# Project Gee
 
-[Project Gee](https://projectgee.com/) helps involuntary patients in British Columbia understand their rights
-and find an independent advocate.
+[Project Gee](https://projectgee.com/) helps people held under British Columbia’s *Mental Health Act*
+understand their rights and find an independent advocate.
+
+[Architecture](#1-system-architecture) · [Request flow](#2-sample-request-flow) ·
+[Packages](#3-work-in-a-gee-package) · [Standards](#4-engineering-standards)
 
 ## 1. System architecture
-
-Both views show the completed design. [Earlier AWS build](architecture/system-design.md#1-delivery-architecture).
 
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/system-mobile.svg">
   <img src="assets/system-architecture.svg" width="100%"
-       alt="Local guidance and three AWS paths for page delivery, verified answers and aggregate metrics.">
+       alt="Hosted on AWS. The browser handles guidance. API Gateway separates pages, AI answers and metrics.">
 </picture>
 </p>
 
-The guide works locally after the first load. The private Java backend separates page delivery, optional AI
-and [metrics](examples/GeeAgentTelemetry.md) so a failed counter cannot block an answer.
+**The original question stays in the browser.** In the [completed design](architecture/system-design.md),
+search and prepared answers run locally. Readers choose which topics to share for an optional AI answer.
 
 <details>
-<summary>What crosses each boundary</summary>
+<summary>What crosses each boundary?</summary>
 
-| Path            | Input                                                            | Result and failure behaviour                                                                                                 |
-| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Public page     | Host and route                                                   | The page function checks a pinned S3 bundle. Distinguish a missing page from an unavailable bundle.                          |
-| Local guidance  | Question in tab memory                                           | Routing Logic selects prepared help or asks for clarification. Search terms stay in the tab.                                 |
-| Availability    | Status check without a question                                  | An unavailable model leaves the local guide usable.                                                                          |
-| Optional answer | Confirmed intent, topic codes, answer style and count preference | The orchestrator obtains reviewed evidence through the Model Context Protocol (MCP) adapter. Unsupported claims stay hidden. |
-| Measurements    | Batches of approved counts                                       | CloudWatch receives aggregates. Exclude text, topic codes and visitor identifiers.                                           |
-| Readiness       | Scheduled synthetic check                                        | EventBridge invokes the check every 30 minutes. DynamoDB holds readiness and budget state.                                   |
+Compare the [earlier AWS implementation](architecture/system-design.md#1-delivery-architecture) with the
+[completed architecture](architecture/system-design.md#11-what-changes-in-the-completed-design).
+
+| Path                                     | Input                                                     | What happens                                                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Public page                              | Host and route                                            | The renderer verifies a pinned S3 bundle. A missing route returns 404. An unusable bundle returns 503.                                    |
+| Local guidance                           | Question in tab memory                                    | [Routing Logic](architecture/routing-logic.md) selects prepared help or asks for clarification. Search terms stay in the tab.             |
+| Availability                             | Status check without a question                           | The local guide remains available if the model is offline.                                                                                |
+| Optional answer                          | Confirmed intent, topic codes, style and count preference | The orchestrator looks up approved sources through the Model Context Protocol (MCP) adapter. The fact checker rejects unsupported claims. |
+| [Metrics](examples/GeeAgentTelemetry.md) | Batches of approved counts                                | CloudWatch receives totals without text, topic codes or visitor identifiers. A failed batch never delays an answer.                       |
+| Readiness                                | Scheduled test                                            | EventBridge starts a check every 30 minutes. DynamoDB holds readiness and budget state.                                                   |
 
 The companion site has separate access controls. Its private records never supply the public guide, search
-or model context. The engineering prompts support contributors and stay outside the patient request path.
+or model context. Engineering prompts stay outside the patient request path.
+
+[Web experience](architecture/web-experience.md) · [Sources and search](architecture/sources-and-search.md) ·
+[Service contract](architecture/service-contract.md) · [Privacy](architecture/data-boundaries.md)
 
 </details>
 
@@ -45,11 +52,11 @@ or model context. The engineering prompts support contributors and stay outside 
 </picture>
 </p>
 
-A reader can stop at the prepared answer. **Send this question to AI** starts a separate attempt.
-The original question stays in the browser. Opening Form 7 does not submit an application.
+The reader can stop at the prepared answer. Choosing **Send this question to AI** starts a second attempt.
+Opening Form 7 does not submit an application.
 
 <details>
-<summary>Trace the example and test failure cases</summary>
+<summary>Follow the question from Form 7 to a verified answer</summary>
 
 1. **Ask locally.** “How do I request a review hearing?” selects the hearing topic.
    The reader sees prepared wording, Form 7 and the source links. The availability check carries no question.
@@ -62,52 +69,58 @@ The original question stays in the browser. Opening Form 7 does not submit an ap
    wording to show and source links. An unsupported reply leaves prepared help and **Find an advocate** available.
    Clearing stops the active attempt and prevents any late reply from restoring it.
 
-| Run                                                | Starts    | Observed results                 |
-| -------------------------------------------------- | --------- | -------------------------------- |
-| Reader keeps the local answer                      | 1         | One ready                        |
-| Reader also sends and receives a verified response | 2         | Two ready                        |
-| AI evidence fails verification                     | 2         | One ready, one unavailable       |
-| Reader clears during the AI request                | 2         | One ready, one cancelled         |
-| AI request reaches its deadline                    | 2         | One ready, one timed out         |
-| Connection loss stops the AI request               | 2         | One ready, one interrupted       |
-| Tab exits before a second result can be observed   | 2 emitted | One ready, second result unknown |
+</details>
 
-Record the start before validation. The first observed ending wins. A sudden exit can lose an unsent batch.
-The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts) separate emission from delivery.
+<details>
+<summary>How do we count requests that never finish?</summary>
+
+Record a start before validation. Count only the first outcome the browser observes, including cancellation.
+If the tab closes before a result arrives, the start still counts. The outcome stays unknown.
+
+| Reader action or event                  | Starts | Observed outcomes                 |
+| --------------------------------------- | ------ | --------------------------------- |
+| Keep the local answer                   | 1      | One ready                         |
+| Request and receive a verified reply    | 2      | Two ready                         |
+| Evidence fails verification             | 2      | One ready, one unavailable        |
+| Clear while waiting for AI              | 2      | One ready, one cancelled          |
+| The AI request reaches its deadline     | 2      | One ready, one timed out          |
+| The connection drops during the request | 2      | One ready, one interrupted        |
+| The tab closes before the reply arrives | 2      | One ready, second outcome unknown |
+
+A sudden exit can lose an unsent batch. The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts)
+distinguish what the browser counts from what the service receives.
 
 </details>
 
-[System design](architecture/system-design.md) · [Routing Logic](architecture/routing-logic.md) ·
-[Web experience](architecture/web-experience.md) ·
-[Sources and search](architecture/sources-and-search.md) · [Service contract](architecture/service-contract.md) ·
-[Privacy](architecture/data-boundaries.md) · [Acceptance cases](quality/acceptance-cases.md)
-
 ## 3. Work in a Gee package
 
-Select a package to open its repository. Select a responsibility to read its design guide.
+| Repository                                                                                                | Responsibility                                   | Reference                                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)                                     | Look up approved public sources                  | [Guide](examples/GeeAgentMCP.md)                                                                                        |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)                   | Coordinate requests, deadlines and fallback      | [Guide](examples/GeeAgentOrchestrator.md)                                                                               |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)                         | Count attempts and observed outcomes             | [Guide](examples/GeeAgentTelemetry.md)                                                                                  |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK)             | Define AWS infrastructure in TypeScript          | [Guide](examples/GeeAwsInfrastructureCDK.md)                                                                            |
+| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle)                   | Check claims, citations and conflicting evidence | [Guide](examples/GeeFactCheckerOracle.md)                                                                               |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)         | Render the guide and search locally              | [Guide](examples/GeeFrontendWebApplication.md)                                                                          |
+| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Define shared prompts and Routing Logic          | [Guide](examples/GeeHorizontalPromptAndRouting.md)                                                                      |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)   | Write and evaluate engineering prompts           | [Prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | Control what readers share and clear             | [Guide](examples/GeePrivacySafeguards.md)                                                                               |
+| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)**           | Run the Java API and protected operations        | [Contract](architecture/service-contract.md)                                                                            |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation)         | Document the system and its standards            | [Standards](standards/engineering.md)                                                                                   |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)                       | Run synthetic checks and record results          | [Guide](examples/GeeTestingPlatform.md)                                                                                 |
 
-| Package                                                                                                   | Responsibility                                                                                                                                      |
-| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)                                     | [Approved public source lookup](examples/GeeAgentMCP.md)                                                                                            |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)                   | [Request lifetime and fallback](examples/GeeAgentOrchestrator.md)                                                                                   |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)                         | [Attempt metrics and coverage](examples/GeeAgentTelemetry.md)                                                                                       |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK)             | [TypeScript AWS infrastructure](examples/GeeAwsInfrastructureCDK.md)                                                                                |
-| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle)                   | [Claims, qualifications and conflicting evidence](examples/GeeFactCheckerOracle.md)                                                                 |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)         | [Native web interface and local search](examples/GeeFrontendWebApplication.md)                                                                      |
-| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | [Shared interaction patterns and Routing Logic](examples/GeeHorizontalPromptAndRouting.md)                                                          |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)   | [Engineering prompts and evaluation](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | [Review, data minimization and clearing](examples/GeePrivacySafeguards.md)                                                                          |
-| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)**           | [Java API and protected operations](architecture/service-contract.md)                                                                               |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation)         | [Architecture and engineering standards](standards/engineering.md)                                                                                  |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)                       | [Synthetic checks and test evidence](examples/GeeTestingPlatform.md)                                                                                |
+## 4. Engineering standards
 
-Use `Gee` followed by descriptive PascalCase. New repositories are public unless designated private.
-Check every file and its history before publication.
+Use `Gee` followed by a descriptive name in PascalCase. New repositories are public unless designated private.
+Review every file and its history before publication.
 
-[Technology choices](standards/technology.md) · [Coding standards](standards/engineering.md) ·
-[Documentation standards](standards/documentation.md) · [Review and release](standards/review-and-release.md)
-
-### 3.1 Use the engineering prompt
+- [Technology](standards/technology.md) — Prefer native browser features. Use Java for services, TypeScript for AWS CDK
+  and Bash for automation.
+- [Code](standards/engineering.md) — Define the contract, handle failures explicitly and test the boundaries.
+- [Documentation](standards/documentation.md) — Give every package a README with a diagram, a worked example
+  and a way to verify it.
+- [Review and release](standards/review-and-release.md) — Record [test evidence](quality/acceptance-cases.md)
+  and explain how to recover if the change fails.
 
 <details>
 <summary>Draft a package README or review a change</summary>
@@ -132,13 +145,11 @@ Write scope   Response only. Do not edit, commit, push or deploy.
 
 </details>
 
-## 4. Maintain this repository
-
 <details>
-<summary>Read locally, verify a change or report a correction</summary>
+<summary>Preview the documentation or report a correction</summary>
 
-Read it on GitHub or open `README.md` in a Markdown viewer with Mermaid support. There is no application service,
-cloud account or installation step. For a local copy, run the following with Git installed.
+Read the guides on GitHub or use a Markdown viewer with Mermaid support. To work locally, clone the repository
+with Git and list its Markdown files.
 
 ```bash
 git clone https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation.git
@@ -149,6 +160,7 @@ git ls-files '*.md'
 The listing should include this README, architecture guides, standards, templates and examples. If a diagram appears
 as source text, use GitHub's rendered Markdown view. Each diagram also has a text explanation.
 Check both diagrams at desktop and phone widths. Keep their text alternatives and route labels in sync.
+The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remains visible in standalone views.
 
 When a boundary changes, update the relevant chapter, this overview and the affected acceptance cases together.
 Preview diagrams, follow links and reproduce examples against the named source. If guidance proves inaccurate,
