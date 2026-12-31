@@ -11,10 +11,12 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Privacy proposal** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../README.md#run-the-example)
+**[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/5d2ac4cdecb5fb431d025cd15d557d0d9a766b3c/README.md)** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../README.md#run-the-example)
 
 A reader should be able to type a question, inspect a suggested public topic and leave without sending the question.
-GeePrivacySafeguards would define which information may leave the tab and how to test that boundary.
+GeePrivacySafeguards issues a one-use review ticket, checks the current selection and counts observed outcomes in memory.
+Run `bash scripts/test.sh` in the package with Node.js 24. The [source finder](GeeFrontendWebApplication.md)
+uses confirmation to filter on device. The service example below illustrates a separate interaction.
 
 The [MHRB fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L124)
 records only `status` while the reader reviews the question. After confirmation it records

@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/README.md)
+**Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/README.md)
 
 `GeeAgentPipelineDev` defines one private Java 17 Lambda in `ca-central-1` for fictional library scenarios.
 It has no public URL, API Gateway, model permission or patient data store. The
@@ -27,8 +27,8 @@ npm test
 bash scripts/test-dev.sh
 ```
 
-Installation may need network access. [Template tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/test/dev.test.ts) check
-the function, permissions, logging and absence of public routes. [Operator tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/scripts/test-dev.sh)
+Installation may need network access. [Template tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/test/dev.test.ts) check
+the function, permissions, logging and absence of public routes. [Operator tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/scripts/test-dev.sh)
 use fake commands to exercise identity checks, digest changes and failures. Neither suite deploys to AWS.
 
 ## 1. Review a change
@@ -42,7 +42,7 @@ flowchart TD
     C --> D{"Expected changes only?"}
     D -->|Approved| E["Deploy to DEV"]
     E --> F{"Deployed digest matches?"}
-    F -->|Yes| G["Check three synthetic replies"]
+    F -->|Yes| G["Check nine synthetic replies"]
     B -->|No| H["Stop and investigate"]
     D -->|No| H
     F -->|No| H
@@ -50,9 +50,10 @@ flowchart TD
 
 Synthesis converts TypeScript definitions into CloudFormation templates. Compare the result with a baseline for the
 same environment. A local comparison cannot detect drift in deployed resources. The operator checks the deployed
-archive and runs `map`, `unsupported` and `cancel` after a DEV deployment. Expect a cited map answer,
-an unavailable result and a cancellation, respectively. Keep all three cases aligned with the
-[agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/agent/README.md).
+archive and then exercises all eight named scenarios and one extra-field rejection. Only `map` returns text.
+Cancellation, interruption, timeout, missing or stale evidence and rejected drafts must return a status alone.
+Keep these nine checks aligned with the
+[agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/agent/README.md).
 
 ## 2. Ownership and dependencies
 

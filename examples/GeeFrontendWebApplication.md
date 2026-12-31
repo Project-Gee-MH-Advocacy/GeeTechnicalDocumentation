@@ -22,6 +22,9 @@ Three catalogues appear in this guide. Use the four records below for the packag
 regression tests and the [website catalogue](../architecture/sources-and-search.md#1-know-what-each-count-measures)
 for the expanded search. Their result counts differ.
 
+Use the [integration runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/README.md) to check the assembled modules, matching records, stale clicks,
+clearing and first outcomes. These tests simulate page controls. Review keyboard access and layout in an actual browser.
+
 ## 1. Follow a search
 
 ```mermaid

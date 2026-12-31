@@ -11,12 +11,12 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Java 17 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/test/java/com/projectgee/oracle/OracleTest.java)
+**Java 17 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/src/test/java/com/projectgee/oracle/OracleTest.java)
 
 The checker compares a draft with an independent audit and the exact passages in a trusted catalogue edition.
 One unsupported claim withholds the entire draft. The caller keeps local guidance available.
 
-Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/README.md) with Bash and JDK 17.
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/README.md) with Bash and JDK 17.
 Expect `GeeFactCheckerOracle checks passed.` The tests use fictional evidence and no model calls.
 
 ## 1. Check one claim

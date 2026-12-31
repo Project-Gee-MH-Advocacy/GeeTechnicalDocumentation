@@ -11,10 +11,11 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Routing proposal** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../README.md#run-the-example)
+**[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/b4f0c4393ee9e68a54f1ee75bb1053e02a75f95e/README.md)** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../README.md#run-the-example)
 
-This package would define common interaction patterns for Gee. A request to simplify an explanation should
-keep the current subject, whether the reader started in a guide or chose a question in Ask Gee.
+The router returns a prepared topic, clarification, a privacy or urgent response, or a fallback.
+It keeps the topic for short follow-ups and has no network client. Run `bash scripts/test.sh` with Node.js 24.
+The [source finder](GeeFrontendWebApplication.md) uses this module locally. The full website has additional routes.
 The [reference browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/routing.cjs#L121-L130)
 shows this choice in Ask Gee. A comparison of Form 7 and Form 11 offers **Review hearing** and
 **Second medical opinion**. Choosing Form 7 shows its link. Going back restores the choices.

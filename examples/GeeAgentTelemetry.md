@@ -11,14 +11,19 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Java 17 library** · [AttemptMetrics](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) · [Tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/test/java/com/projectgee/telemetry/AttemptMetricsTest.java)
+**Java 17 library** · [AttemptMetrics](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/1368580c2791a625222968baf6a6e57e149f1d73/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) · [Tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/1368580c2791a625222968baf6a6e57e149f1d73/src/test/java/com/projectgee/telemetry/AttemptMetricsTest.java)
 
 Count every start, even when no answer arrives. A handle accepts only the first observed ending.
 Use separate collectors for `CLIENT` and `SERVICE`. One local answer followed by a confirmed send
 can produce two client starts and one service start. Adding the populations would count the send twice.
 
-Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/README.md) with Bash and JDK 17.
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/1368580c2791a625222968baf6a6e57e149f1d73/README.md) with Bash and JDK 17.
 Expect `GeeAgentTelemetry checks passed`. The Java tests need no cloud account.
+
+With [GeePrivacySafeguards](GeePrivacySafeguards.md) next to the Java checkout, run
+[`bash scripts/check-contract.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/1368580c2791a625222968baf6a6e57e149f1d73/scripts/check-contract.sh) with Node.js 24.
+It compares Java observation labels with the browser counters. Expect 12 starts and 11 observed endings.
+An unanswered attempt remains visible without assuming an outcome.
 
 ## 1. Count each attempt
 
@@ -46,7 +51,7 @@ the browser accepted a reply.
 Call `start()` once before validation. Share the handle across callbacks. After the handle accepts
 `Outcome.TIMED_OUT`, a late `finish(Outcome.READY)` returns false. Only a client collector accepts `recordRephrase(true)`.
 
-[Observation.parse](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/main/java/com/projectgee/telemetry/Observation.java) checks
+[Observation.parse](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/1368580c2791a625222968baf6a6e57e149f1d73/src/main/java/com/projectgee/telemetry/Observation.java) checks
 the label without incrementing a counter. Require exactly three fields, integer version `1` and a
 case-sensitive pair from the table.
 

@@ -11,13 +11,14 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Read-only tool** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
+**[Local Java 17 tool](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/ec905c347508d31223483717b12726127a6c9ca1/README.md)** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
 
-GeeAgentMCP would let a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
-The reader could inspect the source title and edition before deciding whether to open it.
-The [Java coordinator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java)
-accepts a local catalogue adapter. The external lookup below is a design exercise. Its metadata could identify
-an edition, but the checker still needs the exact reviewed passage.
+GeeAgentMCP lets a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
+The client checks the source title, exact link and edition against an independent public snapshot.
+Run `bash scripts/test.sh` with JDK 17 in the tool repository to exercise expired editions, cancellation and late replies.
+The [Java coordinator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/65f909a95eab79342ac1d6f9f99fbfb0f7dc04d8/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java)
+accepts a local catalogue adapter. This tool implements the lookup in process. A remote transport and website
+integration are separate work. The evidence checker still needs the original passage.
 
 ## 1. Follow a lookup
 

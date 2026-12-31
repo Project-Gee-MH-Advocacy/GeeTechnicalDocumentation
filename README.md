@@ -502,7 +502,8 @@ separately from page views, synthetic probes and optional usage totals.
 
 ## Packages
 
-Start with the behaviour you want to change. Each guide links to an implementation or a worked design example.
+Start with the behaviour you want to change. To test the source finder, routing, privacy and counters together,
+run [the offline integration checks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/README.md) in five adjacent public checkouts.
 
 | Task | Read first | Verify |
 | --- | --- | --- |
@@ -576,6 +577,11 @@ the available contributor suites before choosing a broader test run.
 Keep it disabled until the owner explicitly resumes it. Run the [local checks](standards/documentation.md#51-check-this-repository)
 and [pinned browser example](#run-the-example). Record the commit, commands, results and skipped checks.
 The stages below describe the pipeline when enabled. Documentation checks never deploy a website.
+
+For the private Java agent, the [dependency test](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/6126ce97600831c4916f3d6e9b0981325998c0ce/agent/scripts/test-lock.sh)
+rejects incomplete or unpinned source lists before the build retrieves code. Use the
+[DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/scripts/test-dev.sh) to simulate
+nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers with access to all 12 repositories can run [the read-only audit](scripts/check-actions-pause.sh)
 with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks both settings per repository.
