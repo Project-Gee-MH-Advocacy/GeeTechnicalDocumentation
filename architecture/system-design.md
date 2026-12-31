@@ -203,7 +203,7 @@ reproduction. A degraded mode must preserve privacy and leave an independent sup
 
 **Target stack.** Use native web technologies, Java backend services, TypeScript AWS CDK and Bash automation.
 Test each package independently, then verify the assembled application. The
-[documentation workflow](../.github/workflows/documentation.yml) checks the guides and a pinned browser fixture.
+[documentation workflow](../.github/workflows/documentation.yml), currently disabled, defines checks for the guides and a pinned browser fixture.
 It does not deploy either site.
 
 - **Application release.** Assemble reviewed public assets, verify the rendered bundle and record its immutable

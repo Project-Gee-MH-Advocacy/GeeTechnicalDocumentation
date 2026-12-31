@@ -17,7 +17,7 @@ Record the build, case, expected behaviour, observed outcome and any checks you 
 
 The [web experience](../architecture/web-experience.md) and [Routing Logic](../architecture/routing-logic.md)
 define the behaviours under test. [Run the example](../README.md#run-the-example) for the four pinned
-browser test groups. The [documentation workflow](../.github/workflows/documentation.yml) runs that subset.
+browser test groups. The [documentation workflow](../.github/workflows/documentation.yml) is disabled. Run that subset locally.
 Record the Java library, site integration, physical device and release checks separately.
 
 ## 1. Direct entry
@@ -193,7 +193,7 @@ Never replay that batch or repeat the question.
 ## 15. Oracle confidence and evidence coverage
 
 Use separate fixtures for the [website meter and Java library](../README.md#what-confidence-means).
-The documentation workflow exercises the earlier web fixture. Run the meter and Java tests separately.
+The disabled documentation workflow specifies the earlier web fixture. Run the meter and Java tests separately.
 
 | Fixture | Input | Expected result |
 | --- | --- | --- |

@@ -16,6 +16,10 @@
   understand their rights and find an independent advocate.
 </p>
 
+**Local verification** · GitHub Actions is disabled across all 12 Project Gee repositories.
+Run `node scripts/check-docs.mjs` and `node scripts/request-flow.mjs --check`.
+Include your revision, commands and results in the review. Keep Actions disabled until the owner explicitly resumes it.
+
 <details>
 <summary>All sections in this README</summary>
 
@@ -551,12 +555,14 @@ the available contributor suites before choosing a broader test run.
 
 ## Release checks
 
-A push updates GitHub. When Actions is disabled, tests, packaging, scheduled checks and promotion stay paused.
-After re-enabling Actions, verify a fresh build of the intended revision before promoting it.
+GitHub Actions and each existing workflow are disabled. No push, pull request, schedule or manual dispatch
+provides fresh evidence during the pause. Use the [local checks](standards/documentation.md#51-check-this-repository)
+and [pinned browser example](#run-the-example). Record the commit and results, including skipped checks.
+These checks do not deploy a website. The stages below describe the configured pipeline when enabled.
 
-[Documentation checks](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
-verify the links inside this repository, the nine diagram layouts and the pinned browser example.
-A passing documentation check does not deploy the website.
+Maintainers with access to all 12 repositories can run [the read-only audit](scripts/check-actions-pause.sh)
+with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks both settings per repository.
+Investigate any enabled setting, empty workflow list or access error before pushing. Keep the pause in place during troubleshooting.
 
 | Website stage | What it checks |
 | --- | --- |

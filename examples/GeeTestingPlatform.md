@@ -40,11 +40,10 @@ npx playwright install chromium
 npm test
 ```
 
-[GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs the contributor suites on branch pushes, pull requests and merge queues. The first job reads
-`node run.cjs --matrix` to give each suite in `npm test` its own job. On your fork select
-**Actions → Project Gee tests → Run workflow**. The [workflow examples](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/release)
-show how to trigger tests from another repository and how to check a private release.
+GitHub Actions is disabled. Run `node run.cjs --matrix` to list suites and `npm test` to run them locally.
+Run the [source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md)
+separately with the documented sibling revisions. Include local output and the tested revision in the review.
+
 Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan expiry, beta sessions
 and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.

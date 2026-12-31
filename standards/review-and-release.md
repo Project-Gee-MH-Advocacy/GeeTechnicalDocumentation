@@ -61,8 +61,8 @@ See the [acceptance cases](../quality/acceptance-cases.md) and [test contract](.
 
 ### 2.1 Review a documentation change
 
-For this repository, link the [Documentation workflow](../.github/workflows/documentation.yml) run for the
-candidate revision. It runs [local checks](documentation.md#51-check-this-repository) and the
+GitHub Actions is disabled. Record the candidate revision and the results of the
+[local checks](documentation.md#51-check-this-repository) and the
 [pinned hearing example](../README.md#run-the-example) against a simulated service.
 
 Record manual observations separately. For example, follow a saved section link, inspect the affected

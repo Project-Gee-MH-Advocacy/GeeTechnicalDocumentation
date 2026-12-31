@@ -7,7 +7,7 @@ Explain the main trade-off. Identify affected packages and anything intentionall
 
 ## 2. Evidence
 
-Identify the tested revision and link the workflow run where applicable. Replace the example row with actual results.
+Identify the tested revision, local commands, results and any skipped checks. GitHub Actions is disabled. Replace the example row with actual results.
 Use **Passed**, **Failed**, **Blocked** or **Not run** and explain any missing evidence.
 Include a negative case for a behaviour change. Use synthetic data in public reviews.
 

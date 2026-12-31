@@ -124,7 +124,7 @@ The last command checks XML syntax.
 After editing a generator, run it with Node.js from the repository root. Run
 `node scripts/check-docs.mjs --refresh-images` to update the image links, then repeat the checks above.
 
-The [workflow](../.github/workflows/documentation.yml) also runs the [offline MHRB example](../README.md#run-the-example).
+The [workflow](../.github/workflows/documentation.yml) is disabled. Run the [offline MHRB example](../README.md#run-the-example).
 When updating the test revision, keep the workflow and README links on the same reviewed commit.
 Inspect external links, Mermaid rendering and actual line breaks on GitHub separately. Example viewport widths
 are 390, 884 and 1280 CSS pixels for the phone, compact and desktop layouts.
