@@ -5,14 +5,14 @@ const website = {
   title: 'ProjectGee.com', tag: 'WEBSITE CODE', colour: '#00675D', tint: '#DCFAF2', bg: '#0B3C42',
   steps: [
     ['Browser', 'Match the question locally.', 'Send codes for eligible topics.'],
-    ['API Gateway and Lambda', 'Python builds a general question', 'and selects reviewed passages.'],
-    ['Amazon Bedrock', 'Nova drafts from the passages.', 'A second call audits the claims.'],
+    ['API Gateway and Lambda', 'Java 21 checks the topic codes', 'and selects reviewed passages.'],
+    ['Amazon Bedrock', 'Find Answer drafts a reply.', 'Fact Check audits the claims.'],
     ['Oracle confidence', 'The browser checks each citation,', 'its evidence and any grade.']
   ],
   output: ['If the draft fails', 'Keep the guide and sources available.']
 }
 const development = {
-  title: 'Java 21', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
+  title: 'DEV agent', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
   steps: [
     ['Private Lambda', 'Load a fictional scenario.', 'No public requests or Bedrock calls.'],
     ['GeeAgentOrchestrator', 'Load the test passages.', 'Apply one deadline to all steps.'],
@@ -72,8 +72,8 @@ export function renderPaths(layout) {
   draw(website, 0, 0)
   draw(development, wide ? panel + gap : 0, wide ? 0 : height + gap)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${total}" viewBox="0 0 ${width} ${total}" role="img" aria-labelledby="title desc">
-  <title id="title">ProjectGee.com and the Java development stack</title>
-  <desc id="desc">Two separate paths. The website calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
+  <title id="title">Website answer service and the Java development stack</title>
+  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     ${out.join('\n    ')}
   </g>

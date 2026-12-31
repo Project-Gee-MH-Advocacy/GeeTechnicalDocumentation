@@ -20,6 +20,7 @@
 <p align="center">
   <a href="#run-the-example"><strong>Run the example</strong></a> &nbsp;·&nbsp;
   <a href="#amazon-bedrock-and-oracle">Bedrock &amp; Oracle</a> &nbsp;·&nbsp;
+  <a href="#java-and-bash-migration">Java &amp; Bash</a> &nbsp;·&nbsp;
   <a href="#java-integration-design">Java integration</a> &nbsp;·&nbsp;
   <a href="#request-flow">Java request flow</a> &nbsp;·&nbsp;
   <a href="#repository-index">Package checks</a>
@@ -34,20 +35,38 @@
 Mental Health Review Board’s Form 7 even when AI is offline. It keeps the reader’s words in the tab.
 
 **On ProjectGee.com**, pressing **Send** or tapping a suggested question can send public topic codes
-immediately. A Python function on AWS Lambda asks Amazon Bedrock to draft an answer. Oracle asks the
+immediately. The answer service on AWS Lambda asks Amazon Bedrock to draft an answer. Oracle asks the
 same model to check the claims against the sources.
 The browser checks the evidence and any [confidence grade](#what-confidence-means) before display.
 
-**In Java development**, [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) runs a fictional request
+**In the separate DEV agent**, [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) runs a fictional request
 through a simulated model. [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md) checks each claim.
 The [integration design](#java-integration-design) shows how these libraries could serve website requests.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=693188037458">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=8d5cd082098c">
-  <img src="assets/paths-wide.svg?v=9de13c059526" width="100%"
-       alt="On the website, Python on Lambda calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. Private Java tests use a simulated model and GeeFactCheckerOracle.">
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=caaf66c985b7">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=29cfef5a9960">
+  <img src="assets/paths-wide.svg?v=d91b5ae6cdd2" width="100%"
+       alt="The website answer service calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. Private Java tests use a simulated model and GeeFactCheckerOracle.">
 </picture>
+
+### Java and Bash migration
+
+**Source status** · The website candidate at `f12b307` passed local checks for catalogue revision `475a23b4789059ff`.
+Production deployment remains unverified.
+
+| Component | Implementation | What the checks cover |
+| --- | --- | --- |
+| Website answers | A Java 21 gateway routes Bedrock drafting and review to separate Java functions | Tests cover 432 catalogue entries, 176 plans and 146 sources. Each of 972 synthetic requests passed only on its assigned worker. |
+| Both websites | Bash starts the Java 21 builders | The patient page and answer package share a catalogue revision. The founder ZIP contains three public assets. |
+| [Public test suite](examples/GeeTestingPlatform.md) | Bash and Java 21 for gateway, telemetry and alarm checks | 12 of 13 suites can run without Python. The service suite uses Python and Moto to simulate AWS. |
+| [DEV agent](#java-development-stack) | Java 21 with a simulated model | Fictional requests exercise the orchestrator and deterministic verifier independently of the website. |
+
+**Remaining Python** · At these revisions, 56 Python files remain in the private backend and 19 in the [test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/8687467d0b3a125d946a5eff653d01e9298536f7/services).
+They cover account and processing services, tests and release checks. The AWS page templates also embed Python handlers.
+
+The [website promotion process](#release-checks) checks the existing answer revision. The Java gateway and its two workers
+require separate, reviewed deployment packages. The paused workflows still reference older commands.
 
 ### Choose a starting point
 
@@ -153,8 +172,9 @@ without a grade. Test [the current confidence rules](#what-confidence-means) sep
 
 ## Amazon Bedrock and Oracle
 
-**Amazon Bedrock runs two model calls.** The first writes a draft. In the second, Oracle asks the same
-model to compare that draft with the selected passages. Both calls can make the same mistake.
+**Two private functions use Amazon Bedrock.** In the Java candidate, Find Answer drafts a reply. Fact Check asks the same
+model to compare the draft with the selected passages. The gateway checks the operation and revision on both replies.
+Only the gateway has a public route. Both calls can still make the same mistake.
 Readers can [open the citations](https://projectgee.com/rights/how-it-works#checks) to check the wording themselves.
 
 ### From a topic code to a checked answer
@@ -162,12 +182,12 @@ Readers can [open the citations](https://projectgee.com/rights/how-it-works#chec
 | Step | What happens on the website | What can stop the reply |
 | --- | --- | --- |
 | **1 · Check availability** | The browser sends `status`. A scheduled probe checks the model and catalogue edition. | No ready profile. The prepared guide still works. |
-| **2 · Select sources** | Python validates the codes and builds a general question from approved labels. It keeps the tally choice out of the prompt. | Invalid selection, outdated catalogue or insufficient budget. |
+| **2 · Select sources** | The answer service validates the codes and builds a general question from approved labels. It keeps the tally choice out of the prompt. | Invalid selection, outdated catalogue or insufficient budget. |
 | **3 · Draft** | The active Bedrock model drafts from the selected passages. See [model profiles](#source-selection-prompts-and-model-profiles). | Missing evidence or invalid source references. |
 | **4 · Audit** | A second call checks each claim against the original evidence and reviews the follow-up, relevance and safety. | Unsupported wording, changed numbers or lost conditions. |
 | **5 · Display** | The browser checks the active selection, citations, excerpts and grade. | A stale reply, mismatched evidence or an inconsistent grade. |
 
-The [Python service](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock) handles two kinds of selection.
+The [answer service](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock) handles two kinds of selection.
 
 - **General question.** The service can select up to seven sources. The answer cites one to three. Changing
   `next` to `written` in the [question template](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/prompts/ask-gee/question.json)
@@ -199,7 +219,7 @@ Fully supported prepared wording can also earn High. The separate **Answer check
 wording, topic, source and length. Neither measure estimates the probability that the answer is true.
 [Check the grading cases](quality/acceptance-cases.md#15-oracle-confidence-and-evidence-coverage).
 
-**Java uses a separate measure.** [GeeFactCheckerOracle](#reproduce-an-oracle-decision) reports evidence
+**The DEV verifier uses a separate measure.** [GeeFactCheckerOracle](#reproduce-an-oracle-decision) reports evidence
 coverage across factual claims. One supported claim out of two gives 50% coverage and a withheld draft.
 A neutral request adds nothing to that denominator. Use `accepted()` for the decision.
 
@@ -602,7 +622,7 @@ For the cross-language counter check, use Node.js 24 and put GeePrivacySafeguard
 GeeAgentTelemetry. Run `bash scripts/check-contract.sh` from GeeAgentTelemetry. The fixture has
 12 starts, 11 observed endings and one optional rephrase. The rephrase leaves the missing outcome open.
 
-To test the [consumer contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/agent/README.md),
+To test the [consumer contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/agent/README.md),
 run `bash agent/test.sh` in that revision of GeeTestingPlatform. The fictional map request succeeds,
 an unsupported answer returns only an unavailable outcome, and the original request succeeds again.
 These checks run without a live model.
@@ -617,6 +637,15 @@ the available contributor suites before choosing a broader test run.
 Keep it disabled until the owner explicitly resumes it. Run the [local checks](standards/documentation.md#51-check-this-repository)
 and [pinned browser example](#run-the-example). Record the commit, commands, results and skipped checks.
 The stages below describe the pipeline when enabled. Documentation checks never deploy a website.
+
+To exercise the [public gateway, telemetry and monitoring checks](examples/GeeTestingPlatform.md) with Bash and JDK 21,
+run these commands from [GeeTestingPlatform at `8687467`](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/8687467d0b3a125d946a5eff653d01e9298536f7).
+
+```bash
+bash tests/gateway.sh unit
+bash telemetry/run.sh
+bash beta/monitoring.sh
+```
 
 For the private Java agent, the [dependency test](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/67dfec1f700b3464f3f058946ef255d211ec8528/agent/scripts/test-lock.sh)
 rejects incomplete or unpinned source lists before the build retrieves code. Use the

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="994" viewBox="0 0 360 994" role="img" aria-labelledby="title desc">
-  <title id="title">ProjectGee.com and the Java development stack</title>
-  <desc id="desc">Two separate paths. The website calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
+  <title id="title">Website answer service and the Java development stack</title>
+  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <g transform="translate(0 0)">
     <rect x="1" y="1" width="358" height="488" rx="20" fill="#F9FBFF" stroke="#CCD8E6" stroke-width="1.5"/>
@@ -18,14 +18,14 @@
     <circle cx="32" cy="176" r="15" fill="#DCFAF2"/>
     <text x="32" y="181.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
     <text x="61" y="182" fill="#00675D" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">API Gateway and Lambda</text>
-    <text x="61" y="205" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Python builds a general question</text>
+    <text x="61" y="205" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Java 21 checks the topic codes</text>
     <text x="61" y="225" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">and selects reviewed passages.</text>
     <path d="M32 282V328m-4-5 4 5 4-5" stroke="#00675D" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="32" cy="262" r="15" fill="#DCFAF2"/>
     <text x="32" y="267.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
     <text x="61" y="268" fill="#00675D" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">Amazon Bedrock</text>
-    <text x="61" y="291" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Nova drafts from the passages.</text>
-    <text x="61" y="311" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">A second call audits the claims.</text>
+    <text x="61" y="291" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Find Answer drafts a reply.</text>
+    <text x="61" y="311" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Fact Check audits the claims.</text>
     <circle cx="32" cy="348" r="15" fill="#DCFAF2"/>
     <text x="32" y="353.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
     <text x="61" y="354" fill="#00675D" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">Oracle confidence</text>
@@ -40,7 +40,7 @@
     <rect x="1" y="1" width="358" height="488" rx="20" fill="#F9FBFF" stroke="#CCD8E6" stroke-width="1.5"/>
     <path d="M20 0H340q20 0 20 20V64H0V20Q0 0 20 0" fill="#2C2755"/>
     <path transform="translate(17 20) scale(1)" d="M8 3h8m-6 0v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8" fill="none" stroke="#CFBFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="49" y="40" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="start" letter-spacing="-0.65">Java 21</text>
+    <text x="49" y="40" fill="#FFFFFF" font-size="21" font-weight="700" text-anchor="start" letter-spacing="-0.65">DEV agent</text>
     <text x="343" y="37" fill="#EEE9FF" font-size="11.4" font-weight="700" text-anchor="end" letter-spacing="1">PRIVATE DEV</text>
     <path d="M32 110V156m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="32" cy="90" r="15" fill="#EEE9FF"/>

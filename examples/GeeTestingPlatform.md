@@ -11,25 +11,29 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
+**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
 
 Choose the smallest check that exercises your change. Run these commands from the test repository root.
 
 | Change | Command | What to expect |
 | --- | --- | --- |
 | Browser guidance | `node web/run.cjs` | Four groups covering routing, search, consent and evidence |
-| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five adjacent public checkouts |
+| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five adjacent public checkouts |
 | Java integration | `bash agent/test.sh` | Accept the conforming stub and reject faulty adapters |
+| Gateway reports | `bash tests/gateway.sh unit` | Validate the fixed conversation set and reject incomplete reports |
+| Dashboard data | `bash telemetry/run.sh` | Check synthetic counts, report boundaries and dashboard output |
+| Beta alarms | `bash beta/monitoring.sh` | Validate the offline alarm and notification fixtures |
 | Suite inventory | `node run.cjs --matrix` | One entry per contributor suite |
 | All contributor tests | `npm test` | Every selected suite passes after setup |
 
 The [README example](../README.md#run-the-example) pins just the offline web checks. Those require only
-Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/agent/README.md) runs 17 synthetic requests against
+Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/agent/README.md) runs 17 synthetic requests against
 a development adapter. Its standalone tests use Bash and JDK 21 and exercise the verifier itself.
 
 **Set up the full suite**
 
-Use Python 3.12, Node.js 24 with npm, Bash, JDK 21 and OpenSSL. Installation requires network access.
+Use Node.js 24 with npm, Bash, JDK 21 and OpenSSL. Only the service suite needs Python 3.12 and Moto.
+The separate private release rehearsal still needs Python for the original AWS handlers. Installation requires network access.
 Allow loopback connections for the contract and beta checks.
 
 ```bash
@@ -49,7 +53,7 @@ Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan ex
 and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
-The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/run.cjs) lists 13 suites. Use its matrix for the current count.
+The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8687467d0b3a125d946a5eff653d01e9298536f7/run.cjs) lists 13 suites. Use its matrix for the current count.
 The evidence format and Bash example below illustrate the broader
 [acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 
