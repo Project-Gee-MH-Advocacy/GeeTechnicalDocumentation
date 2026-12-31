@@ -109,7 +109,7 @@ distinguish what the browser counts from what the service receives.
 | [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle)                   | Check claims, citations and conflicting evidence | [Guide](examples/GeeFactCheckerOracle.md)                                                                               |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)         | Render the guide and search locally              | [Guide](examples/GeeFrontendWebApplication.md)                                                                          |
 | [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Define shared prompts and Routing Logic          | [Guide](examples/GeeHorizontalPromptAndRouting.md)                                                                      |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)   | Write and evaluate engineering prompts           | [Prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)   | Version Ask Gee and engineering prompts          | [Catalogue](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee)                          |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | Control what readers share and clear             | [Guide](examples/GeePrivacySafeguards.md)                                                                               |
 | [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)**           | Run the Java API and protected operations        | [Contract](architecture/service-contract.md)                                                                            |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation)         | Document the system and its standards            | [Standards](standards/engineering.md)                                                                                   |
@@ -136,18 +136,9 @@ Start with the [README template](templates/package-readme.md) and
 for a design choice, a [runbook](templates/runbook.md) for recovery and the
 [review template](.github/pull_request_template.md) for evidence.
 
-Use this short request with the
-[package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
-and the relevant package files. Replace the task and write scope for each use.
-
-```text
-Package       GeeFrontendWebApplication
-Mode          DRAFT
-Task          Explain how a source search works and how a contributor can change it safely.
-Evidence      Supplied source revision, tests and Project Gee documentation standards.
-Acceptance    Include a Mermaid diagram, one example, one failed lookup and an executable check if verified.
-Write scope   Response only. Do not edit, commit, push or deploy.
-```
+Pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
+with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.txt).
+Replace the package, task and write scope to match your change. Supply only the relevant, reviewed package files.
 
 </details>
 
