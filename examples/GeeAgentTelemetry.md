@@ -65,7 +65,7 @@ repeat the request or cause a replay of an uncertain delivery.
 Call `exportTo(sink)` from a separate worker. The sink runs synchronously and needs its own deadline.
 A failed delivery returns `DROPPED`. New increments remain pending for the next batch. The library keeps
 no persistent history. The browser route `POST /answer-metrics` and CloudWatch delivery in the
-[site design](../README.md#system-architecture) are separate integration work.
+[site design](../README.md#target-architecture) are separate integration work.
 
 ## 3. Interpret the numbers
 

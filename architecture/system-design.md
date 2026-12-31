@@ -54,7 +54,7 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 
 ### 1.1 What changes in the completed design
 
-The [architecture diagram](../README.md#system-architecture) and [hearing request](../README.md#request-flow)
+The [architecture diagram](../README.md#target-architecture) and [hearing request](../README.md#request-flow)
 show the proposed public website after migration. The companion site has its own entry and protected operations.
 
 | Boundary          | Earlier implementation                                                                                   | Target design in the README                                                                                                     |

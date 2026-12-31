@@ -1,6 +1,7 @@
 // Run with Node 24 from any directory. Only repository links are checked.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { renderPaths } from './answer-paths.mjs'
 import { renderArchitecture } from './system-architecture.mjs'
 import { dirname, join, resolve } from 'node:path'
 
@@ -68,7 +69,7 @@ const read = path => readFileSync(join(root, path), 'utf8')
 const versioned = file => file + '?v=' + createHash('sha256').update(read(file)).digest('hex').slice(0, 12)
 if (process.argv.includes('--refresh-images')) {
   const original = read('README.md')
-  const updated = original.replace(/(src(?:set)?=")(assets\/(?:request|system)-[\w-]+\.svg)(?:\?v=[\da-f]+)?"/g,
+  const updated = original.replace(/(src(?:set)?=")(assets\/(?:(?:request|system|paths)-[\w-]+|project-gee)\.svg)(?:\?v=[\da-f]+)?"/g,
     (_, attr, file) => attr + versioned(file) + '"')
   if (updated !== original) writeFileSync(join(root, 'README.md'), updated)
 }
@@ -122,14 +123,18 @@ else requireLabels('README.md', read('README.md'), [
   'git checkout --detach ' + revision
 ])
 
-const layouts = ['system-architecture', 'system-compact', 'system-mobile', 'request-flow', 'request-compact', 'request-mobile']
+const layouts = [
+  'paths-wide', 'paths-compact', 'paths-mobile',
+  'system-architecture', 'system-compact', 'system-mobile',
+  'request-flow', 'request-compact', 'request-mobile'
+]
 for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
   if (!files.has(file)) {
     errors.push(`Missing image ${file}`)
     continue
   }
-  const url = name === 'project-gee' ? file : versioned(file)
+  const url = versioned(file)
   if (!images.has(url)) errors.push(`README.md → expected ${url}. Run node scripts/check-docs.mjs --refresh-images`)
   const svg = read(file)
   for (const tag of ['title', 'desc']) {
@@ -139,7 +144,16 @@ for (const name of ['project-gee', ...layouts]) {
   const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
-    requireLabels(file, visible, ['Project Gee'])
+    requireLabels(file, visible, ['Project Gee', 'TECHNICAL DOCUMENTATION'])
+    continue
+  }
+  if (name.startsWith('paths-')) {
+    requireLabels(file, visible, [
+      'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', ...answerComponents
+    ])
+    if (svg !== renderPaths(name.slice('paths-'.length))) {
+      errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
+    }
     continue
   }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]

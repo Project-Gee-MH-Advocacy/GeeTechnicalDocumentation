@@ -4,7 +4,7 @@
 
 `GeeAgentPipelineDev` defines one private Java 17 Lambda in `ca-central-1` for fictional library scenarios.
 It has no public URL, API Gateway, model permission or patient data store. The
-[website architecture](../README.md#system-architecture) is a separate design.
+[website architecture](../README.md#target-architecture) is a separate design.
 
 **Verify locally**
 

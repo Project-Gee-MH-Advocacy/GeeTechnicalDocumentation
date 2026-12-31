@@ -85,7 +85,7 @@ Exercise success, missing input, a path containing spaces, failure halfway throu
 
 ## 5. Migration
 
-Distinguish the current implementation from the [target architecture](../README.md#system-architecture).
+Distinguish the current implementation from the [target architecture](../README.md#target-architecture).
 Identify which revision and environment support each claim. A successful simulation establishes the behaviour
 of the tested code with its fixtures. Verify deployed integrations separately.
 

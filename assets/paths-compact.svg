@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="1138" viewBox="0 0 520 1138" role="img" aria-labelledby="title desc">
+  <title id="title">Ask Gee website and Java development stack</title>
+  <desc id="desc">Two separate paths. The website calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+    <g transform="translate(0 0)">
+    <rect x="1" y="1" width="518" height="560" rx="20" fill="#F9FBFF" stroke="#CCD8E6" stroke-width="1.5"/>
+    <path d="M20 0H500q20 0 20 20V74H0V20Q0 0 20 0" fill="#0B3C42"/>
+    <text x="24" y="45" fill="#FFFFFF" font-size="27" font-weight="700" text-anchor="start" letter-spacing="-0.65">ProjectGee.com</text>
+    <text x="496" y="42" fill="#DCFAF2" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1.4">WEBSITE CODE</text>
+    <path d="M39 125V184m-4-5 4 5 4-5" stroke="#00675D" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="105" r="15" fill="#DCFAF2"/>
+    <text x="39" y="110.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+    <text x="75" y="111" fill="#00675D" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">Browser</text>
+    <text x="75" y="139" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Match the question locally.</text>
+    <text x="75" y="162" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Send codes for eligible topics.</text>
+    <path d="M39 224V283m-4-5 4 5 4-5" stroke="#00675D" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="204" r="15" fill="#DCFAF2"/>
+    <text x="39" y="209.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
+    <text x="75" y="210" fill="#00675D" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">API Gateway and Lambda</text>
+    <text x="75" y="238" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Python builds the general question</text>
+    <text x="75" y="261" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">and selects reviewed passages.</text>
+    <path d="M39 323V382m-4-5 4 5 4-5" stroke="#00675D" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="303" r="15" fill="#DCFAF2"/>
+    <text x="39" y="308.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
+    <text x="75" y="309" fill="#00675D" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">Amazon Bedrock</text>
+    <text x="75" y="337" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Draft a reply or pick a follow-up.</text>
+    <text x="75" y="360" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">A second call checks the claims.</text>
+    <circle cx="39" cy="402" r="15" fill="#DCFAF2"/>
+    <text x="39" y="407.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
+    <text x="75" y="408" fill="#00675D" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">Oracle confidence</text>
+    <text x="75" y="436" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">The browser checks the proof</text>
+    <text x="75" y="459" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">and any grade before display.</text>
+    <path d="M24 473H496" stroke="#CFDCEB" stroke-width="1.5"/>
+    <text x="24" y="502" fill="#8C4817" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">If a check fails</text>
+    <text x="24" y="528" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Keep the guide and sources available.</text>
+    </g>
+    <g transform="translate(0 576)">
+    <rect x="1" y="1" width="518" height="560" rx="20" fill="#F9FBFF" stroke="#CCD8E6" stroke-width="1.5"/>
+    <path d="M20 0H500q20 0 20 20V74H0V20Q0 0 20 0" fill="#2C2755"/>
+    <text x="24" y="45" fill="#FFFFFF" font-size="27" font-weight="700" text-anchor="start" letter-spacing="-0.65">Java 17</text>
+    <text x="496" y="42" fill="#EEE9FF" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1.4">PRIVATE DEV</text>
+    <path d="M39 125V184m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="105" r="15" fill="#EEE9FF"/>
+    <text x="39" y="110.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
+    <text x="75" y="111" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">Private Lambda</text>
+    <text x="75" y="139" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Load a fictional scenario.</text>
+    <text x="75" y="162" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">No public requests or Bedrock calls.</text>
+    <path d="M39 224V283m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="204" r="15" fill="#EEE9FF"/>
+    <text x="39" y="209.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">2</text>
+    <text x="75" y="210" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeeAgentOrchestrator</text>
+    <text x="75" y="238" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Load the test passages.</text>
+    <text x="75" y="261" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Apply one deadline to all steps.</text>
+    <path d="M39 323V382m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="39" cy="303" r="15" fill="#EEE9FF"/>
+    <text x="39" y="308.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">3</text>
+    <text x="75" y="309" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">Simulated model</text>
+    <text x="75" y="337" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Supply a fixed draft and audit</text>
+    <text x="75" y="360" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">for the selected test case.</text>
+    <circle cx="39" cy="402" r="15" fill="#EEE9FF"/>
+    <text x="39" y="407.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
+    <text x="75" y="408" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeeFactCheckerOracle</text>
+    <text x="75" y="436" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Check each claim and citation</text>
+    <text x="75" y="459" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">against the trusted passages.</text>
+    <path d="M24 473H496" stroke="#CFDCEB" stroke-width="1.5"/>
+    <text x="24" y="502" fill="#8C4817" font-size="17" font-weight="700" text-anchor="start" letter-spacing="0">If a check fails</text>
+    <text x="24" y="528" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Return an outcome without the draft.</text>
+    </g>
+  </g>
+</svg>

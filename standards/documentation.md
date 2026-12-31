@@ -104,9 +104,14 @@ node scripts/request-flow.mjs --check
 xmllint --nonet --noout assets/*.svg
 ```
 
-The first check validates local links, anchors, image descriptions, masthead text, diagram labels and the README’s test revision against the workflow.
-The second compares all three request layouts with the [generator](../scripts/request-flow.mjs).
-Edit the generator and run `node scripts/request-flow.mjs` to update them. The last command checks XML syntax.
+The first check validates internal links, image descriptions, diagram versions and the pinned test revision.
+It also regenerates the [website and Java comparison](../scripts/answer-paths.mjs) and
+[target architecture](../scripts/system-architecture.mjs) in memory to catch stale diagrams.
+The second compares the three request layouts with their [generator](../scripts/request-flow.mjs).
+The last command checks XML syntax.
+
+After editing a generator, run it with Node.js from the repository root. Run
+`node scripts/check-docs.mjs --refresh-images` to update the image links, then repeat the checks above.
 
 The [workflow](../.github/workflows/documentation.yml) also runs the [offline MHRB example](../README.md#run-the-example).
 When updating the test revision, keep the workflow and README links on the same reviewed commit.
