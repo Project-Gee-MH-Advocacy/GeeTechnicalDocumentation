@@ -32,7 +32,9 @@ navigation. Opening a form must never indicate submission.
    [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
 2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
    visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
-3. From Testing, open Privacy and confirm **How Gee works** stays active. Open **Data Sources (KB)**.
+   Open the [technical deep dive](https://projectgee.com/rights/how-it-works#deep-dive) directly and from Overview.
+   Check that the heading receives focus and Overview remains selected. Reload and repeat the check.
+3. From Testing, open Privacy and confirm **How Gee Works** stays active. Open **Data Sources (KB)**.
    Verify that search loads, **Knowledge Base** becomes the current main link and only one guide link is current.
    Open **Knowledge Base** directly from the main menu and verify the same catalogue opens with no filter.
    Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.

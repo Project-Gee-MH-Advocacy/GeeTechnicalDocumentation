@@ -26,11 +26,11 @@ each host. The companion reference is a separate build. Record the served revisi
 
 Home and Landing share a page. On every public patient page, including My Story, render the same main menu in order.
 
-**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Knowledge Base · Why "G"? · How Gee works · Our Stats**
+**My Story · Your Rights · Find an Advocate · Review Hearings · Complaints · Knowledge Base · Why G · How Gee Works · Our Stats**
 
 Through 680 pixels, the left **Menu** button expands the links inline. Escape closes them and returns focus.
 Above 680 pixels the links stay visible. Keep text sizing available in either layout. Give the current topic its own
-active link. Privacy keeps **How Gee works** active. On the catalogue, including links to filtered results,
+active link. Privacy keeps **How Gee Works** active. On the catalogue, including links to filtered results,
 mark **Knowledge Base** as the current page and keep **Data Sources (KB)** selected in the second bar.
 
 [Our Stats](https://projectgee.com/rights/how-it-works?view=stats) selects a separate view of the existing
@@ -47,7 +47,9 @@ The second navigation bar belongs to these five destinations. Use the same order
 | [Privacy](https://projectgee.com/rights/privacy) | Distinguish automatic counts, optional reports and local clearing. |
 | [Data Sources (KB)](https://projectgee.com/rights/data-sources) | Search the loaded catalogue and open a source. |
 
-The two fragments select views of the same document. Changing views updates the title, heading, focus and
+`#checks` and `#testing` select views. The [technical deep dive](https://projectgee.com/rights/how-it-works#deep-dive) is a heading within Overview. Opening it moves focus to that heading and keeps Overview selected.
+
+Changing views updates the title, heading, focus and
 current link. Direct loads and Back or Forward should show the same view. Keep catalogue fragments available for
 source records. Opening a guide page should never initiate a model answer.
 
