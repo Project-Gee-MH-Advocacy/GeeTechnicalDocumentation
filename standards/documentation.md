@@ -125,6 +125,9 @@ After editing a generator, run it with Node.js from the repository root. Run
 `node scripts/check-docs.mjs --refresh-images` to update the image links, then repeat the checks above.
 
 The [workflow](../.github/workflows/documentation.yml) is disabled. Run the [offline MHRB example](../README.md#run-the-example).
+With that checkout beside the guide, run `node scripts/trace-answer.mjs ../GeeTestingPlatform`.
+The [trace](../README.md#replay-a-failed-answer) exercises the README request and JSON against the
+simulated browser. Keep the output in sync with the guide when changing an example.
 When updating the test revision, keep the workflow and README links on the same reviewed commit.
 Inspect external links, Mermaid rendering and actual line breaks on GitHub separately. Example viewport widths
 are 390, 884 and 1280 CSS pixels for the phone, compact and desktop layouts.

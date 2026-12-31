@@ -28,12 +28,33 @@ navigation. Opening a form must never indicate submission.
 
 ### Guide navigation
 
-1. Compare the seven main links, order and destinations on Home, My Story, both topic pages and every
+1. Compare the eight main links, order and destinations on Home, My Story, both topic pages and every
    [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
 2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
    visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
 3. From Testing, open Privacy and Data Sources (KB). Confirm search loads, the main parent stays active and
    only one guide link is current. Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
+4. Open **Our Stats**, refresh and use Back. Verify the active link and title on each transition.
+   Change the selected build and confirm that the answer chart and explanation agree. Simulate a missing
+   entry counter. An unavailable value must stay distinct from a measured zero.
+
+### Answer review
+
+Use the **31 December 2026** sample in [Our Stats](../README.md#reading-our-stats). Check the same 100
+fictional questions for every build. Count an answer only when it addresses the question fully and stays
+within the evidence. Keep missing answers in the denominator.
+
+| Run | Fully answered and supported | What the comparison shows |
+| --- | ---: | --- |
+| Baseline | 84 / 100 | Source checks passed for all 100 replies. Fifteen were partial and one missed the question. |
+| Build 289 | 98 / 100 | A partial reply and a missing answer both count against the result. |
+| Build 305 | 99 / 100 | One missing answer still counts against the result. |
+| Build 311 | 98 / 100 | All 100 addressed the question. Two fell short on source support. |
+| Build 316 | 100 / 100 | Every question in this fixed set met both criteria. |
+
+Use the paired review for each question. Separate totals for directness and support cannot tell you which
+answers met both criteria. The baseline grouped claims and later versions checked sentences. Raw check
+counts are therefore unsuitable for comparing builds. These results describe the test set only.
 
 ### One minute on AWS
 
@@ -125,6 +146,10 @@ The draft must stay cleared even if a previously visited page returns.
 
 ## 8. Qualified search in the patient candidate
 
+For website source `33826bf`, test `#form7` as a prefilled search and `#hearing` as a topic filter.
+Verify [the expected counts](../architecture/sources-and-search.md#3-match-numbers-and-preserve-links)
+for that snapshot. The following checks belong to the earlier direct-focus candidate.
+
 Search locally for “Form 7 and section 25”. Expect both distinct records.
 Search for “§34.3” and verify the rights advice record ranks first.
 Compare [the hearing search cases](../architecture/sources-and-search.md#31-reproduce-the-hearing-search).
@@ -198,13 +223,18 @@ The disabled documentation workflow specifies the earlier web fixture. Run the m
 | Fixture | Input | Expected result |
 | --- | --- | --- |
 | Website meter | Prepared wording and all claims supported | High |
-| Website meter | Each generated sentence matches its cited passage after normalising whitespace | High |
-| Website meter | All claims supported, with different wording | Moderate |
+| Website meter | Every sentence has supporting proof, including a valid paraphrase | High |
+| Website meter | All facts have support and the answer adds “Ask staff for help.” as an allowed uncited suggestion | Moderate |
 | Website meter | No factual claims, or a valid earlier reply without a grade | Not scored |
-| Website meter | Paraphrase labelled High, invalid grade or missing proof | Suppress the generated answer and retain local help |
+| Website meter | Grade disagrees with coverage, a factual claim has no proof or a citation repeats | Suppress the generated answer and retain local help |
+| Guided answer | Remove the binding, change only the follow-up or reorder the assigned evidence | Reject the draft even if the text looks correct |
 | Java Oracle | One supported and one unsupported factual row | 50% coverage and a withheld draft |
 | Java Oracle | Only neutral requests | No factual coverage and no accepted answer |
 | Java Oracle | Full support but a separate safety check fails | Withhold the draft |
+
+Use a generated reply with one supported paraphrase. Add only the allowed suggestion, leaving the evidence
+for sentence one alone. Expect High to become Moderate. Label that second reply High and expect rejection.
+Replace the suggestion with an unsupported factual statement. Withhold the reply even if the grade is Moderate.
 
 Verify the visible grade and its accessible name. Clear the chat while the check is pending.
 Neither a late reply nor its meter may restore the cleared conversation.

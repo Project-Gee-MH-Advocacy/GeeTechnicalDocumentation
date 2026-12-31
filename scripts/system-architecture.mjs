@@ -85,9 +85,9 @@ const agent = [
     'source',
     'Retrieve passages',
     'GeeAgentMCP',
-    'Look up source metadata by ID.',
-    'Load passages from up to seven',
-    'sources in one catalogue edition.'
+    'MCP returns source metadata.',
+    'The catalogue supplies passages',
+    'from up to seven sources.'
   ],
   [
     'model',
@@ -193,7 +193,7 @@ export function renderArchitecture(layout) {
     )
   }
   put('</g>')
-  text(inset + 6, 33, 'DESIGN', 13, mint, 700, 2.1)
+  text(inset + 6, 33, 'JAVA INTEGRATION DESIGN', phone ? 11.5 : 13, mint, 700, phone ? 1.4 : 2.1)
   text(inset + 5, wide ? 79 : 70, 'ProjectGee.com', wide ? 39 : phone ? 25 : 30, '#FFFFFF', 700, -1)
   const scale = phone ? 0.62 : 0.8,
     markX = w - inset - (phone ? 54 : 70)
@@ -318,7 +318,7 @@ export function renderArchitecture(layout) {
   const h = cards(release, y + 47, 'release', infoH) + inset
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
   <title id="title">Project Gee · System architecture</title>
-  <desc id="desc">The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
+  <desc id="desc">Java integration design. The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
     <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="0" x2="${w - inset - (phone ? 103 : 130)}"><stop offset="0.72" stop-color="#58D6DE"/><stop offset="1" stop-color="#58D6DE" stop-opacity="0"/></linearGradient>

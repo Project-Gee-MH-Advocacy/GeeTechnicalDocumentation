@@ -82,7 +82,7 @@ function render(layout) {
   }
 
   section(size(51, 36), 'ASK GEE', 'M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM7 9h10M7 13h6', mint)
-  label(width - margin, size(51, 36), 'DESIGN', size(15, 11.5, 12.5), secondary, 600, 1.3, 'end')
+  label(width - margin, size(51, 36), 'JAVA INTEGRATION DESIGN', size(15, 10.7, 12.5), secondary, 600, 1.3, 'end')
   if (mobile) {
     label(margin, 80, 'How do I request', 29, ink, 670, -0.85)
     label(margin, 114, 'an MHRB hearing?', 29, mint, 670, -0.85)
@@ -129,7 +129,7 @@ function render(layout) {
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>

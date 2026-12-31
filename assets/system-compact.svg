@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="632" height="2175" viewBox="0 0 632 2175" role="img" aria-labelledby="title desc">
   <title id="title">Project Gee · System architecture</title>
-  <desc id="desc">The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
+  <desc id="desc">Java integration design. The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
     <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="0" x2="482"><stop offset="0.72" stop-color="#58D6DE"/><stop offset="1" stop-color="#58D6DE" stop-opacity="0"/></linearGradient>
@@ -24,7 +24,7 @@
     <path d="M265.44 101 C328.64 93,328.64 100,417.12 101 S518.24 45,640 84" fill="none" stroke="url(#contours)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
     <path d="M265.44 101 C328.64 93,328.64 108,417.12 106 S518.24 49,640 91" fill="none" stroke="url(#contours)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.16"/>
     </g>
-    <text x="26" y="33" font-size="13" font-weight="700" fill="#79EDD2" letter-spacing="2.1" text-anchor="start">DESIGN</text>
+    <text x="26" y="33" font-size="13" font-weight="700" fill="#79EDD2" letter-spacing="2.1" text-anchor="start">JAVA INTEGRATION DESIGN</text>
     <text x="25" y="70" font-size="30" font-weight="700" fill="#FFFFFF" letter-spacing="-1" text-anchor="start">ProjectGee.com</text>
     <g transform="translate(542 23.7) scale(0.8)">
       <!-- AWS logo, Amazon Web Services. Vector source https://github.com/gilbarbara/logos/blob/main/logos/aws.svg -->
@@ -103,9 +103,9 @@
     <text x="71" y="1072" font-size="20.2" font-weight="700" fill="#FFFFFF" letter-spacing="-0.38" text-anchor="start">Retrieve passages</text>
     <text x="42" y="1098" font-size="15.1" font-weight="600" fill="#93C9FF" letter-spacing="-0.12" text-anchor="start">GeeAgentMCP</text>
     <path d="M294 1050v68" fill="none" stroke="#395771" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="308" y="1067" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">Look up source metadata by ID.</text>
-    <text x="308" y="1089" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">Load passages from up to seven</text>
-    <text x="308" y="1111" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">sources in one catalogue edition.</text>
+    <text x="308" y="1067" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">MCP returns source metadata.</text>
+    <text x="308" y="1089" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">The catalogue supplies passages</text>
+    <text x="308" y="1111" font-size="17" font-weight="400" fill="#D7E6F5" letter-spacing="0" text-anchor="start">from up to seven sources.</text>
     <path d="M316 1139v14m-5-5 5 5 5-5" fill="none" stroke="#93C9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     <rect x="20" y="1158" width="592" height="102" rx="15" fill="#162F4C" stroke="#30516C"/>
     <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" fill="none" stroke="#D1BEFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(42 1179) scale(0.86)"/>

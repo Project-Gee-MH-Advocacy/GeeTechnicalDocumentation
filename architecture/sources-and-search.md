@@ -23,14 +23,15 @@ the selected source after navigating away and back. Keep “Forms and sources”
 
 | Local material         | Scope                               | What to verify                                  |
 | ---------------------- | ----------------------------------- | ----------------------------------------------- |
+| [Local source finder](../examples/GeeFrontendWebApplication.md) | 4 links in HTML | Two forms and two sections, with local topic choices |
 | Offline browser fixture | 8 reviewed entries                  | Direct citations and one topic filter at a time |
 | Earlier catalogue expansion | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
 | Earlier answer input | 234 concepts and 87 references | Which public material can support an answer |
-| Shared browser catalogue | 229 entries across 201 primary URLs | 12 topics and 22 source types |
-| Matching service snapshot | 256 general topics and 81 focused goals | 87 general source keys plus 15 additional keys |
+| Shared browser catalogue | 250 entries across 222 primary URLs | 93 distinct populated asset IDs, 15 topic labels and 22 source types |
+| Matching service snapshot | 256 general topics and 83 guided goals | 87 general source keys plus 58 additional keys |
 
-The last two rows describe the application snapshot `1917a48` reviewed on 31 December 2026, separate from the web fixture.
-Count catalogue rows, distinct primary URLs and the union of source keys separately. The 102 keys identify
+The last two rows describe the application snapshot `33826bf` reviewed on 31 December 2026, separate from the web fixture.
+Count catalogue rows, distinct primary URLs and the union of source keys separately. The 145 keys identify
 answer evidence. They do not measure the number of records a visitor can search.
 
 Counting distinct URLs misses entries that share a destination.
@@ -58,17 +59,18 @@ and any known conflicts. A search hit or a matching URL alone cannot establish s
 
 ## 3. Match numbers and preserve links
 
-The patient candidate associates each number with its qualifier. Searching for `Form 7 and section 25` should
+The browser fixture associates each number with its qualifier. Searching for `Form 7 and section 25` should
 return both records. A trailing period in `Form 7.` should have no effect. The decimal in `§34.3` matters.
 
 The expansion matches all retained terms within a row. It normalises `Form #7` and `Form7` alike and treats
 `s. 22(5)` as a search for section 22. Prefer explicit qualifiers when testing. Numeric tokens require exact
 matches. Title matches generally outrank keyword matches, with catalogue order breaking ties.
 
-Keep public links stable across revisions. On `/rights/data-sources#form7`, the patient candidate selects the
-record and focuses its heading. The expansion prefills a search. Verify the intended record appears first.
-Test each existing fragment before replacing a build. A recognised link in one build may lack a matching preset
-in another.
+On the reviewed website, `/rights/data-sources#form7` fills in a search with **Form 7**.
+This snapshot returns six of 250 entries and puts the application first. The `#hearing` filter selects 56
+entries. The Forms topic selects 39. Test them separately after clearing all filters.
+The earlier `#form11` link has no preset in this version. A missing preset does not establish that a record
+is absent. Search by its full name and inspect the destination.
 
 ### 3.1 Reproduce the hearing search
 

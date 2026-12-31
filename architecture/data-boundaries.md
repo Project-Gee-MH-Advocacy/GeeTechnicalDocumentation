@@ -54,6 +54,10 @@ Select **Customize topics and answer style before sending** to review the genera
 | Visits | Both sites share the entry-page total. Daily counts expire after 30 days. The combined total remains. |
 | Technical logs | Request references, times, routes and outcomes are kept for 30 days. |
 
+When optional counting is on, the service adds separate totals for question type and answer style
+after accepting an answer. It does not count a pair of choices or keep a list of topic IDs in those totals.
+The [entry counter](../README.md#reading-our-stats) is independent of this preference.
+
 Clearing the chat cannot withdraw a request or subtract a reader from totals. Treat the reference tests
 and target batch transport below as separate evidence.
 

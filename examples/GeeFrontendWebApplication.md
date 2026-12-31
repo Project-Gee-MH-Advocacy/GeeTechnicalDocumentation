@@ -11,13 +11,16 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Browser design** · [Search contract](../architecture/sources-and-search.md) · [Run the fixture](../README.md#run-the-example)
+**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/74e3b2830da6dc1a3baf520aac81d625811a3807)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../README.md#run-the-example)
 
-The patient website helps people in British Columbia find a public source, understand their rights and reach an advocate.
-This walkthrough follows one search that should return two different kinds of record.
+The public package ships four links in HTML. JavaScript adds search, filters and an optional guide to
+choosing a source. **Show sources** applies the confirmed choice locally. It opens no document and makes
+no model request. A reader can still follow the original links with JavaScript disabled.
 
-The [search fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs#L67) tests the reference
-frontend independently of the planned application package. Running it verifies the fixture only.
+Three catalogues appear in this guide. Use the four records below for the package, the
+[eight-record fixture](../architecture/sources-and-search.md#31-reproduce-the-hearing-search) for browser
+regression tests and the [website catalogue](../architecture/sources-and-search.md#1-know-what-each-count-measures)
+for the expanded search. Their result counts differ.
 
 ## 1. Follow a search
 
@@ -39,61 +42,52 @@ sequenceDiagram
     end
 ```
 
-On `/rights/data-sources`, a reader can narrow two matches to the form, then restore both with **All**.
-The text stays in the search field. Changing the filter affects visibility without changing what matched.
+Choose **Forms** to narrow the pair to Form 7, then **All** to restore both. **Clear all** resets the
+search, the guide and the filter. All four records return and focus moves back to the search field.
 
-## 2. Quick start without a build
+<a name="2-quick-start-without-a-build"></a>
 
-Run `node web/run.cjs` with Node.js 24 in the linked test checkout. For `Form 7 and section 25`,
-the fixture expects `form7` followed by `review`. The smaller Bash exercise below checks membership
-only and works without a checkout, credentials or network access.
+## 2. Run the source finder
+
+Use Node.js 24, Git, Bash and either `sha256sum` or `shasum` in a new directory.
 
 ```bash
-(
-  check_pair() {
-    [[ $# -eq 2 ]] || return 1
-    [[ ($1 == 'Form 7' && $2 == 'Section 25') ||
-       ($1 == 'Section 25' && $2 == 'Form 7') ]]
-  }
-
-  check_pair 'Form 7' 'Section 25' || exit 1
-  check_pair 'Section 25' 'Form 7' || exit 1
-  if check_pair 'Section 25' || check_pair 'Form 7' 'Form 7'; then
-    exit 1
-  fi
-  printf '%s\n' 'PASS - both orders accepted, missing and duplicate results rejected'
-)
+git clone https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication.git &&
+cd GeeFrontendWebApplication &&
+git checkout --detach 74e3b2830da6dc1a3baf520aac81d625811a3807 &&
+bash scripts/build.sh &&
+node scripts/serve.mjs
 ```
 
-Expect one **PASS** line and exit status zero. The check deliberately ignores order. A count of two alone would let a
-duplicate pass. This checks the example’s acceptance condition only. Browser tests must obtain the labels from the page.
+The build fetches two public JavaScript modules and checks their contents against
+[modules.lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/74e3b2830da6dc1a3baf520aac81d625811a3807/modules.lock).
+With matching routing and privacy checkouts in the same parent directory, run
+`GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh` instead of the network build.
+
+Expect three search tests, five guide outcomes and `Ready in dist/`. Open the loopback address printed by
+the server. Press Ctrl+C to stop it. Restart it after rebuilding. Only the generated `dist/` is needed to serve the page.
+
+Try **Form 7 or Form 11?** in the guide. Choose a topic, then edit it before confirmation. The old choice
+must stop working. [The integration tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/source-finder.test.mjs#L72-L113)
+also check late events and confirm the interaction makes no fetch calls.
 
 ## 3. Implementation requirements
 
-Start with semantic HTML, CSS and native JavaScript. Render readable source links in HTML before enhancing the page
-with filters. Keep the initial download small and avoid a framework for interactions the browser already supports.
-For each new dependency, explain the missing capability and measure its effect on load and interaction time.
-
-Use Java for backend work, AWS CDK in TypeScript for infrastructure and Bash for scripts. Keep these responsibilities
-outside browser code. Local filtering needs no service request. Opening Ask Gee starts a separate interaction governed
-by [Routing Logic](../architecture/routing-logic.md). Never transfer the search field into that interaction.
+Keep the four links readable before the scripts load. The source finder imports the guide only after
+search is available. If that import fails, explain that topic suggestions are unavailable and keep search usable.
+Editing either field cancels a pending choice. The page clears local state on exit and after 15 minutes of inactivity.
 
 ### 3.1 Observable contract
 
-Use a synthetic catalogue containing only **Form 7** and **Section 25**. Reset to **All** before each independent case.
+Start with **All** for each independent case. Use the four records shipped in the HTML.
 
-| Action                                | Expected browser behaviour                       |
-| ------------------------------------- | ------------------------------------------------ |
-| Search for `Form 7.`                  | Show the form despite the trailing punctuation.  |
-| Search for `Form 7 and section 25`    | Show both distinct records.                      |
-| Choose **Forms** after that search    | Show only the form. Keep both matches under All. |
-| Search for `Section 25` with Forms on | Explain that All can reveal a match.             |
-| Search for `orchard`                  | Offer help without copying the query.            |
-| Choose **Clear all**                  | Restore both records and focus the empty field.  |
-
-A missing catalogue is a loading failure. Explain the failure and offer a retry or
-[Find an advocate](https://projectgee.com/get-help).
-Reserve the empty-results message for a successful search with no matches.
+| Action | Expected browser behaviour |
+| --- | --- |
+| Search for `Form 7 and section 25` | Show both distinct records. |
+| Choose **Forms** after that search | Show only the form. Keep both matches under All. |
+| Search for `Form 25` | Never match Section 25 as a form. |
+| Edit the topic after making a choice | Ignore a late click on the prior confirmation. |
+| Choose **Clear all** | Restore all four records and focus the empty search field. |
 
 ## 4. Verify speed and access
 

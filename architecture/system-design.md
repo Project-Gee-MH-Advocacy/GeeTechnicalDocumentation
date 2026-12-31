@@ -66,9 +66,9 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 ### 1.1 What changes in the completed design
 
 The [architecture diagram](../README.md#design) and [hearing request](../README.md#request-flow)
-show the Java integration design for the live site. The companion site has its own entry and protected operations.
+show the proposed Java integration for the website. The companion site has its own entry and protected operations.
 
-| Boundary          | Earlier implementation                                                                                   | Design in the README                                                                                                     |
+| Boundary          | Website reference                                                                                   | Design in the README                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
 | Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
@@ -82,7 +82,8 @@ repository name. The [web experience](web-experience.md) identifies the candidat
 
 ### 1.2 How the reference service uses Amazon Bedrock
 
-The [public explanation](https://projectgee.com/rights/how-it-works) in site build `v8e8e45c` describes the same-model check.
+The [public explanation](https://projectgee.com/rights/how-it-works) describes the same-model check.
+This section follows the website source at `33826bf`.
 The Python answer function uses a reviewed bundle. It does not call the Java development handler.
 
 1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
@@ -90,13 +91,19 @@ The Python answer function uses a reviewed bundle. It does not call the Java dev
 2. The service validates the selection and checks the readiness record for the current model and edition.
    EventBridge schedules a synthetic probe every 30 minutes. The service checks model availability,
    permitted destinations and logging settings. When no profile is ready, the prepared guide remains usable.
-3. On the public AI path, Nova 2 Lite drafts the answer using the selected passages. The service checks the
-   structure and references before the audit. Older examples that select a follow-up from a fixed plan
-   illustrate a previous contract. A prepared guide remains independently accessible.
+3. Nova 2 Lite drafts the answer using the selected passages. A general request draws from up to seven sources
+   and cites one to three. A guided request selects one goal and assigns specific passages to each sentence.
+   The model writes the sentences and a neutral follow-up. The service checks structure and references before review.
 4. A separate call to the same model checks claims against the original evidence and evaluates safety and relevance.
    The service withholds a failed draft and explains the failure without silently substituting a guide.
-   The browser checks the citations, supporting passages and active question.
+   The browser checks the citations, supporting passages, confidence grade and active question. For a guided
+   answer it checks the source order and the evidence for each sentence against the local catalogue.
+   It also verifies that the answer, citations, proof and follow-up match the same response.
    A model can repeat its own mistake, so readers still need access to the original material.
+
+Only a question-free availability check may automatically retry once. An outdated catalogue can trigger a
+refresh and one reader-initiated retry with the optional tally switched off. A failed evidence check does
+not permit this retry. Keep the prepared guide independently available.
 
 The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.
 The private development stack runs the libraries with a simulated model. The

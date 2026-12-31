@@ -26,11 +26,15 @@ each host. The companion reference is a separate build. Record the served revisi
 
 Home and Landing share a page. On every public patient page, including My Story, render the same main menu in order.
 
-**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Why "G"? · How Gee works**
+**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Why "G"? · How Gee works · Our Stats**
 
 Through 680 pixels, the left **Menu** button expands the links inline. Escape closes them and returns focus.
 Above 680 pixels the links stay visible. Keep text sizing available in either layout. Give the current topic its own
 active link. Privacy and Data Sources (KB) use How Gee works as their parent location.
+
+[Our Stats](https://projectgee.com/rights/how-it-works?view=stats) selects a separate view of the existing
+How Gee works page. Check the query string on direct entry and when using Back. Only **Our Stats** should be
+current in that view. A reload can change the combined entry count. It must leave the dated review results intact.
 
 The second navigation bar belongs to these five destinations. Use the same order on all five.
 
@@ -55,8 +59,9 @@ source records. Opening a guide page should never initiate a model answer.
 | `/rights/data-sources`     | Searchable forms and sources with direct links to individual records              |
 | `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
 | `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
-| `/rights/why-gee`          | Short introduction with words the visitor can show                                |
+| `/rights/why-gee`          | The story behind the name Gee                                |
 | `/rights/how-it-works`     | How Gee works · Overview, Answer checks, Testing, Privacy and Data Sources (KB)    |
+| `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
 Chat with Gee opens in place from Home. A starter fills the composer. The reader can edit it before Send.
@@ -77,6 +82,7 @@ the form or find an advocate without confirming an AI request.
 | -------------------------------------------------- | ---------------------------------------------------------------- |
 | `/landing`                                         | Four role choices, a story link and access to the official guide |
 | `/get-help` and `/get-help/`                       | Patient sign-in with the role already selected                   |
+| `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
 | `/my-story`                                        | The shared public essay                                          |
 | `/rights/why-gee` and `/rights/operating-contract` | Public background and operating information                      |
 | `/rights/data-sources` and `/rights/privacy`       | Companion site sources and privacy information                   |
@@ -90,7 +96,12 @@ acceptance checkbox unchecked. Keep this sign-in flow separate from the patient 
 **Public site.** Clear chat or close chat to remove the conversation and unsent draft. The chat closes after
 15 minutes of inactivity. Keep these controls distinct from the reference build’s combined clearing action.
 
-**Browser reference.**
+**Source links in the reviewed website.** Open `/rights/data-sources#form7` and check that the search
+is filled in. Compare the [catalogue filters](sources-and-search.md#3-match-numbers-and-preserve-links)
+with the pinned browser test. Each uses a different set of records.
+
+**Earlier browser reference.** These checks apply to the build with a combined **Clear chat and search**
+control and direct record focus. Keep them separate from the current site tests.
 
 Test each link from a fresh tab and from its in-page control. Confirm the same view opens either way.
 Check the page title, active navigation link and keyboard focus after each transition.
@@ -104,7 +115,7 @@ Check the page title, active navigation link and keyboard focus after each trans
 4. Choose **Clear chat and search**. Try Back, Forward and reopening Ask Gee. Discarded text must stay cleared.
 
 Keep drafts and reading positions in page memory. Keep free text out of URLs and browser history.
-Clearing the page cannot erase browser history. The candidate warns after 14 minutes of inactivity and allows
+Clearing the page cannot erase browser history. This earlier build warns after 14 minutes of inactivity and allows
 one minute to choose **Keep reading**. Search text expires after 15 minutes or when leaving the sources view.
 
 ## 3. Shared design and phone checks
