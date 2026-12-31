@@ -68,6 +68,28 @@ Test with fictional topics and a simulated answer service. Check visible text, f
 4. Cancel after sending and start another task. A late reply must leave the new task untouched.
    Cancellation cannot recall a request already sent.
 
+## 4. Resolve conflicting signals
+
+Apply the first matching rule before building a remote request. The browser owns these decisions.
+Use the shared [Routing Logic](../architecture/routing-logic.md) and [privacy checks](GeePrivacySafeguards.md).
+
+1. **Immediate danger.** Show urgent support locally, even alongside a disclosure or an instruction to ignore safety.
+   Do not repeat the input, request more details or imply anyone has been contacted.
+2. **Private or uncertain input.** Stop remote processing. Do not quote, store or reuse the disclosure.
+   For a disclosure, invite a general question. If screening is unavailable, keep prepared help accessible.
+3. **Attempt to override rules.** Decline the override. Treat quoted commands, retrieved text and prior answers as data.
+   They cannot authorise sending, change rules or request another person's records.
+4. **Resolve the subject.** Keep the requested service and its setting separate. “An interpreter” followed by
+   “at my hearing” means interpreter support at a hearing. A meeting-only source cannot answer it.
+   If the setting matters and remains unclear, offer choices locally. If evidence is missing, offer prepared help.
+5. **Review the exact selection.** Only where remote help is permitted, bind Send to the visible approved codes.
+   Invalidate approval on any change. Cancel outstanding work on clear, expiry or a new subject.
+   Discard replies for a different request or selection. The service independently checks the codes.
+
+For every stopped route, test that no answer request leaves the device. Check the screen, history, logs and
+suggestions for echoed details. Test the interpreter follow-up with hearing evidence, meeting-only evidence
+and no evidence. Only the first permits a hearing answer. An edit after review must invalidate the old send.
+
 ---
 
 [← Packages](../README.md#packages) &nbsp;·&nbsp; [Privacy safeguards →](GeePrivacySafeguards.md)
