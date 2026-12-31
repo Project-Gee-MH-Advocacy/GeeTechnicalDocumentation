@@ -504,7 +504,9 @@ The public Java adapter accepts fictional cases. It does not need the private ho
 **Local verification only.** GitHub Actions is paused across the 12 platform repositories. All 20 workflow files were manually disabled at inspection.
 Keep it disabled until the owner explicitly resumes it. Run the [local checks](standards/documentation.md#51-check-this-repository)
 and [pinned browser example](#run-the-example). Record the commit, commands, results and skipped checks.
-The stages below describe the pipeline when enabled. Documentation checks never deploy a website.
+The stages below describe the GitHub pipeline when enabled. Documentation checks never deploy a website.
+The separate [manual AWS DEV path](architecture/aws.md#manual-aws-dev-verification) verifies a pinned
+CodeCommit revision and produces an artifact. A GitHub push does not start that build.
 
 **Backend maintainers only.** Run `bash agent/scripts/test-lock.sh` before fetching dependencies.
 Run `bash ci/check-release.sh` to check the pinned contributor suite, release commands, preview, monitor and gateway locally.

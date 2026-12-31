@@ -67,6 +67,23 @@ The health check is a Lambda scheduled by EventBridge. No CloudWatch Synthetics 
 
 The health log group retains seven days, the answer log group 14 days and the site HTTP and page log groups 30 days. These are retention settings. The audit used configuration metadata and did not inspect log entries or conversations.
 
+### Manual AWS DEV verification
+
+On 31 December 2026, a read-only review in Canada Central traced a manual synthetic build from
+CodeCommit through CodePipeline to CodeBuild. GitHub Actions remained paused. The source change rule
+was disabled and the pipeline did not poll for changes.
+
+1. An operator recorded the reviewed change on the CodeCommit `dev` branch.
+2. The operator started CodePipeline with the exact CodeCommit revision. GitHub and CodeCommit
+   revisions are separate identifiers.
+3. The Source action produced a snapshot. The Verify action ran CodeBuild against that snapshot
+   and produced an encrypted artifact. Both actions succeeded.
+
+The pipeline ends at Verify. A successful build establishes which source revision passed the build checks.
+It does not establish that the DEV application, Alpha, Gamma or a public site changed. For a deployment
+claim, check the target independently. Maintainers can find the execution and artifact checks in the
+private backend README under **Manual AWS DEV verification**.
+
 ## Development systems
 
 <picture>
