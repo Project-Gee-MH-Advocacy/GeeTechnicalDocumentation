@@ -44,44 +44,86 @@ or model context. Engineering prompts stay outside the patient request path.
 
 ## 2. Sample request flow
 
-To request a hearing with BC’s **Mental Health Review Board (MHRB)**, follow the
-[Board’s instructions for Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
-Opening the form does not submit an application.
+**“How do I ask for a review hearing in BC?”** Ask Gee answers in the browser and links to the
+[Mental Health Review Board (MHRB) instructions for Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
+Opening the instructions or asking Gee for an answer does not file a hearing application.
+
+The diagram follows the [target design](architecture/system-design.md#11-what-changes-in-the-completed-design).
+The [browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/033fbad5d9b549ff981143fe8c95f69d706fddfc/web/consent.cjs#L96-L109)
+uses this exact question and a simulated service.
 
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/request-mobile.svg">
   <img src="assets/request-flow.svg" width="100%"
-       alt="How do I request an MHRB hearing? Gee shows Form 7 locally. A separate AI request requires your approval. If verification fails, the local answer remains available.">
+       alt="MHRB hearing. The browser prepares Form 7 guidance locally. Send starts a separate request. The browser checks the reply, keeps local help on failure and discards late results.">
 </picture>
 </p>
 
-<details>
-<summary>How Gee handles this question</summary>
+**Why does `POST /gee-answer` appear twice?** On an eligible host, the first call checks availability at startup
+without a question. The reader can submit the question, inspect sources and edit the preview locally.
+The second call happens only after **Send this question to AI**.
 
-1. **Find the topic.** [Routing Logic](architecture/routing-logic.md) matches the question to the hearing topic
-   in the browser. A separate availability check sends no question.
-2. **Show the local answer.** The reader sees suggested wording, Form 7 and links to the sources.
-   No AI request is needed.
-3. **Confirm the selection.** In this example the reader selects the hearing topic, chooses **Answer and next step**
-   and leaves the optional tally off. Choosing **Send this question to AI** starts a second attempt.
-   The [private Java API](architecture/service-contract.md) validates the intent, topic codes, answer style
-   and tally preference. The original wording stays in the tab.
-4. **Check the evidence.** The [orchestrator](examples/GeeAgentOrchestrator.md) checks availability, budget
-   and time remaining. It uses the MCP adapter to find the relevant editions of Form 7 and section 25 of the
-   *Mental Health Act*. Amazon Bedrock drafts a reply with one to three distinct citations. The
-   [fact checker](examples/GeeFactCheckerOracle.md) verifies claims, numbers and citations against the passages.
-5. **Show the result.** The browser displays a supported answer and its sources only while the request is current.
-   If verification fails or the service is unavailable, the reader keeps the local answer and **Find an advocate**.
-   After cancellation, interruption or timeout, the browser discards late replies and never resends automatically.
+<details>
+<summary>Follow the data through all nine steps</summary>
+
+1. **Route in the tab.** Count `started` before [Routing Logic](architecture/routing-logic.md) runs.
+   The request matches review hearings. An ambiguous question can produce a clarification instead.
+2. **Check the local answer.** Verify the prepared wording, actions and source references before rendering.
+   The reader sees suggested wording, Form 7 and section 25 of the *Mental Health Act*. The local attempt
+   ends as `ready`. If the availability check failed, the prepared answer still works and Send stays hidden.
+3. **Preview the selection.** The preview reads “How can someone ask for review hearings in B.C.?”
+   The reader keeps **Answer and next step** and leaves the optional tally off. Editing a topic updates the
+   preview. Dismissing it ends this path without an answer request.
+4. **Confirm and validate.** Send starts a second attempt. API Gateway routes the selection to the
+   [Java service](architecture/service-contract.md). Validate the intent, 1–8 distinct approved topic codes,
+   style and tally preference independently. If the catalogue now maps the selection differently, stop and
+   require another preview. The original wording stays in the tab.
+5. **Check readiness and budget.** The [orchestrator](examples/GeeAgentOrchestrator.md) checks DynamoDB
+   again at request time. Readiness or budget can change after the startup check. If either check fails,
+   stop before generation. One deadline covers the whole request.
+6. **Resolve evidence.** For up to seven approved sources, the [MCP adapter](examples/GeeAgentMCP.md)
+   returns metadata one ID at a time. The orchestrator matches the exact reviewed passage and edition.
+   A link to Form 7 or section 25 alone cannot establish support for a claim.
+7. **Draft from the matched passages.** Amazon Bedrock receives the general question and approved evidence.
+   The tally preference stays out of generation and verification.
+8. **Check the candidate.** Require 1–3 distinct, relevant citations. Reject unsupported numbers and missing
+   qualifications. The [fact checker](examples/GeeFactCheckerOracle.md) independently compares claims with
+   the original passages. Failed checks withhold the draft.
+9. **Check the active view.** Verify the current selection, reply structure and supporting passages before
+   displaying an answer and its sources. On failure, keep the prepared answer and **Find an advocate**.
+   A cleared request stays cleared even if a verified reply arrives later.
+
+</details>
+
+<details>
+<summary>Reproduce the browser behaviour and three failure cases</summary>
+
+From the root of [GeeTestingPlatform at 033fbad5](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/033fbad5d9b549ff981143fe8c95f69d706fddfc),
+run the four browser suites with Node.js 24. They use in-memory fixtures and require no AWS credentials.
+
+```bash
+node web/run.cjs
+```
+
+The consent suite checks that the preview starts closed and only Send adds an answer request.
+The accepted reply links to section 25. The [failure cases](quality/acceptance-cases.md#5-unavailable-ai-and-malformed-replies)
+exercise the browser’s fallback behaviour.
+
+| Simulated event                    | Expected browser behaviour                                                               |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| Offline at startup                 | Show prepared guidance without the Send control.                                         |
+| The reply repeats one citation     | Reject the entire reply, including sentence view. Keep local help and the advocacy link. |
+| The reader clears before the reply | Abort the pending request. A late success cannot restore the conversation.               |
 
 </details>
 
 <details>
 <summary>How do we count requests that never finish?</summary>
 
-Record a start before validation. Count only the first outcome the browser observes, including cancellation.
-If the tab closes before a result arrives, the start still counts. The outcome stays unknown.
+Record a start before validation. The first outcome observed by the browser closes the attempt.
+If the tab closes before a result arrives, the start still counts and the outcome stays unknown.
+Timeouts, interruptions and cancellations never trigger an automatic resend.
 
 | Reader action or event                  | Starts | Observed outcomes                 |
 | --------------------------------------- | ------ | --------------------------------- |
@@ -93,7 +135,10 @@ If the tab closes before a result arrives, the start still counts. The outcome s
 | The connection drops during the request | 2      | One ready, one interrupted        |
 | The tab closes before the reply arrives | 2      | One ready, second outcome unknown |
 
-A sudden exit can lose an unsent batch. The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts)
+[Telemetry](examples/GeeAgentTelemetry.md) batches approved totals through `POST /answer-metrics`.
+Exclude text, topics and visitor identifiers. The optional rephrasing tally is separate. A lost batch
+can leave the service with fewer observations. Never replay a question to repair a counter.
+The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts)
 distinguish what the browser counts from what the service receives.
 
 </details>
