@@ -508,6 +508,10 @@ The stages below describe the GitHub pipeline when enabled. Documentation checks
 The separate [manual AWS DEV path](architecture/aws.md#manual-aws-dev-verification) verifies a pinned
 CodeCommit revision and produces an artifact. A GitHub push does not start that build.
 
+The [DEV deployment audit](architecture/aws.md#what-reaches-aws-dev-after-codebuild) traces the web application
+and workers to separate CloudFormation operations. Both predate the delivery pipeline. Record the target
+revision and smoke test separately from the build result.
+
 **Backend maintainers only.** Run `bash agent/scripts/test-lock.sh` before fetching dependencies.
 Run `bash ci/check-release.sh` to check the pinned contributor suite, release commands, preview, monitor and gateway locally.
 A GitHub branch records source history. Verify the deployed revision and artifact digests independently before declaring a cutover.

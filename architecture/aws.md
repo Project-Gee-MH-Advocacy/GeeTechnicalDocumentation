@@ -84,6 +84,22 @@ It does not establish that the DEV application, Alpha, Gamma or a public site ch
 claim, check the target independently. Maintainers can find the execution and artifact checks in the
 private backend README under **Manual AWS DEV verification**.
 
+### What reaches AWS DEV after CodeBuild
+
+**The verified build stops at the artifact.** The 31 December 2026 review found no deployment stage,
+matching completion rule on the default event bus or artifact bucket notification. The reviewed buildspec
+contained no deployment step. GitHub Actions stayed paused.
+
+| Component | How it reached DEV on 30 December 2026 UTC |
+| --- | --- |
+| Web application | CloudFormation created the stack at 22:12 with inline Node.js code for a Lambda behind an IAM-protected function URL. The stack still showed its original creation. |
+| Synthetic workers | At 23:27 a separate CloudFormation update pointed four Python functions at a ZIP in S3. Their code hashes matched the digest in the object key. A later update changed permissions only. |
+| Delivery pipeline | AWS created the pipeline at 23:43, after both deployments. It verifies a source revision and stores its output. |
+
+For a later deployment, match the reviewed application or worker package to the target stack and running
+function code. Check application behaviour separately. A green build alone leaves deployment unconfirmed.
+This review did not change AWS resources or send a request to the DEV application.
+
 ## Development systems
 
 <picture>
