@@ -3,7 +3,7 @@
 [Project Gee](https://projectgee.com/) helps people held under British Columbia’s *Mental Health Act*
 understand their rights and find an independent advocate.
 
-[Architecture](#1-system-architecture) · [Request flow](#2-sample-request-flow) ·
+[Architecture](#1-system-architecture) · [MHRB hearing example](#2-sample-request-flow) ·
 [Packages](#3-work-in-a-gee-package) · [Standards](#4-engineering-standards)
 
 ## 1. System architecture
@@ -12,7 +12,7 @@ understand their rights and find an independent advocate.
 <picture>
   <source media="(max-width: 640px)" srcset="assets/system-mobile.svg">
   <img src="assets/system-architecture.svg" width="100%"
-       alt="Hosted on AWS. The browser handles guidance. API Gateway separates pages, AI answers and metrics.">
+       alt="Powered by AWS. The browser handles guidance. API Gateway separates pages, AI answers and metrics.">
 </picture>
 </p>
 
@@ -44,30 +44,36 @@ or model context. Engineering prompts stay outside the patient request path.
 
 ## 2. Sample request flow
 
+To request a hearing with BC’s **Mental Health Review Board (MHRB)**, follow the
+[Board’s instructions for Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
+Opening the form does not submit an application.
+
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/request-mobile.svg">
   <img src="assets/request-flow.svg" width="100%"
-       alt="Review hearing question from local guidance and optional approval to cited reply, fallback or cancellation.">
+       alt="How do I request an MHRB hearing? Gee shows Form 7 locally. A separate AI request requires your approval. If verification fails, the local answer remains available.">
 </picture>
 </p>
 
-The reader can stop at the prepared answer. Choosing **Send this question to AI** starts a second attempt.
-Opening Form 7 does not submit an application.
-
 <details>
-<summary>Follow the question from Form 7 to a verified answer</summary>
+<summary>How Gee handles this question</summary>
 
-1. **Ask locally.** “How do I request a review hearing?” selects the hearing topic.
-   The reader sees prepared wording, Form 7 and the source links. The availability check carries no question.
-2. **Review the selection.** Choose the review hearing topic and the **Answer and next step** style.
-   Leave the optional tally off. Only the confirmed choices can proceed.
-3. **Check the evidence.** The private service validates the selection. The orchestrator resolves public sources
-   such as Form 7 and section 25 to the appropriate editions. Bedrock drafts from the selected excerpts.
-   The fact checker examines each claim, number and citation against the original passages.
-4. **Return to the reader.** Check that the request is current and the evidence matches. Present the explanation,
-   wording to show and source links. An unsupported reply leaves prepared help and **Find an advocate** available.
-   Clearing stops the active attempt and prevents any late reply from restoring it.
+1. **Find the topic.** [Routing Logic](architecture/routing-logic.md) matches the question to the hearing topic
+   in the browser. A separate availability check sends no question.
+2. **Show the local answer.** The reader sees suggested wording, Form 7 and links to the sources.
+   No AI request is needed.
+3. **Confirm the selection.** In this example the reader selects the hearing topic, chooses **Answer and next step**
+   and leaves the optional tally off. Choosing **Send this question to AI** starts a second attempt.
+   The [private Java API](architecture/service-contract.md) validates the intent, topic codes, answer style
+   and tally preference. The original wording stays in the tab.
+4. **Check the evidence.** The [orchestrator](examples/GeeAgentOrchestrator.md) checks availability, budget
+   and time remaining. It uses the MCP adapter to find the relevant editions of Form 7 and section 25 of the
+   *Mental Health Act*. Amazon Bedrock drafts a reply with one to three distinct citations. The
+   [fact checker](examples/GeeFactCheckerOracle.md) verifies claims, numbers and citations against the passages.
+5. **Show the result.** The browser displays a supported answer and its sources only while the request is current.
+   If verification fails or the service is unavailable, the reader keeps the local answer and **Find an advocate**.
+   After cancellation, interruption or timeout, the browser discards late replies and never resends automatically.
 
 </details>
 
