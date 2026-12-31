@@ -18,7 +18,7 @@
 
 ## System architecture
 
-Ask Gee matches a question to public topics in the browser. [**Amazon Bedrock**](#amazon-bedrock-and-oracle) can draft a reply from reviewed
+**Privacy by default.** Ask Gee matches a question to public topics in the browser. [**Amazon Bedrock**](#amazon-bedrock-and-oracle) can draft a reply from reviewed
 passages. In the **target design**, [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) coordinates that work
 and [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md) checks the evidence. One unsupported claim stops the
 whole draft. The reader can still open the guide, inspect sources or find an advocate.
