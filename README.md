@@ -24,9 +24,9 @@ and [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md) checks the evidence
 whole draft. The reader can still open the guide, inspect sources or find an advocate.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/system-mobile.svg">
-  <source media="(max-width: 1080px)" srcset="assets/system-compact.svg">
-  <img src="assets/system-architecture.svg" width="100%"
+  <source media="(max-width: 479px)" srcset="assets/system-mobile.svg?v=529782bf6948">
+  <source media="(max-width: 1080px)" srcset="assets/system-compact.svg?v=c22a38be9705">
+  <img src="assets/system-architecture.svg?v=77d643523541" width="100%"
        alt="Target design. Powered by AWS. API Gateway separates pages, answers and metrics. The orchestrator retrieves passages, Amazon Bedrock drafts and audits, and GeeFactCheckerOracle checks support before the browser displays an answer.">
 </picture>
 
@@ -84,10 +84,11 @@ requires a verdict for each claim and a separate check of the suggested question
 
 | Signal | How to read it |
 | --- | --- |
-| **Oracle confidence** · release candidate | **High** for supported prepared wording or exact matches to cited passages. **Moderate** for supported rewording. **Not scored** when there is no factual claim or usable rating. |
+| **Oracle confidence** · website code | **High** for supported prepared wording or exact matches to cited passages. **Moderate** for supported rewording. **Not scored** when there is no factual claim or usable rating. |
 | **Evidence coverage** · Java Oracle | One supported factual row out of two gives 50% coverage and a withheld draft. Exclude neutral requests. Use `accepted()` for the decision. |
 | **Browser checks** · prepared answer | The count shows how many checks passed for wording, topic, source and length. |
 
+The meter describes the reviewed website code. Check the served version before assuming it is live.
 These signals describe source support or checks performed. None estimates the probability that an answer is true.
 The [confidence test cases](quality/acceptance-cases.md#15-oracle-confidence-and-evidence-coverage) cover missing
 scores, mismatched grades and unsupported answers.
@@ -97,7 +98,7 @@ scores, mismatched grades and unsupported answers.
 
 - **Search.** The [browser catalogue](architecture/sources-and-search.md#1-know-what-each-count-measures) has 229 entries across 201 primary URLs
   in the reviewed snapshot. Search runs locally. A search hit alone cannot support an answer.
-- **Evidence.** The service snapshot has 101 source keys. A general request draws on up to seven sources.
+- **Evidence.** The service snapshot has 102 source keys. A general request draws on up to seven sources.
   The proposed [Model Context Protocol (MCP) adapter](examples/GeeAgentMCP.md) looks up metadata by approved ID.
   The orchestrator still needs the actual passage and edition.
 - **Model.** The reference configuration includes Amazon Nova 2 Lite and a conditional Claude Sonnet profile.
@@ -119,9 +120,9 @@ The diagram follows the **target design**. The [offline example](#run-the-exampl
 with a simulated service. On the website, turn on **Customize** to review the topic before sending it.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg">
-  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg">
-  <img src="assets/request-flow.svg" width="100%"
+  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg?v=be41fa81b17b">
+  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg?v=75fc049547f8">
+  <img src="assets/request-flow.svg?v=5f10552546ea" width="100%"
        alt="How do I request an MHRB hearing? The browser offers Form 7. After confirmation, the service matches passages, Amazon Bedrock drafts and audits, and GeeFactCheckerOracle checks claims. The browser discards stale replies.">
 </picture>
 
@@ -206,12 +207,12 @@ The [documentation workflow](.github/workflows/documentation.yml) checks local l
 It runs the same browser tests on pushes and pull requests. The [full contributor suite](examples/GeeTestingPlatform.md)
 also checks the Java contract. A live AWS deployment and the proposed telemetry transport need separate verification.
 
-Developers with private access can run the same fixed simulator locally, with the AWS Serverless Application Model (SAM) or in a personal AWS
-account. These modes make no live model calls. See the [private setup guide](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend#local-development).
+Developers with private access can run the same fixed simulator locally, with the AWS Serverless Application Model
+(SAM) or in a personal AWS account. These modes make no live model calls. See the [private setup guide](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend#local-development).
 
-The proposed website release workflow uses **Alpha** for unit and integration checks and **Gamma** for a browser
-harness and paced storage reads. Those checks use staged pages and simulated handlers. A production release
-requires a separate decision. See the [review and release standard](standards/review-and-release.md).
+The website release workflow uses **Alpha** for unit, Oracle, route and integration checks.
+**Gamma** runs the browser harness and paced storage reads. Both stages use the same verified package.
+Rehearsals simulate storage and cannot authorise a release. Production requires a separate manual approval. See the [review and release standard](standards/review-and-release.md).
 
 [View test runs](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
 
@@ -312,7 +313,8 @@ xmllint --nonet --noout assets/*.svg
 The checks validate local references, headings, the pinned test revision and all six generated diagrams.
 To change a diagram, edit the [architecture generator](scripts/system-architecture.mjs) or
 [request generator](scripts/request-flow.mjs). Regenerate the layouts with `node scripts/system-architecture.mjs`
-or `node scripts/request-flow.mjs`, then repeat the checks.
+or `node scripts/request-flow.mjs`. Run `node scripts/check-docs.mjs --refresh-images` to update the image links
+when the artwork changes, then repeat the checks.
 Preview the rendered README at desktop, compact and phone widths and check the text alternatives.
 The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remains visible in standalone views.
 

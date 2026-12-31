@@ -156,11 +156,11 @@ The documentation workflow exercises the earlier web fixture. Run the meter and 
 
 | Fixture | Input | Expected result |
 | --- | --- | --- |
-| Website candidate | Prepared wording and all claims supported | High |
-| Website candidate | Each generated sentence matches its cited passage after normalising whitespace | High |
-| Website candidate | All claims supported, with different wording | Moderate |
-| Website candidate | No factual claims, or a valid earlier reply without a grade | Not scored |
-| Website candidate | Paraphrase labelled High, invalid grade or missing proof | Suppress the generated answer and retain local help |
+| Website meter | Prepared wording and all claims supported | High |
+| Website meter | Each generated sentence matches its cited passage after normalising whitespace | High |
+| Website meter | All claims supported, with different wording | Moderate |
+| Website meter | No factual claims, or a valid earlier reply without a grade | Not scored |
+| Website meter | Paraphrase labelled High, invalid grade or missing proof | Suppress the generated answer and retain local help |
 | Java Oracle | One supported and one unsupported factual row | 50% coverage and a withheld draft |
 | Java Oracle | Only neutral requests | No factual coverage and no accepted answer |
 | Java Oracle | Full support but a separate safety check fails | Withhold the draft |

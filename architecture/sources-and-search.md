@@ -12,10 +12,10 @@ snapshots. Identify the build and catalogue edition before comparing results wit
 | Earlier catalogue expansion | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
 | Earlier answer input | 234 concepts and 87 references | Which public material can support an answer |
 | Shared browser catalogue | 229 entries across 201 primary URLs | 12 topics and 22 source types |
-| Matching service snapshot | 256 general topics and 81 focused goals | 87 general source keys plus 14 additional keys |
+| Matching service snapshot | 256 general topics and 81 focused goals | 87 general source keys plus 15 additional keys |
 
-The last two rows describe the application snapshot reviewed on 31 December 2026, separate from the web fixture.
-Count catalogue rows, distinct primary URLs and the union of source keys separately. The 101 keys identify
+The last two rows describe the application snapshot `1917a48` reviewed on 31 December 2026, separate from the web fixture.
+Count catalogue rows, distinct primary URLs and the union of source keys separately. The 102 keys identify
 answer evidence. They do not measure the number of records a visitor can search.
 
 Counting distinct URLs misses entries that share a destination.

@@ -87,7 +87,7 @@ The Python answer function uses a reviewed bundle. It does not call the Java dev
 
 The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.
 The private development stack runs the libraries with a simulated model. The
-[confidence meter](../README.md#what-confidence-means) in the website release candidate grades source support
+[confidence meter](../README.md#what-confidence-means) in the reviewed website code grades source support
 separately from Java evidence coverage. None of these checks establishes which build a visitor received.
 
 ## 2. Target architecture by responsibility

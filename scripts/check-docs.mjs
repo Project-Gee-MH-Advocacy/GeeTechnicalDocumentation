@@ -1,5 +1,6 @@
 // Run with Node 24 from any directory. Only repository links are checked.
-import { readFileSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { renderArchitecture } from './system-architecture.mjs'
 import { dirname, join, resolve } from 'node:path'
 
@@ -62,6 +63,16 @@ function checkLink(from, href) {
 
 scan('')
 const read = path => readFileSync(join(root, path), 'utf8')
+
+// A new URL keeps a cached diagram from describing an older version of the README.
+const versioned = file => file + '?v=' + createHash('sha256').update(read(file)).digest('hex').slice(0, 12)
+if (process.argv.includes('--refresh-images')) {
+  const original = read('README.md')
+  const updated = original.replace(/(src(?:set)?=")(assets\/(?:request|system)-[\w-]+\.svg)(?:\?v=[\da-f]+)?"/g,
+    (_, attr, file) => attr + versioned(file) + '"')
+  if (updated !== original) writeFileSync(join(root, 'README.md'), updated)
+}
+
 for (const file of files) {
   if (!file.endsWith('.md')) continue
   const body = prose(read(file))
@@ -114,8 +125,12 @@ else requireLabels('README.md', read('README.md'), [
 const layouts = ['system-architecture', 'system-compact', 'system-mobile', 'request-flow', 'request-compact', 'request-mobile']
 for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
-  if (!images.has(file)) errors.push(`README.md → missing image ${file}`)
-  if (!files.has(file)) continue
+  if (!files.has(file)) {
+    errors.push(`Missing image ${file}`)
+    continue
+  }
+  const url = name === 'project-gee' ? file : versioned(file)
+  if (!images.has(url)) errors.push(`README.md → expected ${url}. Run node scripts/check-docs.mjs --refresh-images`)
   const svg = read(file)
   for (const tag of ['title', 'desc']) {
     const label = svg.match(new RegExp(`<${tag}\\b[^>]*>([^<]*)</${tag}>`))?.[1]
