@@ -64,13 +64,25 @@ source records. Opening a guide page should never initiate a model answer.
 | `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
-Chat with Gee opens in place from Home. A starter fills the composer. The reader can edit it before Send.
-The following examples describe the separately versioned browser reference.
+**Chat with Gee AI** opens from Home. In the website source at `3204c6e`, picking a topic reveals suggestions.
+Tap a suggested question to submit it immediately, or type a question and press **Send**. If the composer
+already contains a draft, tapping a suggestion preserves the draft and sends nothing.
+
+**On a phone**, a direct tap to open chat can request full screen on supported touch browsers up to
+1,024 CSS pixels wide (`a49eb9d`). If the browser declines, chat fits the visible viewport and respects safe areas.
+Closing chat exits only a full-screen session that Gee started. The Home Screen manifest requests full-screen
+display, opens `/` and offers `/#gee` as a shortcut. The browser and operating system control their own bars.
+
+**Check the keyboard and zoom.** The composer should stay visible when the keyboard opens.
+Start typing while a reply is pending. The reply should leave the new draft and keyboard focus in place.
+Expand **Check the sources** to inspect the citations.
+
+**Browser reference.** Use the [pinned fixture](../README.md#run-the-example) for the checks below.
 Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
 
 **Follow a hearing request.** Turn on **Customize topics and answer style before sending** to reproduce the
-[topic review step](data-boundaries.md#2-one-decision-to-send). By default **Send** can use AI immediately when available.
+[topic review step](data-boundaries.md#2-one-decision-to-send). An eligible submission can use AI immediately by default.
 Ask “How do I request an MHRB hearing?” in Ask Gee. The prepared answer
 offers Form 7 even if AI is unavailable. Compare the link with the form reached through the hearing page
 and the [source catalogue](sources-and-search.md#3-match-numbers-and-preserve-links). The reader can open
@@ -93,7 +105,7 @@ acceptance checkbox unchecked. Keep this sign-in flow separate from the patient 
 
 ## 2. Deep links, history and drafts
 
-**Public site.** Clear chat or close chat to remove the conversation and unsent draft. The chat closes after
+**Public site.** Choose **Chat options → Clear chat** or close chat to remove the conversation and unsent draft. The chat closes after
 15 minutes of inactivity. Keep these controls distinct from the reference build’s combined clearing action.
 
 **Source links in the reviewed website.** Open `/rights/data-sources#form7` and check that the search

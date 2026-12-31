@@ -17,7 +17,7 @@ consistent while preventing the public experience from depending on protected re
 
 The **reference** describes the reviewed site and fixtures. The **design** shows how the packages
 fit together. The [orchestrator](../examples/GeeAgentOrchestrator.md), [fact checker](../examples/GeeFactCheckerOracle.md)
-and [telemetry collector](../examples/GeeAgentTelemetry.md) have Java 17 implementations. Their library tests
+and [telemetry collector](../examples/GeeAgentTelemetry.md) have Java 21 implementations. Their library tests
 do not establish which versions the website uses.
 
 ## 1. Delivery architecture

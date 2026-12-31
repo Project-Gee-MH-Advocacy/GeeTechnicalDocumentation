@@ -57,7 +57,7 @@
     <rect x="28" y="323" width="968" height="67" rx="15" fill="#0F4153" stroke="none"/>
     <path d="M7 3H3v18h4M17 3h4v18h-4M7 10l3-3m-3 3h10m0 4-3 3m3-3H7" fill="none" stroke="#79EDD2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="translate(48 344) scale(1.05)"/>
     <text x="86" y="365" font-size="23" font-weight="700" fill="white" letter-spacing="-0.4" text-anchor="start">Amazon API Gateway</text>
-    <text x="976" y="363" font-size="17" font-weight="500" fill="#CEEBF1" letter-spacing="0" text-anchor="end">Java 17 on AWS Lambda</text>
+    <text x="976" y="363" font-size="17" font-weight="500" fill="#CEEBF1" letter-spacing="0" text-anchor="end">Java 21 on AWS Lambda</text>
     <path d="M184 392v23m-5-5 5 5 5-5" fill="none" stroke="#1559A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M512 392v23m-5-5 5 5 5-5" fill="none" stroke="#006B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M840 392v23m-5-5 5 5 5-5" fill="none" stroke="#6040A4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

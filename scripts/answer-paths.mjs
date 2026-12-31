@@ -12,7 +12,7 @@ const website = {
   output: ['If the draft fails', 'Keep the guide and sources available.']
 }
 const development = {
-  title: 'Java 17', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
+  title: 'Java 21', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
   steps: [
     ['Private Lambda', 'Load a fictional scenario.', 'No public requests or Bedrock calls.'],
     ['GeeAgentOrchestrator', 'Load the test passages.', 'Apply one deadline to all steps.'],

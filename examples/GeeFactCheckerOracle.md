@@ -11,13 +11,16 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Java 17 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/src/test/java/com/projectgee/oracle/OracleTest.java)
+**Java 21 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/test/java/com/projectgee/oracle/OracleTest.java)
 
 The checker compares a draft with an independent audit and the exact passages in a trusted catalogue edition.
 One unsupported claim withholds the entire draft. The caller keeps local guidance available.
 
-Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/c6d2e35bebc0182444eb456c782f17e425315962/README.md) with Bash and JDK 17.
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/README.md) with Bash and JDK 21.
 Expect `GeeFactCheckerOracle checks passed.` The tests use fictional evidence and no model calls.
+
+The verifier accepts up to 256 passages on its own. The orchestrator supplies at most 128 passages
+from up to seven sources. Its caller must respect the narrower limit.
 
 ## 1. Check one claim
 

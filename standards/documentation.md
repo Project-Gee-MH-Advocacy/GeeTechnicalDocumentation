@@ -132,6 +132,23 @@ When updating the test revision, keep the workflow and README links on the same 
 Inspect external links, Mermaid rendering and actual line breaks on GitHub separately. Example viewport widths
 are 390, 884 and 1280 CSS pixels for the phone, compact and desktop layouts.
 
+### 5.2 Check package READMEs
+
+Place the public repositories from the [index](../README.md#repository-index) in the same parent directory,
+using their GitHub names. From `GeeTechnicalDocumentation`, run the [offline checker](../scripts/check-readmes.mjs).
+
+```bash
+node scripts/check-readmes.mjs
+```
+
+It checks each package title, shared navigation, local verification note and Actions status against this guide.
+It follows linked READMEs and checks Markdown targets and headings within and between those checkouts.
+A missing checkout or a stale heading fails the check. Correct the link or restore the expected checkout and rerun.
+
+If you also have the private backend beside the public repositories, add `--include-private`.
+The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
+Review pinned historical links, source files, rendered diagrams and external websites separately.
+
 ---
 
 [← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Review and release →](review-and-release.md)

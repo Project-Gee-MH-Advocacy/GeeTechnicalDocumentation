@@ -11,13 +11,13 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Java 17 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/65f909a95eab79342ac1d6f9f99fbfb0f7dc04d8/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/65f909a95eab79342ac1d6f9f99fbfb0f7dc04d8/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
+**Java 21 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
 
 One confirmed request gets one deadline. The coordinator returns a draft only when the checker accepts
 every factual claim and the supporting passages match the citations. The application supplies the catalogue,
 generator, checker and counters.
 
-Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/65f909a95eab79342ac1d6f9f99fbfb0f7dc04d8/README.md) with Bash and JDK 17.
+Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/README.md) with Bash and JDK 21.
 Expect `GeeAgentOrchestrator checks passed`. The tests use simulated dependencies and a controlled clock.
 
 ## 1. Follow a validated request

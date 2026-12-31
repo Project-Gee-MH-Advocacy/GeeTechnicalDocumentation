@@ -60,14 +60,14 @@ reveals just the selected words and the control to return. The full explanation 
 
 ### Public website and reference paths
 
-On [Project Gee](https://projectgee.com/rights/how-it-works), a supported Send can request AI immediately.
+On [Project Gee](https://projectgee.com/rights/how-it-works), the reader can type a question or tap a suggestion.
 Topic review is optional. An unverified draft stays hidden. Offer a separate way to read the guide or
 find an advocate. The next diagram follows the editable selection in the reference build.
 
 ## 3. What crosses the browser boundary
 
 The [website](https://projectgee.com/rights/how-it-works) can use AI immediately when the reader chooses
-**Send** for a supported question. Turn on **Customize topics and answer style before sending** to review a
+**Send** or taps a supported suggestion with an empty composer. Turn on **Customize topics and answer style before sending** to review a
 general question first. The diagram follows that [review step](data-boundaries.md#2-one-decision-to-send),
 which the offline example also uses.
 

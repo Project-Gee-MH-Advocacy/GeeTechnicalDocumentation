@@ -1,6 +1,7 @@
 // Run with Node 24 from any directory. Only repository links are checked.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { headings, prose } from './markdown.mjs'
 import { renderPaths } from './answer-paths.mjs'
 import { renderArchitecture } from './system-architecture.mjs'
 import { dirname, join, resolve } from 'node:path'
@@ -19,35 +20,6 @@ function scan(dir) {
     if (entry.isDirectory()) scan(path)
     if (entry.isFile()) files.add(path)
   }
-}
-
-// Ignore example snippets. Preserve line breaks so headings keep their boundaries.
-function prose(source) {
-  let fence
-  return source.split(/\r?\n/).map(line => {
-    if (fence) {
-      if (fence.test(line)) fence = undefined
-      return ''
-    }
-    const marker = line.match(/^ {0,3}(`{3,}|~{3,})/)?.[1]
-    if (!marker) return line
-    fence = new RegExp(`^ {0,3}${marker[0]}{${marker.length},}\\s*$`)
-    return ''
-  }).join('\n')
-}
-
-// GitHub-style anchors for the ATX headings used here, including duplicate titles.
-function headings(body) {
-  const ids = new Set()
-  for (const [, title] of body.matchAll(/^ {0,3}#{1,6}[ \t]+(.+)$/gm)) {
-    const slug = title.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replaceAll(' ', '-')
-    let id = slug
-    for (let i = 1; ids.has(id); i++) id = `${slug}-${i}`
-    ids.add(id)
-  }
-  // Older bookmarks still point at the original numbered section names.
-  for (const [, name] of body.matchAll(/<a\b[^>]*\sname=["']([^"']+)["']/gi)) ids.add(name)
-  return ids
 }
 
 function checkLink(from, href) {

@@ -11,14 +11,16 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Local Java 17 tool](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/ec905c347508d31223483717b12726127a6c9ca1/README.md)** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
+**[Read-only tool](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/aaf3420cdbd8cb9eb741739f379e5320ae0b3dca/README.md)** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
 
-GeeAgentMCP lets a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
-The client checks the source title, exact link and edition against an independent public snapshot.
-Run `bash scripts/test.sh` with JDK 17 in the tool repository to exercise expired editions, cancellation and late replies.
-The [Java coordinator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/65f909a95eab79342ac1d6f9f99fbfb0f7dc04d8/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java)
-accepts a local catalogue adapter. This tool implements the lookup in process. A remote transport and website
-integration are separate work. The evidence checker still needs the original passage.
+The [Java 21 library](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) implements a local Model Context Protocol (MCP)
+tool and client. `PublicSourceTool` accepts one approved ID. `SourceLookupClient` requires a fresh decision
+for that lookup and checks the title, link and edition against an independent snapshot. A pending lookup times out after five seconds.
+The library contains no JSON-RPC transport or server discovery.
+
+Run `bash scripts/test.sh` in the package root with JDK 21. Expect `GeeAgentMCP checks passed.`
+The [orchestrator](GeeAgentOrchestrator.md) still needs the underlying passage to verify a claim.
+Connecting this lookup to a website is a separate design decision.
 
 ## 1. Follow a lookup
 
@@ -45,7 +47,7 @@ Before an external lookup, explain the destination, information leaving the devi
 Require explicit consent for that selection. Declining sends nothing. Opening the source requires a separate action.
 
 The [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) describes the protocol roles.
-The tool name and fields below are Project Gee proposals.
+The Java package defines the following local tool name and fields.
 
 ## 2. Tool contract
 

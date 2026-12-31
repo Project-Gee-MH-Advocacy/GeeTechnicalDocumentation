@@ -40,7 +40,7 @@ navigation. Opening a form must never indicate submission.
 
 ### Answer review
 
-Use the **31 December 2026** sample in [Our Stats](../README.md#reading-our-stats). Check the same 100
+Use the **31 December 2026** [original sample](https://projectgee.com/rights/how-it-works?view=stats#original) in [Our Stats](../README.md#reading-our-stats). Check the same 100
 fictional questions for every build. Count an answer only when it addresses the question fully and stays
 within the evidence. Keep missing answers in the denominator.
 
@@ -55,6 +55,19 @@ within the evidence. Keep missing answers in the denominator.
 Use the paired review for each question. Separate totals for directness and support cannot tell you which
 answers met both criteria. The baseline grouped claims and later versions checked sentences. Raw check
 counts are therefore unsuitable for comparing builds. These results describe the test set only.
+
+### Harder questions
+
+Use the [second set of 100 fictional scenarios](https://projectgee.com/rights/how-it-works?view=stats#answers)
+separately. A second AI review checks whether the whole question was answered within the cited material.
+
+| Run on 31 December 2026 | Passed | Regression to check |
+| --- | ---: | --- |
+| 16:50 UTC | 98 / 100 | Case 60 was incorrect. Case 76 was withheld. The topic chart reports this run. |
+| 17:01 UTC | 100 / 100 | Both cases passed on retest. Keep the earlier chart labelled with its own run time. |
+
+An unanswered question still counts in the denominator. Never combine these scores with the original
+five runs or use them as a prediction of live accuracy.
 
 ### One minute on AWS
 
@@ -95,6 +108,11 @@ Fail if both receive the same answer or either opens a document automatically.
 hearing question. Expect one coded answer request without an extra confirmation. Check that original wording
 and conversation history stay out of the request. Repeat with AI offline and expect no answer request.
 
+**Suggested questions on the website.** With AI ready, open a topic. Expect suggestions and no answer request.
+With an empty composer and **Customize** off, tap an eligible suggestion. Expect one coded request.
+Repeat with **Customize** on. The question must wait for **Send this question to AI**.
+Type a draft and tap a suggestion. Expect the same draft and no request.
+
 **Review before sending.** Enable **Customize topics and answer style before sending** or use the offline fixture.
 Ask “How do I request an MHRB hearing?” with optional AI available. Expect a local hearing answer and a Form 7 link.
 Review the selection. Expect only the question-free status check so far. Confirm the hearing topic with the default
@@ -117,7 +135,7 @@ Simulate an unavailable service at startup. Ask “Can I request a hearing?”
 Expect a prepared answer with working source details. No AI send control should appear.
 Distinguish a readiness check from an answer request.
 
-In a fresh session with AI and **Customize** enabled, choose the hearing starter and confirm the selection.
+In a fresh session with AI and **Customize** enabled, submit the hearing question and confirm the selection.
 Return a synthetic reply with duplicate citations.
 Expect an unavailable message, a link to advocacy and the original prepared answer.
 Reject any display of the unverified reply, including in the sentence view.

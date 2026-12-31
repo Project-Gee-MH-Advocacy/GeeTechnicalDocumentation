@@ -13,10 +13,13 @@
 
 **[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/5d2ac4cdecb5fb431d025cd15d557d0d9a766b3c/README.md)** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../README.md#run-the-example)
 
-A reader should be able to type a question, inspect a suggested public topic and leave without sending the question.
-GeePrivacySafeguards issues a one-use review ticket, checks the current selection and counts observed outcomes in memory.
-Run `bash scripts/test.sh` in the package with Node.js 24. The [source finder](GeeFrontendWebApplication.md)
-uses confirmation to filter on device. The service example below illustrates a separate interaction.
+The [JavaScript module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) issues a single-use ticket and counts attempts
+in memory. Run `bash scripts/test.sh` in the package root with Node.js 24 and Bash. Expect nine checks.
+The [source finder](GeeFrontendWebApplication.md) uses `createReviewGate` to confirm local choices.
+**Show sources** filters the current page without sending anything.
+
+The following example describes a separate caller with a simulated service. On the website,
+[Customize](../architecture/data-boundaries.md) adds the review step.
 
 The [MHRB fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L124)
 records only `status` while the reader reviews the question. After confirmation it records

@@ -254,7 +254,7 @@ export function renderArchitecture(layout) {
   text(
     wide ? w - base : base,
     y + (wide ? 40 : 62),
-    'Java 17 on AWS Lambda',
+    'Java 21 on AWS Lambda',
     font,
     '#CEEBF1',
     500,

@@ -1,9 +1,18 @@
 # [Replace with the exact Gee package name]
 
+[ProjectGee.com](https://projectgee.com/) · [How Gee works](https://projectgee.com/rights/how-it-works) · [Technical documentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation#readme)
+
+[Add a link to the relevant chapter and short links to the local example and tests.]
+
 [Replace with one sentence naming the consumer, the task and the visible result. State the boundary this package owns.]
 
 [Identify the owning team, support channel and current status. Label the design separately from verified behaviour.
 Remove template instructions and illustrative examples before publishing.]
+
+> **Local verification** · [Give the shortest useful command, prerequisites and expected result.]
+>
+> GitHub Actions is paused. Record the revision, commands and results in your review.
+> Keep Actions disabled until the owner explicitly resumes it.
 
 ## 1. Run locally
 

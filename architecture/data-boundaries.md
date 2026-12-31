@@ -13,7 +13,7 @@
 
 Opening the guide, asking a local question and requesting an AI answer are different actions.
 The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
-presses **Send** for a supported topic and AI is ready. **Customize topics and answer style before sending**
+presses **Send** or taps a suggested question for a supported topic while AI is ready. **Customize topics and answer style before sending**
 adds a review step. The [offline example](../README.md#run-the-example) and [design](service-contract.md)
 use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
 
@@ -26,7 +26,7 @@ use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) de
 | Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
 | Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
 | Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
-| Send an eligible question with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
+| Press Send or tap an eligible suggestion, with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
@@ -43,7 +43,8 @@ or the United States. Verify the actual destinations against the current service
 
 The [Privacy page](https://projectgee.com/rights/privacy) describes the public website.
 The [answer check](https://projectgee.com/rights/how-it-works#checks) uses a second call to the same model.
-The reader can open the guide without asking AI. On supported questions Send can use AI immediately.
+The reader can open the guide without asking AI. Choosing a topic shows suggestions without submitting a question.
+With an empty composer, tapping a suggestion submits it. With a draft present, the draft stays in place and nothing is sent.
 Select **Customize topics and answer style before sending** to review the general question first.
 
 | Data | Scope and lifetime described to readers |

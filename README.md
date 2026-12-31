@@ -14,14 +14,15 @@
 <p align="center">
   <a href="https://projectgee.com/">ProjectGee.com</a> helps people held under B.C.’s <em>Mental Health Act</em>
   understand their rights and find an independent advocate.
+  <a href="https://projectgee.com/rights/how-it-works">How Gee works</a>
 </p>
 
 <p align="center">
   <a href="#run-the-example"><strong>Run the example</strong></a> &nbsp;·&nbsp;
   <a href="#amazon-bedrock-and-oracle">Bedrock &amp; Oracle</a> &nbsp;·&nbsp;
-  <a href="#java-integration-design">AWS architecture</a> &nbsp;·&nbsp;
+  <a href="#java-integration-design">Java integration</a> &nbsp;·&nbsp;
   <a href="#request-flow">Java request flow</a> &nbsp;·&nbsp;
-  <a href="#release-checks">Local checks</a>
+  <a href="#repository-index">Package checks</a>
 </p>
 
 <a name="1-system-architecture"></a>
@@ -32,8 +33,9 @@
 **Privacy by default.** A reader asks **“How do I request an MHRB hearing?”** The browser can show the
 Mental Health Review Board’s Form 7 even when AI is offline. It keeps the reader’s words in the tab.
 
-**On ProjectGee.com**, Send can transmit public topic codes immediately. Python on AWS Lambda asks
-Amazon Bedrock to draft an answer. Oracle asks the same model to check the claims against the sources.
+**On ProjectGee.com**, pressing **Send** or tapping a suggested question can send public topic codes
+immediately. A Python function on AWS Lambda asks Amazon Bedrock to draft an answer. Oracle asks the
+same model to check the claims against the sources.
 The browser checks the evidence and any [confidence grade](#what-confidence-means) before display.
 
 **In Java development**, [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) runs a fictional request
@@ -41,13 +43,21 @@ through a simulated model. [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.
 The [integration design](#java-integration-design) shows how these libraries could serve website requests.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=acebf5a74835">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=8925004d8c57">
-  <img src="assets/paths-wide.svg?v=b9a1e17544b5" width="100%"
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=693188037458">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=8d5cd082098c">
+  <img src="assets/paths-wide.svg?v=9de13c059526" width="100%"
        alt="On the website, Python on Lambda calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. Private Java tests use a simulated model and GeeFactCheckerOracle.">
 </picture>
 
-[Website and API](#website-and-api) · [Java development stack](#java-development-stack) · [Repository index](#repository-index) · [Engineering standards](#engineering-standards)
+### Choose a starting point
+
+| I want to… | Start here | What I can verify |
+| --- | --- | --- |
+| Run one example offline | [Browser test](#run-the-example) | A hearing answer, a rejected draft and a late reply after clearing. |
+| Change a search result | [Source finder](examples/GeeFrontendWebApplication.md#2-run-the-source-finder) | A four-record page with local routing and review. |
+| Investigate a missing answer | [Bedrock and Oracle](#amazon-bedrock-and-oracle) | Which checks can stop the reply and what the user keeps. |
+| Work on a package | [Repository index](#repository-index) | Each package’s job, its first local check and when it needs a sibling checkout. |
+| Review a change | [Local verification](#release-checks) · [Standards](#engineering-standards) | The checks to record while GitHub Actions is paused. |
 
 ## Run the example
 
@@ -210,7 +220,7 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 - **Search.** The [website catalogue](architecture/sources-and-search.md#1-know-what-each-count-measures)
   in snapshot `33826bf` has 250 entries across 222 distinct primary URLs. A search hit alone cannot support a claim.
 - **Evidence.** The matching service has 256 general topics, 83 guided goals and 145 source keys.
-  The [Java Model Context Protocol (MCP) library](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/41ffb756e408f4df4910ffe1912facaac57a5841/README.md#2-inspect-the-contract)
+  The [Java Model Context Protocol (MCP) library](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/aaf3420cdbd8cb9eb741739f379e5320ae0b3dca/README.md#2-inspect-the-contract)
   looks up metadata by approved ID. A successful `lookup_public_source` for fictional `DEMO-007` returns
   the ID, title, edition and URL. The orchestrator still needs the actual passage. Connecting the library
   to the website is part of the design.
@@ -222,7 +232,8 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 
 ## Website and API
 
-**What leaves the browser?** On ProjectGee.com, **Send** can request AI immediately for a supported topic.
+**What leaves the browser?** On the website, **Send** and suggested questions can request AI immediately.
+For a preview, open **How Gee answers** and turn on **Customize topics and answer style before sending**.
 The request includes intent, topic codes, style and tally preference. Search terms and conversation history stay
 in the tab. A topic can still reveal a sensitive interest. Bedrock may process the general question and public sources
 in Canada or the United States.
@@ -296,14 +307,19 @@ page. Its controlled tests and its entry-page counter measure different things.
 
 | Question | Measure | How to interpret it |
 | --- | --- | --- |
-| Did the reply answer the question? | [Answer review](quality/acceptance-cases.md#answer-review) | Each build gets the same 100 fictional questions. An unanswered question stays in the denominator. |
+| Did the reply answer the question? | [Answer review](quality/acceptance-cases.md#answer-review) | Compare builds within one question set. Unanswered questions stay in the denominator. |
 | How fast did the service respond? | [One-minute runs](quality/acceptance-cases.md#one-minute-on-aws) | Six simulated sessions exercise delivery. A quick reply can still miss the question. |
 | Did the feedback buttons work? | Test ratings and reports | These are deliberate test submissions. They cannot measure reader satisfaction. |
 | How often did an entry page load? | Shared page counter | Reloads can count again. An unavailable counter has no value to display. |
 
 **Why check twice?** In the baseline review, all 100 replies had source support, but only **84** fully
 answered the question. In build 311, Oracle accepted all 242 sentences. A separate review found two
-answers that exceeded the evidence. [Compare the five runs](https://projectgee.com/rights/how-it-works?view=stats#answers).
+answers that exceeded the evidence. [Compare the original five runs](https://projectgee.com/rights/how-it-works?view=stats#original).
+
+The [harder questions](https://projectgee.com/rights/how-it-works?view=stats#answers) are a separate
+set of 100 fictional scenarios. On 31 December 2026 the 16:50 UTC run passed 98, and the 17:01 UTC
+retest passed all 100 under a separate AI review. The topic chart still describes the 16:50 run.
+These figures apply only to those tests.
 
 <a name="design"></a>
 <a name="target-architecture"></a>
@@ -315,9 +331,9 @@ would require confirmation before each AI request. One Java service would enforc
 Today the [website](#website-and-api) offers that review as an option. The private Java example uses a simulated model.
 
 <picture>
-  <source media="(max-width: 559px)" srcset="assets/system-mobile.svg?v=f3dcaec7d202">
-  <source media="(max-width: 879px)" srcset="assets/system-compact.svg?v=49a5e0e38670">
-  <img src="assets/system-architecture.svg?v=62925c60262d" width="100%"
+  <source media="(max-width: 559px)" srcset="assets/system-mobile.svg?v=444534247294">
+  <source media="(max-width: 879px)" srcset="assets/system-compact.svg?v=a4c829b39d53">
+  <img src="assets/system-architecture.svg?v=73480da1b528" width="100%"
        alt="Java integration design. Powered by AWS. The browser keeps the original question. API Gateway routes pages, answers and metrics separately. Only answer requests reach the orchestrator, Bedrock and Oracle. If a check fails, the guide remains available.">
 </picture>
 
@@ -414,15 +430,28 @@ A startup `status` request checks availability without sending a question. It st
 
 ## Java development stack
 
-The [public CDK example](examples/GeeAwsInfrastructureCDK.md) exercises the Java 17 libraries with
-fictional records and a simulated model. The scenarios `map`, `unsupported` and `cancel` exercise a cited
-answer, an unavailable result and a cancelled request respectively. The tests below can run locally.
+The Java 21 agent uses fictional records and a simulated model. Its Lambda handler validates the request
+and counts outcomes. The private `GeeAgentBusinessLogicImpl` package selects prompts, drafts an answer
+and checks evidence. It builds independently of the handler.
+
+In the `map` case the reader gets a cited answer. In `unsupported` the agent withholds the draft.
+In `cancel` it stops before returning an answer.
+
+| What to verify | Where it runs | Expected result |
+| --- | --- | --- |
+| [Java consumer contract](#run-the-java-21-tests) | Local adapter | 17 requests, including recovery after failures |
+| [CDK operator tests](examples/GeeAwsInfrastructureCDK.md#1-review-a-change) | Simulated AWS commands | Nine invocations without cloud access |
+| [DEV smoke check](examples/GeeAwsInfrastructureCDK.md) | Deployed private function | The runtime is `java21`, the digest matches and only `map` returns text across the same nine cases |
+
+**For maintainers with backend access**, run `bash agent/build.sh --logic-only` from the repository root
+to test just the business logic. Then run `bash agent/scripts/test-build.sh` to check both JARs and the handler.
+Use the [public contract](#run-the-java-21-tests) to test an adapter without a private checkout.
 
 ### One deadline across three stages
 
-The [orchestrator](examples/GeeAgentOrchestrator.md) receives [`Selection(intent, topics, style, edition)`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/main/java/com/projectgee/orchestration/Contracts.java#L14-L69).
+The [orchestrator](examples/GeeAgentOrchestrator.md) receives [`Selection(intent, topics, style, edition)`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/src/main/java/com/projectgee/orchestration/Contracts.java#L14-L69).
 The caller keeps the original message out of the request and handles tally preferences separately.
-[GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java#L130-L192)
+[GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java#L130-L192)
 uses one monotonic time budget. Time spent waiting for a worker reduces the time available to every later stage.
 
 | Stage | Contract | Stop condition |
@@ -434,7 +463,7 @@ uses one monotonic time budget. Time spent waiting for a worker reduces the time
 
 ### Reproduce an Oracle decision
 
-The [Java tests](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/test/java/com/projectgee/oracle/OracleTest.java#L13-L99)
+The [Java tests](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/test/java/com/projectgee/oracle/OracleTest.java#L13-L117)
 use fictional edition `may-2030`. Start with two sentences and cite `hours` and `guide` in that order.
 
 > The room opens at 10:00 by appointment only. Printed maps are available at the welcome desk.
@@ -502,37 +531,35 @@ separately from page views, synthetic probes and optional usage totals.
 
 ## Packages
 
-Start with the behaviour you want to change. To test the source finder, routing, privacy and counters together,
-run [the offline integration checks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/README.md) in five adjacent public checkouts.
-
-| Task | Read first | Verify |
-| --- | --- | --- |
-| Change a route or search result | [Web application](examples/GeeFrontendWebApplication.md) · [Source catalogue](architecture/sources-and-search.md) | [Search cases](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs) |
-| Change what a reader shares | [Routing Logic](architecture/routing-logic.md) · [Privacy](architecture/data-boundaries.md) | [Consent cases](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs) |
-| Debug a missing website reply | [Evidence and grades](#what-confidence-means) | [Replay a failure](#replay-a-failed-answer) |
-| Debug a Java verdict | [Orchestrator](examples/GeeAgentOrchestrator.md) · [Oracle](examples/GeeFactCheckerOracle.md) | [Claim checks](examples/GeeFactCheckerOracle.md#21-expected-decisions) |
-| Explain missing counts | [Telemetry](examples/GeeAgentTelemetry.md) | [Unfinished attempts](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts) |
-| Change the development stack | [AWS infrastructure](examples/GeeAwsInfrastructureCDK.md) | [Testing platform](examples/GeeTestingPlatform.md) |
+Start with the smallest test that can reproduce the behaviour. When a reply is missing from the website,
+[replay the response](#replay-a-failed-answer) before investigating a [Java verdict](#reproduce-an-oracle-decision).
+When a count is missing, compare [client and service attempts](#reconcile-a-batch-of-counts) separately.
 
 ### Repository index
 
-The index links to 11 public repositories and the published service contract. Package status describes
-the code available for review. A working library alone cannot establish that the website uses it.
+Each repository name opens its source. The middle column explains the boundary. Select a command for
+setup instructions, then run it from that repository’s root. These are starting checks for the **11 public
+repositories**. The private answer service has a [public contract](architecture/service-contract.md).
 
-| Component | Status | Where to start |
+| Repository | What it owns | First local check |
 | --- | --- | --- |
-| Answer service | Contract | [Public request and response examples](architecture/service-contract.md) |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Java 17 | [Public source metadata](examples/GeeAgentMCP.md) |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java 17 | [Deadlines and cancellation](examples/GeeAgentOrchestrator.md) |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java 17 | [Client and service counts](examples/GeeAgentTelemetry.md) |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | TypeScript | [AWS Cloud Development Kit (CDK) stack](examples/GeeAwsInfrastructureCDK.md) |
-| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | Java 17 | [Claim verification and coverage](examples/GeeFactCheckerOracle.md) |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | HTML, CSS, JavaScript | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
-| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | JavaScript | [Routing Logic and follow-ups](examples/GeeHorizontalPromptAndRouting.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Catalogue | [Generation and audit instructions](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | JavaScript | [Sharing and clearing](examples/GeePrivacySafeguards.md) |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | This guide | [Architecture](architecture/system-design.md) and [standards](#engineering-standards) |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suites | [Browser, agent and release checks](examples/GeeTestingPlatform.md) |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | [Four-record source finder](examples/GeeFrontendWebApplication.md) | [`bash scripts/build.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/README.md#1-run-locally) |
+| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | [Local topic selection](examples/GeeHorizontalPromptAndRouting.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/main/README.md#1-try-it-locally) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | [Review tickets and counters](examples/GeePrivacySafeguards.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/main/README.md#2-run-the-checks) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | [Generation and audit prompts](#generation-and-audit-contracts) | [`bash scripts/verify.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/README.md#4-verify-a-change) |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | [Metadata for one public ID](examples/GeeAgentMCP.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/main/README.md#1-run-the-tests) |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/main/README.md#2-run-the-checks) |
+| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | [Claims, evidence and verdicts](examples/GeeFactCheckerOracle.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/main/README.md#1-run-the-tests) |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | [Client and service counts](examples/GeeAgentTelemetry.md) | [`bash scripts/test.sh`](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/main/README.md#2-run-the-tests) |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | [Private DEV infrastructure](examples/GeeAwsInfrastructureCDK.md) | [`npm test`](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/main/README.md#2-verify-locally) |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | [Offline website behaviour](examples/GeeTestingPlatform.md) | [`node web/run.cjs`](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#try-a-change) |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | [Architecture and standards](architecture/system-design.md) | [`node scripts/check-docs.mjs`](#check-the-documentation-locally) |
+
+**Set up only what your check needs.** The four Java libraries use JDK 21 and Bash. Browser modules
+use Node.js 24. CDK needs its locked npm dependencies. The prompt package also has manifest and recovery
+tests. For the test platform, `npm test` covers 13 suites, including the Java consumer contract.
+Run [the source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md)
+separately with its four pinned siblings. A standalone frontend checkout can be newer than this test set.
 
 ### Test routing and consent independently
 
@@ -547,22 +574,28 @@ to exercise both packages in the same page.
 | [Review gate](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8fd0738d40212f6768c641a0e3c85fcb3f57c641/README.md#3-connect-a-review) | Review the selection and change a topic before confirmation. | The old ticket cannot release the edited selection. Review the new choices. |
 | [Recipient validation](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8fd0738d40212f6768c641a0e3c85fcb3f57c641/test/privacy.test.mjs) | Confirm unchanged choices once, then reuse the ticket or change the recipient’s catalogue. | A ticket is single-use. The recipient independently checks which codes it permits. |
 
-### Run the Java 17 tests
+<a name="run-the-java-17-tests"></a>
 
-From the root of each Java repository, use Bash and the Java Development Kit (JDK) 17.
+### Run the Java 21 tests
+
+From the root of each Java repository, use Bash and the Java Development Kit (JDK) 21.
 
 ```bash
 bash scripts/test.sh
 ```
 
-The [MCP tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/41ffb756e408f4df4910ffe1912facaac57a5841/src/test/java/com/projectgee/mcp/LookupTest.java)
+The [MCP tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/aaf3420cdbd8cb9eb741739f379e5320ae0b3dca/src/test/java/com/projectgee/mcp/LookupTest.java)
 cover approved lookups, invalid arguments and delayed replies.
-The [Oracle tests](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/test/java/com/projectgee/oracle/OracleTest.java)
+The [Oracle tests](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/test/java/com/projectgee/oracle/OracleTest.java)
 check changed numbers, missing conditions and conflicting passages. The [orchestrator suite](examples/GeeAgentOrchestrator.md)
 checks deadlines and cancellation. [Telemetry](examples/GeeAgentTelemetry.md) checks separate client and service counts.
 Each suite prints its package name and `checks passed`, then removes temporary classes.
 
-To test the [consumer contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/aec5ab964ad500842cf7a9be639632b3099afb71/agent/README.md),
+For the cross-language counter check, use Node.js 24 and put GeePrivacySafeguards beside
+GeeAgentTelemetry. Run `bash scripts/check-contract.sh` from GeeAgentTelemetry. The fixture has
+12 starts, 11 observed endings and one optional rephrase. The rephrase leaves the missing outcome open.
+
+To test the [consumer contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/agent/README.md),
 run `bash agent/test.sh` in that revision of GeeTestingPlatform. The fictional map request succeeds,
 an unsupported answer returns only an unavailable outcome, and the original request succeeds again.
 These checks run without a live model.
@@ -578,9 +611,9 @@ Keep it disabled until the owner explicitly resumes it. Run the [local checks](s
 and [pinned browser example](#run-the-example). Record the commit, commands, results and skipped checks.
 The stages below describe the pipeline when enabled. Documentation checks never deploy a website.
 
-For the private Java agent, the [dependency test](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/6126ce97600831c4916f3d6e9b0981325998c0ce/agent/scripts/test-lock.sh)
+For the private Java agent, the [dependency test](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/67dfec1f700b3464f3f058946ef255d211ec8528/agent/scripts/test-lock.sh)
 rejects incomplete or unpinned source lists before the build retrieves code. Use the
-[DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/4ae2e9f539d4203cc27629e5d42086c5da8fb2da/scripts/test-dev.sh) to simulate
+[DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/scripts/test-dev.sh) to simulate
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers with access to all 12 repositories can run [the read-only audit](scripts/check-actions-pause.sh)
@@ -645,6 +678,9 @@ node scripts/check-docs.mjs
 node scripts/request-flow.mjs --check
 xmllint --nonet --noout assets/*.svg
 ```
+
+With sibling checkouts, [check the package READMEs](standards/documentation.md#52-check-package-readmes)
+for broken navigation and stale links. This check runs offline.
 
 With the [test checkout](#run-the-example) beside this one, run
 `node scripts/trace-answer.mjs ../GeeTestingPlatform` to check the displayed payload against the browser harness.

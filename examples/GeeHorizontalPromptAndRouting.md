@@ -13,9 +13,11 @@
 
 **[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/b4f0c4393ee9e68a54f1ee75bb1053e02a75f95e/README.md)** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../README.md#run-the-example)
 
-The router returns a prepared topic, clarification, a privacy or urgent response, or a fallback.
-It keeps the topic for short follow-ups and has no network client. Run `bash scripts/test.sh` with Node.js 24.
-The [source finder](GeeFrontendWebApplication.md) uses this module locally. The full website has additional routes.
+The [routing module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) classifies a question in the browser.
+Run `bash scripts/test.sh` in that package with Node.js 24 and Bash. The 18 checks cover urgency,
+privacy, ambiguous topics and follow-up context. In the [source finder](GeeFrontendWebApplication.md),
+a confirmed hearing choice filters the local records to Form 7 and Section 25. No question leaves the tab.
+
 The [reference browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/routing.cjs#L121-L130)
 shows this choice in Ask Gee. A comparison of Form 7 and Form 11 offers **Review hearing** and
 **Second medical opinion**. Choosing Form 7 shows its link. Going back restores the choices.
@@ -50,17 +52,17 @@ A short choice resolves the ambiguity without collecting a name, date or reserva
 
 ## 2. Define the handoff
 
-**Routing Logic** classifies the current request locally. The website supplies the current interaction and,
-when relevant, the active general topic. The consumer should receive one of these outcomes.
+`route(text, context)` returns `urgent`, `privacy`, `prepared`, `clarify` or `fallback`. The caller renders
+the result. A topic alone gives no permission to send data.
 
-- **Prepared response.** Present the selected explanation or alternate wording and preserve its source.
-- **Clarification.** Offer distinct labelled choices. Leave the earlier subject unchanged until a choice is made.
-- **Optional review.** Let the reader review and change the general question before deciding whether to send it.
-- **Fallback.** Explain what remains unclear and offer a safe starting point. Keep urgent support visible when needed.
+| Component | Result of confirmation |
+| --- | --- |
+| Routing module’s optional `createReviewGuard` | One cancellation signal for the exact reviewed object, or `null`. |
+| Privacy module’s [`createReviewGate`](GeePrivacySafeguards.md) | A frozen copy of approved fields for a valid ticket, or `null`. |
+| Source finder | **Show sources** uses the privacy gate to set a local filter. It never sends an answer request. |
 
-The website owns presentation, keyboard focus and cancellation. Only an explicit send authorises the approved
-general choices to leave the browser for an answer. The private application validates those choices before
-GeeAgentOrchestrator coordinates evidence retrieval, generation and checking.
+On the [website](../architecture/data-boundaries.md), **Customize** enables review before sending.
+The [Java integration design](../README.md#java-integration-design) requires review on every AI request.
 
 [Engineering prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#3-engineering-prompts)
 guide contributors. Keep them separate from the [Ask Gee prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#1-ask-gee)
