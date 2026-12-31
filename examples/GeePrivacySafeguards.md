@@ -1,11 +1,14 @@
 # GeePrivacySafeguards
 
-**Proposed package README · Public contract example**
+**Privacy proposal** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../README.md#run-the-example)
 
 A reader should be able to type a question, inspect a suggested public topic and leave without sending the question.
 GeePrivacySafeguards would define which information may leave the tab and how to test that boundary.
 
-This proposal describes expected behaviour. It makes no claim about an implementation or a live service.
+The [MHRB fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L124)
+records only `status` while the reader previews the question. After confirmation it records
+`ask/7/18/next/0`. These are request bodies captured by a simulated service. They illustrate how
+the original text stays local and do not define a production wire format.
 
 ## 1. Review before sending
 
@@ -64,7 +67,10 @@ erase browser history.
 
 ## 4. Test with synthetic fixtures
 
-Use an isolated browser and a simulated service. Record only pass or fail for each assertion.
+The [timeout and clearing checks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L222-L253)
+hold a valid reply in flight and release it after the deadline or a clear action. Both cases keep the late
+reply off screen. For the broader integration cases below, use an isolated browser and a simulated service.
+Record only pass or fail for each assertion.
 
 1. Map “paper kite” to a public test topic. Type it and decline the preview. Expect zero remote answer requests.
 2. Remove one of two synthetic topics. Confirm only the retained topic crosses with the reviewed choices.
@@ -73,3 +79,7 @@ Use an isolated browser and a simulated service. Record only pass or fail for ea
 5. Hold a reply, clear the tab and release it. Press Back and Forward. Repeat with expiry.
    Expect a start for each send, then one cancellation for clearing and one interruption for expiry.
    Neither the discarded draft nor the late reply may appear. No late result may change the counters.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Service contract →](../architecture/service-contract.md)

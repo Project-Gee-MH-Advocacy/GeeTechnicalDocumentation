@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1060" height="818" viewBox="0 0 1060 818">
-  <title id="title">Project Gee · Public website and AWS architecture</title>
-  <desc id="desc">Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The orchestrator retrieves public sources, requests a Bedrock draft and verifies it before returning a result. Metrics are independent of answer delivery.</desc>
+  <title id="title">Project Gee · Target AWS architecture</title>
+  <desc id="desc">Target design. Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The service checks access, readiness and budget before the orchestrator coordinates local evidence, a Bedrock draft and independent verification. Metrics are independent of answer delivery.</desc>
   <defs>
     <linearGradient id="base" x2=".85" y2="1">
       <stop stop-color="#F7FAFD"/><stop offset="1" stop-color="#EFF4FA"/>
@@ -12,7 +12,8 @@
   <rect x=".75" y=".75" width="1058.5" height="816.5" rx="23" fill="url(#base)" stroke="#DBE4F1" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <path transform="translate(35,34) scale(1.2917)" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="80" y="58" font-size="27" fill="#112039" font-weight="650" letter-spacing="-0.5">ProjectGee.com</text>
+    <text x="80" y="54" font-size="27" fill="#112039" font-weight="650" letter-spacing="-0.5">ProjectGee.com</text>
+    <text x="80" y="79" font-size="14" fill="#036B61" font-weight="650" letter-spacing="1.4">TARGET DESIGN</text>
     <g aria-label="Powered by AWS" transform="translate(954 18)">
       <!-- AWS logo, Amazon Web Services. Vector source https://github.com/gilbarbara/logos/blob/main/logos/aws.svg -->
       <g transform="translate(-30.72 0) scale(0.24)">
@@ -63,8 +64,8 @@
     <rect x="350" y="298" width="360" height="79" rx="16" fill="#F0EBFF" stroke="none" stroke-width="1.4"/>
     <rect x="350" y="353" width="360" height="24" rx="0" fill="#F0EBFF" stroke="none" stroke-width="1.4"/>
     <path transform="translate(368,315) scale(1.0417)" d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="403" y="336" font-size="21" fill="#5F39AD" font-weight="700">Agent orchestrator</text>
-    <text x="368" y="362" font-size="17" fill="#112039" font-weight="400">Validate choices and set a deadline</text>
+    <text x="403" y="336" font-size="21" fill="#5F39AD" font-weight="700">Answer service</text>
+    <text x="368" y="362" font-size="17" fill="#112039" font-weight="400">Check consent, readiness and budget</text>
     <rect x="738" y="297" width="300" height="303" rx="17" fill="#fff" stroke="#B6E2DB" stroke-width="1.4"/>
     <rect x="739" y="298" width="298" height="79" rx="16" fill="#DEF5F1" stroke="none" stroke-width="1.4"/>
     <rect x="739" y="353" width="298" height="24" rx="0" fill="#DEF5F1" stroke="none" stroke-width="1.4"/>
@@ -83,8 +84,8 @@
     <path d="M383 412V554" fill="none" stroke="#B6A3E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="383" cy="409" r="17" fill="#F3EFFF"/>
     <path transform="translate(373,399) scale(0.8333)" d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM12 5v16" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="412" y="409" font-size="19" fill="#112039" font-weight="650">MCP source lookup</text>
-    <text x="412" y="433" font-size="17" fill="#425570" font-weight="400">Identify the source edition</text>
+    <text x="412" y="409" font-size="19" fill="#112039" font-weight="650">Agent orchestrator</text>
+    <text x="412" y="433" font-size="17" fill="#425570" font-weight="400">Match approved passages</text>
     <circle cx="383" cy="479" r="17" fill="#F3EFFF"/>
     <path transform="translate(373,469) scale(0.8333)" d="M12 2 2 8l10 6 10-6-10-6ZM2 8v8l10 6 10-6V8M12 14v8M7 11v7m10-7v7" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="412" y="479" font-size="19" fill="#112039" font-weight="650">Amazon Bedrock</text>

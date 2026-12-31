@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="360" height="1487" viewBox="0 0 360 1487">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The orchestrator checks sources, Bedrock drafts and the fact checker verifies. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Bedrock drafts from reviewed evidence and the fact checker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
@@ -34,10 +34,10 @@
     <circle cx="33" cy="339" r="15" fill="#7DEAD8"/>
     <text x="33" y="344" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2</text>
     <text x="62" y="345" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Show Form 7</text>
-    <text x="62" y="368" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Check the local answer</text>
-    <text x="62" y="388" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">and link to the Board.</text>
+    <text x="62" y="368" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Verify the guidance and</text>
+    <text x="62" y="388" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">show the Board’s link.</text>
     <path d="M62 402v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
-    <text x="78" y="411" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">AI offline? The form stays available.</text>
+    <text x="78" y="411" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">AI offline? Keep the Form 7 link.</text>
     <path d="M33 358V430" stroke="#7DEAD8" stroke-opacity=".4" stroke-width="1.6"/>
     <path d="M28 391l5 5 5-5" fill="none" stroke="#7DEAD8" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="33" cy="449" r="15" fill="#7DEAD8"/>
@@ -59,11 +59,11 @@
     <path d="M28 660l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="33" cy="718" r="15" fill="#C2B5FF"/>
     <text x="33" y="723" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">5</text>
-    <text x="62" y="724" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Run the orchestrator</text>
+    <text x="62" y="724" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Check readiness</text>
     <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(62 732) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="87" y="747" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">DynamoDB</text>
-    <text x="62" y="770" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Check readiness and</text>
-    <text x="62" y="790" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">budget. Set one deadline.</text>
+    <text x="62" y="770" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Confirm the budget, then</text>
+    <text x="62" y="790" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">start the orchestrator.</text>
     <path d="M62 804v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
     <text x="78" y="813" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">Timeout? Stop without retrying.</text>
     <path d="M33 737V832" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
@@ -72,9 +72,9 @@
     <text x="33" y="856" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
     <text x="62" y="857" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Match the evidence</text>
     <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" transform="translate(62 865) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="87" y="880" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">MCP adapter</text>
-    <text x="62" y="903" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Verify passages and editions</text>
-    <text x="62" y="923" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">for up to 7 sources.</text>
+    <text x="87" y="880" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">Local catalogue</text>
+    <text x="62" y="903" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Match passages and editions</text>
+    <text x="62" y="923" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">from up to 7 sources.</text>
     <path d="M33 870V942" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
     <path d="M28 903l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
     <circle cx="33" cy="961" r="15" fill="#C2B5FF"/>

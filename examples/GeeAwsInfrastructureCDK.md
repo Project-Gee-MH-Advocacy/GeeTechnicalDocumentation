@@ -1,37 +1,47 @@
 # GeeAwsInfrastructureCDK
 
-**Proposed package README · Public design example**
+**Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/README.md)
 
-This package would define the AWS infrastructure that serves Project Gee. Its first responsibility is to make
-a proposed infrastructure change understandable before it affects a visitor.
+`GeeAgentPipelineDev` defines one private Java 17 Lambda in `ca-central-1` for fictional library scenarios.
+It has no public URL, API Gateway, model permission or patient data store. The
+[website architecture](../README.md#system-architecture) is a separate design.
 
-The public repository starts empty. The design and fictional resources below illustrate future work.
-Build and deployment behaviour remain unverified.
+**Verify locally**
+
+From the package checkout, use Node.js 24, npm, Bash, OpenSSL and jq.
+
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm test
+bash scripts/test-dev.sh
+```
+
+Installation may need network access. [Template tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/test/dev.test.ts) check
+the function, permissions, logging and absence of public routes. [Operator tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/scripts/test-dev.sh)
+use fake commands to exercise identity checks, digest changes and failures. Neither suite deploys to AWS.
 
 ## 1. Review a change
 
 ```mermaid
-sequenceDiagram
-    accTitle: From a proposed change to a review decision
-    accDescr: A reviewer compares proposed templates with a baseline and requests revisions or records approval.
-    actor Author
-    participant CDK as CDK synthesis
-    participant Diff as Template comparison
-    actor Reviewer
-    Author->>CDK: Provide source and synthetic configuration
-    CDK-->>Diff: Produce candidate templates
-    Author->>Diff: Supply the matching baseline
-    Diff-->>Reviewer: Show changed resources and permissions
-    alt Unexplained replacement or access change
-        Reviewer-->>Author: Request a safer revision
-    else Changes match the intended scope
-        Reviewer-->>Author: Record the reviewed revision and evidence
-    end
+flowchart TD
+    accTitle: Review the isolated DEV stack
+    accDescr: Check the tested archive, environment and proposed changes before verifying a DEV deployment.
+    A["Tested Java archive"] --> B{"Digest and DEV identity match?"}
+    B -->|Yes| C["Review template diff"]
+    C --> D{"Expected changes only?"}
+    D -->|Approved| E["Deploy to DEV"]
+    E --> F{"Deployed digest matches?"}
+    F -->|Yes| G["Check three synthetic replies"]
+    B -->|No| H["Stop and investigate"]
+    D -->|No| H
+    F -->|No| H
 ```
 
 Synthesis converts TypeScript definitions into CloudFormation templates. Compare the result with a baseline for the
-same environment. Inspect the difference even when the source edit looks cosmetic. A local comparison cannot detect
-drift in deployed resources. Approval of this exercise makes no changes to AWS.
+same environment. A local comparison cannot detect drift in deployed resources. The operator checks the deployed
+archive and runs `map`, `unsupported` and `cancel` after a DEV deployment. Expect a cited map answer,
+an unavailable result and a cancellation, respectively. Keep all three cases aligned with the
+[agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/agent/README.md).
 
 ## 2. Ownership and dependencies
 
@@ -42,13 +52,14 @@ before changing either side.
 - Use TypeScript for AWS CDK only. Pin a compatible Node.js runtime, CDK CLI, TypeScript compiler,
   `aws-cdk-lib` and `constructs`. Keep the dependency lockfile under review.
 - Use Bash for repeatable checks. Keep template assertions close to the CDK definitions.
-- Deliver native HTML, CSS and JavaScript from `GeeFrontendWebApplication`. Keep browser dependencies minimal.
-- Keep Java services private. Refer to approved, versioned artifacts through a release interface.
-  Exclude service source, deployment inventories and generated templates from public examples.
+- Keep the tested Java archive in the private release process. Exclude it, deployment inventories and generated
+  templates from public examples. The DEV stack grants the function write access to its log group.
+  Logs expire after seven days and stack deletion removes the group.
 
 ## 3. Proposed stack boundaries
 
-Group resources by how they change and recover. The names below are illustrative.
+For the proposed website, group resources by how they change and recover. These illustrative stacks are
+outside the DEV implementation.
 
 | Stack           | Owns                                      | Change to review carefully                 |
 | --------------- | ----------------------------------------- | ------------------------------------------ |
@@ -81,9 +92,17 @@ Use these fictional template differences on paper. No account, credentials or to
 
 ## 5. Recovery and evidence
 
-Pause an unexplained replacement. For an intentional migration, establish how to preserve writes, verify a restored
+If a smoke check fails after a successful DEV update, rollback requires operator action. Restore the last
+verified CDK revision and matching archive, review the diff and repeat the smoke checks. Keep a failed first
+deployment isolated while investigating.
+
+For the proposed website, pause an unexplained replacement. For an intentional migration, establish how to preserve writes, verify a restored
 copy and keep older consumers working. Rolling back a template cannot reconstruct lost data.
 
 Record the reviewed revision, environment class, expected difference, observed difference and recovery evidence.
 Keep sensitive review material private. Treat a passing comparison, an isolated recovery exercise and live verification
 as separate results.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Testing platform →](GeeTestingPlatform.md)

@@ -1,10 +1,12 @@
 # GeeAgentMCP
 
-**Draft package README · Public contract proposal**
+**Proposed read-only tool** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
 
 GeeAgentMCP would let a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
 The reader could inspect the source title and edition before deciding whether to open it.
-This proposal defines a single read-only tool. The examples use fictional data and describe no deployed capability.
+The [Java coordinator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java)
+accepts a local catalogue adapter. The external lookup below is a design exercise. Its metadata could identify
+an edition, but the checker still needs the exact reviewed passage.
 
 ## 1. Follow a lookup
 
@@ -88,3 +90,7 @@ Use a synthetic catalogue and a fake client with live traffic blocked. Compare c
 3. Replace the result URL with another path on the same host. Expect no clickable result.
 4. Delay a valid reply, cancel the request and select another source. Release the old reply.
    It must never replace the new selection or trigger a retry.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Orchestrator →](GeeAgentOrchestrator.md)

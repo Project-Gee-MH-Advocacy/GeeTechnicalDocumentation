@@ -5,12 +5,15 @@ Edition 1.0 · Applies to new and changed code in every first-party Gee package.
 A maintainer should be able to locate the rule behind a result, reproduce it without real patient data and
 change it without surprising existing callers. Cite the rule IDs below when a review needs a specific correction.
 
-The [technology standard](technology.md) governs new work, including the choice of languages and dependencies.
+Use the [technology standard](technology.md) to choose languages and dependencies.
+The [engineering index](../README.md#engineering-standards) links the companion guides.
 
 ## 1. Package design
 
 **ENG-01 · Name the responsibility.** Use `Gee` followed by PascalCase for every new first-party package and repository.
-Use the same spelling in the repository, README title and dependency inventory. A name should explain a capability.
+Use the same spelling in the repository, individual package README title and dependency inventory.
+An overview spanning multiple packages can use the project name and link to the [package directory](../README.md#packages).
+A name should explain a capability.
 `GeeFrontendWebApplication` names an application. `GeeUtils` gives no clue about what belongs there.
 
 If a registry requires another spelling, keep the canonical name and document the registry mapping.
@@ -87,9 +90,13 @@ existing consumers or provide a migration with tests covering the transition. Re
 at a trust boundary. Never pass a raw exception to a user.
 
 **ENG-07 · Put a limit on waiting and work.** Set a finite deadline from the caller's budget. Bound payloads, pages,
-parallelism and retry attempts. Retry transient failures at one layer, with backoff and jitter, within that deadline.
+parallelism and retry attempts. Where the contract permits retries, retry transient failures at one layer,
+with backoff and jitter, within that deadline.
 For writes, first prove duplicates cannot repeat the effect. If a write times out after acceptance, reconcile the
 original request before retrying. Cancel obsolete work and ignore results that arrive after cancellation.
+
+**Example.** When an Ask Gee answer times out, the browser keeps the prepared guidance and ignores a late reply.
+It never resends the question automatically. See [outcomes and failure paths](../README.md#outcomes-and-failure-paths).
 
 **ENG-08 · Design recovery before changing persistent state.** Identify the source of truth, concurrent writers,
 retention and deletion semantics. Use atomic operations or explicit reconciliation. A schema migration must allow
@@ -128,9 +135,17 @@ Keep public guidance independent of private sign-in and administrative features.
 ## 6. Dependencies and build output
 
 **ENG-11 · Make builds repeatable.** Pin toolchains and application dependencies using the ecosystem's supported
-version and lock files. Record how to rebuild generated assets. Review source, licence, maintenance, permissions,
+version and lock files. Record the source, regeneration command and verification step for generated assets.
+For example, the [request flow generator](../scripts/request-flow.mjs) produces three SVGs from one sequence
+and supports a read-only `--check` mode.
+
+Review source, licence, maintenance, permissions,
 size, cost and removal path for new dependencies. Prefer existing capabilities when they meet the requirement.
 Record a baseline and measured change for work that affects page weight, latency, memory or cost.
 
 See [review and release](review-and-release.md) for verification and
 [documentation](documentation.md) for the package contract.
+
+---
+
+[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Documentation standards →](documentation.md)

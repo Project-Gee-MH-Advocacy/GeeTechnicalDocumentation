@@ -24,8 +24,19 @@ Ask Gee finds a local answer first. The optional AI service receives only the ch
   <source media="(max-width: 479px)" srcset="assets/system-mobile.svg">
   <source media="(max-width: 1080px)" srcset="assets/system-compact.svg">
   <img src="assets/system-architecture.svg" width="100%"
-       alt="Powered by AWS. The browser handles guidance and consent. API Gateway routes pages, AI answers and aggregate metrics to separate functions.">
+       alt="Target design. Powered by AWS. The browser handles guidance and consent. API Gateway routes pages, AI answers and aggregate metrics to separate functions.">
 </picture>
+
+<details>
+<summary>What can I run today?</summary>
+
+- **Browser** — [Run the MHRB example](#run-the-example) with Node.js 24 and a simulated reply.
+- **Java 17** — The [orchestrator](examples/GeeAgentOrchestrator.md), [fact checker](examples/GeeFactCheckerOracle.md)
+  and [telemetry](examples/GeeAgentTelemetry.md) each have a standalone test suite. Run `bash scripts/test.sh` from each package root with JDK 17.
+- **AWS** — The [development stack](examples/GeeAwsInfrastructureCDK.md) defines one private Lambda for synthetic requests.
+  It has no public route or live model. The diagram shows the planned website integration.
+
+</details>
 
 <details>
 <summary>What stays in the browser and what reaches AWS?</summary>
@@ -59,13 +70,13 @@ The link appears even when AI is offline. Gee never submits the application.
   <source media="(max-width: 479px)" srcset="assets/request-mobile.svg">
   <source media="(max-width: 1080px)" srcset="assets/request-compact.svg">
   <img src="assets/request-flow.svg" width="100%"
-       alt="How do I request an MHRB hearing? The browser shows Form 7. After consent, the service checks the selection, retrieves evidence and verifies a draft. The browser rejects late replies.">
+       alt="How do I request an MHRB hearing? The browser shows the Form 7 link. After consent, the service checks the selection, retrieves evidence and verifies a draft. The browser rejects late replies.">
 </picture>
 
 <details>
 <summary>Why does <code>POST /gee-answer</code> appear twice?</summary>
 
-On page load, the browser checks availability. This sends no question and starts no attempt.
+On a supported site, the browser checks availability at startup. This sends no question and starts no attempt.
 The reader can edit or dismiss the preview locally. Only **Send this question to AI** sends the
 confirmed selection and starts the second attempt.
 
@@ -86,17 +97,19 @@ confirmed selection and starts the second attempt.
    [Java service](architecture/service-contract.md). Validate the intent, 1–8 distinct approved topic codes,
    style and tally preference independently. If the catalogue now maps the selection differently, stop and
    require another preview. The original wording stays in the tab.
-5. **Check readiness and budget.** The [orchestrator](examples/GeeAgentOrchestrator.md) checks DynamoDB
-   again at request time. Readiness or budget can change after the startup check. If either check fails,
-   stop before generation. One deadline covers the whole request.
-6. **Resolve evidence.** For up to seven approved sources, the [MCP adapter](examples/GeeAgentMCP.md)
-   returns metadata one ID at a time. The orchestrator matches the exact reviewed passage and edition.
-   A link to Form 7 or section 25 alone cannot establish support for a claim.
-7. **Draft from the matched passages.** Amazon Bedrock receives the general question and approved evidence.
-   The tally preference stays out of generation and verification.
-8. **Check the candidate.** Require 1–3 distinct, relevant citations. Reject unsupported numbers and missing
-   qualifications. The [fact checker](examples/GeeFactCheckerOracle.md) independently compares claims with
-   the original passages. Failed checks withhold the draft.
+5. **Check readiness and budget.** The service rechecks access, catalogue mapping, readiness and budget
+   before calling the [orchestrator](examples/GeeAgentOrchestrator.md). It keeps the optional tally separate.
+   One deadline covers lookup, generation and verification.
+6. **Match the evidence.** The orchestrator reads approved passages from the local catalogue for up to seven sources.
+   One retry is allowed for a transient local read failure. The proposed
+   [Model Context Protocol (MCP) lookup](examples/GeeAgentMCP.md) returns metadata.
+   A link or edition alone cannot support a claim.
+7. **Draft the reply.** In the target design, Amazon Bedrock receives the general question and reviewed passages.
+   Generation runs at most once per confirmed request.
+8. **Verify every claim.** The [fact checker](examples/GeeFactCheckerOracle.md) compares the independent audit
+   with the exact draft and trusted catalogue. Check 1–3 distinct citations, numbers and qualifications.
+   One unsupported claim withholds the entire draft. Evidence coverage measures how many audited claims have support.
+   It gives no probability that an answer is true.
 9. **Check the active view.** Verify the current selection, reply structure and supporting passages before
    displaying an answer and its sources. On failure, keep the prepared answer and **Find an advocate**.
    A cleared request stays cleared even if a verified reply arrives later.
@@ -112,7 +125,7 @@ The browser tests run offline with a simulated service. They need no package ins
 node web/run.cjs
 ```
 
-**Expect 4 passing test groups and 0 failures.** The [MHRB test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
+**Expected result** &nbsp;·&nbsp; 4 passed, 0 failed. The [MHRB test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
 checks that the Form 7 link appears offline, previewing sends no question and a late reply stays hidden after the reader clears the chat.
 
 <details>
@@ -133,8 +146,8 @@ node web/run.cjs
 <summary>What does GitHub Actions verify?</summary>
 
 The [documentation workflow](.github/workflows/documentation.yml) checks links, headings and all three diagram layouts.
-It runs the same browser tests on pushes and pull requests. The tests exercise the browser’s behaviour.
-AWS and the proposed telemetry batches need separate verification.
+It runs the same browser tests on pushes and pull requests. The [full contributor suite](examples/GeeTestingPlatform.md)
+also checks the Java contract. A live AWS deployment and the proposed telemetry transport need separate verification.
 
 [View test runs](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
 
@@ -162,7 +175,9 @@ as `ready` and the second attempt never starts.
 | Unknown | Keeps only the start if the tab closes before an outcome is observed. |
 
 The [acceptance cases](quality/acceptance-cases.md#5-unavailable-ai-and-malformed-replies) cover duplicate citations,
-a deadline and a cleared conversation. The offline fixture uses numeric reports.
+a missed deadline and a cleared conversation. In the [telemetry library](examples/GeeAgentTelemetry.md), `CLIENT`
+and `SERVICE` count different observations. A service may finish after the reader clears the chat.
+Keep those totals separate.
 
 </details>
 
@@ -194,15 +209,15 @@ Keep page views, synthetic checks and optional usage tallies separate. An abrupt
 <details>
 <summary>All 12 repositories and their responsibilities</summary>
 
-- [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) — Look up approved public sources. [Guide](examples/GeeAgentMCP.md)
+- [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) — Propose a lookup by public source ID. [Guide](examples/GeeAgentMCP.md)
 - [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) — Coordinate requests, deadlines and fallback. [Guide](examples/GeeAgentOrchestrator.md)
 - [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) — Count attempts and observed outcomes. [Guide](examples/GeeAgentTelemetry.md)
-- [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) — Define AWS infrastructure in TypeScript. [Guide](examples/GeeAwsInfrastructureCDK.md)
+- [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) — Define the private development stack in TypeScript. [Guide](examples/GeeAwsInfrastructureCDK.md)
 - [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) — Check claims, citations and conflicting evidence. [Guide](examples/GeeFactCheckerOracle.md)
-- [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) — Render the guide and search locally. [Guide](examples/GeeFrontendWebApplication.md)
-- [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) — Define shared prompts and Routing Logic. [Guide](examples/GeeHorizontalPromptAndRouting.md)
+- [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) — Design the guide and local search. [Guide](examples/GeeFrontendWebApplication.md)
+- [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) — Design local routing and follow-up questions. [Guide](examples/GeeHorizontalPromptAndRouting.md)
 - [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) — Version Ask Gee and engineering prompts. [Catalogue](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee)
-- [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) — Control what readers share and clear. [Guide](examples/GeePrivacySafeguards.md)
+- [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) — Specify what readers can share and clear. [Guide](examples/GeePrivacySafeguards.md)
 - [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)** — Run the Java API and protected operations. [Contract](architecture/service-contract.md)
 - [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) — Document the system and its standards. [Standards](standards/engineering.md)
 - [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) — Run synthetic checks and record results. [Guide](examples/GeeTestingPlatform.md)
@@ -249,7 +264,7 @@ node scripts/request-flow.mjs --check
 xmllint --nonet --noout assets/*.svg
 ```
 
-The checks validate local references and headings, diagram labels and all three request layouts.
+The checks validate local references and headings, the pinned test revision, diagram labels and all three request layouts.
 Edit [the shared request flow](scripts/request-flow.mjs), then run `node scripts/request-flow.mjs` to regenerate all three SVGs.
 Preview the rendered README at desktop, compact and phone widths and check the text alternatives.
 The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remains visible in standalone views.

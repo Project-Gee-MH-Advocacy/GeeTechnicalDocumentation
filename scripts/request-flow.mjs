@@ -45,7 +45,7 @@ function render(layout) {
     9: ['Browser', 'M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25'],
     4: ['API Gateway · Java on Lambda', 'M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4'],
     5: ['DynamoDB', 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0'],
-    6: ['MCP adapter', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
+    6: ['Local catalogue', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
     7: ['Amazon Bedrock', 'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6'],
     8: ['Fact checker', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
   }
@@ -100,8 +100,8 @@ function render(layout) {
 
   y = start + size(49, 40, 40)
   step(1, 'Find the topic', 'Match the question to the review hearing topic.')
-  step(2, 'Show Form 7', 'Check the local answer and link to the Board.',
-    'AI offline? The form stays available.')
+  step(2, 'Show Form 7', 'Verify the guidance and show the Board’s link.',
+    'AI offline? Keep the Form 7 link.')
   step(3, 'Preview the optional AI request', '“How can someone ask for review hearings in B.C.?”')
 
   const boundary = y - size(22, 14)
@@ -110,9 +110,9 @@ function render(layout) {
   label(width - margin, boundary + size(51, 38), 'ATTEMPT 2  ·  AI', size(15, 11.5, 12.5), iris, 650, 1.3, 'end')
   y = boundary + size(109, 86, 87)
   step(4, 'Send confirmed choices', 'POST /gee-answer validates intent, topics and style.')
-  step(5, 'Run the orchestrator', 'Check readiness and budget. Set one deadline.',
+  step(5, 'Check readiness', 'Confirm the budget, then start the orchestrator.',
     'Timeout? Stop without retrying.')
-  step(6, 'Match the evidence', 'Verify passages and editions for up to 7 sources.')
+  step(6, 'Match the evidence', 'Match passages and editions from up to 7 sources.')
   step(7, 'Draft the reply', 'Use the previewed question and reviewed passages.')
   step(8, 'Verify each claim', 'Check facts and numbers against 1–3 citations.',
     'Unsupported? Withhold the draft.')
@@ -129,7 +129,7 @@ function render(layout) {
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The orchestrator checks sources, Bedrock drafts and the fact checker verifies. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Bedrock drafts from reviewed evidence and the fact checker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>

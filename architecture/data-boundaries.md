@@ -1,8 +1,8 @@
 # Data boundaries and consent
 
 Opening the guide, asking a local question and requesting an AI answer are different actions.
-This chapter follows the patient-site reference candidate. The proposed
-[privacy package](../examples/GeePrivacySafeguards.md) makes those boundaries testable across packages.
+This chapter follows the patient-site reference candidate. The [privacy guide](../examples/GeePrivacySafeguards.md)
+describes checks for each boundary.
 
 ## 1. What leaves the browser
 
@@ -10,11 +10,16 @@ This chapter follows the patient-site reference candidate. The proposed
 | -------------------------- | ------------------------------------------------- | ---------------------------------------------- |
 | Load a page                | Public route and ordinary web request metadata    | Unsent questions and private records           |
 | Search the loaded index    | No search request                                 | Query, keystrokes and chosen text              |
-| Open Ask Gee               | A service availability check on eligible hosts    | Draft or prior conversation                    |
+| Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
+| Ask a question locally     | No request for an AI answer                       | Original wording and draft                     |
 | Review suggested topics    | No answer request until explicit confirmation     | Rejected topics and original wording           |
 | Send the reviewed question | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
+
+In the [offline browser tests](../README.md#run-the-example), a local file or preview skips the availability
+check. A simulated eligible host checks once at startup. An unavailable service leaves the Form 7 link visible
+without a Send control. No availability check counts as an attempt.
 
 The table describes feature payloads. Ordinary network requests can reveal a destination and connection metadata.
 A public topic may reveal a sensitive interest. A topic code is therefore not an anonymity guarantee.
@@ -71,9 +76,12 @@ A failed report should be visible to its sender. A failed background counter mus
 **Target metrics.** Every explicit question and each confirmed optional Send increments a local start counter
 before validation. A separate count captures the first observed result, including cancellation, timeout or
 interruption. An abrupt exit can leave the outcome unknown. Emit no request for an individual local observation.
-Batch only allowed totals separately from question handling. Exclude text, topics, identifiers, timestamps and URLs.
-Keep monitoring private and separate by site. The [telemetry contract](../examples/GeeAgentTelemetry.md)
-explains which counts belong in each calculation.
+The proposed `POST /answer-metrics` route accepts aggregate batches separately from question handling.
+Exclude text, topics, identifiers, timestamps and URLs. Keep monitoring private and separate by site.
+
+The [Java telemetry collector](../examples/GeeAgentTelemetry.md) keeps client and service observations separate.
+Only a client with explicit opt-in can count a deliberate rephrase. The offline browser fixture uses numeric
+reports and cannot verify the proposed batch transport.
 
 Protected access belongs to a separate service boundary. Never populate public catalogues, model prompts,
 documentation, traces or test fixtures with record contents. A client-side role choice grants no access.
@@ -88,3 +96,7 @@ follows a double click. Keep only the verdict and synthetic case reference in pu
 
 If a check fails, stop promotion, isolate the relevant data path and investigate privately.
 Retest the same case after correction, including the delayed completion of an earlier request.
+
+---
+
+[← System architecture](../README.md#system-architecture) &nbsp;·&nbsp; [Service contract →](service-contract.md)

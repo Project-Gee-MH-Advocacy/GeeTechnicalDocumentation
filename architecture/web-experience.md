@@ -6,9 +6,8 @@ Project Gee has two websites. A visitor to the patient site can open the rights 
 find an advocate without signing in. The companion site has a separate sign-in experience. A path such as
 `/get-help` means something different on each site, so specify the site whenever you describe a link or report a bug.
 
-This page describes a local patient site candidate and a separate companion site reference. The candidate covers
-`projectgee.com` and `www.projectgee.com`. Publication was pending when the team recorded the local results.
-The companion site was outside that change. Live behaviour may differ on either site.
+The patient candidate covers `projectgee.com` and `www.projectgee.com`. These are the routes to verify on
+each host. The companion reference is a separate build. Record the served revision before reporting live behaviour.
 
 ## 1. Public navigation contract
 
@@ -33,6 +32,11 @@ Keep the text-size control available alongside the navigation.
 Ask Gee opens in place from Home. A starter opens one answer in a single tap.
 Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
+
+**Follow a hearing request.** Ask “How do I request an MHRB hearing?” in Ask Gee. The prepared answer
+offers Form 7 even if AI is unavailable. Compare the link with the form reached through the hearing page
+and the [source catalogue](sources-and-search.md#3-match-numbers-and-preserve-links). The reader can open
+the form or find an advocate without confirming an AI request.
 
 ### 1.2 Companion site
 
@@ -81,6 +85,11 @@ The offline preview uses fragment navigation and linked local documents. It disa
 Use the rendered candidate to exercise direct paths and query links on both simulated patient hostnames.
 Offline navigation alone cannot verify a server response.
 
-Local simulations exercised routes, history, focus and clearing. Chrome exited at startup, leaving real browser
-layout, physical phone keyboard behaviour and screen reader output unverified. Record those results separately
-for each site, including the route, viewport, text size, expected focus and actual outcome.
+The [offline browser tests](../README.md#run-the-example) exercise a simulated interface. They can check
+which link appears and whether a cleared conversation stays empty when a late answer arrives.
+Test the actual destination, rendered layout, phone keyboard and screen reader announcements separately.
+Record the site, revision, route, viewport, text size, expected focus and actual outcome for each check.
+
+---
+
+[← System architecture](../README.md#system-architecture) &nbsp;·&nbsp; [Routing Logic →](routing-logic.md)

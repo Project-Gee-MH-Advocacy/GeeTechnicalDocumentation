@@ -6,6 +6,7 @@ or an old client meets a new service. Record a decision that another engineer ca
 **Scope.** These are Project Gee requirements. They draw on published Amazon engineering practices.
 They do not represent internal Amazon policy or certification. Apply operational checks to software releases.
 For a documentation correction, verify affected statements, examples, diagrams and links.
+Use the [review template](../.github/pull_request_template.md) to record the evidence.
 
 ## 1. Review the change
 
@@ -47,6 +48,16 @@ Record **Passed**, **Failed**, **Blocked** or **Not run** with a reason. Never c
 as green. A unit test, a simulated integration, a browser run and a live observation answer different questions.
 See the [acceptance cases](../quality/acceptance-cases.md) and [test contract](../examples/GeeTestingPlatform.md).
 
+### 2.1 Review a documentation change
+
+For this repository, link the [Documentation workflow](../.github/workflows/documentation.yml) run for the
+candidate revision. It runs [local checks](documentation.md#51-check-this-repository) and the
+[pinned hearing example](../README.md#run-the-example) against a simulated service.
+
+Record manual observations separately. For example, follow a saved section link, inspect the affected
+diagram on GitHub at each layout and confirm the order still matches the text. A successful run leaves
+external destinations, visual quality and live AWS behaviour unverified.
+
 ## 3. Prepare an operational change
 
 **REL-01 · Establish readiness.** Identify the owner, release artifact, configuration and environment.
@@ -57,7 +68,8 @@ If any required evidence is missing, keep the candidate out of production.
 **REL-02 · Promote the tested artifact.** Recheck that the source and intended target still match the reviewed
 revisions. Reconcile concurrent changes, rebuild and rerun affected checks after drift. Use the same immutable
 artifact across stages. Release each site independently unless a version contract requires coordination.
-Confirm explicit owner approval for production. A documentation commit has no deployment authority.
+Confirm explicit owner approval for production. Merging this repository publishes documentation on GitHub.
+The workflow has no deployment step for either website.
 
 **REL-03 · Limit impact.** Start with the smallest representative exposure the platform supports.
 Watch user-visible errors, latency, fallback rate, evidence rejections and resource usage.
@@ -80,3 +92,7 @@ corrective owner and regression test. Publish only sanitized lessons.
 - [Amazon Builders’ Library · Rollback safety](https://aws.amazon.com/builders-library/ensuring-rollback-safety-during-deployments/)
 - [Amazon Builders’ Library · Timeouts, retries and jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 - [AWS Prescriptive Guidance · Decision records](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html)
+
+---
+
+[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Review template →](../.github/pull_request_template.md)

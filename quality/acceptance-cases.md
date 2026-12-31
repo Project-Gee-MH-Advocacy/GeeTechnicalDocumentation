@@ -5,7 +5,9 @@ Use the patient site candidate unless the case names another build. Simulate ext
 Record the build, case, expected behaviour, observed outcome and any checks you could not run.
 
 The [web experience](../architecture/web-experience.md) and [Routing Logic](../architecture/routing-logic.md)
-define the behaviours under test.
+define the behaviours under test. [Run the example](../README.md#run-the-example) for the four pinned
+browser test groups. The [documentation workflow](../.github/workflows/documentation.yml) runs that subset.
+Record the Java library, site integration, physical device and release checks separately.
 
 ## 1. Direct entry
 
@@ -32,13 +34,15 @@ Open the preview. Expect only the question-free status check so far. Confirm the
 answer style and tally off. Check that the service receives the approved codes once and that the reply includes
 a supported citation. Repeat offline and expect Form 7 without a send control.
 
-In separate sessions, append a fictional identifier or replace MHRB with an unknown word. Expect the privacy
-response and no send control. Run the [offline regression](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
-with `node web/run.cjs` from the testing repository.
+In separate sessions, append a fictional identifier or replace `MHRB` with `MHRBX`. Expect the privacy
+response and no send control. In the [offline regression](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs),
+local files and previews make no availability request. A simulated eligible host checks availability
+even when the service replies that it is offline.
 
-Repeat with “How do I request a review hearing?” and edit the suggested topics.
-Before explicit confirmation, expect no AI answer request. After confirmation, compare the outgoing choices
-with the final preview. Reject original wording in requests, URLs, history state or persistent storage.
+**Edited preview.** Ask “How can I see my medical records and correct mistakes?” Remove the access topic,
+keep correction, choose written wording and switch the optional tally on. Before confirmation, expect no
+answer request. After Send, verify that only the final choices leave the browser. Reject original wording
+in requests, URLs, history state or persistent storage.
 
 ## 5. Unavailable AI and malformed replies
 
@@ -77,7 +81,8 @@ The draft must stay cleared even if a previously visited page returns.
 
 Search locally for “Form 7 and section 25”. Expect both distinct records.
 Search for “§34.3” and verify the rights advice record ranks first.
-Open `/rights/data-sources#form11` directly and check heading focus.
+Compare [the hearing search cases](../architecture/sources-and-search.md#31-reproduce-the-hearing-search).
+Open `/rights/data-sources#form11` directly and check heading focus in the rendered page.
 No search text should transfer to Ask Gee.
 
 ## 9. Multiple filters in the separate catalogue expansion
@@ -121,7 +126,7 @@ at emission, independently of batch delivery. Submit one question or confirm one
 | ---------------------------------------------------- | ------ | --------------- |
 | Prepared answer or clarification appears             | 1      | `ready`         |
 | Selection fails validation                           | 1      | `unavailable`   |
-| Clear pending work, then deliver the answer          | 1      | `cancelled`     |
+| Clear or replace pending work, then deliver the answer | 1    | `cancelled`     |
 | Deadline expires before a valid reply                | 1      | `timed_out`     |
 | Connection loss stops an active request              | 1      | `interrupted`   |
 | Simulate an abrupt exit immediately after submission | 1      | None observed   |
@@ -129,3 +134,16 @@ at emission, independently of batch delivery. Submit one question or confirm one
 The start must precede validation and any network operation. Duplicate clicks, internal retries and stale replies
 add no counts. Repeat with a failed counter and verify the same visible behaviour. Inspect an exported batch for
 disallowed fields. Fail on any text, topic, URL, timestamp, identifier or per-attempt network call for a local action.
+
+**Separate client and service totals.** Show a local answer, confirm Send, then clear the request before
+the reply arrives. Expect two client starts, one `ready` and one `cancelled`. Simulate a service that
+finishes before learning of the cancellation. Its one start and one `ready` belong to a separate collector.
+The browser must stay clear.
+
+**Split delivery.** Export a start while the attempt is pending, then finish it during delivery. Expect the
+outcome in the next batch. If the first delivery is uncertain, record a gap and continue with fresh counts.
+Never replay that batch or repeat the question.
+
+---
+
+[← Run the example](../README.md#run-the-example) &nbsp;·&nbsp; [Review and release →](../standards/review-and-release.md)

@@ -99,6 +99,16 @@ function requireLabels(file, text, labels) {
 }
 
 requireLabels('README.md', readme, [branding, question, ...routes])
+// The fresh checkout and fixture links must use the same test revision as CI.
+const workflow = read('.github/workflows/documentation.yml')
+const revision = workflow.match(/repository: Project-Gee-MH-Advocacy\/GeeTestingPlatform\s+ref: ([a-f0-9]{40})\b/)?.[1]
+if (!revision) errors.push('documentation.yml → missing GeeTestingPlatform revision')
+else requireLabels('README.md', read('README.md'), [
+  'GeeTestingPlatform/tree/' + revision,
+  'GeeTestingPlatform/blob/' + revision + '/web/consent.cjs',
+  'git checkout --detach ' + revision
+])
+
 const layouts = ['system-architecture', 'system-compact', 'system-mobile', 'request-flow', 'request-compact', 'request-mobile']
 for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
@@ -116,7 +126,7 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
-  requireLabels(file, visible, [...labels, ...routes])
+  requireLabels(file, visible, ['TARGET DESIGN', ...labels, ...routes])
   if (name.startsWith('request')) {
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
     if (steps.length !== 9 || steps.some(([, x, y], i) =>

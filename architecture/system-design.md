@@ -4,8 +4,10 @@ Project Gee has two different entry experiences. The patient site provides infor
 account. The companion site has its own entry choices and access rules. The design keeps shared public content
 consistent while preventing the public experience from depending on protected records.
 
-This guide separates **reference behaviour** observed in project materials from **target architecture** for the
-new Gee packages. A package boundary describes who owns a change. It does not imply a separate deployed service.
+The **reference** describes the reviewed site and fixtures. The **target design** shows how the packages
+fit together. The [orchestrator](../examples/GeeAgentOrchestrator.md), [fact checker](../examples/GeeFactCheckerOracle.md)
+and [telemetry collector](../examples/GeeAgentTelemetry.md) have Java 17 implementations. Their library tests
+do not establish which versions the website uses.
 
 ## 1. Delivery architecture
 
@@ -52,14 +54,13 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 
 ### 1.1 What changes in the completed design
 
-The [landing diagrams](../README.md#1-system-architecture) assume the package migration is complete.
-They show the public website. The companion site has its own entry and protected operations.
-These views describe how the components work together. A release still requires independent verification.
+The [architecture diagram](../README.md#system-architecture) and [hearing request](../README.md#request-flow)
+show the proposed public website after migration. The companion site has its own entry and protected operations.
 
-| Boundary          | Earlier implementation                                                                                   | Completed design shown in the README                                                                                            |
+| Boundary          | Earlier implementation                                                                                   | Target design in the README                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
-| Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The orchestrator coordinates approved lookups through MCP, generation and fact checking within one deadline.                    |
+| Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
 | Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The fact checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
 | Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
 | Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | TypeScript AWS CDK owns infrastructure. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
@@ -82,13 +83,14 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeFactCheckerOracle          | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
 | GeeHorizontalPromptAndRouting | Clarification, local intent and follow-up behaviour         | Network requests and final evidence decisions    |
+| GeeLargeLanguageModelPrompts  | Ask Gee prompt revisions and separate engineering prompts  | Approval of generated answers or deployments     |
 | GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
 | GeePrivateBackend (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
+| GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
-The [package directory](../README.md#3-work-in-a-gee-package) links each responsibility
-to a draft README or a maintained repository.
-The engineering prompt library supports contributor work. Patient-facing guidance requires a separate content review.
+The [package directory](../README.md#packages) links all twelve repositories to their guides.
+Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### 2.1 Follow the three public routes
 
@@ -103,14 +105,19 @@ Checking availability sends no question and consumes no visitor attempt. A sched
 EventBridge establishes whether the model configuration can support the current edition. The service consults
 DynamoDB for readiness and available budget. If a check fails, the browser retains the local path.
 
-For a confirmed send, validate the intent, one to eight distinct public topics, style and count choice.
-Resolve up to seven reviewed sources. The MCP adapter returns metadata for an allowed ID. The orchestrator
-must match the exact passage and edition before supplying material to Amazon Bedrock. The draft needs one to
-three distinct, relevant citations. Reject unsupported numbers and missing qualifications. Independently
-audit the draft against the original cited material. A model verdict cannot override a failed deterministic
-check. The browser accepts only a current, well-formed reply with the required supporting passages.
+On Send, the private caller checks consent, access, intent, one to eight distinct public topics, style and
+tally choice. It confirms the catalogue mapping and rechecks readiness and budget before calling the
+orchestrator. The caller keeps the tally choice. The [service contract](service-contract.md#1-separate-the-operations)
+defines the handoff.
 
-**Measurement.** The completed design uses `POST /answer-metrics` for validated aggregate batches.
+The orchestrator reads reviewed passages from up to seven sources in one local catalogue edition.
+The proposed [Model Context Protocol (MCP) adapter](../examples/GeeAgentMCP.md) identifies approved sources by ID. Metadata alone cannot support a claim.
+The generator supplies Amazon Bedrock with the general question and reviewed passages. The draft needs one to
+three distinct, relevant citations. The checker compares an independent audit with the same draft and evidence.
+Unsupported numbers, omitted qualifications and unresolved conflicts block the reply. The browser still checks
+that the selection is current and the required supporting passages are present.
+
+**Measurement.** The target design uses `POST /answer-metrics` for validated aggregate batches.
 The delivery interface must distinguish the batch schema from earlier numeric signals. Roll out a compatible
 receiver before switching clients. Keep the optional usage tally, synthetic checks, traffic totals and browser
 attempts separate. CloudWatch receives operational totals. A background counter failure must neither delay
@@ -118,8 +125,9 @@ an answer nor cause the browser to send a question again. See the [metric defini
 
 ## 3. Trace an optional answer
 
-A fictional reader asks when a library room opens. The input is intentionally outside the medical domain so
-engineers can test the mechanics without creating a factual claim about patient rights.
+[Run the MHRB example](../README.md#run-the-example) to test the browser. To test the Java handoff separately,
+use a fictional catalogue and ask when the Blue Room opens. The appointment condition makes it easy to check
+whether the draft preserves the meaning of a source.
 
 **Metrics start before the work.** The browser emits `started` when the reader submits a question and again if
 they explicitly send a reviewed request for an optional answer. These are separate attempts. Page loads and
@@ -129,11 +137,11 @@ availability checks are separate operations. Neither increments the Ask Gee atte
    Where a prepared response is sufficient, the interaction can end here.
 2. **Review.** The browser shows the general selection, purpose and destination. Removing a topic updates the
    preview. A changed or cancelled selection cannot use an earlier approval.
-3. **Validate independently.** The private service checks the intent, selected topics, response style and counting
-   choice. The selection is resolved against an approved edition. An unknown choice ends the external path.
-4. **Retrieve.** The [orchestrator](../examples/GeeAgentOrchestrator.md) asks the
-   [Model Context Protocol adapter](../examples/GeeAgentMCP.md) for the approved source metadata.
-   Use that metadata to locate the exact passage. A title or link alone is insufficient.
+3. **Validate independently.** The private service checks the reviewed choices against the approved edition.
+   An unknown choice ends the external path. If the mapping changes, request a fresh preview.
+4. **Retrieve.** The [orchestrator](../examples/GeeAgentOrchestrator.md) calls a local catalogue reader.
+   Resolve approved [source metadata](../examples/GeeAgentMCP.md) to the exact passage and edition.
+   A title or link alone is insufficient.
 5. **Generate and check.** The orchestrator supplies Amazon Bedrock with a general question and reviewed material.
    The [evidence check](../examples/GeeFactCheckerOracle.md) compares the candidate with the passage.
    If the source says “by appointment”, a draft promising unrestricted entry must be withheld.
@@ -160,8 +168,9 @@ reproduction. A degraded mode must preserve privacy and leave an independent sup
 ## 5. Build, release and change ownership
 
 **Target stack.** Use native web technologies, Java backend services, TypeScript AWS CDK and Bash automation.
-The code repositories began as empty package boundaries. Migration means preserving user-visible contracts and
-proving compatibility. Repository creation does not move a workload or replace the existing delivery pipeline.
+Test each package independently, then verify the assembled application. The
+[documentation workflow](../.github/workflows/documentation.yml) checks the guides and a pinned browser fixture.
+It does not deploy either site.
 
 - **Application release.** Assemble reviewed public assets, verify the rendered bundle and record its immutable
   revision. Test the two patient hostnames and compare direct URLs with in-page navigation.
@@ -185,3 +194,7 @@ A new catalogue can support both sites without changing either entry flow. First
 stable citations and search precision. Then exercise each host's page assembly and browser integration.
 Finally promote each compatible site independently and verify its release. This migration remains a proposal
 until both sites pass the same checks.
+
+---
+
+[← System architecture](../README.md#system-architecture) &nbsp;·&nbsp; [Web experience →](web-experience.md)

@@ -2,14 +2,15 @@
 
 [Replace with one sentence naming the consumer, the task and the visible result. State the boundary this package owns.]
 
-[Replace with maintenance status, owning team and support channel. Remove template instructions and examples before use.]
+[Identify the owning team, support channel and current status. Label the target design separately from verified behaviour.
+Remove template instructions and illustrative examples before publishing.]
 
 ## 1. Run locally
 
 ### 1.1 Prerequisites
 
-[Replace with supported runtimes and versions, dependency tools and required access. Link to the files that pin versions.
-Give the working directory, safe local configuration and a synthetic fixture. Document any network calls or costs.]
+[Give supported runtime versions, dependency tools and required access. Link to the files that pin versions.
+Name the repository, tested revision, working directory and synthetic fixture. Explain any network calls or costs.]
 
 ### 1.2 Quick start
 
@@ -25,12 +26,15 @@ Give the working directory, safe local configuration and a synthetic fixture. Do
 
 ## 2. How it works
 
-[Replace with the entry point, main modules and external boundaries. Link to their source paths.
-Identify who owns any stored state, when it expires and what leaves the process.]
+[Identify the entry point, main modules and external boundaries. Link to their source paths.
+Explain what leaves the process, who receives it, what requires confirmation and when stored state expires.]
 
 ### 2.1 One request from start to finish
 
-**Example only.** Replace the diagram and its text with a real flow. In this example the browser loads a public index once.
+**Example only.** Replace this diagram and explanation with a real task, including one failure path.
+For responsive SVGs, supply alternative text and link to the editable source or generator.
+
+In this example the browser loads a public index once.
 Search terms stay in the browser. If the index fails to load, the reader can still open the static directory.
 
 ```mermaid
@@ -66,13 +70,15 @@ the recovery action. Distinguish an empty result from an unavailable dependency.
 
 ## 4. Verify a change
 
-[Replace with the fastest focused check and the full test command. State the expected result for the successful path
-and one rejected or unavailable path. Distinguish local simulations from checks against a running environment.]
+[Give the fastest focused check and the full test command. State the expected result for success and one failure.
+Include a side effect that must never occur, such as sending a search term to the host. Explain which dependencies
+the test simulates and what still needs verification in a running environment.]
 
 ## 5. Operate and recover
 
-[Replace with the release or distribution mechanism, version identifier, health signal, safe diagnostic location and
-rollback path. Link to the runbook. For libraries, explain how consumers verify and revert an upgrade.]
+[Explain how to identify the shipped version, check health safely and restore the previous working version.
+Link to the runbook. For libraries, explain how consumers verify and revert an upgrade. For documentation,
+describe how to correct an inaccurate instruction and recheck the published page.]
 
 ## 6. Make a common change
 

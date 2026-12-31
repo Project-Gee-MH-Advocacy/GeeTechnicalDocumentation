@@ -2,23 +2,39 @@
 
 **Target design · GeePrivateBackend (private) · Java**
 
-The public site needs a way to request an optional answer without giving a service the person's original words.
-The private backend owns the decision to accept or reject a request. This guide describes behaviour a client can
-rely on when implementing that boundary. The examples are proposed test fixtures. They are not wire formats,
-operating instructions or a description of the deployed backend.
+The browser offers a local answer before asking the reader to share a selection. The private backend decides
+whether to accept it. The routes below describe the [target architecture](system-design.md#21-follow-the-three-public-routes).
+The Java libraries define the in-process contracts. Verify the deployed service separately.
 
 ## 1. Separate the operations
 
-| Operation               | Caller supplies                            | Permitted result                           |
-| ----------------------- | ------------------------------------------ | ------------------------------------------ |
-| Read public content     | Public destination                         | Approved page or recoverable page error    |
-| Check availability      | No question or conversation                | Available or unavailable                   |
-| Request optional answer | Confirmed public selection and preferences | Checked answer with citations or no answer |
-| Report a problem        | One deliberately selected category         | Acknowledgement or clear delivery failure  |
-| Use a protected feature | Separate authenticated and authorized flow | Only the authorized result or a denial     |
+| Operation | Caller supplies | Permitted result |
+| --- | --- | --- |
+| Open a guide page, e.g. `GET /rights` | Public destination | Approved page, missing route (404) or temporary error (503) |
+| Check availability via `POST /gee-answer` | No question or conversation | Available or unavailable, with no answer attempt |
+| Request an answer via `POST /gee-answer` | Confirmed public selection and preferences | Checked answer with citations or no answer |
+| Export totals via `POST /answer-metrics` | Approved aggregate counts | Record totals or a delivery gap without repeating the question |
+| Report a problem | One deliberately selected category | Acknowledgement or clear delivery failure |
+| Use a protected feature | Separate authenticated and authorized flow | Only the authorized result or a denial |
 
 Public requests must never provide a route to another person's material. A local check improves the user experience.
 It cannot establish permission. Keep the protected flow separate and deny it when current access cannot be confirmed.
+
+### 1.1 From consent to a checked reply
+
+1. **Private caller.** Check consent, access, allowed codes, style and tally preference. Resolve the exact
+   catalogue edition and require another preview if the mapping changed. Recheck readiness and spending limits
+   at Send. Keep the tally preference in the caller.
+2. **[Orchestrator](../examples/GeeAgentOrchestrator.md).** Pass `Selection(intent, topics, style, edition)`,
+   the remaining time and a cancellation signal to `run`. The shared deadline covers queueing, local lookup,
+   drafting and verification. One transient local catalogue read may be retried if time permits. Generate and
+   check at most once each.
+3. **[Fact checker](../examples/GeeFactCheckerOracle.md).** The adapter supplies the original passages and
+   an independent audit of the same ordered draft. Check every factual claim and the suggested question.
+   A partially supported draft stays withheld even when some citations are valid.
+4. **Return to the browser.** Only `READY` carries a draft and verdict. The service must map the verified
+   passage IDs back to supporting material. The browser checks the reply against the active selection before
+   displaying it. Keep prepared help available on every failure.
 
 ## 2. Handle a response safely
 
@@ -66,3 +82,7 @@ No live calls are needed.
 Service tests belong with the Java implementation. Use typed outcomes, a controlled clock and synthetic clients.
 Maintain a compatibility example for each supported client edition. Before rollout, test the prior client and the
 candidate client against both service versions. Do not publish internal protocols, account configuration or raw traces.
+
+---
+
+[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Acceptance cases →](../quality/acceptance-cases.md)

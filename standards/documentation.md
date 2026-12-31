@@ -1,14 +1,15 @@
 # Documentation standards
 
-A good package README lets a new contributor explain the system, reproduce a result and make a safe change.
-A good runbook lets an operator diagnose a problem without interviewing the author. Review both by doing the work.
+Use the [package template](../templates/package-readme.md) to help a new contributor run one example,
+explain the result and make a safe change. Use the [runbook template](../templates/runbook.md) to help
+an operator diagnose a failure without needing the author.
 
 ## 1. The package README
 
 **DOC-01.** Every first-party package needs a descriptive root `README.md` with at least one meaningful
-system diagram or flow diagram. Start with the [template](../templates/package-readme.md). Use Mermaid by default.
-For a diagram that needs different layouts on small screens, keep editable SVGs alongside the README.
-Give both layouts the same meaning, a concise text alternative and an adjacent explanation.
+system diagram or flow diagram. Use Mermaid by default. For responsive diagrams, keep editable SVGs
+or their generator alongside the README. Give all layouts the same meaning, a concise text alternative
+and an adjacent explanation. A masthead can identify the project. The diagram still needs to explain it.
 For an empty repository, keep a clearly labelled proposal until the first authorized documentation change.
 Never infer a working service from a repository name.
 
@@ -47,9 +48,13 @@ show what crosses a boundary. Include the important failure or alternate route.
 Keep the diagram small enough to read on a phone. Split separate questions into separate diagrams.
 
 Label target designs and distinguish them from observed implementations. Every arrow should agree with the
-adjacent prose and at least one interface, decision or test. Explain the diagram in plain text, including the
-failure case. Check the rendered result in GitHub at narrow and wide widths. See
+adjacent prose and at least one interface, decision or test. Explain the failure case in plain text.
+Check the rendered result in GitHub across the supported layouts. See
 [GitHub diagram syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
+
+**Example.** The [request flow](../README.md#request-flow) follows a Mental Health Review Board (MHRB)
+hearing question from top to bottom. The reader can follow the Form 7 link before deciding whether to send
+an AI request. Keep that order visible in every layout, even when labels move below the step they describe.
 
 ## 3. Write precise instructions
 
@@ -62,9 +67,10 @@ Avoid implying an action took place when only instructions appeared.
 **Actionable** — When the source catalogue cannot load, show an unavailable message and a retry action.
 Keep the advocacy link visible. Check that the page does not claim there were zero matches.
 
-Define acronyms on first use. Write one unnumbered title, then numbered headings such as `## 1. Setup`
-and `### 1.1 Requirements`. Aim for 128 characters per prose line. Keep a blank line after headings and before lists.
-Pad table columns to the longest cell and preserve alignment. Never wrap a literal command, link destination,
+Define acronyms on first use. Use one title. Number reference chapters and subsections such as `## 1. Setup`
+and `### 1.1 Requirements`. Landing pages can use short unnumbered headings. Preserve published anchors when
+renaming sections. Aim for 128 characters per prose line. Keep a blank line after headings and before lists.
+Keep table columns aligned where practical. Never wrap a literal command, link destination,
 citation, official form number or source identifier just to fit a width.
 
 ## 4. Keep claims traceable
@@ -87,3 +93,26 @@ instead of maintaining copies that can disagree.
 Before accepting the change, have someone follow the quickstart without verbal help. Confirm commands, links,
 diagram labels, examples and cleanup. Ask the reviewer to locate the first diagnostic check for a failed request.
 If they need the author to explain a missing step, improve the document.
+
+### 5.1 Check this repository
+
+Run these commands at the root of `GeeTechnicalDocumentation` with Node.js 24 and `xmllint`.
+
+```bash
+node scripts/check-docs.mjs
+node scripts/request-flow.mjs --check
+xmllint --nonet --noout assets/*.svg
+```
+
+The first check validates local links, anchors, image descriptions, masthead text, diagram labels and the README’s test revision against the workflow.
+The second compares all three request layouts with the [generator](../scripts/request-flow.mjs).
+Edit the generator and run `node scripts/request-flow.mjs` to update them. The last command checks XML syntax.
+
+The [workflow](../.github/workflows/documentation.yml) also runs the [offline MHRB example](../README.md#run-the-example).
+When updating the test revision, keep the workflow and README links on the same reviewed commit.
+Inspect external links, Mermaid rendering and actual line breaks on GitHub separately. Example viewport widths
+are 390, 884 and 1280 CSS pixels for the phone, compact and desktop layouts.
+
+---
+
+[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Review and release →](review-and-release.md)

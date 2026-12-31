@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="520" height="740" viewBox="0 0 520 740">
-  <title id="title">Project Gee · Public website and AWS architecture</title>
-  <desc id="desc">Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The orchestrator retrieves public sources, requests a Bedrock draft and verifies it before returning a result. Metrics are independent of answer delivery.</desc>
+  <title id="title">Project Gee · Target AWS architecture</title>
+  <desc id="desc">Target design. Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The service checks access, readiness and budget before the orchestrator coordinates local evidence, a Bedrock draft and independent verification. Metrics are independent of answer delivery.</desc>
   <defs>
     <linearGradient id="base" x2=".85" y2="1">
       <stop stop-color="#F7FAFD"/><stop offset="1" stop-color="#EFF4FA"/>
@@ -12,7 +12,8 @@
   <rect x=".75" y=".75" width="518.5" height="738.5" rx="23" fill="url(#base)" stroke="#DBE4F1" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <path transform="translate(22,25) scale(1.08)" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="57" y="45" font-size="22" fill="#112039" font-weight="650" letter-spacing="-0.28">ProjectGee.com</text>
+    <text x="57" y="38" font-size="22" fill="#112039" font-weight="650" letter-spacing="-0.28">ProjectGee.com</text>
+    <text x="57" y="59" font-size="12" fill="#036B61" font-weight="650" letter-spacing="1.4">TARGET DESIGN</text>
     <g aria-label="Powered by AWS" transform="translate(434 12)">
       <!-- AWS logo, Amazon Web Services. Vector source https://github.com/gilbarbara/logos/blob/main/logos/aws.svg -->
       <g transform="translate(-24 0) scale(0.1875)">
@@ -46,11 +47,11 @@
     <text x="66" y="362" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">DynamoDB stores visitor and page view counts.</text>
     <path d="M28 408h18m-5-4 5 4-5 4" fill="none" stroke="#5F39AD" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="49" y="387" width="455" height="108" rx="14" fill="#fff" stroke="#D7E1EB" stroke-width="1.35"/>
-    <text x="66" y="414" font-size="18" fill="#5F39AD" font-weight="700" text-anchor="start">Agent orchestrator</text>
+    <text x="66" y="414" font-size="18" fill="#5F39AD" font-weight="700" text-anchor="start">Answer service</text>
     <text x="487" y="414" font-size="16" fill="#5F39AD" font-weight="600" text-anchor="end">POST /gee-answer</text>
-    <text x="66" y="438" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Check the selection, budget and deadline.</text>
-    <text x="66" y="460" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">MCP finds sources. Amazon Bedrock drafts a reply.</text>
-    <text x="66" y="482" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">The fact checker verifies each claim.</text>
+    <text x="66" y="438" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Check consent, readiness and budget.</text>
+    <text x="66" y="460" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">The orchestrator matches approved passages.</text>
+    <text x="66" y="482" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Bedrock drafts. The fact checker verifies each claim.</text>
     <path d="M28 528h18m-5-4 5 4-5 4" fill="none" stroke="#036B61" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="49" y="507" width="455" height="86" rx="14" fill="#fff" stroke="#D7E1EB" stroke-width="1.35"/>
     <text x="66" y="534" font-size="18" fill="#036B61" font-weight="700" text-anchor="start">Agent telemetry</text>

@@ -25,11 +25,18 @@ These examples pair the reference behaviour with a regression to catch.
 | ----------------------------------- | -------------------------------------- | ------------------------------- |
 | Request for company                 | Offer words to ask for company         | Explain detention instead       |
 | Question about having to stay       | Explain the role of certificates       | Offer companionship instead     |
+| Request for an MHRB hearing         | Show local guidance and the Form 7 link | Require an AI reply first       |
+| Same request with a fictional identifier | Show the privacy response locally | Offer to send the question      |
 | Two possible forms mentioned        | Offer both choices labelled by purpose | Open a document automatically   |
 | Interpreter request, then a hearing | Keep interpreter support in context    | Restart the hearing application |
 | A form has been filled out          | Show the step about sending it         | Assume submission               |
 | A person says they sent the form    | Show post-submission information       | Imply Gee verified receipt      |
 | Short follow-up after urgent help   | Keep urgent support visible            | Resume an unrelated subject     |
+
+The [hearing example](../README.md#request-flow) starts with “How do I request an MHRB hearing?”
+The browser recognises the public acronym for the Mental Health Review Board. In the
+[privacy regression](../quality/acceptance-cases.md#4-privacy-before-sending), substituting `MHRBX`
+or adding a synthetic identifier keeps the question local and hides Send.
 
 ### 2.1 Follow-up state
 
@@ -70,8 +77,9 @@ sequenceDiagram
 ```
 
 The diagram follows a question with a prepared answer. Its optional request carries topic selections, question type,
-answer style and counting preference. The original wording and draft stay in the browser. Even a general topic can
-reveal a sensitive interest. Checking service availability is a separate network operation.
+answer style and tally preference. The original wording and draft stay in the browser. Even a general topic can
+reveal a sensitive interest. The [service contract](service-contract.md#1-separate-the-operations) distinguishes
+the startup check from the confirmed answer request, even though both use `POST /gee-answer`.
 
 ### 3.1 Evidence and failure
 
@@ -105,3 +113,7 @@ Use synthetic fixtures. Check the visible text, keyboard focus, navigation histo
 
 Record the build, environment, scenario and observed outcome. Simulations leave live service behaviour, physical phone
 layout and screen reader announcements unverified until each is checked directly.
+
+---
+
+[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Sources and search →](sources-and-search.md)

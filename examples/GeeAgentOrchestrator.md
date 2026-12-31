@@ -1,50 +1,49 @@
 # GeeAgentOrchestrator
 
-**Draft package README · Target public contract**
+**Java 17 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
 
-GeeAgentOrchestrator would coordinate one optional answer from a reviewed selection through a final evidence check.
-The repository starts empty. This design describes proposed responsibilities for Java code behind the application.
-It makes no claim about deployed services.
+One confirmed request gets one deadline. The coordinator returns a draft only when the checker accepts
+every factual claim and the supporting passages match the citations. The application supplies the catalogue,
+generator, checker and counters.
+
+Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/README.md) with Bash and JDK 17.
+Expect `GeeAgentOrchestrator checks passed`. The tests use simulated dependencies and a controlled clock.
 
 ## 1. Follow a validated request
 
 ```mermaid
-sequenceDiagram
-    accTitle: Checking a proposed answer before returning it
-    accDescr: The coordinator checks a public source, requests a draft and withholds any answer that fails review.
-    participant App as Private application
-    participant Agent as GeeAgentOrchestrator
-    participant MCP as GeeAgentMCP
-    participant Model as Amazon Bedrock
-    participant Check as GeeFactCheckerOracle
-    App->>Agent: Provide validated choices
-    Agent->>MCP: Look up an approved public ID
-    MCP-->>Agent: Return catalogue metadata
-    Agent->>Agent: Match the reviewed passage and edition
-    Agent->>Model: Request a draft using approved material
-    Model-->>Agent: Return a candidate
-    Agent->>Check: Compare each claim with its passage
-    alt Every claim supported
-        Check-->>Agent: Confirm support and conditions
-        Agent-->>App: Return answer and citations
-    else A claim lacks support
-        Check-->>Agent: Withhold the claim
-        Agent-->>App: Return unavailable
-    end
+flowchart TD
+    accTitle: One confirmed request under a shared deadline
+    accDescr: The coordinator reads approved passages, checks a single draft and returns it only while active.
+    A["Count service start"] --> B{"Valid selection and time left?"}
+    B -->|Yes| C["Read local catalogue"]
+    C -->|First transient failure| R["Wait within budget"]
+    R --> C
+    C -->|Current passages| D["Draft once"]
+    D -->|Valid citations| E["Check original passages"]
+    E -->|All claims supported| F{"Still active?"}
+    F -->|Yes| G["Return draft and proof"]
+    B -->|No| H["Withhold draft"]
+    C -->|Stale or failed| H
+    D -->|Invalid or failed| H
+    E -->|Rejected or failed| H
+    F -->|No| H
 ```
 
-In the proposed flow, the coordinator uses catalogue metadata to locate a reviewed passage.
-A matching title cannot establish a fact. The application receives a checked answer with citations or an unavailable
-result. On failure, the frontend keeps a relevant prepared answer or offers independent support.
+The private caller checks consent, access, catalogue mapping, readiness and spending limits before calling
+`run(selection, budget, cancelled)`. The coordinator checks the selection shape and shares the remaining time
+across queueing, lookup, generation and verification. The caller owns the bounded worker pool and cancellation signal.
 
 ## 2. Keep the handoff narrow
 
-[Routing Logic](../architecture/routing-logic.md) keeps original wording in the browser. Show the visitor the selected
-public sources, destinations and purpose. Only an explicit send transfers approved intent, topics, answer style and
-counting preference. The private Java application validates those choices and restricts access to approved public data.
+[Routing Logic](../architecture/routing-logic.md) keeps the original question in the browser. The caller builds a
+`Selection` from intent, one to eight distinct approved topic codes, style and catalogue edition. Keep the tally
+preference out of this object. Require a new preview if the mapping changes.
 
-Derive source IDs from the reviewed selection. Stop if that mapping has changed. Request one ID at a time through
-[GeeAgentMCP](GeeAgentMCP.md). Keep counting preferences outside generation and evidence checks.
+The local catalogue supplies up to 128 reviewed passages from up to seven sources. A draft may cite one to
+three distinct source keys. The checker must return evidence for every citation. In the
+[proposed site integration](../README.md#request-flow), [GeeAgentMCP](GeeAgentMCP.md) would look up metadata
+one public ID at a time and Amazon Bedrock would generate the draft. The Java library ships neither client.
 
 ## 3. Trace a synthetic answer
 
@@ -60,11 +59,21 @@ Use fictional library hours and simulated dependencies with external traffic dis
 
 ## 4. Bound failure and counting
 
-Apply one deadline across the entire request. Allow at most one retry of a transient local catalogue read within
-the remaining time. Require fresh approval for another external request. Stop on a failed stage or timeout.
-On cancellation, stop outstanding work where possible and discard late replies.
+`TransientCatalogueException` permits one local read retry after 5–15 ms of jitter if time remains.
+Generation and checking each run at most once. Another paid request requires fresh reader confirmation.
 
-The browser has already emitted `started` by the time the orchestrator receives a request. Only the browser
-can determine whether a response is still current. A cancellation records `cancelled` even if the service
-finishes later. Keep service measurements separate from [browser attempt counts](GeeAgentTelemetry.md).
-Never include wording, topics or source IDs. A failed counter must leave the answer unchanged.
+| Service result | Caller action |
+| --- | --- |
+| `READY` | Check that the browser request is still current before displaying the answer and proof. |
+| `UNAVAILABLE` | Keep prepared guidance. Check capacity, catalogue edition and evidence. |
+| `TIMED_OUT` | Discard late results. |
+| `CANCELLED` | Leave the cleared request closed. |
+| `INTERRUPTED` | Stop work and preserve caller interruption. |
+
+The coordinator emits `STARTED` before validation and one terminal event for a returned result.
+Keep service counts separate from [browser attempts](GeeAgentTelemetry.md). A service can succeed
+after the reader clears a request. Never include wording, topics or source IDs in counters.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Fact checker →](GeeFactCheckerOracle.md)

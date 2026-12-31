@@ -1,12 +1,12 @@
 # GeeFrontendWebApplication
 
-**Draft package README · Worked example**
+**Browser design** · [Search contract](../architecture/sources-and-search.md) · [Run the fixture](../README.md#run-the-example)
 
 The patient website helps people in British Columbia find a public source, understand their rights and reach an advocate.
 This walkthrough follows one search that should return two different kinds of record.
 
-**Repository status.** The frontend repository was empty when this example was prepared. The flow below describes a
-separate reference frontend. The implementation requirements apply to future work. Live behaviour remains unverified.
+The [search fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs#L67) tests the reference
+frontend independently of the planned application package. Running it verifies the fixture only.
 
 ## 1. Follow a search
 
@@ -33,8 +33,9 @@ The text stays in the search field. Changing the filter affects visibility witho
 
 ## 2. Quick start without a build
 
-There is no application to install or start yet. Use Bash to check the expected result set for the synthetic search
-`Form 7 and section 25`. This exercise needs no checkout, credentials, files or network access.
+Run `node web/run.cjs` with Node.js 24 in the linked test checkout. For `Form 7 and section 25`,
+the fixture expects `form7` followed by `review`. The smaller Bash exercise below checks membership
+only and works without a checkout, credentials or network access.
 
 ```bash
 (
@@ -86,8 +87,7 @@ Reserve the empty-results message for a successful search with no matches.
 ## 4. Verify speed and access
 
 **Proposed performance budget.** After the catalogue loads, each filter change should make zero network requests.
-No measured timing baseline is available for the empty repository. Once a build exists, record compressed script bytes
-and the median time from input to painted results over ten identical searches. Use the same browser, device, catalogue
+For a candidate build, record compressed script bytes and the median time from input to painted results over ten identical searches. Use the same browser, device, catalogue
 and cache state for both builds. Target no increase over the measured baseline. Investigate regressions before acceptance.
 
 Repeat the table by keyboard and with a screen reader. Check the announced count, selected filter and focus after clearing.
@@ -101,3 +101,7 @@ Repeat the combined search and a single-record search. Keep the public source ti
 - **One record disappears.** Start with All. Check each number separately, then inspect how the combined query pairs them.
 - **The count looks right but a record is missing.** Compare distinct visible labels against the fixture.
 - **The candidate regresses.** Hold the change, restore the last working behaviour and retain the failing case as a test.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Routing Logic →](GeeHorizontalPromptAndRouting.md)

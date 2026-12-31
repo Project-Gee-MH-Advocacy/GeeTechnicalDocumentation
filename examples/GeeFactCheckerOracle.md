@@ -1,34 +1,39 @@
 # GeeFactCheckerOracle
 
-**Draft package README · Target public contract**
+**Java 17 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/src/test/java/com/projectgee/oracle/OracleTest.java)
 
-GeeFactCheckerOracle would help a contributor decide whether a proposed factual statement is supported by a cited
-passage. A source can mention the right subject and still fail to support the claim. The public repository starts empty.
-This example describes intended behaviour using a fictional room schedule.
+The checker compares a draft with an independent audit and the exact passages in a trusted catalogue edition.
+One unsupported claim withholds the entire draft. The caller keeps local guidance available.
+
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/bc4658084dc8d519b85220b38d8c6205ffb1e76b/README.md) with Bash and JDK 17.
+Expect `GeeFactCheckerOracle checks passed.` The tests use fictional evidence and no model calls.
 
 ## 1. Check one claim
 
 ```mermaid
-sequenceDiagram
-    accTitle: Reviewing a claim against dated evidence
-    accDescr: The reviewer compares a claim with applicable passages and withholds unsupported wording for review.
-    actor Author
-    participant Check as Evidence check
-    actor Reviewer
-    Author->>Check: Propose a claim and its sources
-    Check->>Check: Compare scope, dates and conditions
-    alt Every material detail is supported
-        Check-->>Author: Return the claim and exact support
-    else Evidence is incomplete or contradictory
-        Check-->>Author: Withhold the claim and explain the gap
-        Author->>Reviewer: Request clarification with relevant passages
-        Reviewer-->>Author: Return evidence or leave the issue unresolved
-    end
+flowchart TD
+    accTitle: Check a draft before display
+    accDescr: The independent audit and trusted catalogue must agree on every claim and citation.
+    A["Draft and audit"] --> B{"Safe and relevant?"}
+    B -->|Yes| C{"Current edition?"}
+    D["Reviewed passages"] --> C
+    C -->|Yes| E["Match each claim to a passage"]
+    E --> F{"All claims and citations supported?"}
+    F -->|Yes| G["Return verified passage IDs"]
+    B -->|No| H["Withhold the draft"]
+    C -->|No| H
+    F -->|No| H
 ```
 
-An author supplies one testable claim, its intended scope and candidate evidence. The result should identify the
-decision, the exact supporting or conflicting passages and any conditions that change the meaning. A withheld claim
-stays out of the answer. A replacement statement requires its own check.
+The caller binds the draft to its [v2 audit](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/evaluations/ask-gee.md)
+and supplies the relevant conflicts. `FactCheckerOracle.verify` checks the original passage or a paraphrase
+approved by the catalogue owner. Changed numbers and missing qualifications can still block an answer.
+The [orchestrator](GeeAgentOrchestrator.md) must check cancellation and the deadline before returning a result.
+
+**Evidence coverage** is the share of factual audit rows with support. One of two means 50% and a withheld draft.
+Neutral requests do not count. When `totalClaims` is zero, coverage is unavailable even though `coveragePercent()`
+returns zero. Coverage cannot tell a reader the probability that an answer is true. Use `accepted()` to decide
+whether the draft can proceed.
 
 ## 2. Work through a fictional schedule
 
@@ -47,7 +52,9 @@ together. For a real review, include a retrievable source reference and the date
 
 ### 2.1 Expected decisions
 
-Start with the two schedules. Add the bulletin only for the final case.
+Start with the two schedules. Resolve the applicable edition before calling the checker. For the final case,
+add the bulletin and declare the conflict in the catalogue. These are human review examples. An automated
+fixture must also register any accepted paraphrase and its required qualifiers.
 
 | Proposed May claim                        | Decision and reason                               |
 | ----------------------------------------- | ------------------------------------------------- |
@@ -67,3 +74,7 @@ while retaining the source title. The title alone should never count as support.
 
 For human review, present both passages and ask which schedule governs May. Record the authoritative clarification
 and recheck the revised claim. If the conflict persists, state that the opening time could not be verified.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Telemetry →](GeeAgentTelemetry.md)

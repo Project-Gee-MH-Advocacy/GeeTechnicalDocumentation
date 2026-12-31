@@ -1,9 +1,13 @@
 # GeeAgentTelemetry
 
-**Proposed public contract · Version 1**
+**Java 17 library** · [AttemptMetrics](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) · [Tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/test/java/com/projectgee/telemetry/AttemptMetricsTest.java)
 
-Every Ask Gee submission emits a start metric immediately, even when the answer never arrives.
-The browser records how the attempt ends if it can observe the result.
+Count every start, even when no answer arrives. A handle accepts only the first observed ending.
+Use separate collectors for `CLIENT` and `SERVICE`. One local answer followed by a confirmed send
+can produce two client starts and one service start. Adding the populations would count the send twice.
+
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/README.md) with Bash and JDK 17.
+Expect `GeeAgentTelemetry checks passed`. The Java tests need no cloud account.
 
 ## 1. Count each attempt
 
@@ -28,7 +32,11 @@ the browser accepted a reply.
 
 ## 2. Emit only approved values
 
-This example is an in-memory counter increment. Require exactly three fields, integer version `1` and a
+Call `start()` once before validation. Share the handle across callbacks. After the handle accepts
+`Outcome.TIMED_OUT`, a late `finish(Outcome.READY)` returns false. Only a client collector accepts `recordRephrase(true)`.
+
+[Observation.parse](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/main/java/com/projectgee/telemetry/Observation.java) checks
+the label without incrementing a counter. Require exactly three fields, integer version `1` and a
 case-sensitive pair from the table.
 
 ```json
@@ -54,6 +62,11 @@ network call. Export only approved totals through a separate batch process. Excl
 identifiers and URLs. Drop invalid observations in full. A failed counter or lost batch must never block an answer,
 repeat the request or cause a replay of an uncertain delivery.
 
+Call `exportTo(sink)` from a separate worker. The sink runs synchronously and needs its own deadline.
+A failed delivery returns `DROPPED`. New increments remain pending for the next batch. The library keeps
+no persistent history. The browser route `POST /answer-metrics` and CloudWatch delivery in the
+[site design](../README.md#system-architecture) are separate integration work.
+
 ## 3. Interpret the numbers
 
 In a closed synthetic run, 12 starts yield seven ready, one unavailable, one cancelled, one timed out and
@@ -69,10 +82,16 @@ unique visitors or answer accuracy.
 
 ## 4. Verify with synthetic inputs
 
+Use these cases for browser integration. The Java tests exercise the collector in isolation.
+
 1. Submit a question with a prepared answer. Dismiss its preview. Expect one start, one ready and no answer request.
-2. Confirm Send, retry internally, clear, then release a late success. Expect one more start and one cancellation.
+2. Confirm Send, retry a transient local catalogue read, then clear the chat. A late reply must leave one additional client start and one cancellation.
 3. Race a deadline against a reply in both orders. Expect exactly one terminal result each time.
 4. Disconnect during a request, then simulate an unobservable exit in a separate run. Expect two starts and
    one interruption at the point of emission. An abrupt exit may lose unexported counters.
 5. Add an extra field or an unknown outcome. Expect no increment. Switch wording with consent off, then on.
    Expect exactly one optional increment. Fail the batch export and confirm the displayed answer stays usable.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Failure paths →](../README.md#outcomes-and-failure-paths)

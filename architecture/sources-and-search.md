@@ -1,8 +1,8 @@
 # Sources and search
 
 A citation should open the exact record. A topic search should narrow the list.
-The two local builds of **Forms and sources** handle those tasks differently. Identify the build before comparing
-counts or reporting a search regression. Live behaviour remains unverified.
+The two reviewed builds of **Forms and sources** handle those tasks differently. The numbers below describe
+snapshots. Identify the build and catalogue edition before comparing results with a live site.
 
 ## 1. Know what each count measures
 
@@ -31,6 +31,10 @@ The snapshot contains 154 entries with an asset and sequence. Of these, 60 also 
 The other 27 entries rely on a public reference alone. Preserve sequence zero as a valid value.
 A shared asset can cover several sections. Check the passage and destination before merging similar titles.
 
+For an optional answer, resolve the source key to a reviewed passage in the selected edition.
+The [fact checker](../examples/GeeFactCheckerOracle.md) needs the original wording, applicable conditions
+and any known conflicts. A search hit or a matching URL alone cannot establish support.
+
 ## 3. Match numbers and preserve links
 
 The patient candidate associates each number with its qualifier. Searching for `Form 7 and section 25` should
@@ -44,6 +48,21 @@ Keep public links stable across revisions. On `/rights/data-sources#form7`, the 
 record and focuses its heading. The expansion prefills a search. Verify the intended record appears first.
 Test each existing fragment before replacing a build. A recognised link in one build may lack a matching preset
 in another.
+
+### 3.1 Reproduce the hearing search
+
+[Run the browser tests](../README.md#run-the-example) to exercise the eight-entry
+[search fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs).
+The fixture checks the following record keys in order.
+
+| Input | Visible records |
+| --- | --- |
+| Direct link ending in `#form7` | `form7` |
+| Topic link ending in `#hearing` | `form7`, `review`, `clas` |
+| Search for `Form 7 and section 25` | `form7`, `review` |
+| Search for `Form 25` | No matches |
+
+Check heading focus and the destination in a rendered browser. Test the expanded filters separately.
 
 ## 4. Predict filter counts
 
@@ -69,3 +88,7 @@ retaining text. **Clear all** also resets search and restores focus. **Find a ta
 2. Update the entry and its related links. Preserve public references and check destinations independently.
 3. Repeat the [acceptance cases](../quality/acceptance-cases.md) for the affected build. Check direct links,
    keyboard order, announced counts, no matches and clearing. Explain any count changes in the review.
+
+---
+
+[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Data boundaries →](data-boundaries.md)

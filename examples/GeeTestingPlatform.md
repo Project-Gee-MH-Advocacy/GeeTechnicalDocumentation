@@ -1,13 +1,26 @@
 # GeeTestingPlatform
 
-[GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)
-runs Project Gee's public tests on GitHub Actions. Fork the repository and run `node web/run.cjs`
-with Node.js 24 to check routing, consent, citations and search. The web checks need no package installation.
+**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/CONTRIBUTING.md) · [Workflow runs](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
 
-For the full suite, use Python 3.12, Node.js 24 and OpenSSL from the root of your fork.
-The contract and beta jobs require loopback connections on your machine.
+Choose the smallest check that exercises your change. Run these commands from the test repository root.
 
-```sh
+| Change | Command | What to expect |
+| --- | --- | --- |
+| Browser guidance | `node web/run.cjs` | Four groups covering routing, search, consent and evidence |
+| Java integration | `bash agent/test.sh` | Accept the conforming stub and reject faulty adapters |
+| Suite inventory | `node run.cjs --matrix` | One entry per contributor suite |
+| All contributor tests | `npm test` | Every selected suite passes after setup |
+
+The [README example](../README.md#run-the-example) pins just the offline web checks. Those require only
+Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/agent/README.md) runs 17 synthetic requests against
+a development adapter. Its standalone tests use Bash and JDK 17 and exercise the verifier itself.
+
+**Set up the full suite**
+
+Use Python 3.12, Node.js 24 with npm, Bash, JDK 17 and OpenSSL. Installation requires network access.
+Allow loopback connections for the contract and beta checks.
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r services/requirements.txt
@@ -17,7 +30,7 @@ npm test
 ```
 
 [GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs all contributor suites on branch pushes, pull requests and merge queues. The first job reads
+runs the contributor suites on branch pushes, pull requests and merge queues. The first job reads
 `node run.cjs --matrix` to give each suite in `npm test` its own job. On your fork select
 **Actions → Project Gee tests → Run workflow**. The [workflow examples](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/release)
 show how to trigger tests from another repository and how to check a private release.
@@ -25,8 +38,8 @@ Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan ex
 and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
-Read the [contribution guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/CONTRIBUTING.md)
-to add a regression test. The proposed evidence format and Bash example below illustrate the broader
+The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/run.cjs) lists 13 suites. Use its matrix for the current count.
+The proposed evidence format and Bash example below illustrate the broader
 [acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 
 ## 1. Ownership
@@ -35,7 +48,7 @@ Platform maintainers own isolation, repeatable fixtures, result codes and report
 Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
 A passing test never authorises deployment.
 
-The public suite uses Node.js, Playwright Chromium and Python with Moto for simulated cloud services.
+The public suite uses Java, Node.js, Playwright Chromium and Python with Moto for simulated cloud services.
 Keep test dependencies out of the visitor's download.
 
 ## 2. Proposed runner contract
@@ -100,8 +113,12 @@ expected observation, actual observation, outcome and reason. Keep observations 
 | Browser   | Isolated browser exercising a candidate build | Cannot confirm physical keyboard layout |
 | Device    | Named device class and interaction observed   | Covers only the tested configuration    |
 
-The proposed runner exits `1` for any failure, otherwise `2` for missing, blocked or incomplete evidence,
-otherwise `0`. Require browser evidence for case 7. A simulation alone leaves that requirement open.
+The contributor runner exits `1` if any check fails, `2` if a suite cannot finish and none fail,
+or `0` if every selected suite passes. Require browser evidence for case 7. A simulation alone leaves that requirement open.
 
 If a case blocks, restore its prerequisite and rerun the same build and fixture. Preserve both outcomes.
 For a regression, reproduce the failure before changing the application and repeat the check against the fix.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Acceptance cases →](../quality/acceptance-cases.md)

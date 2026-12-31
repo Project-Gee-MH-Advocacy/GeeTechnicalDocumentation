@@ -12,7 +12,11 @@ A package description alone provides no evidence that a language migration has s
 
 Do not introduce Python into application code, infrastructure, build steps, tests or scripts.
 Use the toolchain of the component under test for its tests. Bash coordinates tools.
-Documentation remains Markdown with Mermaid diagrams.
+
+**Documentation tooling.** Write guides in Markdown. Use Mermaid for most diagrams and editable SVGs
+where the layout changes with screen width. This repository uses Node.js 24 to check links, generate
+the request flow and run a pinned browser simulation. It uses `xmllint` for SVG syntax.
+See the [documentation checks](documentation.md#51-check-this-repository).
 
 ## 1. Frontend performance
 
@@ -81,6 +85,14 @@ Exercise success, missing input, a path containing spaces, failure halfway throu
 
 ## 5. Migration
 
+Distinguish the current implementation from the [target architecture](../README.md#system-architecture).
+Identify which revision and environment support each claim. A successful simulation establishes the behaviour
+of the tested code with its fixtures. Verify deployed integrations separately.
+
 Start by recording existing behaviour with synthetic fixtures. Migrate one boundary at a time. Compare the old
 and new outputs, data exposure, failure responses and performance. Keep the previous compatible release recoverable
 until the replacement is verified. Track remaining legacy behaviour explicitly.
+
+---
+
+[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Coding standards →](engineering.md)

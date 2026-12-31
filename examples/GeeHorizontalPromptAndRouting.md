@@ -1,10 +1,13 @@
 # GeeHorizontalPromptAndRouting
 
-**Draft package README · Proposed public contract**
+**Routing proposal** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../README.md#run-the-example)
 
 This package would define common interaction patterns for Gee. A request to simplify an explanation should
 keep the current subject, whether the reader started in a guide or chose a question in Ask Gee.
-The design below describes expected behaviour for future consumers.
+The [reference browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/routing.cjs#L121-L130)
+shows this choice in Ask Gee. A comparison of Form 7 and Form 11 offers **Review hearing** and
+**Second medical opinion**. Choosing Form 7 shows its link. Going back restores the choices.
+The fictional library below uses the same pattern.
 
 ## 1. Clarify before answering
 
@@ -47,8 +50,9 @@ The website owns presentation, keyboard focus and cancellation. Only an explicit
 general choices to leave the browser for an answer. The private application validates those choices before
 GeeAgentOrchestrator coordinates evidence retrieval, generation and checking.
 
-Prompts for contributors belong in GeeLargeLanguageModelPrompts. They guide engineering work and have no role
-in deciding what a visitor sees.
+[Engineering prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#3-engineering-prompts)
+guide contributors. Keep them separate from the [Ask Gee prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#1-ask-gee)
+for drafting and checking answers.
 
 ## 3. Protect context and verify changes
 
@@ -63,3 +67,7 @@ Test with fictional topics and a simulated answer service. Check visible text, f
 3. Cancel a preview. Expect zero answer requests and focus back on the initiating control.
 4. Cancel after sending and start another task. A late reply must leave the new task untouched.
    Cancellation cannot recall a request already sent.
+
+---
+
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Privacy safeguards →](GeePrivacySafeguards.md)

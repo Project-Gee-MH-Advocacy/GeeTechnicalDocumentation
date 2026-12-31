@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="400" height="855" viewBox="0 0 400 855">
-  <title id="title">Project Gee · Public website and AWS architecture</title>
-  <desc id="desc">Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The orchestrator retrieves public sources, requests a Bedrock draft and verifies it before returning a result. Metrics are independent of answer delivery.</desc>
+  <title id="title">Project Gee · Target AWS architecture</title>
+  <desc id="desc">Target design. Powered by AWS. The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The service checks access, readiness and budget before the orchestrator coordinates local evidence, a Bedrock draft and independent verification. Metrics are independent of answer delivery.</desc>
   <defs>
     <linearGradient id="base" x2=".85" y2="1">
       <stop stop-color="#F7FAFD"/><stop offset="1" stop-color="#EFF4FA"/>
@@ -12,7 +12,8 @@
   <rect x=".75" y=".75" width="398.5" height="853.5" rx="23" fill="url(#base)" stroke="#DBE4F1" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <path transform="translate(18,27) scale(0.9583)" d="M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20ZM2 12h20M12 2q-9 10 0 20M12 2q9 10 0 20" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="49" y="44" font-size="17.5" fill="#112039" font-weight="650" letter-spacing="-0.28">ProjectGee.com</text>
+    <text x="49" y="34" font-size="17.5" fill="#112039" font-weight="650" letter-spacing="-0.28">ProjectGee.com</text>
+    <text x="49" y="54" font-size="11.5" fill="#036B61" font-weight="650" letter-spacing="1.4">TARGET DESIGN</text>
     <g aria-label="Powered by AWS" transform="translate(325 12)">
       <!-- AWS logo, Amazon Web Services. Vector source https://github.com/gilbarbara/logos/blob/main/logos/aws.svg -->
       <g transform="translate(-24 0) scale(0.1875)">
@@ -52,12 +53,12 @@
     <path d="M23 404h17" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M-9 -5L0 0 -9 5Z" fill="#5F39AD" transform="translate(42 404) rotate(0)"/>
     <rect x="42" y="373" width="346" height="199" rx="13" fill="#fff" stroke="#D7E1EB" stroke-width="1.4"/>
-    <text x="56" y="401" font-size="16.5" fill="#5F39AD" font-weight="700">Orchestrator</text>
+    <text x="56" y="401" font-size="16.5" fill="#5F39AD" font-weight="700">Answer service</text>
     <text x="374" y="401" font-size="14.2" fill="#5F39AD" font-weight="600" text-anchor="end">POST /gee-answer</text>
-    <text x="56" y="426" font-size="15" fill="#425570" font-weight="400">Check inputs, budget and deadline.</text>
-    <text x="56" y="451" font-size="15" fill="#425570" font-weight="400">MCP returns source and edition details.</text>
+    <text x="56" y="426" font-size="15" fill="#425570" font-weight="400">Check consent, readiness and budget.</text>
+    <text x="56" y="451" font-size="15" fill="#425570" font-weight="400">The orchestrator matches local evidence.</text>
     <text x="56" y="476" font-size="15" fill="#425570" font-weight="400">Amazon Bedrock drafts the answer.</text>
-    <text x="56" y="501" font-size="15" fill="#425570" font-weight="400">The fact checker audits each claim.</text>
+    <text x="56" y="501" font-size="15" fill="#425570" font-weight="400">The fact checker verifies each claim.</text>
     <text x="56" y="526" font-size="15" fill="#425570" font-weight="400">EventBridge tests readiness every 30 min.</text>
     <text x="56" y="551" font-size="15" fill="#425570" font-weight="400">DynamoDB holds readiness and budget.</text>
     <path d="M23 616h17" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
