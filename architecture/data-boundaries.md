@@ -27,6 +27,7 @@ use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) de
 | Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
 | Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
 | Press Send or tap an eligible suggestion, with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
+| Continue a supported topic | The same fields plus up to ten codes for follow-up choices | Earlier questions, replies and free text |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
@@ -61,6 +62,19 @@ The [entry counter](../README.md#reading-our-stats) is independent of this prefe
 
 Clearing the chat cannot withdraw a request or subtract a reader from totals. Treat the reference tests
 and target batch transport below as separate evidence.
+
+### Coded follow-ups
+
+In website revision `0ba5823`, a supported follow-up can append a sixth field to the request.
+For example, `p` requests plain language and `w` requests a written note. The sequence `pw` asks
+for a note after a plain-language explanation. The browser keeps the most recent ten choices.
+The service accepts one to ten letters from the approved set. An unknown code or longer field fails validation.
+
+The service drafts from selected sources and reviews the new text against the original passages.
+The browser checks that the returned sequence, answer, citations, evidence and grades belong together.
+It rejects repeated replies. The sequence can reveal what help someone wants, even without their words.
+The [offline hearing example](../README.md#decode-the-request-and-inspect-the-evidence) illustrates an initial
+request and has no sixth field.
 
 ## 2. One decision to send
 

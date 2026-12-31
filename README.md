@@ -163,7 +163,7 @@ Readers can [open the citations](https://projectgee.com/rights/how-it-works#chec
 | --- | --- | --- |
 | **1 · Check availability** | The browser sends `status`. A scheduled probe checks the model and catalogue edition. | No ready profile. The prepared guide still works. |
 | **2 · Select sources** | Python validates the codes and builds a general question from approved labels. It keeps the tally choice out of the prompt. | Invalid selection, outdated catalogue or insufficient budget. |
-| **3 · Draft** | Amazon Nova 2 Lite on Bedrock writes an answer from selected passages. | Missing evidence or invalid source references. |
+| **3 · Draft** | The active Bedrock model drafts from the selected passages. See [model profiles](#source-selection-prompts-and-model-profiles). | Missing evidence or invalid source references. |
 | **4 · Audit** | A second call checks each claim against the original evidence and reviews the follow-up, relevance and safety. | Unsupported wording, changed numbers or lost conditions. |
 | **5 · Display** | The browser checks the active selection, citations, excerpts and grade. | A stale reply, mismatched evidence or an inconsistent grade. |
 
@@ -175,6 +175,12 @@ The [Python service](architecture/system-design.md#12-how-the-reference-service-
 - **Guided question.** One goal assigns passages to the sentences the model will write. The browser checks
   the ordered source references and a proof row for each sentence. It also checks that the answer, citations,
   proof and follow-up belong together. A changed follow-up alone can invalidate the reply.
+
+**When the reader asks a follow-up.** Suppose the reader asks for simpler wording and then for a written
+request. In website revision `0ba5823`, the browser can add `pw` to the request. The two letters describe
+the choices, so the service can continue without receiving the earlier messages. Oracle checks the new draft
+against the original passages. The [browser checks](architecture/data-boundaries.md#coded-follow-ups)
+also reject a reply for a different sequence.
 
 ### What confidence means
 
@@ -234,8 +240,9 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 
 **What leaves the browser?** On the website, **Send** and suggested questions can request AI immediately.
 For a preview, open **How Gee answers** and turn on **Customize topics and answer style before sending**.
-The request includes intent, topic codes, style and tally preference. Search terms and conversation history stay
-in the tab. A topic can still reveal a sensitive interest. Bedrock may process the general question and public sources
+The request includes intent, topic codes, style and tally preference. A follow-up can add up to ten
+[codes for earlier and current choices](architecture/data-boundaries.md#coded-follow-ups).
+Search terms, typed messages and the transcript stay in the tab. A topic can still reveal a sensitive interest. Bedrock may process the general question and public sources
 in Canada or the United States.
 
 Follow the [reader’s walkthrough](https://projectgee.com/rights/how-it-works) or inspect the

@@ -124,6 +124,11 @@ response and no send control. In the [offline regression](https://github.com/Pro
 local files and test builds make no availability request. A simulated eligible host checks availability
 even when the service replies that it is offline.
 
+**Coded follow-ups.** With a simulated website service, request a plain explanation and then a written note
+on the same topic. Inspect the [follow-up field](../architecture/data-boundaries.md#coded-follow-ups).
+Expect `p` followed by `pw` and no earlier message text. Change the returned sequence or repeat the last
+answer. Neither reply should display. Reject a request with an unknown code or an eleven-letter sequence.
+
 **Edited selection.** Ask “How can I see my medical records and correct mistakes?” Remove the access topic,
 keep correction, choose written wording and switch the optional tally on. Before confirmation, expect no
 answer request. After Send, verify that only the final choices leave the browser. Reject original wording
