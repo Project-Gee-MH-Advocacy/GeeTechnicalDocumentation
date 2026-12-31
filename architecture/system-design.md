@@ -50,6 +50,24 @@ The browser uses an in-memory view and history model for transitions inside a lo
 A direct URL must still identify the right page when a person opens it in a new tab.
 See the [route inventory](web-experience.md) for the separate site contracts.
 
+### 1.1 What changes in the completed design
+
+The [landing diagrams](../README.md#1-system-architecture) assume the package migration is complete.
+They show the public website. The companion site has its own entry and protected operations.
+These views describe how the components work together. A release still requires independent verification.
+
+| Boundary          | Earlier implementation                                                                                   | Completed design shown in the README                                                                                            |
+| ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
+| Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The orchestrator coordinates approved lookups through MCP, generation and fact checking within one deadline.                    |
+| Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The fact checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
+| Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
+| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | TypeScript AWS CDK owns infrastructure. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
+
+The reference evidence includes the patient site and regional stack definitions, the answer handler and browser
+bridge, and the patient release candidate. Do not infer which version is live from a diagram, version string or
+repository name. The [web experience](web-experience.md) identifies the candidate under discussion.
+
 ## 2. Target architecture by responsibility
 
 The public package boundaries allow a user-facing change to be reviewed without distributing private service code.
@@ -71,6 +89,32 @@ Keep calls in process where a separate network hop would add cost or latency wit
 The [package directory](../README.md#3-work-in-a-gee-package) links each responsibility
 to a draft README or a maintained repository.
 The engineering prompt library supports contributor work. Patient-facing guidance requires a separate content review.
+
+### 2.1 Follow the three public routes
+
+**Page delivery.** Both public hostnames reach the same HTTP API. A page request such as `GET /rights` selects the
+page function. It validates the route, reads a cached or pinned bundle, verifies the digest on load, selects a
+view and returns a response with a fresh content security policy nonce. A missing path returns 404.
+A bundle the function cannot verify returns 503 with a recovery action. Keep visitor totals separate from
+question attempts. Never allow the guide to depend on a successful counter write.
+
+**Answers.** A status check and a confirmed question use `POST /gee-answer` for different purposes.
+Checking availability sends no question and consumes no visitor attempt. A scheduled synthetic check through
+EventBridge establishes whether the model configuration can support the current edition. The service consults
+DynamoDB for readiness and available budget. If a check fails, the browser retains the local path.
+
+For a confirmed send, validate the intent, one to eight distinct public topics, style and count choice.
+Resolve up to seven reviewed sources. The MCP adapter returns metadata for an allowed ID. The orchestrator
+must match the exact passage and edition before supplying material to Amazon Bedrock. The draft needs one to
+three distinct, relevant citations. Reject unsupported numbers and missing qualifications. Independently
+audit the draft against the original cited material. A model verdict cannot override a failed deterministic
+check. The browser accepts only a current, well-formed reply with the required supporting passages.
+
+**Measurement.** The completed design uses `POST /answer-metrics` for validated aggregate batches.
+The delivery interface must distinguish the batch schema from earlier numeric signals. Roll out a compatible
+receiver before switching clients. Keep the optional usage tally, synthetic checks, traffic totals and browser
+attempts separate. CloudWatch receives operational totals. A background counter failure must neither delay
+an answer nor cause the browser to send a question again. See the [metric definitions](../examples/GeeAgentTelemetry.md).
 
 ## 3. Trace an optional answer
 

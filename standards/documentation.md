@@ -5,8 +5,10 @@ A good runbook lets an operator diagnose a problem without interviewing the auth
 
 ## 1. The package README
 
-**DOC-01.** Every first-party package needs a descriptive root `README.md` with at least one meaningful Mermaid
-system diagram or flow diagram. Start with the [template](../templates/package-readme.md).
+**DOC-01.** Every first-party package needs a descriptive root `README.md` with at least one meaningful
+system diagram or flow diagram. Start with the [template](../templates/package-readme.md). Use Mermaid by default.
+For a diagram that needs different layouts on small screens, keep editable SVGs alongside the README.
+Give both layouts the same meaning, a concise text alternative and an adjacent explanation.
 For an empty repository, keep a clearly labelled proposal until the first authorized documentation change.
 Never infer a working service from a repository name.
 

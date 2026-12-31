@@ -5,67 +5,101 @@ and find an independent advocate.
 
 ## 1. System architecture
 
+Both views show the completed design. [Earlier AWS build](architecture/system-design.md#1-delivery-architecture).
+
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/system-mobile.svg">
   <img src="assets/system-architecture.svg" width="100%"
-       alt="Ask Gee routes questions locally or, with approval, to a checked AI answer. Every attempt emits metrics.">
+       alt="Local guidance and three AWS paths for page delivery, verified answers and aggregate metrics.">
 </picture>
 </p>
 
-**Target design.** [Routing Logic](architecture/routing-logic.md) runs in the browser. Only an explicit **Send**
-shares reviewed choices with the private Java service. The guide stays available if verification fails.
-
-[Metrics](examples/GeeAgentTelemetry.md) start at submission and exclude question text, topics and identifiers.
+The guide works locally after the first load. The private Java backend separates page delivery, optional AI
+and [metrics](examples/GeeAgentTelemetry.md) so a failed counter cannot block an answer.
 
 <details>
-<summary>How Gee verifies an optional answer</summary>
+<summary>What crosses each boundary</summary>
 
-```mermaid
-flowchart LR
-    accTitle: Checking a proposed answer
-    accDescr: The generator and checker use the same reviewed passage. The browser ignores obsolete replies.
-    P["Passage"] --> B["Bedrock"]
-    P --> F["Fact checker"]
-    B -->|Draft| F
-    F --> C["Browser"]
-    C -->|Supported| D["Cited answer"]
-    C -->|Unverified| H["Fallback"]
-    C -->|Obsolete| X["Discard"]
-```
+| Path            | Input                                                            | Result and failure behaviour                                                                                                 |
+| --------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Public page     | Host and route                                                   | The page function checks a pinned S3 bundle. Distinguish a missing page from an unavailable bundle.                          |
+| Local guidance  | Question in tab memory                                           | Routing Logic selects prepared help or asks for clarification. Search terms stay in the tab.                                 |
+| Availability    | Status check without a question                                  | An unavailable model leaves the local guide usable.                                                                          |
+| Optional answer | Confirmed intent, topic codes, answer style and count preference | The orchestrator obtains reviewed evidence through the Model Context Protocol (MCP) adapter. Unsupported claims stay hidden. |
+| Measurements    | Batches of approved counts                                       | CloudWatch receives aggregates. Exclude text, topic codes and visitor identifiers.                                           |
+| Readiness       | Scheduled synthetic check                                        | EventBridge invokes the check every 30 minutes. DynamoDB holds readiness and budget state.                                   |
 
-The [orchestrator](examples/GeeAgentOrchestrator.md) resolves an approved source to its exact passage and edition.
-Amazon Bedrock drafts a response. The checker compares each claim with the passage. The browser discards any
-reply for an obsolete request, even if it passed verification. See [system design](architecture/system-design.md)
-for the AWS hosting details and proposed changes.
+The companion site has separate access controls. Its private records never supply the public guide, search
+or model context. The engineering prompts support contributors and stay outside the patient request path.
 
 </details>
 
-## 2. Follow a feature
+## 2. Sample request flow
 
-[System design](architecture/system-design.md) · [Web experience](architecture/web-experience.md) ·
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/request-mobile.svg">
+  <img src="assets/request-flow.svg" width="100%"
+       alt="Review hearing question from local guidance and optional approval to cited reply, fallback or cancellation.">
+</picture>
+</p>
+
+A reader can stop at the prepared answer. **Send this question to AI** starts a separate attempt.
+The original question stays in the browser. Opening Form 7 does not submit an application.
+
+<details>
+<summary>Trace the example and test failure cases</summary>
+
+1. **Ask locally.** “How do I request a review hearing?” selects the hearing topic.
+   The reader sees prepared wording, Form 7 and the source links. The availability check carries no question.
+2. **Review the selection.** Choose the review hearing topic and the **Answer and next step** style.
+   Leave the optional tally off. Only the confirmed choices can proceed.
+3. **Check the evidence.** The private service validates the selection. The orchestrator resolves public sources
+   such as Form 7 and section 25 to the appropriate editions. Bedrock drafts from the selected excerpts.
+   The fact checker examines each claim, number and citation against the original passages.
+4. **Return to the reader.** Check that the request is current and the evidence matches. Present the explanation,
+   wording to show and source links. An unsupported reply leaves prepared help and **Find an advocate** available.
+   Clearing stops the active attempt and prevents any late reply from restoring it.
+
+| Run                                                | Starts    | Observed results                 |
+| -------------------------------------------------- | --------- | -------------------------------- |
+| Reader keeps the local answer                      | 1         | One ready                        |
+| Reader also sends and receives a verified response | 2         | Two ready                        |
+| AI evidence fails verification                     | 2         | One ready, one unavailable       |
+| Reader clears during the AI request                | 2         | One ready, one cancelled         |
+| AI request reaches its deadline                    | 2         | One ready, one timed out         |
+| Connection loss stops the AI request               | 2         | One ready, one interrupted       |
+| Tab exits before a second result can be observed   | 2 emitted | One ready, second result unknown |
+
+Record the start before validation. The first observed ending wins. A sudden exit can lose an unsent batch.
+The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts) separate emission from delivery.
+
+</details>
+
+[System design](architecture/system-design.md) · [Routing Logic](architecture/routing-logic.md) ·
+[Web experience](architecture/web-experience.md) ·
 [Sources and search](architecture/sources-and-search.md) · [Service contract](architecture/service-contract.md) ·
 [Privacy](architecture/data-boundaries.md) · [Acceptance cases](quality/acceptance-cases.md)
 
 ## 3. Work in a Gee package
 
-These guides describe package responsibilities and proposed interfaces. See
-[GitHub](https://github.com/Project-Gee-MH-Advocacy) for available repositories.
+Select a package to open its repository. Select a responsibility to read its design guide.
 
-| Package                                                                                                 | Responsibility                                                        |
-| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| [GeeAgentMCP](examples/GeeAgentMCP.md)                                                                  | Approved public source lookup                                         |
-| [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md)                                                | Request lifetime and fallback                                         |
-| [GeeAgentTelemetry](examples/GeeAgentTelemetry.md)                                                      | Attempt metrics and coverage                                          |
-| [GeeAwsInfrastructureCDK](examples/GeeAwsInfrastructureCDK.md)                                          | TypeScript AWS infrastructure                                         |
-| [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md)                                                | Claims, qualifications and conflicting evidence                       |
-| [GeeFrontendWebApplication](examples/GeeFrontendWebApplication.md)                                      | Native web interface and local search                                 |
-| [GeeHorizontalPromptAndRouting](examples/GeeHorizontalPromptAndRouting.md)                              | Shared interaction patterns and Routing Logic                         |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Engineering prompts and evaluation                                    |
-| [GeePrivacySafeguards](examples/GeePrivacySafeguards.md)                                                | Review, data minimization and clearing                                |
-| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)**         | [Java API and protected operations](architecture/service-contract.md) |
-| [GeeTechnicalDocumentation](README.md)                                                                  | Architecture and engineering standards                                |
-| [GeeTestingPlatform](examples/GeeTestingPlatform.md)                                                    | Synthetic checks and test evidence                                    |
+| Package                                                                                                   | Responsibility                                                                                                                                      |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)                                     | [Approved public source lookup](examples/GeeAgentMCP.md)                                                                                            |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)                   | [Request lifetime and fallback](examples/GeeAgentOrchestrator.md)                                                                                   |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)                         | [Attempt metrics and coverage](examples/GeeAgentTelemetry.md)                                                                                       |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK)             | [TypeScript AWS infrastructure](examples/GeeAwsInfrastructureCDK.md)                                                                                |
+| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle)                   | [Claims, qualifications and conflicting evidence](examples/GeeFactCheckerOracle.md)                                                                 |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)         | [Native web interface and local search](examples/GeeFrontendWebApplication.md)                                                                      |
+| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | [Shared interaction patterns and Routing Logic](examples/GeeHorizontalPromptAndRouting.md)                                                          |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)   | [Engineering prompts and evaluation](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)                   | [Review, data minimization and clearing](examples/GeePrivacySafeguards.md)                                                                          |
+| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **(Private)**           | [Java API and protected operations](architecture/service-contract.md)                                                                               |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation)         | [Architecture and engineering standards](standards/engineering.md)                                                                                  |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)                       | [Synthetic checks and test evidence](examples/GeeTestingPlatform.md)                                                                                |
 
 Use `Gee` followed by descriptive PascalCase. New repositories are public unless designated private.
 Check every file and its history before publication.
@@ -114,7 +148,7 @@ git ls-files '*.md'
 
 The listing should include this README, architecture guides, standards, templates and examples. If a diagram appears
 as source text, use GitHub's rendered Markdown view. Each diagram also has a text explanation.
-Check the wide and mobile system diagrams together.
+Check both diagrams at desktop and phone widths. Keep their text alternatives and route labels in sync.
 
 When a boundary changes, update the relevant chapter, this overview and the affected acceptance cases together.
 Preview diagrams, follow links and reproduce examples against the named source. If guidance proves inaccurate,

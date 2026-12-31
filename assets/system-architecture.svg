@@ -1,42 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="286" viewBox="0 0 880 286" role="img" aria-labelledby="title desc">
-  <title id="title">Ask Gee · Target architecture</title>
-  <desc id="desc">Routing Logic selects local guidance or, with approval, an AI answer checked against sources. The browser shows a valid result or offers a fallback. Metrics begin at submission, even for unfinished attempts.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1060" height="728" viewBox="0 0 1060 728">
+  <title id="title">Project Gee · Public website and AWS architecture</title>
+  <desc id="desc">The browser handles guidance and privacy review. API Gateway routes pages, approved requests and aggregate measurements to separate Java functions. The orchestrator retrieves public sources, requests a Bedrock draft and verifies it before returning a result. Metrics are independent of answer delivery.</desc>
   <defs>
-    <linearGradient id="field" x2="1" y2="0.55">
-      <stop stop-color="#132840"/><stop offset="1" stop-color="#101B2F"/>
+    <linearGradient id="base" x2=".85" y2="1">
+      <stop stop-color="#EEF5FF"/><stop offset="1" stop-color="#F4F5FA"/>
     </linearGradient>
-    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r=".85" fill="#B0CAEF" opacity=".17"/>
-    </pattern>
+    <linearGradient id="bar" x2="1" y2=".35">
+      <stop stop-color="#132C55"/><stop offset="1" stop-color="#173F72"/>
+    </linearGradient>
   </defs>
-  <rect width="880" height="286" rx="16" fill="url(#field)"/>
-  <rect width="880" height="286" rx="16" fill="url(#dots)"/>
+  <rect x=".75" y=".75" width="1058.5" height="726.5" rx="23" fill="url(#base)" stroke="#DBE4F1" stroke-width="1.5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-        <!-- The two routes converge only after the browser checks the result. -->
-    <path d="M212 109H237Q249 109 249 97V78Q249 59 268 59H282" stroke="#65E8CC" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(290 59) rotate(0)" fill="#65E8CC"/>
-    <path d="M212 125H237Q249 125 249 137V156Q249 175 268 175H282" stroke="#C4ABFF" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(290 175) rotate(0)" fill="#C4ABFF"/>
-    <path d="M590 59H612Q631 59 631 78V97Q631 109 643 109H660" stroke="#65E8CC" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(668 109) rotate(0)" fill="#65E8CC"/>
-    <path d="M590 175H612Q631 175 631 156V137Q631 125 643 125H660" stroke="#C4ABFF" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(668 125) rotate(0)" fill="#C4ABFF"/>
-        <!-- Attempt metrics are independent of the answer path. -->
-    <path d="M121 181V232Q121 252 141 252H258 M759 181V232Q759 252 739 252H622" fill="none" stroke="#FFCE75" stroke-width="2" stroke-dasharray="4 6"/>
-    <circle cx="258" cy="252" r="3.5" fill="#FFCE75"/><circle cx="622" cy="252" r="3.5" fill="#FFCE75"/>
-    <g transform="translate(292 238) scale(0.85)" fill="none" stroke="#FFCE75" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 17h7l5-13 6 24 5-11h7"/></g>
-    <text x="331" y="258" fill="#FFCE75" font-size="18" font-weight="600" text-anchor="start">Every attempt emits metrics</text>
-    <rect x="30" y="52" width="182" height="130" rx="14" fill="#1B3453" stroke="#517BA4" stroke-width="1.4"/>
-    <g transform="translate(103 69) scale(1.04)" fill="none" stroke="#93C8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26v-6a5 5 0 0 1 5-5h9a5 5 0 0 0 5-5V5M19 10l5-5 5 5M17 15c5 0 7 2 7 6v5M19 21l5 5 5-5"/><circle cx="5" cy="26" r="3" fill="#1c304e"/></g>
-    <text x="121" y="132" fill="#F7FAFF" font-size="23" font-weight="700" text-anchor="middle">Ask Gee</text>
-    <text x="121" y="158" fill="#C6D7EC" font-size="17" font-weight="400" text-anchor="middle">Routing Logic</text>
-    <rect x="290" y="18" width="300" height="82" rx="14" fill="#123E45" stroke="#39988D" stroke-width="1.4"/>
-    <g transform="translate(310 42) scale(1)" fill="none" stroke="#65E8CC" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6q7-3 14 1 7-4 14-1v20q-7-3-14 1-7-4-14-1zM16 7v20"/></g>
-    <text x="360" y="53" fill="#65E8CC" font-size="21" font-weight="700" text-anchor="start">On this device</text>
-    <text x="360" y="78" fill="#D6F5EE" font-size="16.5" font-weight="400" text-anchor="start">Prepared guidance</text>
-    <rect x="290" y="134" width="300" height="82" rx="14" fill="#312C54" stroke="#8D76CF" stroke-width="1.4"/>
-    <g transform="translate(310 159) scale(1)" fill="none" stroke="#C4ABFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2Q9 7 4.5 7v9q0 8 11.5 14Q27.5 24 27.5 16V7Q23 7 16 2Z"/><path d="m10.5 16 4 4 7-8"/></g>
-    <text x="360" y="169" fill="#D8C7FF" font-size="21" font-weight="700" text-anchor="start">With approval</text>
-    <text x="360" y="194" fill="#E6DFFF" font-size="16.5" font-weight="400" text-anchor="start">Java · Bedrock · Fact check</text>
-    <rect x="668" y="52" width="182" height="130" rx="14" fill="#1B3453" stroke="#517BA4" stroke-width="1.4"/>
-    <g transform="translate(742 68) scale(1.04)" fill="none" stroke="#93C8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H13L5 30v-7q-2-1-2-4V9a5 5 0 0 1 5-5Z"/><path d="m10.5 14 4 4 7-8"/></g>
-    <text x="759" y="132" fill="#F7FAFF" font-size="23" font-weight="700" text-anchor="middle">Answer</text>
-    <text x="759" y="158" fill="#C6D7EC" font-size="17" font-weight="400" text-anchor="middle">or fallback</text>
-      </g>
+    <!-- The locally loaded application -->
+    <rect x="22" y="22" width="1016" height="99" rx="17" fill="#fff" stroke="#D7E1EB" stroke-width="1.4"/>
+    <path transform="translate(44,56) scale(1.1250)" d="M4 3.5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM2 9h20M6 6.2h.3M9 6.2h.3M12 6.2h.3" fill="none" stroke="#1455C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="84" y="65" font-size="21" fill="#112039" font-weight="700">Web application</text>
+    <text x="84" y="91" font-size="17.5" fill="#425570" font-weight="400">HTML, CSS and native JS</text>
+    <path d="M347 43v56M689 43v56" fill="none" stroke="#D7E1EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(371,56) scale(1.1250)" d="M4 20v-3a5 5 0 0 1 5-5h5a5 5 0 0 0 5-5V3m-4 4 4-4 4 4M11 12h4a4 4 0 0 1 4 4v5l-4-4m4 4 4-4" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="411" y="65" font-size="21" fill="#112039" font-weight="700">Routing Logic</text>
+    <text x="411" y="91" font-size="17.5" fill="#425570" font-weight="400">Local answers and search</text>
+    <path transform="translate(714,56) scale(1.1250)" d="M12 2Q8 5 3.5 6v6q0 6 8.5 10 8.5-4 8.5-10V6Q16 5 12 2ZM8 12l3 3 5-6" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="754" y="65" font-size="21" fill="#112039" font-weight="700">Privacy safeguards</text>
+    <text x="754" y="91" font-size="17.5" fill="#425570" font-weight="400">Review before sending</text>
+    <path d="M530 127v28" fill="none" stroke="#425570" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#425570" transform="translate(530 122) rotate(-90)"/>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#425570" transform="translate(530 162) rotate(90)"/>
+    <text x="547" y="148" font-size="15" fill="#425570" font-weight="650">HTTPS</text>
+    <!-- Gateway and private service boundary -->
+    <rect x="22" y="163" width="1016" height="72" rx="15" fill="url(#bar)" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(46,182) scale(1.4167)" d="M7 3H3v18h4M17 3h4v18h-4M7 10l3-3m-3 3h10m0 4-3 3m3-3H7" fill="none" stroke="#BDDFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="97" y="207" font-size="24" fill="#fff" font-weight="700">Amazon API Gateway</text>
+    <text x="1014" y="193" font-size="20" fill="#fff" font-weight="650" text-anchor="end">GeePrivateBackend  ·  Private</text>
+    <text x="1014" y="217" font-size="17.5" fill="#D2E5FF" font-weight="400" text-anchor="end">Java on AWS Lambda</text>
+    <path d="M172 235v54" fill="none" stroke="#1455C8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="104.05" y="246" width="135.9" height="28" rx="7" fill="#F2F6FC" stroke="none" stroke-width="1.4"/>
+    <text x="172" y="266" font-size="17" fill="#1455C8" font-weight="600" text-anchor="middle">GET /rights</text>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#1455C8" transform="translate(172 296) rotate(90)"/>
+    <path d="M530 235v54" fill="none" stroke="#5F39AD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="437.3" y="246" width="185.4" height="28" rx="7" fill="#F2F6FC" stroke="none" stroke-width="1.4"/>
+    <text x="530" y="266" font-size="17" fill="#5F39AD" font-weight="600" text-anchor="middle">POST /gee-answer</text>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#5F39AD" transform="translate(530 296) rotate(90)"/>
+    <path d="M888 235v54" fill="none" stroke="#036B61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="775.5" y="246" width="225" height="28" rx="7" fill="#F2F6FC" stroke="none" stroke-width="1.4"/>
+    <text x="888" y="266" font-size="17" fill="#036B61" font-weight="600" text-anchor="middle">POST /answer-metrics</text>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#036B61" transform="translate(888 296) rotate(90)"/>
+    <rect x="22" y="297" width="300" height="303" rx="17" fill="#fff" stroke="#C3D9F8" stroke-width="1.4"/>
+    <rect x="23" y="298" width="298" height="79" rx="16" fill="#DEEBFF" stroke="none" stroke-width="1.4"/>
+    <rect x="23" y="353" width="298" height="24" rx="0" fill="#DEEBFF" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(41,315) scale(1.0417)" d="M6 2h8l5 5v15H5V2h1Zm8 0v6h5M9 12h6m-6 4h5" fill="none" stroke="#1455C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="336" font-size="21" fill="#1455C8" font-weight="700">Page renderer</text>
+    <text x="41" y="362" font-size="17" fill="#112039" font-weight="400">Map the host and path</text>
+    <rect x="349" y="297" width="362" height="303" rx="17" fill="#fff" stroke="#D4C8F6" stroke-width="1.4"/>
+    <rect x="350" y="298" width="360" height="79" rx="16" fill="#ECE6FF" stroke="none" stroke-width="1.4"/>
+    <rect x="350" y="353" width="360" height="24" rx="0" fill="#ECE6FF" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(368,315) scale(1.0417)" d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="403" y="336" font-size="21" fill="#5F39AD" font-weight="700">Agent orchestrator</text>
+    <text x="368" y="362" font-size="17" fill="#112039" font-weight="400">Validate choices and set a deadline</text>
+    <rect x="738" y="297" width="300" height="303" rx="17" fill="#fff" stroke="#ADDFD8" stroke-width="1.4"/>
+    <rect x="739" y="298" width="298" height="79" rx="16" fill="#D9F4EF" stroke="none" stroke-width="1.4"/>
+    <rect x="739" y="353" width="298" height="24" rx="0" fill="#D9F4EF" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(757,315) scale(1.0417)" d="M1 13h5l4-10 4.5 18L18 13h5" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="792" y="336" font-size="21" fill="#036B61" font-weight="700">Agent telemetry</text>
+    <text x="757" y="362" font-size="17" fill="#112039" font-weight="400">Validate aggregate batches</text>
+    <path transform="translate(40,395) scale(0.9167)" d="M6 18a5 5 0 0 1-.6-10 7 7 0 0 1 13.6 2 4.1 4.1 0 0 1-.5 8H6Z" fill="none" stroke="#1455C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="72" y="413" font-size="19" fill="#112039" font-weight="650">Amazon S3</text>
+    <text x="72" y="437" font-size="17" fill="#425570" font-weight="400">Read the pinned bundle.</text>
+    <text x="72" y="459" font-size="17" fill="#425570" font-weight="400">Verify it before use.</text>
+    <path d="M43 484H301" fill="none" stroke="#D7E1EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(40,503) scale(0.9167)" d="M3 5c0-4 18-4 18 0s-18 4-18 0Zm0 0v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0" fill="none" stroke="#1455C8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="72" y="521" font-size="19" fill="#112039" font-weight="650">DynamoDB</text>
+    <text x="72" y="545" font-size="17" fill="#425570" font-weight="400">Visitor and page totals</text>
+    <text x="72" y="567" font-size="17" fill="#425570" font-weight="400">by site and day</text>
+    <path d="M383 412V554" fill="none" stroke="#B6A3E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="383" cy="409" r="17" fill="#F3EFFF"/>
+    <path transform="translate(373,399) scale(0.8333)" d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1ZM12 5v16" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="412" y="409" font-size="19" fill="#112039" font-weight="650">MCP source lookup</text>
+    <text x="412" y="433" font-size="17" fill="#425570" font-weight="400">Find the passage and edition</text>
+    <circle cx="383" cy="479" r="17" fill="#F3EFFF"/>
+    <path transform="translate(373,469) scale(0.8333)" d="M12 2 2 8l10 6 10-6-10-6ZM2 8v8l10 6 10-6V8M12 14v8M7 11v7m10-7v7" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="412" y="479" font-size="19" fill="#112039" font-weight="650">Amazon Bedrock</text>
+    <text x="412" y="503" font-size="17" fill="#425570" font-weight="400">Draft from public evidence</text>
+    <circle cx="383" cy="549" r="17" fill="#F3EFFF"/>
+    <path transform="translate(373,539) scale(0.8333)" d="M12 2Q8 5 3.5 6v6q0 6 8.5 10 8.5-4 8.5-10V6Q16 5 12 2ZM8 12l3 3 5-6" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="412" y="549" font-size="19" fill="#112039" font-weight="650">Fact checker</text>
+    <text x="412" y="573" font-size="17" fill="#425570" font-weight="400">Audit claims and citations</text>
+    <path transform="translate(756,395) scale(0.9167)" d="M3 3v18h19M8 16v-4m5 4V6m5 10V9" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="788" y="413" font-size="19" fill="#112039" font-weight="650">CloudWatch</text>
+    <text x="788" y="437" font-size="17" fill="#425570" font-weight="400">Response quality, errors</text>
+    <text x="788" y="459" font-size="17" fill="#425570" font-weight="400">and latency</text>
+    <path d="M759 484H1017" fill="none" stroke="#D7E1EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(756,503) scale(0.9167)" d="M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm-5 10 3.5 3.5 6-7" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="788" y="521" font-size="19" fill="#112039" font-weight="650">Every attempt</text>
+    <text x="788" y="545" font-size="17" fill="#425570" font-weight="400">One start and at most</text>
+    <text x="788" y="567" font-size="17" fill="#425570" font-weight="400">one final outcome</text>
+    <!-- Scheduled check and service state -->
+    <path d="M171 638H363q20 0 20-20V606" fill="none" stroke="#5F39AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#5F39AD" transform="translate(383 601) rotate(-90)"/>
+    <path d="M676 601v18q0 19 19 19h67" fill="none" stroke="#5F39AD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#5F39AD" transform="translate(768 638) rotate(0)"/>
+    <rect x="22" y="610" width="316" height="58" rx="9" fill="#F1F5FC" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(40,626) scale(1.0417)" d="M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm0 5v5l4 2" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="77" y="632" font-size="18" fill="#112039" font-weight="650">EventBridge</text>
+    <text x="77" y="655" font-size="16.5" fill="#425570" font-weight="400">Synthetic check every 30 min</text>
+    <rect x="774" y="610" width="264" height="58" rx="9" fill="#F4F5FA" stroke="none" stroke-width="1.4"/>
+    <path transform="translate(787,626) scale(0.9583)" d="M3 5c0-4 18-4 18 0s-18 4-18 0Zm0 0v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="821" y="632" font-size="18" fill="#112039" font-weight="650">DynamoDB</text>
+    <text x="821" y="655" font-size="16.5" fill="#425570" font-weight="400">Readiness and budget</text>
+    <path d="M-9 -5L0 0 -9 5Z" fill="#5F39AD" transform="translate(676 601) rotate(-90)"/>
+    <text x="530" y="643" font-size="16" fill="#5F39AD" font-weight="650" text-anchor="middle">Service health</text>
+    <path d="M26 676H1034" fill="none" stroke="#D5DFEB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path transform="translate(43,692) scale(0.8750)" d="m7 6-6 6 6 6m10-12 6 6-6 6M15 3 9 21" fill="none" stroke="#425570" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="76" y="709" font-size="17" fill="#425570" font-weight="600">AWS CDK in TypeScript</text>
+    <text x="530" y="709" font-size="17" fill="#425570" font-weight="600" text-anchor="middle">Bash automation</text>
+    <path transform="translate(793,691) scale(0.8750)" d="M6 4h-2v18h16V4h-3M8 2h8v5H8zM8 14l3 3 5-6" fill="none" stroke="#425570" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="825" y="709" font-size="17" fill="#425570" font-weight="600">GeeTestingPlatform</text>
+  </g>
 </svg>

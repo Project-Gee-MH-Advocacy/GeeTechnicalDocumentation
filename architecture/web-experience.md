@@ -14,7 +14,7 @@ The companion site was outside that change. Live behaviour may differ on either 
 
 ### 1.1 Patient site
 
-Home and Landing share a page. The header offers eight destinations, including two topic views of the rights guide.
+Home and Landing share a page. The header offers seven destinations, including two topic views of the rights guide.
 Keep the text-size control available alongside the navigation.
 
 | Patient path               | Expected destination                                                              |
@@ -27,6 +27,7 @@ Keep the text-size control available alongside the navigation.
 | `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
 | `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
 | `/rights/why-gee`          | Short introduction with words the visitor can show                                |
+| `/rights/how-it-works`     | How the Agent works, including source checks, telemetry and testing               |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
 Ask Gee opens in place from Home. A starter opens one answer in a single tap.
