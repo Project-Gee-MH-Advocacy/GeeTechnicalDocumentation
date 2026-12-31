@@ -94,7 +94,8 @@ function requireLabels(file, text, labels) {
 }
 
 requireLabels('README.md', readme, [branding, question, ...routes])
-for (const name of ['system-architecture', 'system-mobile', 'request-flow', 'request-mobile']) {
+const layouts = ['system-architecture', 'system-compact', 'system-mobile', 'request-flow', 'request-compact', 'request-mobile']
+for (const name of layouts) {
   const file = `assets/${name}.svg`
   if (!diagrams.has(file)) errors.push(`README.md → missing diagram ${file}`)
   if (!files.has(file)) continue
@@ -107,11 +108,18 @@ for (const name of ['system-architecture', 'system-mobile', 'request-flow', 'req
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
   requireLabels(file, visible, [...labels, ...routes])
+  if (name.startsWith('request')) {
+    const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
+    if (steps.length !== 9 || steps.some(([, x, y], i) =>
+      x !== steps[0][1] || (i > 0 && Number(y) <= Number(steps[i - 1][2])))) {
+      errors.push(`${file} → expected nine steps in one vertical column`)
+    }
+  }
 }
 
 if (errors.length) {
   console.error(errors.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`Checked ${pages.size} Markdown files, ${links} local references and four README diagrams.`)
+  console.log(`Checked ${pages.size} Markdown files, ${links} local references and ${layouts.length} README diagrams.`)
 }
