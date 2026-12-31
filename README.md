@@ -199,4 +199,4 @@ The private backend contains two more packages. [GeeRpcFormat](https://github.co
 | Can the server finish after a reader cancels? | [Shared deadline](ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](ENGINEERING.md#outcomes-and-failure-paths) |
 | What’s deployed, and how do I check a change? | [Stack inventory](architecture/aws.md#stack-inventory) · [Acceptance cases](quality/acceptance-cases.md) · [Engineering standards](standards/engineering.md) · [Release checks](ENGINEERING.md#release-checks) |
 
-GitHub Actions is paused. Include local results with your change. **[Start with one fictional question →](LOCAL_DEVELOPMENT.md)**
+GitHub Actions is paused for public repositories. The [private DEV web workflow](architecture/aws.md#github-actions-for-dev-web) is the only exception. Include local results with your change. **[Start with one fictional question →](LOCAL_DEVELOPMENT.md)**

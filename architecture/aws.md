@@ -67,6 +67,22 @@ The health check is a Lambda scheduled by EventBridge. No CloudWatch Synthetics 
 
 The health log group retains seven days, the answer log group 14 days and the site HTTP and page log groups 30 days. These are retention settings. The audit used configuration metadata and did not inspect log entries or conversations.
 
+### GitHub Actions for DEV web
+
+The private backend builds the IAM-protected DEV web app on relevant changes to main or a manual
+main-branch run. GitHub Actions replaces CodeBuild for this path. The build tests fictional requests
+and outputs the SHA-256 of the web handler. Only a successful build unlocks the deployment job.
+
+The deployment job uses a short-lived AWS identity scoped to the DEV stack. It checks the tested
+source digest and current revision, updates only the inline web handler, and checks the running code.
+A signed read must succeed and an anonymous read must be denied. If a post-update check fails, the
+job attempts to restore the previous code unless a newer revision has replaced it.
+
+On 31 December 2026 UTC, a push triggered a successful GitHub build and CloudFormation update.
+The running code matched the tested source. The signed request returned HTTP 200 and the anonymous
+request returned HTTP 403. The processing workers, Java agent, Alpha, Gamma and public sites have separate release paths.
+The following audit describes the earlier AWS build path, which has no automatic handoff to DEV.
+
 ### Manual AWS DEV verification
 
 On 31 December 2026, a read-only review in Canada Central traced a manual synthetic build from
