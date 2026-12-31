@@ -68,9 +68,12 @@ Operational counts, optional usage measurements and visitor-initiated reports ha
 Explain these separately. Keep the optional choice off initially. A report requires a deliberate submission.
 A failed report should be visible to its sender. A failed background counter must leave the answer usable.
 
-Measure outcomes using bounded categories. Never use free text, source topics, identifiers or full URLs as dimensions.
-Keep monitoring private and separate by site. A missing measurement does not establish success or failure.
-The [telemetry example](../examples/GeeAgentTelemetry.md) demonstrates a denominator and missing-data calculation.
+**Target metrics.** Every explicit question and each confirmed optional Send increments a local start counter
+before validation. A separate count captures the first observed result, including cancellation, timeout or
+interruption. An abrupt exit can leave the outcome unknown. Emit no request for an individual local observation.
+Batch only allowed totals separately from question handling. Exclude text, topics, identifiers, timestamps and URLs.
+Keep monitoring private and separate by site. The [telemetry contract](../examples/GeeAgentTelemetry.md)
+explains which counts belong in each calculation.
 
 Protected access belongs to a separate service boundary. Never populate public catalogues, model prompts,
 documentation, traces or test fixtures with record contents. A client-side role choice grants no access.

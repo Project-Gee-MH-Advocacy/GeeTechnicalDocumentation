@@ -1,85 +1,78 @@
 # GeeAgentTelemetry
 
-**Proposed package README · Public contract example**
+**Proposed public contract · Version 1**
 
-How often was an answer available when requested? This package would define which observations count, how to
-interpret missing observations and what information must stay out of a measurement.
+Every Ask Gee submission emits a start metric immediately, even when the answer never arrives.
+The browser records how the attempt ends if it can observe the result.
 
-The public repository starts empty. The schema, examples and checks below are proposals. They describe no live service.
-
-## 1. Count an outcome
+## 1. Count each attempt
 
 ```mermaid
-sequenceDiagram
-    accTitle: Accepting or dropping a proposed count
-    accDescr: Optional counts require permission. Only valid observations increment a counter.
-    participant App as Browser
-    participant Gate as Contract checks
-    participant Totals as Aggregate counts
-    App->>Gate: Propose one observation
-    alt Observation is optional and permission is absent
-        Gate-->>App: Drop optional observation
-    else Invalid fields or values
-        Gate-->>App: Drop entire observation
-    else Eligible and valid
-        Gate->>Totals: Increment the matching count
-    end
+flowchart TD
+    accTitle: Every submission counts
+    accDescr: The browser counts a start before any work and one result only if it observes the ending.
+    A["Submit a question or confirm Send"] --> B["Count started"]
+    B --> C{"Ending observed?"}
+    C -->|Yes| D["Count one result"]
+    C -->|No| E["Keep the start only"]
 ```
 
-Operational counts measure whether a requested answer became available. The separate optional tally measures use of
-alternate wording. Leave it off by default. A missing or uncertain preference keeps it off. Changing that preference
-does not change operational counting. A counting failure must never block an answer.
+Count a submitted question before local Routing Logic runs. If the reader later confirms **Send** for an optional
+answer, count that distinct request too. A local answer followed by Send yields two starts. Typing, editing a
+preview, checking availability and redisplaying an answer add none. A displayed clarification closes the local
+attempt as `ready`. Choosing a clarification option that submits a new question starts a fresh attempt.
 
-## 2. Proposed contract
+Use an in-memory guard per attempt. Ignore duplicate clicks and internal retries. The first terminal result wins.
+Discard late replies. An explicit **Try again** opens a new attempt. Service success alone cannot establish that
+the browser accepted a reply.
 
-This synthetic JSON object represents one observation. Require exactly three fields. Accept the integer `1` for
-`version` and only the case-sensitive string pairs in the table. Each accepted observation contributes one count.
+## 2. Emit only approved values
+
+This example is an in-memory counter increment. Require exactly three fields, integer version `1` and a
+case-sensitive pair from the table.
 
 ```json
-{
-  "version": 1,
-  "kind": "operational",
-  "outcome": "ready"
-}
+{"version": 1, "kind": "operational", "outcome": "started"}
 ```
 
-| Kind          | Outcome       | Counting unit                                      |
-| ------------- | ------------- | -------------------------------------------------- |
-| `operational` | `ready`       | One completed request with a displayable answer    |
-| `operational` | `unavailable` | One completed request without a displayable answer |
-| `optional`    | `rephrased`   | One deliberate switch to alternate wording         |
+| Kind          | Outcome       | When to increment                                                          |
+| ------------- | ------------- | -------------------------------------------------------------------------- |
+| `operational` | `started`     | Immediately on submission, before validation or asynchronous work          |
+| `operational` | `ready`       | The active view accepts a prepared answer, clarification or checked answer |
+| `operational` | `unavailable` | Validation fails, evidence is insufficient or the service returns an error |
+| `operational` | `cancelled`   | The reader cancels, clears or replaces pending work                        |
+| `operational` | `timed_out`   | The answer deadline expires                                                |
+| `operational` | `interrupted` | A connection loss or session expiry stops pending work                     |
+| `optional`    | `rephrased`   | The reader opts in and deliberately switches wording                       |
 
-**The browser owns this count.** Start with an explicit request for an optional answer. Count it once when the
-active view accepts the checked reply (`ready`) or reaches an error, validation failure or timeout (`unavailable`).
-Showing prepared help after an error does not turn that error into a success. A service response alone cannot
-establish that a reply passed the browser's final checks.
+Only the five rows from `ready` through `interrupted` are terminal. Showing prepared help after a failed
+optional request leaves its failure intact. An unexpected process exit can prevent a terminal metric.
+Never guess why an observation is missing.
 
-Exclude readiness probes, prepared-only interactions, internal retries and requests cancelled before completion.
-A late result after cancellation, a retry inside one request or redisplaying the same answer adds no second event.
-These totals cannot establish how many people received help or whether an answer was accurate.
+Keep the optional tally off unless expressly enabled. Aggregate in memory. Local actions trigger no per-attempt
+network call. Export only approved totals through a separate batch process. Exclude text, topic codes, timestamps,
+identifiers and URLs. Drop invalid observations in full. A failed counter or lost batch must never block an answer,
+repeat the request or cause a replay of an uncertain delivery.
 
-## 3. Calculate availability
+## 3. Interpret the numbers
 
-Use observations from the same version and reporting period. Divide ready outcomes by the sum of ready and unavailable
-outcomes. Exclude the optional tally. If the denominator is zero, display **No observations**.
+In a closed synthetic run, 12 starts yield seven ready, one unavailable, one cancelled, one timed out and
+one interrupted. The remaining start has no observed ending.
 
-In a synthetic exercise, a test harness independently confirms 12 completed requests. The counters show nine ready,
-one unavailable and three rephrased. Observed availability is 9 / 10 = **90%**. Coverage is 10 / 12 = **83.3%**.
-The two missing outcomes put full-run availability between 9 / 12 and 11 / 12, or **75% to 91.7%**.
-Without an independent total, mark coverage **unknown**.
-Never interpret a missing observation as an unavailable answer.
+- **Observed endings** cover 11 / 12 starts (91.7%).
+- **Responses ready** account for 7 / 12 starts (58.3%). Optional rephrasing never enters either calculation.
 
-## 4. Verify before adoption
+Compare the same version and population. Show **No observations** for zero starts. In live time windows,
+pending work, boundary crossings and lost batches can distort both ratios. Keep gaps visible. Without an
+independent total, delivery coverage is unknown. A ready response can be a clarification. Counts cannot establish
+unique visitors or answer accuracy.
 
-Use synthetic inputs and inspect only the expected changes to counters.
+## 4. Verify with synthetic inputs
 
-- Submit the example once. Expect one ready count. Repeat the display without a new request. Expect no change.
-- Try an extra field, an unsupported version and a mismatched pair. Drop each object in full without preserving its contents.
-- Try the optional pair with counting off, then on. Expect exactly one increment across both attempts.
-- Simulate an interrupted submission. Keep the answer usable. Avoid replaying an observation whose delivery is uncertain.
-
-Exclude free text, topic selections, timestamps and identifiers. Keep small groups out of public reports.
-Review a new outcome for sensitivity and denominator changes before extending the contract.
-
-Use native JavaScript in the browser, Java for private services, TypeScript for AWS CDK and Bash for scripts.
-Keep the public contract independent of each implementation.
+1. Submit a question with a prepared answer. Dismiss its preview. Expect one start, one ready and no answer request.
+2. Confirm Send, retry internally, clear, then release a late success. Expect one more start and one cancellation.
+3. Race a deadline against a reply in both orders. Expect exactly one terminal result each time.
+4. Disconnect during a request, then simulate an unobservable exit in a separate run. Expect two starts and
+   one interruption at the point of emission. An abrupt exit may lose unexported counters.
+5. Add an extra field or an unknown outcome. Expect no increment. Switch wording with consent off, then on.
+   Expect exactly one optional increment. Fail the batch export and confirm the displayed answer stays usable.

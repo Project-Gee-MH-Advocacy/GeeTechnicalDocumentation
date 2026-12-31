@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+  <title id="title">Ask Gee · Target architecture</title>
+  <desc id="desc">Routing Logic selects local guidance or, with approval, an AI answer checked against sources. The browser shows a valid result or offers a fallback. Metrics begin at submission, even for unfinished attempts.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="0.55">
+      <stop stop-color="#132840"/><stop offset="1" stop-color="#101B2F"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".85" fill="#B0CAEF" opacity=".17"/>
+    </pattern>
+  </defs>
+  <rect width="360" height="300" rx="16" fill="url(#field)"/>
+  <rect width="360" height="300" rx="16" fill="url(#dots)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+    <path d="M153 68V74Q153 83 143 83H99Q92 83 92 90V94" stroke="#65E8CC" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(92 102) rotate(90)" fill="#65E8CC"/>
+    <path d="M207 68V74Q207 83 217 83H261Q268 83 268 90V94" stroke="#C4ABFF" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(268 102) rotate(90)" fill="#C4ABFF"/>
+    <path d="M92 167V175Q92 185 103 185H141Q153 185 153 193V196" stroke="#65E8CC" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(153 204) rotate(90)" fill="#65E8CC"/>
+    <path d="M268 167V175Q268 185 257 185H219Q207 185 207 193V196" stroke="#C4ABFF" stroke-width="2.5" fill="none"/><path d="M-9-5 0 0-9 5Z" transform="translate(207 204) rotate(90)" fill="#C4ABFF"/>
+    <rect x="68" y="13" width="224" height="55" rx="11" fill="#1B3453" stroke="#517BA4" stroke-width="1.4"/>
+    <g transform="translate(88 27) scale(0.8)" fill="none" stroke="#93C8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26v-6a5 5 0 0 1 5-5h9a5 5 0 0 0 5-5V5M19 10l5-5 5 5M17 15c5 0 7 2 7 6v5M19 21l5 5 5-5"/><circle cx="5" cy="26" r="3" fill="#1c304e"/></g>
+    <text x="194" y="37" fill="#F7FAFF" font-size="18" font-weight="700" text-anchor="middle">Ask Gee</text>
+    <text x="194" y="55" fill="#C6D7EC" font-size="14" font-weight="400" text-anchor="middle">Routing Logic</text>
+    <rect x="10" y="102" width="164" height="65" rx="10" fill="#123E45" stroke="#39988D" stroke-width="1.4"/>
+    <text x="92" y="129" fill="#65E8CC" font-size="16" font-weight="700" text-anchor="middle">On this device</text>
+    <text x="92" y="150" fill="#D6F5EE" font-size="14" font-weight="400" text-anchor="middle">Prepared guidance</text>
+    <rect x="186" y="102" width="164" height="65" rx="10" fill="#312C54" stroke="#8D76CF" stroke-width="1.4"/>
+    <text x="268" y="129" fill="#D8C7FF" font-size="16" font-weight="700" text-anchor="middle">With approval</text>
+    <text x="268" y="150" fill="#E6DFFF" font-size="14" font-weight="400" text-anchor="middle">AI with fact checks</text>
+    <rect x="68" y="204" width="224" height="42" rx="11" fill="#1B3453" stroke="#517BA4" stroke-width="1.4"/>
+    <g transform="translate(85 214) scale(0.67)" fill="none" stroke="#93C8FF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h16a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H13L5 30v-7q-2-1-2-4V9a5 5 0 0 1 5-5Z"/><path d="m10.5 14 4 4 7-8"/></g>
+    <text x="192" y="231" fill="#F7FAFF" font-size="16" font-weight="700" text-anchor="middle">Answer or fallback</text>
+    <g transform="translate(58 261) scale(0.77)" fill="none" stroke="#FFCE75" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 17h7l5-13 6 24 5-11h7"/></g>
+    <text x="92" y="279" fill="#FFCE75" font-size="15" font-weight="600" text-anchor="start">Every attempt emits metrics</text>
+      </g>
+</svg>

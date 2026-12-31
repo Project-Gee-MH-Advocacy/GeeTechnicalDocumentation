@@ -42,9 +42,9 @@ Return a synthetic reply with duplicate citations.
 Expect an unavailable message, a link to advocacy and the original prepared answer.
 Reject any display of the unverified reply, including in the sentence view.
 
-For the proposed [telemetry contract](../examples/GeeAgentTelemetry.md), expect one unavailable outcome even
-if prepared help remains visible. Run a second case with cancellation before the reply. Expect no new outcome.
-No service-side success may increment these browser counts.
+Expect two starts, one local `ready` and one optional `unavailable`. Keeping the prepared answer visible
+cannot change the optional result. Repeat with a cancellation before the reply. Expect `cancelled` for the
+second attempt and no extra count when a late answer arrives.
 
 ## 6. Frontend performance
 
@@ -97,3 +97,21 @@ without exposing the draft in the sharing view.
 In an isolated simulation, save the previous build, deliver the candidate and force a failed page check.
 Verify recovery restores the previous pages and links. Repeat with an intervening newer build.
 Recovery must stop before overwriting newer work. Neither rehearsal may alter a live site.
+
+## 14. Metrics for unfinished attempts
+
+Use a fake in-memory counter and controlled clock. Inspect [telemetry](../examples/GeeAgentTelemetry.md)
+at emission, independently of batch delivery. Submit one question or confirm one prepared Send per row.
+
+| Scenario                                             | Starts | Terminal metric |
+| ---------------------------------------------------- | ------ | --------------- |
+| Prepared answer or clarification appears             | 1      | `ready`         |
+| Selection fails validation                           | 1      | `unavailable`   |
+| Clear pending work, then deliver the answer          | 1      | `cancelled`     |
+| Deadline expires before a valid reply                | 1      | `timed_out`     |
+| Connection loss stops an active request              | 1      | `interrupted`   |
+| Simulate an abrupt exit immediately after submission | 1      | None observed   |
+
+The start must precede validation and any network operation. Duplicate clicks, internal retries and stale replies
+add no counts. Repeat with a failed counter and verify the same visible behaviour. Inspect an exported batch for
+disallowed fields. Fail on any text, topic, URL, timestamp, identifier or per-attempt network call for a local action.

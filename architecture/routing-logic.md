@@ -89,6 +89,10 @@ Discard late results after a change of subject or a cleared session.
 The reference frontend distinguishes these reports from automatic numerical operational counts and an optional tally.
 Clearing a session cannot retract counts already sent. Report delivery failures should be visible and allow a retry.
 
+In the [target metrics contract](../examples/GeeAgentTelemetry.md), count a submitted question before routing.
+Showing a prepared answer or clarification records `ready`. Editing or dismissing a preview adds no attempt.
+Confirming **Send** starts a distinct attempt, including when it is later cancelled.
+
 ### 4.1 Adversarial regression examples
 
 Use synthetic fixtures. Check the visible text, keyboard focus, navigation history and outgoing requests together.

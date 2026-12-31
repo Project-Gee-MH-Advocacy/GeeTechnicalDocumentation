@@ -41,6 +41,11 @@ aggregate counters. The template may already be cached. A page response includes
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
 
+The page counter above describes the reference delivery path. The proposed Ask Gee counters in section 3
+measure separate user actions. A single page can serve many attempts. For the target renderer, also record
+a page start before reading the bundle and a separate success, missing page or delivery error when known.
+Keep these counters independent of Ask Gee and never label them with a raw path or query.
+
 The browser uses an in-memory view and history model for transitions inside a loaded document.
 A direct URL must still identify the right page when a person opens it in a new tab.
 See the [route inventory](web-experience.md) for the separate site contracts.
@@ -50,18 +55,18 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 The public package boundaries allow a user-facing change to be reviewed without distributing private service code.
 Keep calls in process where a separate network hop would add cost or latency without improving isolation.
 
-| Responsibility       | Owns                                                        | Does not own                                     |
-| -------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
-| Web application      | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
-| Shared Routing Logic | Clarification, local intent and follow-up behaviour         | Network requests and final evidence decisions    |
-| Privacy safeguards   | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
-| Private Java backend | Protected operations, independent validation and API access | Public exposure of private source or data        |
-| Agent orchestration  | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
-| MCP integration      | Bounded lookup of an approved public source by ID           | Arbitrary browsing or access to a private record |
-| Evidence checks      | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
-| Agent telemetry      | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
-| Testing platform     | Isolated fixtures and reproducible verification             | Authority to release                             |
-| Infrastructure       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
+| Package                       | Owns                                                        | Does not own                                     |
+| ----------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| GeeAgentMCP                   | Bounded lookup of an approved public source by ID           | Arbitrary browsing or access to a private record |
+| GeeAgentOrchestrator          | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
+| GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
+| GeeAwsInfrastructureCDK       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
+| GeeFactCheckerOracle          | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
+| GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
+| GeeHorizontalPromptAndRouting | Clarification, local intent and follow-up behaviour         | Network requests and final evidence decisions    |
+| GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
+| GeePrivateBackend (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
+| GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
 The [package directory](../README.md#3-work-in-a-gee-package) links each responsibility
 to a draft README or a maintained repository.
@@ -72,6 +77,10 @@ The engineering prompt library supports contributor work. Patient-facing guidanc
 A fictional reader asks when a library room opens. The input is intentionally outside the medical domain so
 engineers can test the mechanics without creating a factual claim about patient rights.
 
+**Metrics start before the work.** The browser emits `started` when the reader submits a question and again if
+they explicitly send a reviewed request for an optional answer. These are separate attempts. Page loads and
+availability checks are separate operations. Neither increments the Ask Gee attempt count.
+
 1. **Recognize locally.** [Routing Logic](routing-logic.md) selects a public intent. Ambiguity prompts a choice.
    Where a prepared response is sufficient, the interaction can end here.
 2. **Review.** The browser shows the general selection, purpose and destination. Removing a topic updates the
@@ -81,14 +90,14 @@ engineers can test the mechanics without creating a factual claim about patient 
 4. **Retrieve.** The [orchestrator](../examples/GeeAgentOrchestrator.md) asks the
    [Model Context Protocol adapter](../examples/GeeAgentMCP.md) for the approved source metadata.
    Use that metadata to locate the exact passage. A title or link alone is insufficient.
-5. **Generate and check.** The proposed generator receives a general question and reviewed material.
+5. **Generate and check.** The orchestrator supplies Amazon Bedrock with a general question and reviewed material.
    The [evidence check](../examples/GeeFactCheckerOracle.md) compares the candidate with the passage.
    If the source says “by appointment”, a draft promising unrestricted entry must be withheld.
 6. **Display.** Accept only a current response with recognized source references. Present its qualifications
    alongside the claim. Keep the selected sentence separate from the rest of the screen.
-7. **Count.** The browser records the final outcome of an active optional request once, after its own checks.
-   A failed count cannot trigger another answer request. Cancellation invalidates a late reply and excludes it
-   from completed outcomes.
+7. **Close the attempt.** Record the first observed result, including cancellation, timeout or interruption.
+   A sudden exit can leave only the start. Ignore late replies and never repeat a request to repair a counter.
+   See [GeeAgentTelemetry](../examples/GeeAgentTelemetry.md) for the complete outcome table.
 
 ## 4. Design for a dependency failure
 

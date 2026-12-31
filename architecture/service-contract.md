@@ -1,6 +1,6 @@
 # Public service contract
 
-**Target design · Java backend**
+**Target design · GeePrivateBackend (private) · Java**
 
 The public site needs a way to request an optional answer without giving a service the person's original words.
 The private backend owns the decision to accept or reject a request. This guide describes behaviour a client can
@@ -45,6 +45,10 @@ sequenceDiagram
 Treat a completed request and an active screen as separate conditions. A response may arrive after cancellation.
 Render it only if it belongs to the current selection and passes the response checks.
 A timeout must leave the local guide accessible. Do not automatically resend a question.
+
+The browser counts the confirmed send immediately. Clearing pending work records `cancelled`. A deadline records
+`timed_out`. Whichever happens first closes the attempt. A later service success cannot change the result.
+Keep [attempt metrics](../examples/GeeAgentTelemetry.md) independent of the Java response and its delivery.
 
 ## 3. Contract exercise
 

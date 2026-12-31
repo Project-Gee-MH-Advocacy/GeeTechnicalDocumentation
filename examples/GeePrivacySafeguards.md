@@ -51,10 +51,11 @@ available. Never retry with the original text. Follow [Routing Logic](../archite
 
 ## 3. Count outcomes and clear state
 
-Required operational metrics count completed answer outcomes. The separate optional tally counts deliberate switches
-to alternate wording. Leave it off unless the reader opts in. Sending a question never enables the optional tally.
-Neither count may contain topic selections or user text. A counting failure must leave the answer usable.
-See [GeeAgentTelemetry](GeeAgentTelemetry.md) for counting rules.
+Count every submission in memory immediately, including local questions. Capture the first observed result,
+even when work is cancelled, times out or is interrupted. A missing ending stays unknown. Only export approved
+totals in a separate batch. Local attempts must never trigger individual network calls.
+Exclude text, topics, timestamps, URLs and identifiers. Keep optional rephrasing counts off unless the reader
+opts in. A failed counter must leave the answer usable. See [GeeAgentTelemetry](GeeAgentTelemetry.md).
 
 Exclude private logs from public reports and test fixtures. Keep user text out of diagnostics, URLs, browser history
 and persistent storage. On clearing or expiry, discard drafts, searches, answers and pending approvals.
@@ -68,6 +69,7 @@ Use an isolated browser and a simulated service. Record only pass or fail for ea
 1. Map “paper kite” to a public test topic. Type it and decline the preview. Expect zero remote answer requests.
 2. Remove one of two synthetic topics. Confirm only the retained topic crosses with the reviewed choices.
 3. Give the simulated service an unexpected field directly. Expect rejection and zero source lookups.
-4. With the tally off, complete one request and switch wording. Expect one operational count and no optional count.
+4. With the tally off, submit one local question and switch wording. Expect one start, one ready and no optional count.
 5. Hold a reply, clear the tab and release it. Press Back and Forward. Repeat with expiry.
-   Neither the discarded draft nor the late reply may appear.
+   Expect a start for each send, then one cancellation for clearing and one interruption for expiry.
+   Neither the discarded draft nor the late reply may appear. No late result may change the counters.
