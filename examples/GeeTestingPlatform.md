@@ -4,7 +4,8 @@
 runs Project Gee's public tests on GitHub Actions. Fork the repository and run `node web/run.cjs`
 with Node.js 24 to check routing, consent, citations and search. The web checks need no package installation.
 
-For the full suite, use Python 3.12 and Node.js 24 from the root of your fork.
+For the full suite, use Python 3.12, Node.js 24 and OpenSSL from the root of your fork.
+The contract and beta jobs require loopback connections on your machine.
 
 ```sh
 python3 -m venv .venv
@@ -16,11 +17,13 @@ npm test
 ```
 
 [GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs all ten suites on branch pushes, pull requests and merge queues. On your fork select
+runs all contributor suites on branch pushes, pull requests and merge queues. The first job reads
+`node run.cjs --matrix` to give each suite in `npm test` its own job. On your fork select
 **Actions → Project Gee tests → Run workflow**. The [workflow examples](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/release)
 show how to trigger tests from another repository and how to check a private release.
-Browser checks cover 132 chat cases and 420 guided conversations. They use synthetic fixtures and
-a simulated generator. Contributors need no cloud credentials or private application checkout.
+Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan expiry, beta sessions
+and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
+These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
 Read the [contribution guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/CONTRIBUTING.md)
 to add a regression test. The proposed evidence format and Bash example below illustrate the broader
