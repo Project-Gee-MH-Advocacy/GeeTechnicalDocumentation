@@ -7,13 +7,18 @@ with Node.js 24 to check routing, consent, citations and search. The web checks 
 For the full suite, use Python 3.12 and Node.js 24 from the root of your fork.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r services/requirements.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 npm test
 ```
 
 [GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
-runs each suite independently on branch pushes and pull requests. You can also start a run on your fork.
+runs all ten suites on branch pushes, pull requests and merge queues. On your fork select
+**Actions → Project Gee tests → Run workflow**. The [workflow examples](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/main/release)
+show how to trigger tests from another repository and how to check a private release.
 Browser checks cover 132 chat cases and 420 guided conversations. They use synthetic fixtures and
 a simulated generator. Contributors need no cloud credentials or private application checkout.
 
@@ -27,7 +32,7 @@ Platform maintainers own isolation, repeatable fixtures, result codes and report
 Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
 A passing test never authorises deployment.
 
-The public suite uses Node.js, Playwright Chromium and standard-library Python.
+The public suite uses Node.js, Playwright Chromium and Python with Moto for simulated cloud services.
 Keep test dependencies out of the visitor's download.
 
 ## 2. Proposed runner contract
