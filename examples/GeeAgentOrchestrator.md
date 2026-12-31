@@ -1,12 +1,12 @@
 # GeeAgentOrchestrator
 
-**Java 17 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
+**Java 17 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
 
 One confirmed request gets one deadline. The coordinator returns a draft only when the checker accepts
 every factual claim and the supporting passages match the citations. The application supplies the catalogue,
 generator, checker and counters.
 
-Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/c33abcc00e11ad1f6074a2a652bee2b394af6cd3/README.md) with Bash and JDK 17.
+Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/README.md) with Bash and JDK 17.
 Expect `GeeAgentOrchestrator checks passed`. The tests use simulated dependencies and a controlled clock.
 
 ## 1. Follow a validated request
@@ -61,6 +61,8 @@ Use fictional library hours and simulated dependencies with external traffic dis
 
 `TransientCatalogueException` permits one local read retry after 5–15 ms of jitter if time remains.
 Generation and checking each run at most once. Another paid request requires fresh reader confirmation.
+If a worker fails while the caller is waiting, the caller rechecks interruption, cancellation and expiry in
+that order before reporting an ordinary adapter failure. The tests change each signal during the same poll.
 
 | Service result | Caller action |
 | --- | --- |

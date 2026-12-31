@@ -271,18 +271,18 @@ Start with the behaviour you want to change. Each guide links to an implementati
 
 | Repository | Status | Where to start |
 | --- | --- | --- |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Design | [Navigation, rendering and search](examples/GeeFrontendWebApplication.md) |
-| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Design | [Routing Logic and follow-ups](examples/GeeHorizontalPromptAndRouting.md) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Design | [Sharing and clearing](examples/GeePrivacySafeguards.md) |
-| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) | Private | [Service boundary](architecture/service-contract.md), website and simulator |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java 17 | [Deadlines and cancellation](examples/GeeAgentOrchestrator.md) |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Design | [Public source metadata](examples/GeeAgentMCP.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Catalogue | [Generation and audit instructions](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee) |
-| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | Java 17 | [Claim verification and coverage](examples/GeeFactCheckerOracle.md) |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java 17 | [Deadlines and cancellation](examples/GeeAgentOrchestrator.md) |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java 17 | [Client and service counts](examples/GeeAgentTelemetry.md) |
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | TypeScript | [AWS Cloud Development Kit (CDK) stack](examples/GeeAwsInfrastructureCDK.md) |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suites | [Browser, agent and release checks](examples/GeeTestingPlatform.md) |
+| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | Java 17 | [Claim verification and coverage](examples/GeeFactCheckerOracle.md) |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Design | [Navigation, rendering and search](examples/GeeFrontendWebApplication.md) |
+| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Design | [Routing Logic and follow-ups](examples/GeeHorizontalPromptAndRouting.md) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Catalogue | [Generation and audit instructions](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Design | [Sharing and clearing](examples/GeePrivacySafeguards.md) |
+| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) | Private | [Java agent](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/tree/main/agent), [service boundary](architecture/service-contract.md) and simulator |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | This guide | [Architecture](architecture/system-design.md) and [standards](#engineering-standards) |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suites | [Browser, agent and release checks](examples/GeeTestingPlatform.md) |
 
 </details>
 
@@ -305,9 +305,16 @@ run `bash agent/test.sh` in that revision of GeeTestingPlatform. The fictional m
 an unsupported answer returns only an unavailable outcome, and the original request succeeds again.
 These checks run without a live model.
 
+The [private Java agent](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/tree/main/agent) applies the same
+17 synthetic requests to the packaged handler. The drafter and reviewer receive separate interfaces. The service
+counts the start before validation and the first observed outcome, even when the request ends early.
+
 </details>
 
 ## Release checks
+
+A push updates GitHub. When Actions is disabled, tests, packaging, scheduled checks and promotion stay paused.
+After re-enabling Actions, verify a fresh build of the intended revision before promoting it.
 
 [Documentation checks](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
 verify the links inside this repository, the nine diagram layouts and the pinned browser example.
@@ -325,7 +332,7 @@ to record which checks actually ran.
 <details>
 <summary>Local development and test scope</summary>
 
-The [documentation workflow](.github/workflows/documentation.yml) runs the browser example on pushes and pull requests.
+When enabled, the [documentation workflow](.github/workflows/documentation.yml) runs the browser example on pushes and pull requests.
 The [contributor suite](examples/GeeTestingPlatform.md) also checks the Java contract. Live AWS behaviour and the
 planned telemetry batches need separate verification.
 
