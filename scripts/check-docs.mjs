@@ -93,7 +93,13 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence', 'JDK 21'])
+requireLabels('standards/technology.md', read('standards/technology.md'), ['JDK 21', 'Java 21'])
+for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeFactCheckerOracle', 'GeeTestingPlatform']) {
+  const guide = 'examples/' + library + '.md'
+  requireLabels(guide, read(guide), ['JDK 21'])
+}
+requireLabels('examples/GeeAwsInfrastructureCDK.md', read('examples/GeeAwsInfrastructureCDK.md'), ['Java 21'])
 // The fresh checkout and fixture links must use the same test revision as CI.
 const workflow = read('.github/workflows/documentation.yml')
 const revision = workflow.match(/repository: Project-Gee-MH-Advocacy\/GeeTestingPlatform\s+ref: ([a-f0-9]{40})\b/)?.[1]
@@ -138,7 +144,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', ...answerComponents
+      'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
@@ -148,7 +154,7 @@ for (const name of ['project-gee', ...layouts]) {
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
   requireLabels(file, visible, ['JAVA INTEGRATION DESIGN', ...labels, ...routes, ...answerComponents])
   if (name.startsWith('system-')) {
-    requireLabels(file, visible, architectureLabels)
+    requireLabels(file, visible, [...architectureLabels, 'Java 21 on AWS Lambda'])
     if (svg !== renderArchitecture(name.slice('system-'.length))) {
       errors.push(`${file} → regenerate with node scripts/system-architecture.mjs`)
     }

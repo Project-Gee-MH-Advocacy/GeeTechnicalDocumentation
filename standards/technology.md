@@ -57,7 +57,8 @@ An unmeasured dependency change is incomplete.
 
 ## 2. Java services
 
-**STACK-02.** Pin a supported JDK and build wrapper for each service. Keep request parsing, application rules,
+**STACK-02.** Use JDK 21 for Java libraries, services and tests. Pin the build wrapper for each service
+and use the Java 21 runtime for Java Lambda functions. Keep request parsing, application rules,
 adapters and persistence separate. Model a validated input differently from an untrusted request.
 Use immutable values where practical. Prefer explicit typed results for expected outcomes and preserve error causes
 inside the service without returning implementation detail to a caller.
