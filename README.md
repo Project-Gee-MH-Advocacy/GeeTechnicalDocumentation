@@ -1,15 +1,15 @@
 <h1 align="center"><img src="assets/project-gee.svg" width="100%" alt="Project Gee"></h1>
 
 <p align="center">
-  <strong>Understand your rights. Find an independent advocate.</strong><br>
-  <a href="https://projectgee.com/">Project Gee</a> is a guide for people held under British Columbia’s <em>Mental Health Act</em>.
+  <strong>Understand your rights. Find&nbsp;an&nbsp;independent&nbsp;advocate.</strong><br>
+  <a href="https://projectgee.com/">Project Gee</a> helps people held under&nbsp;B.C.’s&nbsp;<em>Mental&nbsp;Health&nbsp;Act</em>.
 </p>
 
 <p align="center">
-  <a href="#system-architecture">Architecture</a> ·
-  <a href="#request-flow">Request flow</a> ·
-  <a href="#run-the-example">Run the example</a> ·
-  <a href="#packages">Packages</a> ·
+  <a href="#system-architecture">Architecture</a>&ensp;
+  <a href="#request-flow">Request&nbsp;flow</a>&ensp;
+  <a href="#run-the-example">Run&nbsp;the&nbsp;example</a>&ensp;
+  <a href="#packages">Packages</a>&ensp;
   <a href="#engineering-standards">Standards</a>
 </p>
 
@@ -51,9 +51,9 @@ and model context. Engineering prompts stay outside the patient request path.
 
 ## Request flow
 
-A reader asks how to request a **Mental Health Review Board (MHRB) hearing**.
-Ask Gee shows [Form 7 and the Board’s instructions](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/)
-even when AI is unavailable. The reader can stop there. Gee never submits the application.
+For a **Mental Health Review Board (MHRB) hearing**, Ask Gee links to
+[Form 7 and the Board’s instructions](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
+The link appears even when AI is offline. Gee never submits the application.
 
 <picture>
   <source media="(max-width: 479px)" srcset="assets/request-mobile.svg">
@@ -77,7 +77,7 @@ confirmed selection and starts the second attempt.
 1. **Route in the tab.** Count `started` before [Routing Logic](architecture/routing-logic.md) runs.
    The question matches the hearing topic. Ambiguous wording can trigger a clarifying question.
 2. **Check the local answer.** Verify the prepared wording, actions and source references before rendering.
-   The reader sees suggested wording, Form 7 and section 25 of the *Mental Health Act*. The local attempt
+   The reader sees suggested wording, Form 7 and section 25 of British Columbia’s *Mental Health Act*. The local attempt
    ends as `ready`. If AI is unavailable, the prepared answer still works and Send stays hidden.
 3. **Preview the selection.** The preview reads “How can someone ask for review hearings in B.C.?”
    The reader keeps **Answer and next step** and leaves the optional tally off. Editing a topic updates the
