@@ -1,4 +1,4 @@
-// Replay the README's synthetic transcript against the pinned, in-memory web harness.
+// Replay the engineering guide’s synthetic transcript against the pinned, in-memory web harness.
 // Usage from the documentation checkout: node scripts/trace-answer.mjs ../GeeTestingPlatform
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
@@ -6,8 +6,8 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { setImmediate as tick } from 'node:timers/promises'
 
-const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
-const example = readme.split('### Decode the request and inspect the evidence\n')[1]?.split('\n### ')[0]
+const guide = readFileSync(new URL('../ENGINEERING.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+const example = guide.split('### Decode the request and inspect the evidence\n')[1]?.split('\n### ')[0]
 const json = example?.match(/^```json\r?\n([\s\S]*?)^```$/m)?.[1]
 const code = example?.match(/`(ask\/[^\s`]+)`/)?.[1]
 assert(json && code, 'Expected a request body and JSON reply in the evidence example')
@@ -17,7 +17,7 @@ const hearing = 'How do I request an MHRB hearing?'
 const checkedOut = process.argv[2]
 const harness = checkedOut && resolve(checkedOut, 'web/harness.cjs')
 if (!harness || !existsSync(harness)) {
-  console.error('Use node scripts/trace-answer.mjs <GeeTestingPlatform checkout>. See README → Run the example.')
+  console.error('Use node scripts/trace-answer.mjs <GeeTestingPlatform checkout>. See LOCAL_DEVELOPMENT.md → Replay the evidence example.')
   process.exit(2)
 }
 const { session } = createRequire(import.meta.url)(harness)
@@ -64,10 +64,10 @@ async function run(label, payload, expected) {
   trace.push(label.padEnd(22) + expected)
 }
 
-await run('README reply', reply, 'shown')
+await run('Supported reply', reply, 'shown')
 await run('Missing proof', { ...reply, proof: [] }, 'withheld')
 await run('Repeated citation', { ...reply, cite: [...reply.cite, reply.cite[0]] }, 'withheld')
 await run('Clear before reply', reply, 'cleared')
 const output = trace.join('\n')
-assert(readme.includes('```text\n' + output + '\n```'), 'Update the README trace to match these results:\n' + output)
+assert(guide.includes('```text\n' + output + '\n```'), 'Update the engineering guide trace to match these results:\n' + output)
 console.log(output)

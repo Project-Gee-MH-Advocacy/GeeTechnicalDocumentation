@@ -1,4 +1,5 @@
 // One source for all three GitHub layouts. Run from the repository root with Node.js 24.
+import { icon as awsIcon } from './icons.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 function render(layout) {
@@ -43,10 +44,10 @@ function render(layout) {
   const services = {
     1: ['Routing Logic', 'M4 20v-3a5 5 0 0 1 5-5h5a5 5 0 0 0 5-5V3m-4 4 4-4 4 4M11 12h4a4 4 0 0 1 4 4v5l-4-4m4 4 4-4'],
     9: ['Browser', 'M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25'],
-    4: ['API Gateway · Java on Lambda', 'M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4'],
-    5: ['DynamoDB', 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0'],
+    4: ['API Gateway · Java on Lambda', null],
+    5: ['DynamoDB', null],
     6: ['Local catalogue', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
-    7: ['Amazon Bedrock', 'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6'],
+    7: ['Amazon Bedrock', null],
     8: ['GeeFactCheckerOracle', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
   }
 
@@ -68,8 +69,11 @@ function render(layout) {
       const stacked = (mobile && n >= 4 && n <= 8) || (compact && n === 4)
       if (stacked) y += 23
       const x = stacked ? body : mobile ? (n === 1 ? 219 : 248) : compact ? 301 : 526
-      add(`<path d="${icon}" transform="translate(${x} ${y - size(18, 15)}) scale(${size(1, 0.8)})" stroke="${colour}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)
-      label(x + size(33, 25), y, name, size(19, 15, 15.5), colour, 600, -0.18)
+      const aws = {4:['APIGateway','Lambda'],5:['DynamoDB'],7:['Bedrock']}[n]
+      const side = size(26,20,21)
+      if (aws) aws.forEach((key,i)=>add(awsIcon(key, x+i*(side+3), y-side+5, side)))
+      else add(`<path d="${icon}" transform="translate(${x} ${y - size(18, 15)}) scale(${size(1, 0.8)})" stroke="${colour}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)
+      label(x + size(33, 25) + (n===4 ? side+3 : 0), y, name, size(19, 15, 15.5), colour, 600, -0.18)
     }
     y = lines(description, y + size(31, 23, 25))
     if (stop) {

@@ -16,7 +16,7 @@ Use the patient site candidate unless the case names another build. Simulate ext
 Record the build, case, expected behaviour, observed outcome and any checks you could not run.
 
 The [web experience](../architecture/web-experience.md) and [Routing Logic](../architecture/routing-logic.md)
-define the behaviours under test. [Run the example](../README.md#run-the-example) for the four pinned
+define the behaviours under test. [Run the example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) for the four pinned
 browser test groups. The [documentation workflow](../.github/workflows/documentation.yml) is disabled. Run that subset locally.
 Record the Java library, site integration, physical device and release checks separately.
 
@@ -44,7 +44,7 @@ navigation. Opening a form must never indicate submission.
 
 ### Answer review
 
-Use the **31 December 2026** [original sample](https://projectgee.com/rights/how-it-works?view=stats#original) in [Our Stats](../README.md#reading-our-stats). Check the same 100
+Use the **31 December 2026** [original sample](https://projectgee.com/rights/how-it-works?view=stats#original) in [Our Stats](../ENGINEERING.md#reading-our-stats). Check the same 100
 fictional questions for every build. Count an answer only when it addresses the question fully and stays
 within the evidence. Keep missing answers in the denominator.
 
@@ -249,7 +249,7 @@ Never replay that batch or repeat the question.
 
 ## 15. Oracle confidence and evidence coverage
 
-Use separate fixtures for the [website meter and Java library](../README.md#what-confidence-means).
+Use separate fixtures for the [website meter and Java library](../ENGINEERING.md#what-confidence-means).
 The disabled documentation workflow specifies the earlier web fixture. Run the meter and Java tests separately.
 
 | Fixture | Input | Expected result |
@@ -273,4 +273,4 @@ Neither a late reply nor its meter may restore the cleared conversation.
 
 ---
 
-[← Run the example](../README.md#run-the-example) &nbsp;·&nbsp; [Review and release →](../standards/review-and-release.md)
+[← Run the example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) &nbsp;·&nbsp; [Review and release →](../standards/review-and-release.md)

@@ -15,7 +15,7 @@
 
 `GeeAgentPipelineDev` defines one private Java 21 Lambda in `ca-central-1` for fictional library scenarios.
 It has no public URL, API Gateway, model permission or patient data store. The
-[website architecture](../README.md#design) is a separate design.
+[website architecture](../ENGINEERING.md#java-integration-design) is a separate design.
 
 **Verify locally**
 
@@ -59,7 +59,7 @@ The `unsupported`, `missing`, `stale` and `unsafe` cases and a malformed request
 The other three named cases check cancellation, timeout and interruption. Record the revision alongside the results.
 
 The [17-request Java contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/agent/README.md) checks an adapter locally.
-Neither local test requires a deployed stack. The [three-archive backend build](../README.md#private-java-packages)
+Neither local test requires a deployed stack. The [three-archive backend build](../ENGINEERING.md#private-java-packages)
 provides the combined `agent.jar`. A library JAR does not contain the handler.
 
 ## 2. Ownership and dependencies

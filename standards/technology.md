@@ -97,7 +97,7 @@ Exercise success, missing input, a path containing spaces, failure halfway throu
 
 ## 5. Migration
 
-Distinguish the current implementation from the [system architecture](../README.md#design).
+Distinguish the current implementation from the [system architecture](../ENGINEERING.md#java-integration-design).
 Identify which revision and environment support each claim. A successful simulation establishes the behaviour
 of the tested code with its fixtures. Verify deployed integrations separately.
 
@@ -107,4 +107,4 @@ until the replacement is verified. Track remaining legacy behaviour explicitly.
 
 ---
 
-[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Coding standards →](engineering.md)
+[← Standards](../ENGINEERING.md#engineering-standards) &nbsp;·&nbsp; [Coding standards →](engineering.md)

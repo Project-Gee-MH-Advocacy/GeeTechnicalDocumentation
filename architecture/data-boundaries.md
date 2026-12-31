@@ -14,7 +14,7 @@
 Opening the guide, asking a local question and requesting an AI answer are different actions.
 The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
 presses **Send** or taps a suggested question for a supported topic while AI is ready. **Customize topics and answer style before sending**
-adds a review step. The [offline example](../README.md#run-the-example) and [design](service-contract.md)
+adds a review step. The [offline example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) and [design](service-contract.md)
 use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
 
 ## 1. What leaves the browser
@@ -31,7 +31,7 @@ use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) de
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
-In the [offline browser tests](../README.md#run-the-example), a local file or test build skips the availability
+In the [offline browser tests](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example), a local file or test build skips the availability
 check. A simulated eligible host checks once at startup. An unavailable service leaves the Form 7 link visible
 without a Send control. No availability check counts as an attempt.
 
@@ -58,7 +58,7 @@ Select **Customize topics and answer style before sending** to review the genera
 
 When optional counting is on, the service adds separate totals for question type and answer style
 after accepting an answer. It does not count a pair of choices or keep a list of topic IDs in those totals.
-The [entry counter](../README.md#reading-our-stats) is independent of this preference.
+The [entry counter](../ENGINEERING.md#reading-our-stats) is independent of this preference.
 
 Clearing the chat cannot withdraw a request or subtract a reader from totals. Treat the reference tests
 and target batch transport below as separate evidence.
@@ -73,7 +73,7 @@ The service accepts one to ten letters from the approved set. An unknown code or
 The service drafts from selected sources and reviews the new text against the original passages.
 The browser checks that the returned sequence, answer, citations, evidence and grades belong together.
 It rejects repeated replies. The sequence can reveal what help someone wants, even without their words.
-The [offline hearing example](../README.md#decode-the-request-and-inspect-the-evidence) illustrates an initial
+The [offline hearing example](../ENGINEERING.md#decode-the-request-and-inspect-the-evidence) illustrates an initial
 request and has no sixth field.
 
 ## 2. One decision to send

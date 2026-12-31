@@ -80,7 +80,7 @@ repeat the request or cause a replay of an uncertain delivery.
 Call `exportTo(sink)` from a separate worker. The sink runs synchronously and needs its own deadline.
 A failed delivery returns `DROPPED`. New increments remain pending for the next batch. The library keeps
 no persistent history. The browser route `POST /answer-metrics` and CloudWatch delivery in the
-[site design](../README.md#design) are separate integration work.
+[site design](../ENGINEERING.md#java-integration-design) are separate integration work.
 
 ## 3. Interpret the numbers
 
@@ -109,4 +109,4 @@ Use these cases for browser integration. The Java tests exercise the collector i
 
 ---
 
-[← Packages](../README.md#packages) &nbsp;·&nbsp; [Failure paths →](../README.md#outcomes-and-failure-paths)
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Failure paths →](../ENGINEERING.md#outcomes-and-failure-paths)

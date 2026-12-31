@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { headings, prose } from './markdown.mjs'
 import { renderPaths } from './answer-paths.mjs'
-import { renderArchitecture } from './system-architecture.mjs'
+import { icons } from './icons.mjs'
+import { renderArchitecture, sizes, views } from './system-architecture.mjs'
 import { dirname, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -39,16 +40,22 @@ const read = path => readFileSync(join(root, path), 'utf8')
 
 // A new URL keeps a cached diagram from describing an older version of the README.
 const versioned = file => file + '?v=' + createHash('sha256').update(read(file)).digest('hex').slice(0, 12)
+const diagramPages = ['README.md', 'ENGINEERING.md', 'architecture/aws.md']
 if (process.argv.includes('--refresh-images')) {
-  const original = read('README.md')
-  const updated = original.replace(/(src(?:set)?=")(assets\/(?:(?:request|system|paths)-[\w-]+|project-gee)\.svg)(?:\?v=[\da-f]+)?"/g,
-    (_, attr, file) => attr + versioned(file) + '"')
-  if (updated !== original) writeFileSync(join(root, 'README.md'), updated)
+  for (const page of diagramPages) {
+    const original = read(page)
+    const updated = original.replace(/(src(?:set)?="(?:\.\.\/)?)((?:assets\/)\w[\w-]*\.svg)(?:\?v=[\da-f]+)?"/g,
+      (_, attr, file) => attr + versioned(file) + '"')
+    if (updated !== original) writeFileSync(join(root, page), updated)
+  }
 }
 
 for (const file of files) {
   if (!file.endsWith('.md')) continue
-  const body = prose(read(file))
+  const raw = read(file)
+  if (raw.match(/^```/gm)?.length % 2) errors.push(file + ' → unbalanced code fence')
+  if (raw.includes('{{') && diagramPages.includes(file)) errors.push(file + ' → unresolved placeholder')
+  const body = prose(raw)
   pages.set(file, { body, ids: headings(body) })
 }
 
@@ -67,7 +74,7 @@ for (const [file, { body }] of pages) {
       for (const candidate of urls.split(',')) {
         const url = candidate.trim().split(/\s+/)[0]
         checkLink(file, url)
-        if (file === 'README.md') images.add(url)
+        if (diagramPages.includes(file)) images.add(file + ':' + url.replace(/^\.\.\//, ''))
       }
     }
   }
@@ -76,7 +83,7 @@ for (const [file, { body }] of pages) {
 // Public guide chapters share one compact menu. Templates are copied into other repositories.
 const commonMenu = ['Overview', 'Website', 'Answer checks', 'Testing', 'Privacy', 'Sources', 'Packages']
 for (const [file, { body }] of pages) {
-  if (file !== 'README.md' && !/^(architecture|quality|standards|examples)\//.test(file)) continue
+  if (!/^(architecture|quality|standards|examples)\//.test(file)) continue
   const menu = body.match(/<p align="center">([\s\S]*?)<\/p>/)?.[1] || ''
   const labels = [...menu.matchAll(/<a href="[^"]+">(.+?)<\/a>/g)].map(m => m[1].replace(/<[^>]+>/g, ''))
   if (labels.join('|') !== commonMenu.join('|')) errors.push(file + ' → inconsistent guide navigation')
@@ -93,7 +100,8 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence', 'JDK 21'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence', 'LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'PACKAGES.md', 'architecture/aws.md', 'ENGINEERING.md'])
+requireLabels('LOCAL_DEVELOPMENT.md', read('LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'scripts/trace-answer.mjs'])
 requireLabels('standards/technology.md', read('standards/technology.md'), ['JDK 21', 'Java 21'])
 for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeFactCheckerOracle', 'GeeTestingPlatform']) {
   const guide = 'examples/' + library + '.md'
@@ -104,15 +112,16 @@ requireLabels('examples/GeeAwsInfrastructureCDK.md', read('examples/GeeAwsInfras
 const workflow = read('.github/workflows/documentation.yml')
 const revision = workflow.match(/repository: Project-Gee-MH-Advocacy\/GeeTestingPlatform\s+ref: ([a-f0-9]{40})\b/)?.[1]
 if (!revision) errors.push('documentation.yml → missing GeeTestingPlatform revision')
-else requireLabels('README.md', read('README.md'), [
+else requireLabels('LOCAL_DEVELOPMENT.md', read('LOCAL_DEVELOPMENT.md'), [
   'GeeTestingPlatform/tree/' + revision,
   'GeeTestingPlatform/blob/' + revision + '/web/consent.cjs',
   'git checkout --detach ' + revision
 ])
 
+if (revision) requireLabels('ENGINEERING.md', read('ENGINEERING.md'), ['GeeTestingPlatform/blob/' + revision + '/web/consent.cjs'])
 const layouts = [
   'paths-wide', 'paths-compact', 'paths-mobile',
-  'system-architecture', 'system-compact', 'system-mobile',
+  ...['system', ...views].flatMap(part => sizes.map(size => part + '-' + size)),
   'request-flow', 'request-compact', 'request-mobile'
 ]
 // Keep all three architecture diagrams in sync with the public package index.
@@ -130,9 +139,30 @@ const privatePackages = ['GeeAgentBusinessLogicImpl', 'GeeRpcFormat']
 for (const name of privatePackages) {
   requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/${name}/README.md)`])
 }
+const aws = read('architecture/aws.md')
+const snapshot = JSON.parse(read('architecture/stack-counts.json'))
+const counts = new Map()
+let total = 0
+const platform = new Set(snapshot.stacks.map(s => s.name))
+if (platform.size !== snapshot.stacks.length) errors.push('Duplicate stack role')
+for (const { name, scope, types } of snapshot.stacks) {
+  let n = 0
+  for (const [type, quantity] of Object.entries(types)) {
+    if (!Number.isSafeInteger(quantity) || quantity <= 0) errors.push(name + ' → check ' + type)
+    n += quantity
+    counts.set(type, (counts.get(type) || 0) + quantity)
+  }
+  requireLabels('architecture/aws.md', aws, ['| ' + name + ' | ' + scope + ' | ' + n + ' |'])
+  total += n
+}
+requireLabels('README.md', readme, [platform.size + ' CloudFormation stacks', total + ' stack resources'])
+requireLabels('architecture/aws.md', aws, [platform.size + ' Project Gee CloudFormation stacks', total + ' managed resources',
+  counts.get('Lambda::Function') + ' Lambda functions', counts.get('ApiGatewayV2::Route') + ' route records',
+  counts.get('IAM::Role') + ' IAM roles', counts.get('Logs::LogGroup') + ' log groups', counts.get('CloudWatch::Alarm') + ' alarms'])
 const architectureLabels = [
-  ...components, ...privatePackages, 'Answer service', 'Amazon API Gateway', 'AWS Lambda', 'S3', 'DynamoDB',
-  'EventBridge', 'CloudWatch', 'Model readiness', 'BUILD AND RELEASE'
+  ...components, ...privatePackages, 'Amazon API Gateway', 'Amazon Bedrock', 'DynamoDB', 'Amazon S3',
+  'Java 21 on AWS Lambda', 'EventBridge', 'CloudWatch', 'gee-find-answer', 'gee-fact-check', ...routes,
+  'GET /rights', 'Service Quotas', 'AWS Backup', 'Amazon S3 Vectors', 'Amazon GuardDuty'
 ]
 for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
@@ -141,7 +171,15 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   const url = versioned(file)
-  if (!images.has(url)) errors.push(`README.md → expected ${url}. Run node scripts/check-docs.mjs --refresh-images`)
+  const family = name.split('-')[0]
+  if (family === 'system') requireLabels('README.md', readme, ['(' + file + ')'])
+  else {
+    const expected = family === 'request' || family === 'paths' ? ['ENGINEERING.md']
+      : family === 'project' ? ['README.md'] : ['README.md','architecture/aws.md']
+    for (const page of expected) {
+      if (!images.has(page + ':' + url)) errors.push(page + ' → expected ' + url + '. Run node scripts/check-docs.mjs --refresh-images')
+    }
+  }
   const svg = read(file)
   for (const tag of ['title', 'desc']) {
     const label = svg.match(new RegExp(`<${tag}\\b[^>]*>([^<]*)</${tag}>`))?.[1]
@@ -150,28 +188,29 @@ for (const name of ['project-gee', ...layouts]) {
   const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
-    requireLabels(file, visible, ['Project Gee', 'TECHNICAL DOCUMENTATION'])
+    requireLabels(file, visible, ['Project Gee', 'PATIENT RIGHTS IN B.C.'])
     continue
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
+      branding, 'ProjectGee.com', 'CANDIDATE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
     }
     continue
   }
-  const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
-  requireLabels(file, visible, ['JAVA INTEGRATION DESIGN', ...labels, ...routes, ...answerComponents])
-  if (name.startsWith('system-')) {
-    requireLabels(file, visible, [...architectureLabels, 'Java 21 on AWS Lambda'])
-    if (svg !== renderArchitecture(name.slice('system-'.length))) {
-      errors.push(`${file} → regenerate with node scripts/system-architecture.mjs`)
+  if (family === 'system' || views.includes(family)) {
+    if (family === 'system') {
+      requireLabels(file, visible, architectureLabels)
+      requireLabels(file, svg, Object.keys(icons).map(key => 'data-icon="' + key + '"'))
+    }
+    if (svg !== renderArchitecture(name.split('-')[1], family)) {
+      errors.push(file + ' → regenerate with node scripts/system-architecture.mjs')
     }
   }
-  if (name.startsWith('request')) {
-    requireLabels(file, visible, privatePackages)
+  if (family === 'request') {
+    requireLabels(file, visible, ['JAVA INTEGRATION DESIGN', question, ...routes, ...answerComponents, ...privatePackages])
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
     if (steps.length !== 9 || steps.some(([, x, y], i) =>
       x !== steps[0][1] || (i > 0 && Number(y) <= Number(steps[i - 1][2])))) {
@@ -184,5 +223,5 @@ if (errors.length) {
   console.error(errors.join('\n'))
   process.exitCode = 1
 } else {
-  console.log(`Checked ${pages.size} Markdown files, ${links} local references and ${layouts.length} README diagrams.`)
+  console.log(`Checked ${pages.size} Markdown files, ${links} local references and ${layouts.length} architecture and request diagrams.`)
 }

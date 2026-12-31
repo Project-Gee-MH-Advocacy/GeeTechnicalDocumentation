@@ -1,0 +1,294 @@
+{
+  "asOf": "2026-12-31",
+  "region": "ca-central-1",
+  "stacks": [
+    {
+      "name": "Public domains",
+      "scope": "Public website",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::DomainName": 2
+      }
+    },
+    {
+      "name": "Web delivery",
+      "scope": "Public website",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Api": 1,
+        "ApiGatewayV2::ApiMapping": 2,
+        "ApiGatewayV2::Integration": 2,
+        "ApiGatewayV2::Route": 2,
+        "ApiGatewayV2::Stage": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 2,
+        "Logs::LogGroup": 2
+      }
+    },
+    {
+      "name": "Answer service",
+      "scope": "Public website",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Integration": 1,
+        "ApiGatewayV2::Route": 1,
+        "DynamoDB::Table": 1,
+        "Events::Rule": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 2,
+        "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Health check",
+      "scope": "Public website",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "CloudWatch::Alarm": 1,
+        "IAM::Role": 2,
+        "Lambda::EventInvokeConfig": 1,
+        "Lambda::Function": 1,
+        "Logs::LogGroup": 1,
+        "Scheduler::Schedule": 1,
+        "Scheduler::ScheduleGroup": 1
+      }
+    },
+    {
+      "name": "Regional site and shared metrics",
+      "scope": "Shared and former services",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Api": 1,
+        "ApiGatewayV2::ApiMapping": 2,
+        "ApiGatewayV2::DomainName": 2,
+        "ApiGatewayV2::Integration": 2,
+        "ApiGatewayV2::Route": 15,
+        "ApiGatewayV2::Stage": 1,
+        "CloudWatch::Dashboard": 1,
+        "DynamoDB::Table": 3,
+        "IAM::Role": 3,
+        "IAM::User": 1,
+        "KMS::Key": 1,
+        "Lambda::Function": 3,
+        "Lambda::Permission": 2,
+        "Logs::LogGroup": 3,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Former site notice",
+      "scope": "Shared and former services",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Api": 1,
+        "ApiGatewayV2::Integration": 1,
+        "ApiGatewayV2::Route": 1,
+        "ApiGatewayV2::Stage": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 1,
+        "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Production identity",
+      "scope": "Shared and former services",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "Cognito::UserPool": 1,
+        "Cognito::UserPoolClient": 1,
+        "DynamoDB::Table": 1,
+        "IAM::Role": 1,
+        "KMS::Key": 2,
+        "Lambda::Function": 1,
+        "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Alpha preview",
+      "scope": "Website delivery",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Api": 1,
+        "ApiGatewayV2::ApiMapping": 1,
+        "ApiGatewayV2::DomainName": 1,
+        "ApiGatewayV2::Integration": 1,
+        "ApiGatewayV2::Route": 1,
+        "ApiGatewayV2::Stage": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 1,
+        "Logs::LogGroup": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Gamma preview",
+      "scope": "Website delivery",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Api": 1,
+        "ApiGatewayV2::ApiMapping": 1,
+        "ApiGatewayV2::DomainName": 1,
+        "ApiGatewayV2::Integration": 1,
+        "ApiGatewayV2::Route": 1,
+        "ApiGatewayV2::Stage": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 1,
+        "Logs::LogGroup": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Alpha release storage",
+      "scope": "Website delivery",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "IAM::OIDCProvider": 1,
+        "IAM::Role": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Gamma release storage",
+      "scope": "Website delivery",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "IAM::Role": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Production switch",
+      "scope": "Website delivery",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "IAM::Role": 2,
+        "Lambda::Function": 1,
+        "Lambda::Version": 1,
+        "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Gateway monitor",
+      "scope": "Website delivery",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "CodeBuild::Project": 1,
+        "Events::Rule": 1,
+        "IAM::Role": 2,
+        "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Development app",
+      "scope": "Development",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "DynamoDB::Table": 1,
+        "IAM::Role": 1,
+        "KMS::Key": 1,
+        "Lambda::Function": 1,
+        "Lambda::Url": 1,
+        "Logs::LogGroup": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1,
+        "SecretsManager::Secret": 3
+      }
+    },
+    {
+      "name": "Development identity",
+      "scope": "Development",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "Cognito::UserPool": 1,
+        "Cognito::UserPoolClient": 1,
+        "DynamoDB::Table": 1,
+        "IAM::Role": 1,
+        "KMS::Key": 2,
+        "Lambda::Function": 1,
+        "Logs::LogGroup": 1,
+        "SecretsManager::Secret": 1
+      }
+    },
+    {
+      "name": "Synthetic delivery",
+      "scope": "Development",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "CodeBuild::Project": 1,
+        "CodeCommit::Repository": 1,
+        "CodePipeline::Pipeline": 1,
+        "Cognito::UserPool": 1,
+        "Cognito::UserPoolClient": 1,
+        "Events::Rule": 1,
+        "IAM::Role": 3,
+        "KMS::Key": 1,
+        "Logs::LogGroup": 1,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1
+      }
+    },
+    {
+      "name": "Synthetic processing",
+      "scope": "Development",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "CloudWatch::Alarm": 4,
+        "DynamoDB::Table": 1,
+        "Events::Rule": 2,
+        "GuardDuty::MalwareProtectionPlan": 1,
+        "IAM::Role": 5,
+        "KMS::Key": 3,
+        "Lambda::EventSourceMapping": 4,
+        "Lambda::Function": 4,
+        "Lambda::Permission": 2,
+        "Logs::LogGroup": 5,
+        "S3::Bucket": 1,
+        "S3::BucketPolicy": 1,
+        "SQS::Queue": 8,
+        "SQS::QueuePolicy": 8
+      }
+    },
+    {
+      "name": "Operations and backup",
+      "scope": "Development",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "Backup::BackupPlan": 1,
+        "Backup::BackupSelection": 1,
+        "Backup::BackupVault": 1,
+        "CloudWatch::Alarm": 10,
+        "CloudWatch::Dashboard": 1,
+        "Events::Rule": 1,
+        "IAM::Role": 1,
+        "KMS::Key": 1,
+        "Logs::MetricFilter": 6,
+        "SQS::Queue": 1,
+        "SQS::QueuePolicy": 1
+      }
+    },
+    {
+      "name": "Model watch",
+      "scope": "Development",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "CloudWatch::Alarm": 2,
+        "Events::Rule": 1,
+        "IAM::Role": 2,
+        "Lambda::EventInvokeConfig": 1,
+        "Lambda::Function": 2,
+        "Lambda::Permission": 1,
+        "Logs::LogGroup": 2
+      }
+    }
+  ]
+}

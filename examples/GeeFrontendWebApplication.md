@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/fc54539085090084cbae33c30d3daae369de1312)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../README.md#run-the-example)
+**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/fc54539085090084cbae33c30d3daae369de1312)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
 
 The public package ships four links in HTML. JavaScript adds search, filters and an optional guide to
 choosing a source. **Show sources** applies the confirmed choice locally. It opens no document and makes

@@ -13,9 +13,8 @@
 
 **Scope · Patient site candidate and companion site reference**
 
-Project Gee has two websites. A visitor to the patient site can open the rights guide, look up a source or
-find an advocate without signing in. The companion site has a separate sign-in experience. A path such as
-`/get-help` means something different on each site, so specify the site whenever you describe a link or report a bug.
+A visitor to the patient site can open the rights guide, look up a source or
+find an advocate without signing in. The former companion hostnames now map to a [retirement notice](aws.md#delivery-and-operations). The older routes below are historical test cases.
 
 The patient candidate covers `projectgee.com` and `www.projectgee.com`. These are the routes to verify on
 each host. The companion reference is a separate build. Record the served revision before reporting live behaviour.
@@ -80,7 +79,7 @@ display, opens `/` and offers `/#gee` as a shortcut. The browser and operating s
 Start typing while a reply is pending. The reply should leave the new draft and keyboard focus in place.
 Expand **Check the sources** to inspect the citations.
 
-**Browser reference.** Use the [pinned fixture](../README.md#run-the-example) for the checks below.
+**Browser reference.** Use the [pinned fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) for the checks below.
 Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
 
@@ -149,7 +148,7 @@ The offline build uses fragment navigation and linked local documents. It disabl
 Use the rendered candidate to exercise direct paths and query links on both simulated patient hostnames.
 Offline navigation alone cannot verify a server response.
 
-The [offline browser tests](../README.md#run-the-example) exercise a simulated interface. They can check
+The [offline browser tests](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) exercise a simulated interface. They can check
 which link appears and whether a cleared conversation stays empty when a late answer arrives.
 Test the actual destination, rendered layout, phone keyboard and screen reader announcements separately.
 Record the site, revision, route, viewport, text size, expected focus and actual outcome for each check.

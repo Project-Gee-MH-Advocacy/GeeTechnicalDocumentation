@@ -53,7 +53,7 @@ preference out of this object. Require another review if the mapping changes.
 
 The local catalogue supplies up to 128 reviewed passages from up to seven sources. A draft may cite one to
 three distinct source keys. The checker must return evidence for every citation. In the
-[site integration design](../README.md#request-flow), [GeeAgentMCP](GeeAgentMCP.md) would look up metadata
+[site integration design](../ENGINEERING.md#request-flow), [GeeAgentMCP](GeeAgentMCP.md) would look up metadata
 one public ID at a time and Amazon Bedrock would generate the draft. The Java library ships neither client.
 
 ## 3. Trace a synthetic answer

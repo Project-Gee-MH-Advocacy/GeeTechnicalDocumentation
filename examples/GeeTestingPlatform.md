@@ -26,10 +26,10 @@ Choose the smallest check that exercises your change. Run these commands from th
 | Suite inventory | `node run.cjs --matrix` | One entry per contributor suite |
 | All contributor tests | `npm test` | Every selected suite passes after setup |
 
-The [README example](../README.md#run-the-example) pins just the offline web checks. Those require only
+The [README example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) pins just the offline web checks. Those require only
 Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/agent/README.md) runs 17 synthetic requests against
 a development adapter. Its standalone tests use Bash and JDK 21 and exercise the verifier itself.
-The [private DEV suite](../README.md#private-java-packages) adds 24 cases for v1 requests and replies.
+The [private DEV suite](../ENGINEERING.md#private-java-packages) adds 24 cases for v1 requests and replies.
 Record those results separately from the 17 original requests and the nine CDK smoke checks.
 
 **Set up the full suite**

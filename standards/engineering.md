@@ -17,7 +17,7 @@ A maintainer should be able to locate the rule behind a result, reproduce it wit
 change it without surprising existing callers. Cite the rule IDs below when a review needs a specific correction.
 
 Use the [technology standard](technology.md) to choose languages and dependencies.
-The [engineering index](../README.md#engineering-standards) links the companion guides.
+The [engineering index](../ENGINEERING.md#engineering-standards) links the companion guides.
 
 ## 1. Package design
 
@@ -107,7 +107,7 @@ For writes, first prove duplicates cannot repeat the effect. If a write times ou
 original request before retrying. Cancel obsolete work and ignore results that arrive after cancellation.
 
 **Example.** When an Ask Gee answer times out, the browser keeps the prepared guidance and ignores a late reply.
-It never resends the question automatically. See [outcomes and failure paths](../README.md#outcomes-and-failure-paths).
+It never resends the question automatically. See [outcomes and failure paths](../ENGINEERING.md#outcomes-and-failure-paths).
 
 **ENG-08 · Design recovery before changing persistent state.** Identify the source of truth, concurrent writers,
 retention and deletion semantics. Use atomic operations or explicit reconciliation. A schema migration must allow
@@ -159,4 +159,4 @@ See [review and release](review-and-release.md) for verification and
 
 ---
 
-[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Documentation standards →](documentation.md)
+[← Standards](../ENGINEERING.md#engineering-standards) &nbsp;·&nbsp; [Documentation standards →](documentation.md)

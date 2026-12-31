@@ -1,343 +1,266 @@
-// Keep the desktop, compact and phone diagrams on the same architecture contract.
+// Run with Node.js 24. Each row is a flow (arrows) or a set of related components (no arrows).
 import { writeFileSync } from 'node:fs'
-import { mark } from './aws-mark.mjs'
+import { icon } from './icons.mjs'
 
+const sections = [
+  ['site', '01', 'ProjectGee.com', 'DEPLOYED   /   CANADA CENTRAL', '#08675e', [
+    ['A reader opens the guide', true,
+      ['tab', 'Browser', 'Match wording in the tab'],
+      ['APIGateway', 'Amazon API Gateway', 'Apex and www domains'],
+      ['Lambda', 'Page Lambda', 'Default route · GET /rights']],
+    ['The page reads a verified bundle and shared counters', false,
+      ['CertificateManager', 'Certificate Manager', 'HTTPS for custom domains'],
+      ['S3', 'Amazon S3', 'Versioned website bundle'],
+      ['DynamoDB', 'Amazon DynamoDB', 'Visits and page totals']],
+    ['POST /gee-answer   ·   A topic selection, then two model calls', true,
+      ['APIGateway', 'API Gateway', 'Selected topic codes'],
+      ['Lambda', 'Answer Lambda', 'Check edition and sources'],
+      ['Bedrock', 'Amazon Bedrock', 'Draft, then audit claims']],
+    ['What can stop an answer', false,
+      ['DynamoDB', 'DynamoDB', 'Readiness and counts'],
+      ['check', 'Oracle review', 'Claims, citations and limits'],
+      ['tab', 'Browser', 'Check proof and selection']],
+    ['POST /answer-metrics   ·   Counts travel separately', true,
+      ['APIGateway', 'API Gateway', 'Numeric reports'],
+      ['Lambda', 'Metrics Lambda', 'Regional handler'],
+      ['CloudWatch', 'Amazon CloudWatch', 'Aggregate measurements']],
+    ['Every five minutes   ·   No model generation', true,
+      ['EventBridgeScheduler', 'EventBridge Scheduler', 'Enabled health schedule'],
+      ['Lambda', 'Health Lambda', 'Pages, status and visits'],
+      ['CloudWatch', 'CloudWatch', 'Health alarm']]
+  ]],
+  ['operations', '02', 'Delivery and operations', 'AWS   /   SHARED SERVICES', '#3452a0', [
+    ['Alpha and Gamma   ·   Separate previews', true,
+      ['APIGateway', 'API Gateway', 'Two preview domains'],
+      ['Lambda', 'Preview Lambdas', 'Read-only page handlers'],
+      ['S3', 'Amazon S3', 'Two snapshot buckets']],
+    ['Website release   ·   Infrastructure exists, GitHub Actions paused', false,
+      ['S3', 'Amazon S3', 'Alpha and Gamma builds'],
+      ['Lambda', 'Switch Lambda', 'Versioned promotion logic'],
+      ['CloudFormation', 'AWS CloudFormation', '19 stacks in this audit']],
+    ['Role assumption and encryption', false,
+      ['IAM', 'AWS IAM', 'OIDC and scoped roles'],
+      ['STSAlternate', 'AWS STS', 'Temporary credentials'],
+      ['KMS', 'AWS KMS', 'Keys for stored data']],
+    ['Former site   ·   Separate from the guide', true,
+      ['APIGateway', 'API Gateway', 'Former domain aliases'],
+      ['Lambda', 'Retirement Lambda', 'Serve a move notice'],
+      ['CloudWatchLogs', 'CloudWatch Logs', 'Function logs']],
+    ['Regional services   ·   Some resources outlive the former site', false,
+      ['Lambda', 'Regional Lambdas', 'Pages, totals and metrics'],
+      ['DynamoDB', 'DynamoDB', 'Guest sessions and visits'],
+      ['CloudWatch', 'CloudWatch', 'Activity dashboards']],
+    ['Identity   ·   Separate DEV and production stacks', false,
+      ['Cognito', 'Amazon Cognito', 'User pools and clients'],
+      ['Lambda', 'Login Lambdas', 'Session handling'],
+      ['SecretsManager', 'Secrets Manager', 'DEV configuration']],
+    ['Paused checks   ·   Distinct from the five-minute health schedule', false,
+      ['EventBridge', 'Amazon EventBridge', 'Two disabled timers'],
+      ['Lambda', 'Answer Lambda', '30-minute model probe'],
+      ['CodeBuild', 'AWS CodeBuild', 'Six-hour gateway check']],
+    ['Account operations   ·   Outside the reader request', false,
+      ['CloudTrail', 'AWS CloudTrail', 'Multi-region audit trail'],
+      ['ResourceExplorer', 'Resource Explorer', 'Regional resource index'],
+      ['ManagementGovernance', 'Service Quotas', 'Model quota checks']]
+  ]],
+  ['development', '03', 'Development systems', 'DEV   /   SEPARATE FROM THE GUIDE', '#633d97', [
+    ['Synthetic processing   ·   Four media types', true,
+      ['SQS', 'Amazon SQS', 'Four queues and four DLQs'],
+      ['Lambda', 'Worker Lambdas', 'Text, image, audio, video'],
+      ['DynamoDB', 'DynamoDB', 'Job state and results']],
+    ['Files and transcription   ·   Completion events return to workers', false,
+      ['S3', 'Amazon S3', 'Versioned fixture objects'],
+      ['GuardDuty', 'Amazon GuardDuty', 'S3 malware protection'],
+      ['Transcribe', 'Amazon Transcribe', 'Audio and video speech']],
+    ['Legal reference collection   ·   DEV only', true,
+      ['S3', 'Amazon S3', 'Knowledge base source'],
+      ['Bedrock', 'Amazon Bedrock', 'DEV knowledge base'],
+      ['S3Vectors', 'Amazon S3 Vectors', 'Vector index']],
+    ['Model watch   ·   Thirty-minute DEV timer enabled', true,
+      ['EventBridge', 'Amazon EventBridge', 'Invoke the watcher'],
+      ['Lambda', 'Watch Lambda', 'Check Sonnet availability'],
+      ['SES', 'Amazon SES', 'Notification capability']],
+    ['DEV tools and recovery', false,
+      ['Lambda', 'App and chat Lambdas', 'DEV app and model trials'],
+      ['Backup', 'AWS Backup', 'Plan, selection and vault'],
+      ['SQS', 'Amazon SQS', 'Operations alerts']],
+    ['Synthetic delivery   ·   Source change trigger disabled', true,
+      ['CodeCommit', 'AWS CodeCommit', 'Synthetic source'],
+      ['CodePipeline', 'AWS CodePipeline', 'Build orchestration'],
+      ['CodeBuild', 'AWS CodeBuild', 'Run fixture checks']]
+  ]],
+  ['packages', '04', 'Code and contracts', 'SOURCE   /   12 REPOSITORIES', '#12475d', [
+    ['Public source finder   ·   Two pinned dependencies', false,
+      ['pkg','GeeFrontendWebApplication','Four-record demo'],
+      ['pkg','GeeHorizontalPromptAndRouting','Topic and clarification'],
+      ['pkg','GeePrivacySafeguards','One-use confirmation']],
+    ['Private website candidate   ·   Java 21 on AWS Lambda', false,
+      ['pkg','GeePrivateBackend','Site and Java gateway'],
+      ['Lambda','gee-find-answer','Draft with Bedrock'],
+      ['Lambda','gee-fact-check','Review with Bedrock']],
+    ['Private DEV host   ·   Simulated model', false,
+      ['pkg','GeeRpcFormat','Versioned messages'],
+      ['pkg','GeeAgentBusinessLogicImpl','Evidence and callbacks'],
+      ['pkg','GeeAgentOrchestrator','One shared deadline']],
+    ['Public libraries used by the DEV build', false,
+      ['pkg','GeeLargeLanguageModelPrompts','Draft and audit templates'],
+      ['pkg','GeeFactCheckerOracle','Check every claim'],
+      ['pkg','GeeAgentTelemetry','Record attempt outcomes']],
+    ['Independent tools and verification', false,
+      ['pkg','GeeAgentMCP','Source metadata lookup'],
+      ['CDK','AWS CDK','GeeAwsInfrastructureCDK'],
+      ['pkg','GeeTestingPlatform','13 contributor suites']],
+    ['Where to start', false,
+      ['pkg','GeeTechnicalDocumentation','Design and release checks'],
+      ['doc','PACKAGES.md','Find a first contribution'],
+      ['doc','LOCAL_DEVELOPMENT.md','Run one fictional case']]
+  ]],
+  ['context', '05', 'Account context', 'OBSERVED   /   NO APP PATH INFERRED', '#495571', [
+    ['Network inventory   ·   Default VPC and resolver configuration', false,
+      ['VPC','Amazon VPC','Default network'],
+      ['EC2','Amazon EC2','Network configuration'],
+      ['Route53Resolver','Route 53 Resolver','Recursive rule']],
+    ['Default resources   ·   No dependency established', false,
+      ['Athena','Amazon Athena','Primary workgroup'],
+      ['MemoryDB','Amazon MemoryDB','Defaults, zero clusters'],
+      ['XRay','AWS X-Ray','Default group and rule']]
+  ]]
+]
 
-const icons = {
-  browser: 'M2 4h20v16H2zM2 9h20M5 6.5h.3M8 6.5h.3',
-  api: 'M7 3H3v18h4M17 3h4v18h-4M7 10l3-3m-3 3h10m0 4-3 3m3-3H7',
-  page: 'M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6m-6 4h5',
-  chat: 'M3 4h18v13H10l-6 4v-4H3zM7 9h10M7 13h6',
-  pulse: 'M1 13h5l4-10 4.5 18L18 13h5',
-  source: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-  model: 'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6',
-  check: 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6',
-  clock: 'M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm0 5v5l4 2'
+const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+const ink = '#11263e'
+const custom = {
+  tab:'M3 5H29V27H3ZM3 11H29M8 8H9M13 8H14',
+  check:'M16 2L28 7V15Q28 25 16 30Q4 25 4 15V7ZM10 16L14 20L22 12',
+  doc:'M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21'
+}
+// The large view follows the shared HTTPS entry point to its three integrations.
+// Narrow screens use the same requests in reading order instead of shrinking a graph.
+function websiteGraph(y,rect,text,svg) {
+  const teal='#08675e'
+  const line=(d,colour=teal)=>svg.push(`<path d="${d}" fill="none" stroke="${colour}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`)
+  const edge=(a,b)=>line(`M${a} ${y+b}v28m-5-6 5 6 5-6`)
+  const box=(x,b,key,name,note)=>{
+    rect(x,y+b,304,84,12,'#fff','#c5d8e4')
+    if (key in custom) {
+      rect(x+14,y+b+19,46,46,8,'#e1f1f4')
+      svg.push(`<path transform="translate(${x+21} ${y+b+26})" d="${custom[key]}" fill="none" stroke="#0f5868" stroke-width="2" stroke-linejoin="round"/>`)
+    } else svg.push(icon(key,x+14,y+b+19,46))
+    text(x+73,y+b+38,name,18.5,ink,700,222)
+    text(x+73,y+b+62,note,16.5,'#3d536d',400,222)
+  }
+  const right=(x,b)=>line(`M${x} ${y+b}h21m-6-5 6 5-6 5`)
+  text(24,y+28,'One public API, three destinations',21,teal,700)
+  box(24,48,'tab','Browser','Match wording in the tab')
+  right(332,90)
+  box(358,48,'APIGateway','Amazon API Gateway','projectgee.com and www')
+  line(`M688 ${y+90}h-21m6-5-6 5 6 5`)
+  box(692,48,'CertificateManager','Certificate Manager','HTTPS for both domains')
+  line(`M510 ${y+132}v24M176 ${y+156}h668`)
+  for (const [i,label] of ['GET /rights','POST /gee-answer','POST /answer-metrics'].entries()) {
+    const x=24+i*334
+    edge(x+152,156)
+    svg.push(`<text x="${x+152}" y="${y+211}" font-weight="700" font-size="18.5" text-anchor="middle" fill="${teal}">${label}</text>`)
+    edge(x+152,315)
+  }
+  box(24,226,'Lambda','Page Lambda','Render the current view')
+  box(358,226,'Lambda','Answer Lambda','Select bundled passages')
+  box(692,226,'Lambda','Metrics Lambda','Validate numeric reports')
+  box(24,348,'S3','Amazon S3','Verified page bundle')
+  box(358,348,'Bedrock','Amazon Bedrock','Draft, then audit claims')
+  box(692,348,'CloudWatch','Amazon CloudWatch','Aggregate measurements')
+  rect(24,y+452,972,86,12,'#dff3ee')
+  svg.push(icon('DynamoDB',38,y+472,46))
+  text(101,y+486,'Amazon DynamoDB',19,ink,700)
+  text(101,y+512,'Page loads and visits use separate counters from model readiness and optional answer tallies.',17)
+  text(24,y+578,'Before a reply appears',20,teal,700)
+  box(24,596,'check','Oracle review','Check each claim')
+  right(332,638)
+  box(358,596,'tab','Browser','Check proof and selection')
+  right(666,638)
+  box(692,596,'doc','Reader sees','Checked reply or guide')
+  text(24,y+721,'Every five minutes   ·   Checks availability without generating a reply',20,teal,700)
+  box(24,739,'EventBridgeScheduler','EventBridge Scheduler','Enabled health schedule')
+  right(332,781)
+  box(358,739,'Lambda','Health Lambda','Pages, status and visits')
+  right(666,781)
+  box(692,739,'CloudWatch','CloudWatch','Health alarm')
+  return y+832
 }
 
-Object.assign(icons, {
-  fork: 'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 9v1q0 2 3 2h6q3 0 3-2V9M12 12v3',
-  lock: 'M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3M12 14v3',
-  layers: 'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
-  test: 'M7 3h10M9 3v7L3 20q0 1 2 1h14q2 0 2-1l-6-10V3M7 14h10M11 17h.5',
-  book: 'M5 2h14v20H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM3 20q0-2 2-2h14M8 7h7m-7 4h5',
-  hub: 'M6 9l6-4 6 4M6 15l6 4 6-4M12 9v6M9 12h6M3 9v6M21 9v6',
-  ok: 'M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2ZM7 12l3 3 7-7',
-  help: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M5 5l4 4m6 6 4 4M19 5l-4 4M9 15l-4 4'
-})
-
-// All three layouts use the same contracts. A component is a responsibility,
-// not necessarily a separately deployed process.
-const browser = [
-  [
-    'browser',
-    'Read and search',
-    'GeeFrontendWebApplication',
-    'Open the guide, search the local',
-    'index and follow a source link.'
-  ],
-  [
-    'fork',
-    'Choose a topic',
-    'GeeHorizontalPromptAndRouting',
-    'Use context to match intent.',
-    'Clarify ambiguous requests.'
-  ],
-  [
-    'lock',
-    'Review and send',
-    'GeePrivacySafeguards',
-    'Review the codes. A change',
-    'requires fresh confirmation.'
-  ]
-]
-const routes = [
-  [
-    'page',
-    'Page renderer',
-    'GET /rights',
-    'Verify the versioned S3 bundle.',
-    'Set a fresh page security nonce.',
-    'Count page loads in DynamoDB.'
-  ],
-  [
-    'chat',
-    'Answer service',
-    'POST /gee-answer',
-    'GeePrivateBackend · Private',
-    'Check consent, access, codes,',
-    'edition, readiness and budget.'
-  ],
-  [
-    'pulse',
-    'GeeAgentTelemetry',
-    'POST /answer-metrics',
-    'Validate batches of counts.',
-    'Export totals to CloudWatch.',
-    'Keep attempts and views apart.'
-  ]
-]
-const agent = [
-  [
-    'source',
-    'Retrieve passages',
-    'GeeAgentMCP',
-    'MCP returns source metadata.',
-    'The catalogue supplies passages',
-    'from up to seven sources.'
-  ],
-  [
-    'model',
-    'Amazon Bedrock',
-    'GeeLargeLanguageModelPrompts',
-    'Draft from the general question',
-    'and passages. Audit the claims',
-    'in a second call to the model.'
-  ],
-  [
-    'check',
-    'Verify every claim',
-    'GeeFactCheckerOracle',
-    'Compare claims with the sources.',
-    'Reject lost conditions, changed',
-    'numbers and unresolved conflicts.'
-  ]
-]
-const release = [
-  [
-    'layers',
-    'Infrastructure',
-    'GeeAwsInfrastructureCDK',
-    'Define resources, permissions',
-    'and environment boundaries.'
-  ],
-  [
-    'test',
-    'Verification',
-    'GeeTestingPlatform',
-    'Test consent, citations, failures',
-    'and rollback with fictional data.'
-  ],
-  [
-    'book',
-    'Contracts',
-    'GeeTechnicalDocumentation',
-    'Trace an interface change to its',
-    'examples and acceptance tests.'
-  ]
-]
-
-const ink = '#0E223E',
-  slate = '#405673',
-  teal = '#006B62',
-  blue = '#1559A4',
-  violet = '#6040A4'
-const mint = '#79EDD2',
-  sky = '#93C9FF',
-  lilac = '#D1BEFF'
-const escapeText = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-
-export function renderArchitecture(layout) {
-  if (!['architecture', 'compact', 'mobile'].includes(layout)) throw Error('Unknown architecture layout')
-  const wide = layout === 'architecture',
-    phone = layout === 'mobile'
-  const tablet = layout === 'compact'
-  const w = wide ? 1024 : phone ? 360 : 632
-  const inset = wide ? 28 : phone ? 12 : 20
-  const inside = wide ? 20 : phone ? 15 : 22
-  const span = w - 2 * inset,
-    mid = w / 2,
-    col = wide ? (span - 32) / 3 : span
-  const base = inset + inside,
-    font = phone ? 15.4 : 17
-  const shapes = []
-  const put = (xml) => shapes.push(xml)
-  function rect(x, y, width, height, fill, stroke = 'none', r = 15) {
-    put(
-      `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
-    )
+export const views = sections.map(x => x[0])
+export const sizes = ['architecture', 'compact', 'mobile']
+export function renderArchitecture(layout, part = 'system') {
+  const phone = layout === 'mobile', narrow = layout !== 'architecture'
+  const width = phone ? 360 : narrow ? 540 : 1020
+  const pad = phone ? 14 : 24, gutter = 30
+  const box = narrow ? width - 2*pad : (width-2*pad-2*gutter)/3
+  const h = narrow ? 66 : 84
+  const svg = []
+  const rect = (x,y,w,height,r,fill,stroke='none') => svg.push(`<rect x="${x}" y="${y}" width="${w}" height="${height}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`)
+  function text(x,y,str,size,colour=ink,weight=400,max=width-pad-x) {
+    if (str.length*size*.52 > max && /[A-Z]/.test(str)) size = Math.min(size, max / (str.length*.52))
+    svg.push(`<text x="${x}" y="${y}" font-size="${+size.toFixed(2)}" fill="${colour}" font-weight="${weight}" data-right="${x+max}">${esc(str)}</text>`)
   }
-  function text(x, y, label, size = font, color = ink, weight = 400, spacing = 0, anchor = 'start') {
-    put(
-      `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" letter-spacing="${spacing}" text-anchor="${anchor}">${escapeText(label)}</text>`
-    )
+  function arrow(x,y,colour) {
+    const d = narrow ? 'v12m-4-4 4 4 4-4' : 'h19m-5-5 5 5-5 5'
+    svg.push(`<path d="M${x} ${y}${d}" fill="none" stroke="${colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)
   }
-  function line(d, color, weight = 1.6, attrs = '') {
-    put(
-      `<path d="${d}" fill="none" stroke="${color}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round" ${attrs}/>`
-    )
-  }
-  function symbol(name, x, y, color, scale = 0.9) {
-    line(icons[name], color, 1.9, `transform="translate(${x} ${y}) scale(${scale})"`)
-  }
-  function arrow(x, y, length, color, horizontal = false) {
-    line(horizontal ? `M${x} ${y}h${length}m-5-5 5 5-5 5` : `M${x} ${y}v${length}m-5-5 5 5 5-5`, color, 2)
-  }
-  function group(y, title, color) {
-    text(inset + 2, y, title, phone ? 11.7 : 13.5, color, 700, 1.65)
-  }
-  // The contour lines echo the header and stay clear of the AWS mark.
-  const mast = wide ? 108 : 97
-  rect(0, 0, w, mast, 'url(#night)', 'none', 0)
-  put('<g clip-path="url(#header)">')
-  for (let i = 0; i < 12; i++) {
-    const start = wide ? 275 : w * 0.42
-    line(
-      `M${start} ${mast + 4} C${w * 0.52} ${mast - 4},${w * 0.52} ${20 + i * 8},${w * 0.66} ${51 + i * 5} S${w * 0.82} ${5 + i * 4},${w + 8} ${14 + i * 7}`,
-      'url(#contours)',
-      1.1,
-      `opacity="${wide ? 0.28 : 0.16}"`
-    )
-  }
-  put('</g>')
-  text(inset + 6, 33, 'JAVA INTEGRATION DESIGN', phone ? 11.5 : 13, mint, 700, phone ? 1.4 : 2.1)
-  text(inset + 5, wide ? 79 : 70, 'ProjectGee.com', wide ? 39 : phone ? 25 : 30, '#FFFFFF', 700, -1)
-  const scale = phone ? 0.62 : 0.8,
-    markX = w - inset - (phone ? 54 : 70)
-  put(`<g transform="translate(${markX} ${mast / 2 - 31 * scale}) scale(${scale})">${mark}</g>`)
-
-  // On mobile the gateway fans into three parallel routes along a left rail.
-  // Only the answer route continues to the orchestrator.
-  const routeH = tablet ? 102 : 161
-  const agentH = tablet ? 102 : 157
-  const infoH = tablet ? 92 : 134
-  function cards(rows, y, kind, height) {
-    const dark = kind === 'agent',
-      api = kind === 'routes'
-    const step = height + (dark ? 23 : 9)
-    rows.forEach(([icon, title, id, ...body], i) => {
-      const rail = api && !wide ? 16 : 0
-      const left = inset + (wide ? i * (col + 16) : rail)
-      const top = y + (wide ? 0 : i * step)
-      const accent = api ? [blue, teal, violet][i] : kind === 'release' ? slate : teal
-      const x = left + inside,
-        color = dark ? [sky, lilac, mint][i] : accent
-      const fill = api && i === 1 ? '#EBFAF5' : '#FFFFFF'
-      const stroke = api && i === 1 ? '#56BBA7' : '#CEDAE7'
-      rect(left, top, col - rail, height, dark ? '#162F4C' : fill, dark ? '#30516C' : stroke)
-      const titleY = top + (api ? 66 : tablet ? 39 : 35)
-      symbol(icon, x, titleY - 18, color, 0.86)
-      text(x + 29, titleY, title, phone ? 18.8 : 20.2, dark ? '#FFFFFF' : ink, 700, -0.38)
-      if (api) {
-        text(x, top + (tablet ? 38 : 29), id, 15.5, color, 700, 0.1)
-        if (!wide) {
-          const cy = top + height / 2
-          line(`M${inset} ${cy}h14`, '#7891AE')
-          put(`<circle cx="${inset}" cy="${cy}" r="3.6" fill="${accent}"/>`)
-        }
+  let y = 0
+  for (const [id,n,title,tag,colour,rows] of sections) {
+    if (part !== 'system' && part !== id) continue
+    const start = y
+    const index = svg.length
+    rect(0,y,width,narrow?80:96,18,ink)
+    text(pad,y+(narrow?25:31),n+'    /    '+tag,phone?11.5:15,'#99edda',700)
+    text(pad,y+(narrow?58:73),title,phone?24:33,'white',700)
+    y += narrow ? 82 : 104
+    if(id==='site' && !narrow) y=websiteGraph(y,rect,text,svg)
+    else for (const [label,flow,...nodes] of rows) {
+      const terms = label.split('   ·   ')
+      if (phone && terms.length>1) {
+        text(pad,y+25,terms[0],16,colour,700)
+        text(pad,y+45,terms[1],14,'#425472')
+        y += 57
       } else {
-        text(x, top + (tablet ? 65 : 61), id, phone ? 14.2 : 15.1, color, 600, -0.12)
+        text(pad,y+(narrow?26:32),label.replaceAll('   ',' '),narrow?16:19,colour,700)
+        y += narrow?40:46
       }
-      const bodyX = tablet ? left + 288 : x
-      const bodyY = tablet ? top + height / 2 + 5 - (body.length - 1) * 11 : top + (api ? 96 : 91)
-      if (tablet) line(`M${bodyX - 14} ${top + 17}v${height - 34}`, dark ? '#395771' : '#D7E2ED', 1)
-      body.forEach((label, j) => text(bodyX, bodyY + j * 22, label, font, dark ? '#D7E6F5' : slate))
-      if (dark && i < rows.length - 1) {
-        if (wide) arrow(left + col + 2, top + height / 2, 12, sky, true)
-        else arrow(mid, top + height + 4, 14, sky)
+      for (const [i,[key,label,detail]] of nodes.entries()) {
+        const x = pad + (narrow ? 0 : i*(box+gutter))
+        rect(x,y,box,h,12,'white','#cddae5')
+        const img = narrow ? 38 : 46
+        const a = key === 'pkg' ? 15 : img + (narrow?25:30)
+        if (key in custom) {
+          rect(x+13,y+(h-img)/2,img,img,8,'#e1f1f4')
+          svg.push(`<path transform="translate(${x+13+(img-32)/2} ${y+(h-32)/2})" d="${custom[key]}" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>`)
+        } else if (key !== 'pkg') svg.push(icon(key,x+13,y+(h-img)/2,img))
+        const room = box - a - 10
+        text(x+a,y+h/2-4,label,!narrow && label.length>26 ? 16 : label.startsWith('LOCAL_') ? 15.5 : phone?16.5:18.5,ink,700,room)
+        text(x+a,y+h/2+(phone?17:21),detail,phone?14.5:16.5,'#3d536d',400,room)
+        if (flow && i < 2) arrow(narrow?x+box/2:x+box+5, narrow?y+h+4:y+h/2, colour)
+        if(narrow) y += h+(i===2 ? 0 : flow?20:7)
       }
-    })
-    return y + height + (wide ? 0 : 2 * step)
+      y += narrow ? 9 : h+8
+    }
+    y += 11
+    svg.splice(index,0,`<rect y="${start}" width="${width}" height="${y-start}" rx="18" fill="#f1f5fa"/>`)
+    y += 18
   }
-  group(mast + 35, '01   IN THE BROWSER', teal)
-  let y = cards(browser, mast + 51, 'browser', infoH)
-  arrow(mid, y + 2, 25, teal)
-  text(mid + 12, y + 19, 'HTTPS', 12, teal, 700, 1)
-  y += 30
-  const gatewayH = wide ? 67 : 82
-  rect(inset, y, span, gatewayH, '#0F4153')
-  symbol('api', base, y + (wide ? 21 : 15), mint, 1.05)
-  text(base + 38, y + (wide ? 42 : 35), 'Amazon API Gateway', phone ? 20 : 23, 'white', 700, -0.4)
-  text(
-    wide ? w - base : base,
-    y + (wide ? 40 : 62),
-    'Java 21 on AWS Lambda',
-    font,
-    '#CEEBF1',
-    500,
-    0,
-    wide ? 'end' : 'start'
-  )
-  y += gatewayH
-  if (wide) {
-    for (let i = 0; i < 3; i++) arrow(inset + col / 2 + i * (col + 16), y + 2, 23, [blue, teal, violet][i])
-  } else line(`M${inset + 16} ${y}q0 9-8 9t-8 9v${2 * (routeH + 9) + routeH / 2}`, '#7891AE')
-  y = cards(routes, y + (wide ? 28 : 18), 'routes', routeH)
-  if (wide) arrow(mid, y + 2, 25, teal)
-  else {
-    const start = y - (routeH + 9) - routeH / 2
-    line(`M${w - inset} ${start}h5q3 0 3 5V${y + 9}q0 5-5 5H${mid}`, teal, 2)
-    arrow(mid, y + 14, 13, teal)
-  }
-  y += 30
-  const headerH = wide ? 126 : phone ? 163 : 142,
-    blockH = headerH + (wide ? agentH : 3 * agentH + 46) + 20
-  rect(0, y, w, blockH, 'url(#night)', 'none', 0)
-  text(inset + 3, y + 28, '02   ANSWER REQUEST ONLY', phone ? 11.7 : 13.5, mint, 700, 1.6)
-  text(inset + 2, y + 63, 'GeeAgentOrchestrator', phone ? 24 : 30, 'white', 700, -0.7)
-  text(
-    wide ? w - inset : inset + 3,
-    y + (wide ? 61 : 88),
-    'One deadline across all three steps',
-    font,
-    '#C5DAED',
-    400,
-    0,
-    wide ? 'end' : 'start'
-  )
-  const contractLine = wide ? 96 : 117
-  text(inset + 3, y + contractLine, 'GeeRpcFormat  ·  Validate v1 messages', phone ? 15.4 : 17, sky, 600, -0.2)
-  text(phone ? inset + 3 : w - inset, y + contractLine + (phone ? 24 : 0),
-    phone || tablet ? 'GeeAgentBusinessLogicImpl' : 'GeeAgentBusinessLogicImpl  ·  Select prompts and check evidence',
-    phone ? 15.4 : 17, lilac, 600, -0.2, phone ? 'start' : 'end')
-  y = cards(agent, y + headerH, 'agent', agentH) + 20
-  const signalH = wide ? 78 : 101
-  rect(0, y, w, signalH, '#DDEBF7', 'none', 0)
-  symbol('clock', inset + 1, y + 17, blue)
-  text(inset + 30, y + 35, 'Model readiness', 18.5, ink, 700, -0.3)
-  const signal = wide
-    ? ['Amazon EventBridge schedules a probe every 30 minutes. DynamoDB stores the result by model and edition.']
-    : ['EventBridge runs a probe every 30 min.', 'DynamoDB stores the readiness result.']
-  signal.forEach((s, i) => text(inset + 2, y + 59 + i * 21, s, font, slate))
-  y += signalH
-  group(y + 34, '03   BACK IN THE BROWSER', teal)
-  const half = wide ? (span - 16) / 2 : span
-  for (const [i, item] of [
-    ['ok', 'Display the reply', 'Match the active selection, citations', 'and proof. Discard late responses.'],
-    ['help', 'If a check fails', 'Withhold the draft. Keep the guide,', 'sources and advocacy links available.']
-  ].entries()) {
-    const x = inset + (wide ? i * (half + 16) : 0),
-      top = y + 49 + (wide ? 0 : i * 120)
-    rect(x, top, half, 111, i ? '#F4F0FC' : '#E3F6EF', i ? '#DBCFED' : '#B9E4D6')
-    symbol(item[0], x + inside, top + 15, i ? violet : teal)
-    text(x + inside + 30, top + 34, item[1], 20, i ? violet : teal, 700, -0.4)
-    text(x + inside, top + 63, item[2], font, ink)
-    text(x + inside, top + 85, item[3], font, ink)
-  }
-  y += wide ? 188 : 308
-  line(`M${inset} ${y}h${span}`, '#A9BDD1', 1.3, 'stroke-dasharray="4 5"')
-  group(y + 31, 'BUILD AND RELEASE', slate)
-  const h = cards(release, y + 47, 'release', infoH) + inset
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
-  <title id="title">Project Gee · System architecture</title>
-  <desc id="desc">Java integration design. The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. GeePrivateBackend validates internal messages with GeeRpcFormat. GeeAgentBusinessLogicImpl connects the orchestrator to its prompts and evidence. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
-  <defs>
-    <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
-    <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="0" x2="${w - inset - (phone ? 103 : 130)}"><stop offset="0.72" stop-color="#58D6DE"/><stop offset="1" stop-color="#58D6DE" stop-opacity="0"/></linearGradient>
-    <clipPath id="header"><rect width="${w}" height="${mast}"/></clipPath>
-    <clipPath id="frame"><rect width="${w}" height="${h}" rx="21"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-    <rect width="${w}" height="${h}" fill="#F4F8FC"/>
-    ${shapes.join('\n    ')}
-  </g>
+  if(!y) throw Error('Unknown architecture section ' + part)
+  y-=18
+  const title = part==='system'?'Project Gee system architecture':sections.find(row=>row[0]===part)[2]
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y}" viewBox="0 0 ${width} ${y}" role="img" aria-labelledby="title desc">
+<title id="title">${title}</title>
+<desc id="desc">Project Gee, 31 December 2026. Follow arrows within a row. Cards without arrows describe related components. The deployed website, AWS operations, development workloads and package designs have separate boundaries. See architecture/aws.md and PACKAGES.md for the text equivalent.</desc>
+<g font-family="Arial,Helvetica,sans-serif">
+${svg.join('\n')}
+</g>
 </svg>
 `
 }
-
 if (import.meta.main) {
-  for (const layout of ['architecture', 'compact', 'mobile']) {
-    const path = new URL(`../assets/system-${layout}.svg`, import.meta.url)
-    writeFileSync(path, renderArchitecture(layout))
+  for (const part of ['system',...views]) for (const size of sizes) {
+    writeFileSync(`assets/${part}-${size}.svg`,renderArchitecture(size,part))
   }
 }

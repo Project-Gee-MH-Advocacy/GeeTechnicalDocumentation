@@ -15,7 +15,7 @@ A citation should open the exact record. A topic search should narrow the list.
 The reviewed builds of **Forms and sources** handle those tasks differently. The numbers below describe
 snapshots. Identify the build and catalogue edition before comparing results with a live site.
 
-The public site labels the catalogue [Data Sources (KB)](https://projectgee.com/rights/data-sources).
+Open the public [Knowledge Base](https://projectgee.com/rights/data-sources).
 It shares the [guide navigation](web-experience.md#11-patient-site). Verify that a record link still opens
 the selected source after navigating away and back. Keep “Forms and sources” for fixtures that use that label.
 
@@ -29,10 +29,11 @@ the selected source after navigating away and back. Keep “Forms and sources”
 | Earlier answer input | 234 concepts and 87 references | Which public material can support an answer |
 | Shared browser catalogue | 250 entries across 222 primary URLs | 93 distinct populated asset IDs, 15 topic labels and 22 source types |
 | Matching service snapshot | 256 general topics and 83 guided goals | 87 general source keys plus 58 additional keys |
+| Java candidate at `e50b9a6` | 256 base terms and 83 guided goals before expansion | 87 general and 59 guided source keys, 146 distinct keys in all |
 
-The last two rows describe the application snapshot `33826bf` reviewed on 31 December 2026, separate from the web fixture.
-Count catalogue rows, distinct primary URLs and the union of source keys separately. The 145 keys identify
-answer evidence. They do not measure the number of records a visitor can search.
+The shared browser catalogue and matching service rows describe the application snapshot `33826bf` reviewed on 31 December 2026, separate from the web fixture.
+Count catalogue rows, distinct primary URLs and the union of source keys separately. The earlier 145 keys and current 146 keys identify
+answer evidence in their respective builds. They do not measure the number of records a visitor can search.
 
 Counting distinct URLs misses entries that share a destination.
 A concept in the optional answer input can draw on several references. Neither count measures catalogue coverage.
@@ -74,7 +75,7 @@ is absent. Search by its full name and inspect the destination.
 
 ### 3.1 Reproduce the hearing search
 
-[Run the browser tests](../README.md#run-the-example) to exercise the eight-entry
+[Run the browser tests](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) to exercise the eight-entry
 [search fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs).
 The fixture checks the following record keys in order.
 
@@ -114,4 +115,4 @@ retaining text. **Clear all** also resets search and restores focus. **Find a ta
 
 ---
 
-[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Data boundaries →](data-boundaries.md)
+[← Request flow](../ENGINEERING.md#request-flow) &nbsp;·&nbsp; [Data boundaries →](data-boundaries.md)

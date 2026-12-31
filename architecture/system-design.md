@@ -11,8 +11,8 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-Project Gee has two different entry experiences. The patient site provides information and support without an
-account. The companion site has its own entry choices and access rules. The design keeps shared public content
+The [AWS inventory](aws.md) records the deployed routes and the retirement of the former companion site. The patient site provides information and support without an
+account. The companion site reference preserves earlier entry choices and access rules. The design keeps shared public content
 consistent while preventing the public experience from depending on protected records.
 
 The **reference** describes the reviewed site and fixtures. The **design** shows how the packages
@@ -65,16 +65,16 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 
 ### 1.1 What changes in the completed design
 
-The [architecture diagram](../README.md#design) and [hearing request](../README.md#request-flow)
-show the proposed Java integration for the website. The companion site has its own entry and protected operations.
+The [architecture diagram](../ENGINEERING.md#java-integration-design) and [hearing request](../ENGINEERING.md#request-flow)
+show the proposed Java integration for the website. The older companion design had separate entry and protected operations.
 
-| Boundary          | Website reference                                                                                   | Design in the README                                                                                                     |
+| Boundary          | Website reference                                                                                   | Proposed integration                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
 | Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
 | Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The fact checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
 | Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
-| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | TypeScript AWS CDK owns infrastructure. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
+| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
 
 The reference evidence includes the patient site and regional stack definitions, the answer handler and browser
 bridge, and the patient release candidate. Do not infer which version is live from a diagram, version string or
@@ -91,7 +91,7 @@ The page delivery functions remain separate, with Python handlers embedded in th
 1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
    **Customize** lets the reader inspect or change those codes first. A status check carries no question.
 2. The service validates the selection and checks the readiness record for the current model and edition.
-   EventBridge schedules a synthetic probe every 30 minutes. The service checks model availability,
+   The [30-minute EventBridge probe](aws.md#what-runs-on-a-timer) is defined but disabled in AWS. The service checks model availability,
    permitted destinations and logging settings. When no profile is ready, the prepared guide remains usable.
 3. Nova 2 Lite drafts the answer using the selected passages. A general request draws from up to seven sources
    and cites one to three. A guided request selects one goal and assigns specific passages to each sentence.
@@ -109,7 +109,7 @@ not permit this retry. Keep the prepared guide independently available.
 
 The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.
 The private development stack runs the libraries with a simulated model. The
-[confidence meter](../README.md#what-confidence-means) in the reviewed website code grades source support
+[confidence meter](../ENGINEERING.md#what-confidence-means) in the reviewed website code grades source support
 separately from Java evidence coverage. None of these checks establishes which build a visitor received.
 
 ## 2. Design by responsibility
@@ -137,7 +137,7 @@ Keep engineering prompts outside the patient request path. Review patient-facing
 
 ### Private DEV package boundaries
 
-The [private Java packages](../README.md#private-java-packages) build inside GeePrivateBackend.
+The [private Java packages](../ENGINEERING.md#private-java-packages) build inside GeePrivateBackend.
 They sit behind the DEV handler. A public browser does not send a synthetic scenario.
 
 ```mermaid
@@ -197,7 +197,7 @@ an answer nor cause the browser to send a question again. See the [metric defini
 
 ## 3. Trace an optional answer
 
-[Run the MHRB example](../README.md#run-the-example) to test the browser. To test the Java handoff separately,
+[Run the MHRB example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) to test the browser. To test the Java handoff separately,
 use a fictional catalogue and ask when the Blue Room opens. The appointment condition makes it easy to check
 whether the draft preserves the meaning of a source.
 

@@ -44,7 +44,7 @@ These examples pair the reference behaviour with a regression to catch.
 | A person says they sent the form    | Show post-submission information       | Imply Gee verified receipt      |
 | Short follow-up after urgent help   | Keep urgent support visible            | Resume an unrelated subject     |
 
-The [hearing example](../README.md#request-flow) starts with “How do I request an MHRB hearing?”
+The [hearing example](../ENGINEERING.md#request-flow) starts with “How do I request an MHRB hearing?”
 The browser recognises the public acronym for the Mental Health Review Board. In the
 [privacy regression](../quality/acceptance-cases.md#4-privacy-before-sending), substituting `MHRBX`
 or adding a synthetic identifier keeps the question local and hides Send.
@@ -134,4 +134,4 @@ layout and screen reader announcements unverified until each is checked directly
 
 ---
 
-[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Sources and search →](sources-and-search.md)
+[← Request flow](../ENGINEERING.md#request-flow) &nbsp;·&nbsp; [Sources and search →](sources-and-search.md)

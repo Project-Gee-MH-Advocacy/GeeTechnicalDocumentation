@@ -63,7 +63,7 @@ See the [acceptance cases](../quality/acceptance-cases.md) and [test contract](.
 
 GitHub Actions is disabled. Record the candidate revision and the results of the
 [local checks](documentation.md#51-check-this-repository) and the
-[pinned hearing example](../README.md#run-the-example) against a simulated service.
+[pinned hearing example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) against a simulated service.
 
 Record manual observations separately. For example, follow a saved section link, inspect the affected
 diagram on GitHub at each layout and confirm the order still matches the text. A successful run leaves
@@ -106,4 +106,4 @@ corrective owner and regression test. Publish only sanitized lessons.
 
 ---
 
-[← Standards](../README.md#engineering-standards) &nbsp;·&nbsp; [Review template →](../.github/pull_request_template.md)
+[← Standards](../ENGINEERING.md#engineering-standards) &nbsp;·&nbsp; [Review template →](../.github/pull_request_template.md)

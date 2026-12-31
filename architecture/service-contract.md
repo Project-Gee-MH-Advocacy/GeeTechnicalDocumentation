@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Design · GeePrivateBackend (private) · Java**
+**Proposed Java design** · [Deployment snapshot](aws.md#public-website) · [Website candidate and DEV agent](../ENGINEERING.md#java-integration-design)
 
 The browser offers a local answer before asking the reader to share a selection. The private backend decides
 whether to accept it. The routes below describe the [system architecture](system-design.md#21-follow-the-three-public-routes).
@@ -96,4 +96,4 @@ candidate client against both service versions. Do not publish internal protocol
 
 ---
 
-[← Request flow](../README.md#request-flow) &nbsp;·&nbsp; [Acceptance cases →](../quality/acceptance-cases.md)
+[← Request flow](../ENGINEERING.md#request-flow) &nbsp;·&nbsp; [Acceptance cases →](../quality/acceptance-cases.md)

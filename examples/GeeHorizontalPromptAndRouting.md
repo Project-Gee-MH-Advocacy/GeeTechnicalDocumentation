@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/b4f0c4393ee9e68a54f1ee75bb1053e02a75f95e/README.md)** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../README.md#run-the-example)
+**[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/b4f0c4393ee9e68a54f1ee75bb1053e02a75f95e/README.md)** · [Routing Logic](../architecture/routing-logic.md) · [Run the fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
 
 The [routing module](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) classifies a question in the browser.
 Run `bash scripts/test.sh` in that package with Node.js 24 and Bash. The 18 checks cover urgency,
@@ -62,7 +62,7 @@ the result. A topic alone gives no permission to send data.
 | Source finder | **Show sources** uses the privacy gate to set a local filter. It never sends an answer request. |
 
 On the [website](../architecture/data-boundaries.md), **Customize** enables review before sending.
-The [Java integration design](../README.md#java-integration-design) requires review on every AI request.
+The [Java integration design](../ENGINEERING.md#java-integration-design) requires review on every AI request.
 
 [Engineering prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#3-engineering-prompts)
 guide contributors. Keep them separate from the [Ask Gee prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/README.md#1-ask-gee)
