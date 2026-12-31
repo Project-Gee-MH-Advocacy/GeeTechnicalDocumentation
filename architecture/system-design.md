@@ -1,5 +1,16 @@
 # Project Gee system design
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 Project Gee has two different entry experiences. The patient site provides information and support without an
 account. The companion site has its own entry choices and access rules. The design keeps shared public content
 consistent while preventing the public experience from depending on protected records.
@@ -79,10 +90,12 @@ The Python answer function uses a reviewed bundle. It does not call the Java dev
 2. The service validates the selection and checks the readiness record for the current model and edition.
    EventBridge schedules a synthetic probe every 30 minutes. The service checks model availability,
    permitted destinations and logging settings. When no profile is ready, the prepared guide remains usable.
-3. With a fixed answer plan, a model on Bedrock chooses a reviewed follow-up or declines. For other supported
-   requests it drafts from selected excerpts. The service checks the structure and references before the audit.
+3. On the public AI path, Nova 2 Lite drafts the answer using the selected passages. The service checks the
+   structure and references before the audit. Older examples that select a follow-up from a fixed plan
+   illustrate a previous contract. A prepared guide remains independently accessible.
 4. A separate call to the same model checks claims against the original evidence and evaluates safety and relevance.
-   The service withholds a failed draft. The browser checks the citations, supporting passages and active question.
+   The service withholds a failed draft and explains the failure without silently substituting a guide.
+   The browser checks the citations, supporting passages and active question.
    A model can repeat its own mistake, so readers still need access to the original material.
 
 The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.

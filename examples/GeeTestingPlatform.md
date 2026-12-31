@@ -1,5 +1,16 @@
 # GeeTestingPlatform
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/CONTRIBUTING.md) · [Workflow runs](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
 
 Choose the smallest check that exercises your change. Run these commands from the test repository root.

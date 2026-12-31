@@ -1,5 +1,16 @@
 # Review and release
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 Review the outcome a user will observe, including the case where a dependency is slow, a check denies access
 or an old client meets a new service. Record a decision that another engineer can reproduce.
 

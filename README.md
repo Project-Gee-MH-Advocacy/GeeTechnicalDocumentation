@@ -1,9 +1,23 @@
 <h1 align="center"><img src="assets/project-gee.svg?v=3039f4a07082" width="100%" alt="Project Gee technical documentation"></h1>
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="#system-architecture"><strong>Overview</strong></a> &nbsp;·&nbsp;
+  <a href="architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="#packages">Packages</a>
+</p>
+
 <p align="center">
   <a href="https://projectgee.com/">ProjectGee.com</a> helps people held under B.C.’s <em>Mental Health Act</em>
   understand their rights and find an independent advocate.
 </p>
+
+<details>
+<summary>All sections in this README</summary>
 
 <p align="center">
   <a href="#system-architecture"><strong>Architecture</strong></a> &nbsp;·&nbsp;
@@ -17,12 +31,13 @@
   <a href="#release-checks">Release checks</a> &nbsp;·&nbsp;
   <a href="#engineering-standards">Standards</a>
 </p>
+</details>
 
 <a name="1-system-architecture"></a>
 
 ## System architecture
 
-**Privacy by default.** A reader asks, “How do I request an MHRB hearing?” Ask Gee can show the Form 7
+**Privacy by default.** A reader asks, “How do I request an MHRB hearing?” Chat with Gee can show the Form 7
 link for the Mental Health Review Board even when the model is offline. The browser matches the question
 to public topics and keeps the reader’s wording in the tab. For an eligible request, the
 [website](#website-and-api) can send the selected codes to a Python service that calls
@@ -121,7 +136,9 @@ in the tab. A topic can still reveal a sensitive interest. Bedrock may process t
 in Canada or the United States.
 
 To preview a topic first, open **How Gee answers** and select **Customize topics and answer style before sending**.
-[How Gee works](https://projectgee.com/rights/how-it-works) explains the choices for readers.
+Follow the [reader’s walkthrough](https://projectgee.com/rights/how-it-works) or inspect the
+[route and keyboard checks](architecture/web-experience.md#11-patient-site).
+The [timing sample](quality/acceptance-cases.md#one-minute-on-aws) reports response delivery separately from answer quality.
 
 ### Page delivery and API routes
 
@@ -271,9 +288,10 @@ let you review the expected inputs, outputs and audit decisions independently of
 3. **Supply the evidence.** Resolve each approved source to a passage in the selected edition. If the
    edition changes, check the passage again. A focus hint guides the wording. Only the underlying material
    can support the claim.
-4. **Draft or select a follow-up.** In the documented reference, a fixed plan can ask Bedrock to pick
-   a reviewed follow-up. For generation, choose one of the v2 contracts below. Check its fields and citation
-   keys before sending a draft for review.
+4. **Generate the answer.** For an eligible public AI request, Amazon Nova 2 Lite writes the substantive
+   reply from the selected passages. The service checks its format and citation keys before review.
+   Some older fixtures ask the model to choose a follow-up for fixed wording. Keep those fixtures separate
+   from the [public answer path](https://projectgee.com/rights/how-it-works#checks).
 5. **Audit the draft.** A second call to the **same model** checks the numbered segments against original
    evidence and evaluates the suggested question separately. A model can repeat its own mistake. Give
    readers access to the original passages so they can check the answer themselves.

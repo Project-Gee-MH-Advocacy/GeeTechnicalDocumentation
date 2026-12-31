@@ -1,5 +1,16 @@
 # Acceptance cases
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md"><strong>Testing</strong></a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 These cases define expected behaviour for controlled tests. Start each case in a clean session with synthetic data.
 Use the patient site candidate unless the case names another build. Simulate external responses and block live traffic.
 Record the build, case, expected behaviour, observed outcome and any checks you could not run.
@@ -14,6 +25,36 @@ Record the Java library, site integration, physical device and release checks se
 Open `/rights?topic=hearing` and `/rights?topic=complaints` separately on both simulated patient hostnames.
 Each opens the corresponding page without an overlay. Follow the header links and compare headings and active
 navigation. Opening a form must never indicate submission.
+
+### Guide navigation
+
+1. Compare the seven main links, order and destinations on Home, My Story, both topic pages and every
+   [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
+2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
+   visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
+3. From Testing, open Privacy and Data Sources (KB). Confirm search loads, the main parent stays active and
+   only one guide link is current. Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
+
+### One minute on AWS
+
+On **31 December 2026 at 14:32:44 UTC**, Canada Central CodeBuild run **296** exercised version
+`badefd54502834ec`. Six sessions repeated ten synthetic questions across the two Project Gee hostnames.
+The runner excluded the eight-second warm-up and measured one minute without automatic retries.
+
+| Runner | Chat version | Responses in one minute | With citations | Median | 95th percentile |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mac | `c6b2fd7ca7c937ac` | 242 | 240 | 1.42 s | 1.82 s |
+| Mac | `134dc126dd4694c6` | 176 | 176 | 1.71 s | 2.90 s |
+| AWS | `badefd54502834ec` | 210 | 210 | 1.65 s | 2.23 s |
+
+Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1.39 s to
+1.68 s between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
+reduced the number of questions a fixed number of sessions could complete. Versions and run times differed,
+so the results cannot isolate a single cause. The AWS sample had about 3 ms of mean time outside the gateway.
+
+The [public summary](https://projectgee.com/rights/how-it-works#testing) reports the AWS sample.
+Repeated questions and citation checks establish neither legal accuracy nor a maximum throughput.
+Evaluate source support on separate test cases. Keep production traffic out of the offline regression suite.
 
 ## 2. Site separation
 

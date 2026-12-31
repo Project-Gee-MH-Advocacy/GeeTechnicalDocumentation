@@ -1,5 +1,16 @@
 # GeeFrontendWebApplication
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Browser design** · [Search contract](../architecture/sources-and-search.md) · [Run the fixture](../README.md#run-the-example)
 
 The patient website helps people in British Columbia find a public source, understand their rights and reach an advocate.

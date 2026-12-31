@@ -1,5 +1,16 @@
 # GeeAgentMCP
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Proposed read-only tool** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
 
 GeeAgentMCP would let a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.

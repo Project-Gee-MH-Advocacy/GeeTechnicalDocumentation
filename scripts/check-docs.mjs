@@ -101,6 +101,15 @@ for (const [file, { body }] of pages) {
   }
 }
 
+// Public guide chapters share one compact menu. Templates are copied into other repositories.
+const commonMenu = ['Overview', 'Website', 'Answer checks', 'Testing', 'Privacy', 'Sources', 'Packages']
+for (const [file, { body }] of pages) {
+  if (file !== 'README.md' && !/^(architecture|quality|standards|examples)\//.test(file)) continue
+  const menu = body.match(/<p align="center">([\s\S]*?)<\/p>/)?.[1] || ''
+  const labels = [...menu.matchAll(/<a href="[^"]+">(.+?)<\/a>/g)].map(m => m[1].replace(/<[^>]+>/g, ''))
+  if (labels.join('|') !== commonMenu.join('|')) errors.push(file + ' → inconsistent guide navigation')
+}
+
 const readme = pages.get('README.md').body
 const routes = ['POST /gee-answer', 'POST /answer-metrics']
 const question = 'How do I request an MHRB hearing?'

@@ -1,8 +1,23 @@
 # Sources and search
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md"><strong>Sources</strong></a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 A citation should open the exact record. A topic search should narrow the list.
 The reviewed builds of **Forms and sources** handle those tasks differently. The numbers below describe
 snapshots. Identify the build and catalogue edition before comparing results with a live site.
+
+The public site labels the catalogue [Data Sources (KB)](https://projectgee.com/rights/data-sources).
+It shares the [guide navigation](web-experience.md#11-patient-site). Verify that a record link still opens
+the selected source after navigating away and back. Keep “Forms and sources” for fixtures that use that label.
 
 ## 1. Know what each count measures
 

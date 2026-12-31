@@ -1,5 +1,16 @@
 # GeeAgentOrchestrator
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Java 17 library** · [Reviewed implementation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) · [Contract tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6330144384d0372fa0153eef0227dc1720c54dbf/src/test/java/com/projectgee/orchestration/OrchestrationTest.java)
 
 One confirmed request gets one deadline. The coordinator returns a draft only when the checker accepts

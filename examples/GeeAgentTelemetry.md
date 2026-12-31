@@ -1,5 +1,16 @@
 # GeeAgentTelemetry
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Java 17 library** · [AttemptMetrics](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) · [Tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/eca7fddbd1cc904e39466f6b1d769774779e020a/src/test/java/com/projectgee/telemetry/AttemptMetricsTest.java)
 
 Count every start, even when no answer arrives. A handle accepts only the first observed ending.

@@ -1,5 +1,16 @@
 # Routing Logic
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 Routing Logic determines what a person sees after choosing a question, entering their own words or following up in Ask Gee.
 A request for someone to stay nearby and a question about having to stay in hospital share a verb. They need different
 answers.
@@ -46,6 +57,12 @@ should replace it. Rephrasing alone should preserve the source.
 Following a source and returning can restore an unsent draft and the selected wording. Clearing the session or allowing
 it to expire ends that continuity. Back and Forward must not revive discarded text. Opening **Show this sentence**
 reveals just the selected words and the control to return. The full explanation and source notes belong in the answer view.
+
+### Public website and reference paths
+
+On [Project Gee](https://projectgee.com/rights/how-it-works), a supported Send can request AI immediately.
+Topic review is optional. An unverified draft stays hidden. Offer a separate way to read the guide or
+find an advocate. The next diagram follows the editable preview in the reference build.
 
 ## 3. What crosses the browser boundary
 

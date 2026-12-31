@@ -1,5 +1,16 @@
 # Web experience
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md"><strong>Website</strong></a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Scope · Patient site candidate and companion site reference**
 
 Project Gee has two websites. A visitor to the patient site can open the rights guide, look up a source or
@@ -13,8 +24,27 @@ each host. The companion reference is a separate build. Record the served revisi
 
 ### 1.1 Patient site
 
-Home and Landing share a page. The header offers seven destinations, including two topic views of the rights guide.
-Keep the text-size control available alongside the navigation.
+Home and Landing share a page. On every public patient page, including My Story, render the same main menu in order.
+
+**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Why "G"? · How Gee works**
+
+Through 680 pixels, the left **Menu** button expands the links inline. Escape closes them and returns focus.
+Above 680 pixels the links stay visible. Keep text sizing available in either layout. Give the current topic its own
+active link. Privacy and Data Sources (KB) use How Gee works as their parent location.
+
+The second navigation bar belongs to these five destinations. Use the same order on all five.
+
+| Link | What the reader can do |
+| --- | --- |
+| [Overview](https://projectgee.com/rights/how-it-works) | Follow an interpreter question, review the topic before sending, or read the guide. |
+| [Answer checks](https://projectgee.com/rights/how-it-works#checks) | Inspect citations and learn why a draft can be withheld. |
+| [Testing](https://projectgee.com/rights/how-it-works#testing) | Compare safety examples with a [timed delivery check](../quality/acceptance-cases.md#one-minute-on-aws). |
+| [Privacy](https://projectgee.com/rights/privacy) | Distinguish automatic counts, optional reports and local clearing. |
+| [Data Sources (KB)](https://projectgee.com/rights/data-sources) | Search the loaded catalogue and open a source. |
+
+The two fragments select views of the same document. Changing views updates the title, heading, focus and
+current link. Direct loads and Back or Forward should show the same view. Keep catalogue fragments available for
+source records. Opening a guide page should never initiate a model answer.
 
 | Patient path               | Expected destination                                                              |
 | -------------------------- | --------------------------------------------------------------------------------- |
@@ -26,10 +56,11 @@ Keep the text-size control available alongside the navigation.
 | `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
 | `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
 | `/rights/why-gee`          | Short introduction with words the visitor can show                                |
-| `/rights/how-it-works`     | How Gee works · Source code, architecture, request flow, testing and telemetry    |
+| `/rights/how-it-works`     | How Gee works · Overview, Answer checks, Testing, Privacy and Data Sources (KB)    |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
-Ask Gee opens in place from Home. A starter opens one answer in a single tap.
+Chat with Gee opens in place from Home. A starter fills the composer. The reader can edit it before Send.
+The following examples describe the separately versioned browser reference.
 Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
 
@@ -55,6 +86,11 @@ Verify that visitors can open the official guide without signing in. Choosing to
 acceptance checkbox unchecked. Keep this sign-in flow separate from the patient site's advocacy choices.
 
 ## 2. Deep links, history and drafts
+
+**Public site.** Clear chat or close chat to remove the conversation and unsent draft. The chat closes after
+15 minutes of inactivity. Keep these controls distinct from the reference build’s combined clearing action.
+
+**Browser reference.**
 
 Test each link from a fresh tab and from its in-page control. Confirm the same view opens either way.
 Check the page title, active navigation link and keyboard focus after each transition.

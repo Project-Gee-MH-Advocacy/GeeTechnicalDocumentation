@@ -1,5 +1,16 @@
 # Data boundaries and consent
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md"><strong>Privacy</strong></a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 Opening the guide, asking a local question and requesting an AI answer are different actions.
 The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
 presses **Send** for a supported topic and AI is ready. **Customize topics and answer style before sending**
@@ -27,6 +38,24 @@ The table describes feature payloads. Ordinary network requests can reveal a des
 A public topic may reveal a sensitive interest. A topic code is therefore not an anonymity guarantee.
 The reference notice explains that Amazon Bedrock may process the general question and public material in Canada
 or the United States. Verify the actual destinations against the current service configuration before any release.
+
+### Reading the public notice
+
+The [Privacy page](https://projectgee.com/rights/privacy) describes the public website.
+The [answer check](https://projectgee.com/rights/how-it-works#checks) uses a second call to the same model.
+The reader can open the guide without asking AI. On supported questions Send can use AI immediately.
+Select **Customize topics and answer style before sending** to review the general question first.
+
+| Data | Scope and lifetime described to readers |
+| --- | --- |
+| Conversation and draft | In the tab. Clear chat, closing chat or the 15-minute inactivity limit removes them from the page. |
+| Automatic reply counts | The owner sees ten-second totals. Older figures are grouped and expire within 15 months. |
+| Optional reports and counts | Ratings and bug categories are deliberate actions. Optional question-type and style totals have no dates or individual records. |
+| Visits | Both sites share the entry-page total. Daily counts expire after 30 days. The combined total remains. |
+| Technical logs | Request references, times, routes and outcomes are kept for 30 days. |
+
+Clearing the chat cannot withdraw a request or subtract a reader from totals. Treat the reference tests
+and target batch transport below as separate evidence.
 
 ## 2. One decision to send
 

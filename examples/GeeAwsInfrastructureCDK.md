@@ -1,5 +1,16 @@
 # GeeAwsInfrastructureCDK
 
+<!-- Project Gee navigation -->
+<p align="center">
+  <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
+  <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
+  <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
+  <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
+  <a href="../README.md#packages">Packages</a>
+</p>
+
 **Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/165d68e6672bac81e4d7f57c948a32f3ae6418e9/README.md)
 
 `GeeAgentPipelineDev` defines one private Java 17 Lambda in `ca-central-1` for fictional library scenarios.
