@@ -105,22 +105,35 @@ confirmed selection and starts the second attempt.
 
 ### Run the example
 
-Run the offline browser tests from the root of [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9)
-with **Node.js 24**. No dependencies to install or AWS credentials to configure.
+Use **Node.js 24** in the root of [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9).
+The browser tests run offline with a simulated service. They need no package installation or AWS credentials.
 
 ```bash
 node web/run.cjs
 ```
 
-**Four test groups should pass.** The [MHRB test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
-checks that the Form 7 link appears offline, previewing sends no question and clearing the conversation
-keeps a late reply off the screen.
+**Expect 4 passing test groups and 0 failures.** The [MHRB test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
+checks that the Form 7 link appears offline, previewing sends no question and a late reply stays hidden after the reader clears the chat.
+
+<details>
+<summary>Start from a fresh checkout</summary>
+
+Run these commands in a new directory with Git and Node.js 24. The checkout matches the revision used by this README’s tests.
+
+```bash
+git clone https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform.git &&
+cd GeeTestingPlatform &&
+git checkout --detach cb03378c2b9bee8b29eb0c411263a1713ef428c9 &&
+node web/run.cjs
+```
+
+</details>
 
 <details>
 <summary>What does GitHub Actions verify?</summary>
 
-The [documentation workflow](.github/workflows/documentation.yml) checks local links, diagram labels and all three layouts.
-It runs the same browser tests on pushes and pull requests. The tests simulate the service.
+The [documentation workflow](.github/workflows/documentation.yml) checks links, headings and all three diagram layouts.
+It runs the same browser tests on pushes and pull requests. The tests exercise the browser’s behaviour.
 AWS and the proposed telemetry batches need separate verification.
 
 [View test runs](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
@@ -223,7 +236,7 @@ Replace the package, task and write scope to match your change. Supply only the 
 </details>
 
 <details>
-<summary>Preview the documentation or report a correction</summary>
+<summary>Preview and check the documentation locally</summary>
 
 Read the guides on GitHub or use a Markdown viewer with Mermaid support. To work locally, clone the repository
 with Git. Use Node.js 24 for the checks and `xmllint` for SVG syntax.
@@ -244,6 +257,9 @@ The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remai
 When a boundary changes, update the relevant chapter, this overview and the affected acceptance cases together.
 Preview diagrams, follow links and reproduce examples against the named source. If guidance proves inaccurate,
 correct or revert the affected documentation and recheck its consumers. Documentation changes do not deploy software.
-Report public documentation errors through this repository's issues using synthetic examples only.
 
 </details>
+
+---
+
+[Report a documentation issue](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) · Use synthetic examples only.
