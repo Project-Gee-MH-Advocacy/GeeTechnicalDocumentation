@@ -1,0 +1,86 @@
+# Technology choices
+
+Edition 1.0 · These choices govern new Project Gee implementation work. They are a target for migration.
+A package description alone provides no evidence that a language migration has shipped.
+
+| Area               | Required direction                              | Evidence at review                                    |
+| ------------------ | ----------------------------------------------- | ----------------------------------------------------- |
+| Browser            | HTML, CSS, native JavaScript, minimal libraries | Transferred bytes, request count and interaction cost |
+| Backend services   | Java                                            | Typed contracts, compatibility and failure tests      |
+| AWS infrastructure | AWS CDK in TypeScript                           | Synthesized template assertions and a reviewed diff   |
+| Automation         | Bash                                            | Syntax check, safe rerun and failure exit status      |
+
+Do not introduce Python into application code, infrastructure, build steps, tests or scripts.
+Use the toolchain of the component under test for its tests. Bash coordinates tools.
+Documentation remains Markdown with Mermaid diagrams.
+
+## 1. Frontend performance
+
+**STACK-01.** Deliver the useful content first. The guide and advocacy links should be readable before optional
+code starts. Prefer native links, forms, buttons, disclosure controls, CSS and the browser's own loading features.
+Start with zero third-party runtime dependencies. Load optional features only when needed.
+Do not put a framework, model request, tracker or third-party font on the critical path by default.
+
+**Before adding a dependency**, explain the missing browser capability. Compare the native implementation
+and the smallest suitable library using the same page, fixture and device. Record compressed transfer size,
+execution time, extra requests, accessibility trade-offs, licence and maintenance cost. Show how to remove it.
+An unmeasured dependency change is incomplete.
+
+### 1.1 Performance review recipe
+
+1. Measure the current build and the candidate with the same device profile, viewport, network, CPU settings
+   and catalogue. Use five cold navigations per build. Keep warm visits separate.
+2. Record the median Largest Contentful Paint, total transferred bytes, initial JavaScript bytes and request count.
+   Identify the resource responsible for any change. Separate image cost from script cost.
+3. Type the same synthetic query ten times. Measure input to painted results and report the median and worst run.
+   Once the catalogue is loaded, a filter change should require zero network requests.
+4. Repeat with optional scripts disabled, then with the answer service unavailable. Confirm the guide and advocacy
+   actions remain usable. Check keyboard focus and 200% text alongside speed.
+5. Compare with the last accepted baseline. Investigate regressions and document any approved trade-off.
+   With no baseline, publish a reproducible first measurement and mark targets as proposed.
+   A local median cannot establish production performance.
+
+## 2. Java services
+
+**STACK-02.** Pin a supported JDK and build wrapper for each service. Keep request parsing, application rules,
+adapters and persistence separate. Model a validated input differently from an untrusted request.
+Use immutable values where practical. Prefer explicit typed results for expected outcomes and preserve error causes
+inside the service without returning implementation detail to a caller.
+
+- Use domain names such as `SourceId` and `EvidenceDecision`. Make time units explicit with duration types.
+- Give a remote call a total deadline. Bound queues and concurrent work. Cancellation must prevent stale publication.
+- Check access for the specific operation and resource. Authentication alone cannot grant access to every record.
+- Test contracts against synthetic clients, including old versions and invalid data. Test races with controlled
+  executors and clocks instead of relying on a sleep.
+- Keep private service implementation and operational configuration outside public repositories.
+
+## 3. AWS CDK in TypeScript
+
+**STACK-03.** Enable strict TypeScript checking. Pin the CDK and dependency versions. Use typed construct properties
+and explicit environment inputs. Separate reusable constructs from stacks with distinct ownership and lifecycles.
+Keep stateful resource identities stable. Test representative templates without live customer data.
+
+Review the synthesized change for replacements, new public reachability, privilege expansion, data retention,
+encryption, logging, cost and dependencies between stacks. Use focused assertions for required and prohibited
+properties. A snapshot alone does not explain why a change is safe. Rehearse recovery from failed updates.
+Keep account-specific values, generated deployment artifacts and secret material outside public examples.
+
+Read the [CDK guidance](https://docs.aws.amazon.com/cdk/v2/guide/best-practices.html) and
+[CDK testing guide](https://docs.aws.amazon.com/cdk/v2/guide/testing.html).
+
+## 4. Bash automation
+
+**STACK-04.** Declare Bash explicitly. Check required tools and arguments before writes. Quote expansions and
+use arrays for arguments. Never evaluate user-supplied shell text. Use strict error handling where compatible,
+check expected nonzero statuses deliberately and preserve the failing exit code. Avoid tracing sensitive values.
+Make destructive operations explicit and separate verification from publication.
+
+A script should identify its target, describe intended changes in a read-only mode, fail on unexpected drift,
+use a unique temporary directory and clean up only its own files. Run `bash -n` and ShellCheck where available.
+Exercise success, missing input, a path containing spaces, failure halfway through and a second identical run.
+
+## 5. Migration
+
+Start by recording existing behaviour with synthetic fixtures. Migrate one boundary at a time. Compare the old
+and new outputs, data exposure, failure responses and performance. Keep the previous compatible release recoverable
+until the replacement is verified. Track remaining legacy behaviour explicitly.

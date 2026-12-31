@@ -1,0 +1,84 @@
+# GeeTestingPlatform
+
+**Draft package README · Worked example**
+
+GeeTestingPlatform would evaluate builds against the [acceptance cases](../quality/acceptance-cases.md).
+The public repository starts empty. The runner and report below are proposals.
+The Bash exercise runs independently.
+
+## 1. Ownership
+
+Platform maintainers own isolation, repeatable fixtures, result codes and report compatibility.
+Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
+A passing test never authorises deployment.
+
+Use native HTML, CSS and JavaScript for browser fixtures, Java for backend tests, TypeScript for AWS CDK
+assertions and Bash for orchestration. Keep testing dependencies out of the visitor's download.
+
+## 2. Proposed runner contract
+
+Supply a candidate build label, a nonempty list of required cases, a fixture version and a target environment.
+Start each case in a fresh session, block live traffic and discard temporary state after the case.
+
+```mermaid
+sequenceDiagram
+    accTitle: Checking a synthetic draft after clearing
+    accDescr: The runner checks whether navigation restores a cleared draft. A missing browser blocks the check.
+    actor Maintainer
+    participant Runner as Test runner
+    participant Browser as Isolated browser
+    Maintainer->>Runner: Select the history and clearing case
+    Runner->>Browser: Start a clean session
+    alt Browser available
+        Runner->>Browser: Enter a draft, clear it and navigate back
+        Browser-->>Runner: Return whether the draft is visible
+        Runner-->>Maintainer: Pass if absent or fail if restored
+    else Browser unavailable
+        Runner-->>Maintainer: Report blocked and explain why
+    end
+```
+
+For case 7, first verify a synthetic draft survives a trip to a source and back. Clear it, navigate Back and Forward,
+then reopen Ask Gee. Expect zero restored drafts. If the browser cannot start, record **BLOCKED**.
+An empty response cannot establish that clearing worked.
+
+## 3. Try the report rule
+
+This offline Bash example checks draft counts before clearing and after reopening.
+
+```bash
+(
+  check_draft() {
+    case "$1/$2" in
+      1/0) printf '%s\n' '7 PASS' ;;
+      1/1) printf '%s\n' '7 FAIL' && return 1 ;;
+      *)   printf '%s\n' '7 BLOCKED' && return 2 ;;
+    esac
+  }
+  check_draft 1 0 || exit 1
+  status=0
+  check_draft 1 1 || status=$?
+  [[ $status == 1 ]] || exit 1
+  check_draft unknown unknown || status=$?
+  [[ $status == 2 ]] || exit 1
+)
+```
+
+Expect three lines in order, `7 PASS`, `7 FAIL` and `7 BLOCKED`. The exercise itself should exit successfully.
+
+## 4. Report and grade evidence
+
+Emit one row per required case with the build, fixture version, environment, case number, evidence grade,
+expected observation, actual observation, outcome and reason. Keep observations to counts or safe categories.
+
+| Grade     | Evidence                                      | Limits                                  |
+| --------- | --------------------------------------------- | --------------------------------------- |
+| Simulated | Controlled observations or test doubles       | Cannot establish browser behaviour      |
+| Browser   | Isolated browser exercising a candidate build | Cannot confirm physical keyboard layout |
+| Device    | Named device class and interaction observed   | Covers only the tested configuration    |
+
+The proposed runner exits `1` for any failure, otherwise `2` for missing, blocked or incomplete evidence,
+otherwise `0`. Require browser evidence for case 7. A simulation alone leaves that requirement open.
+
+If a case blocks, restore its prerequisite and rerun the same build and fixture. Preserve both outcomes.
+For a regression, reproduce the failure before changing the application and repeat the check against the fix.

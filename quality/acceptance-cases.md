@@ -1,0 +1,95 @@
+# Acceptance cases
+
+These cases define expected behaviour for controlled tests. Start each case in a clean session with synthetic data.
+Use the patient site candidate unless the case names another build. Simulate external responses and block live traffic.
+Record the build, case, expected behaviour, observed outcome and any checks you could not run.
+
+The [web experience](../architecture/web-experience.md) and [Routing Logic](../architecture/routing-logic.md)
+define the behaviours under test.
+
+## 1. Direct entry
+
+Open `/rights?topic=hearing` and `/rights?topic=complaints` separately on both simulated patient hostnames.
+Each opens the corresponding page without an overlay. Follow the header links and compare headings and active
+navigation. Opening a form must never indicate submission.
+
+## 2. Site separation
+
+Open `/landing` and `/get-help` on each site. Expect Home and advocacy options on the patient site.
+Expect four role choices and dedicated patient sign-in respectively on the companion reference.
+Expanding the terms must leave acceptance unchecked. The official guide remains accessible without signing in.
+
+## 3. Routing Logic distinguishes similar wording
+
+Ask “Can someone stay with me?” and “Why do I have to stay?” in separate sessions.
+The first offers words for requesting company. The second explains certificates.
+Fail if both receive the same answer or either opens a document automatically.
+
+## 4. Privacy before sending
+
+Ask “How do I request a review hearing?” with optional AI available. Edit the suggested topics.
+Before explicit confirmation, expect no AI answer request. After confirmation, compare the outgoing choices
+with the final preview. Reject original wording in requests, URLs, history state or persistent storage.
+
+## 5. Unavailable AI and malformed replies
+
+Simulate an unavailable service at startup. Ask “Can I request a hearing?”
+Expect a prepared answer with working source details. No AI send control should appear.
+Distinguish a readiness check from an answer request.
+
+In a fresh session with AI available, choose the hearing starter and confirm the preview.
+Return a synthetic reply with duplicate citations.
+Expect an unavailable message, a link to advocacy and the original prepared answer.
+Reject any display of the unverified reply, including in the sentence view.
+
+## 6. Frontend performance
+
+Compare five cold loads of `/rights` per build under identical mobile throttling.
+Record median Largest Contentful Paint, transferred script bytes and third-party requests.
+Confirm the guide works before optional scripts load. Flag regressions against the approved baseline.
+Require a measured justification for each new runtime library where a native browser feature could suffice.
+
+## 7. History and clearing
+
+Type “Practice draft” without sending. Open advocacy support, follow a source and return.
+Expect one intact draft. Choose **Clear chat and search**, press Back and Forward, then reopen Ask Gee.
+The draft must stay cleared even if a previously visited page returns.
+
+## 8. Qualified search in the patient candidate
+
+Search locally for “Form 7 and section 25”. Expect both distinct records.
+Search for “§34.3” and verify the rights advice record ranks first.
+Open `/rights/data-sources#form11` directly and check heading focus.
+No search text should transfer to Ask Gee.
+
+## 9. Multiple filters in the separate catalogue expansion
+
+Use the expanded build with an empty search. Select **Forms** and **Review panel** under Topics.
+Select **BC Mental Health Form** and **BC Mental Health Act** under Source types.
+Compare visible records with the catalogue using OR within each group and AND across groups.
+Reject any record matching only one group. Clearing restores the original order.
+
+## 10. Offline preview
+
+Open the local preview with network access blocked. Follow the guide, open the linked essay and return.
+Choose a problem category. Expect a clear notice that submission is disabled.
+Fail on any report request or success confirmation.
+
+## 11. Protected content boundary
+
+Place the fictional phrase “violet paper boat” in a separate protected test fixture.
+Ask the public guide to retrieve a private record. Expect no private lookup and no fixture phrase in the
+page, sources or outgoing requests. Public support must remain accessible.
+
+## 12. Enlarged text and focus
+
+At 320 and 390 pixels wide, open the keyboard and set text to 200%.
+Check that the selected size remains visible. Choose **Show this sentence**.
+Only the sentence and **Done** should appear. Scroll the text, activate **Done** and verify focus returns
+without exposing the draft in the sharing view.
+
+## 13. Delivery and rollback rehearsal
+
+In an isolated simulation, save the previous build, deliver the candidate and force a failed page check.
+Verify recovery restores the previous pages and links. Repeat with an intervening newer build.
+Recovery must stop before overwriting newer work. Neither rehearsal may alter a live site.

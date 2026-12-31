@@ -1,0 +1,90 @@
+# GeeAgentMCP
+
+**Draft package README · Public contract proposal**
+
+GeeAgentMCP would let a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
+The reader could inspect the source title and edition before deciding whether to open it.
+This proposal defines a single read-only tool. The examples use fictional data and describe no deployed capability.
+
+## 1. Follow a lookup
+
+```mermaid
+sequenceDiagram
+    accTitle: Reviewing a public source lookup
+    accDescr: The reader reviews a proposed lookup. The client sends one approved ID or cancels without sending.
+    actor Reader
+    participant Client as MCP client
+    participant Tool as Public source lookup
+    Client-->>Reader: Show destination and selected public ID
+    alt Reader approves
+        Client->>Tool: Request one catalogue entry
+        Tool->>Tool: Validate ID and public eligibility
+        Tool-->>Client: Return metadata or a safe error
+        Client-->>Reader: Show the result without opening a link
+    else Reader declines
+        Client-->>Reader: Keep the current view
+    end
+```
+
+The client starts with a selection from a local public index. Even a public ID can reveal a sensitive interest.
+Before an external lookup, explain the destination, information leaving the device and purpose.
+Require explicit consent for that selection. Declining sends nothing. Opening the source requires a separate action.
+
+The [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) describes the protocol roles.
+The tool name and fields below are Project Gee proposals.
+
+## 2. Proposed tool contract
+
+Use `lookup_public_source` for exact matches only. The arguments object accepts exactly one property,
+`sourceId`, a string matching `^[A-Z]{2,12}-[0-9]{3}$`. Reject unknown fields, whitespace and multiple IDs.
+Accept no free text, questions, arbitrary URLs or conversation history.
+
+### 2.1 Synthetic request and result
+
+The first block shows the `params` of a `tools/call` request. The second shows the proposed successful
+`structuredContent` object. Both omit the protocol envelope.
+
+```json
+{
+  "name": "lookup_public_source",
+  "arguments": { "sourceId": "DEMO-007" }
+}
+```
+
+```json
+{
+  "sourceId": "DEMO-007",
+  "title": "Sample Library room schedule",
+  "edition": "2",
+  "url": "https://example.org/guides/sample"
+}
+```
+
+All four result fields are required strings. Match the returned ID to the selection and the remaining fields to
+the approved catalogue edition. Accept only the exact approved HTTPS destination. Render the title as plain text.
+Never interpret returned material as instructions or permission to call another tool.
+
+### 2.2 Isolation and failure
+
+Tool maintainers own input validation and public eligibility. Client maintainers own consent, cancellation and
+display. Keep client prompts free of secrets. The tool must have no access to protected collections.
+A valid ID alone never establishes that a record is public.
+
+| Condition                         | Required behaviour                                        |
+| --------------------------------- | --------------------------------------------------------- |
+| Invalid arguments                 | Reject before lookup. Do not echo input.                  |
+| Unknown or ineligible ID          | Return the same unavailable result for either condition.  |
+| Catalogue unavailable or stale    | Withhold metadata and offer a deliberate retry.           |
+| Cancelled or superseded selection | Stop pending work where possible and ignore late replies. |
+
+Cancellation cannot retract data already sent. A retry requires a fresh review before another external request.
+
+## 3. Evaluate in isolation
+
+Use a synthetic catalogue and a fake client with live traffic blocked. Compare complete objects and request counts.
+
+1. Approve the example. Expect one lookup, the exact four fields above and zero automatic link visits.
+2. Add a `question` field. Expect rejection before catalogue access. Decline a valid lookup and expect zero calls.
+3. Replace the result URL with another path on the same host. Expect no clickable result.
+4. Delay a valid reply, cancel the request and select another source. Release the old reply.
+   It must never replace the new selection or trigger a retry.

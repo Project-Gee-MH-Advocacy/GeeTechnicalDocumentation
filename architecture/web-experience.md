@@ -1,0 +1,85 @@
+# Web experience
+
+**Scope · Patient site candidate and companion site reference**
+
+Project Gee has two websites. A visitor to the patient site can open the rights guide, look up a source or
+find an advocate without signing in. The companion site has a separate sign-in experience. A path such as
+`/get-help` means something different on each site, so specify the site whenever you describe a link or report a bug.
+
+This page describes a local patient site candidate and a separate companion site reference. The candidate covers
+`projectgee.com` and `www.projectgee.com`. Publication was pending when the team recorded the local results.
+The companion site was outside that change. Live behaviour may differ on either site.
+
+## 1. Public navigation contract
+
+### 1.1 Patient site
+
+Home and Landing share a page. The header offers eight destinations, including two topic views of the rights guide.
+Keep the text-size control available alongside the navigation.
+
+| Patient path               | Expected destination                                                              |
+| -------------------------- | --------------------------------------------------------------------------------- |
+| `/` and `/landing`         | Home with the guide, story and Ask Gee choices                                    |
+| `/rights`                  | Six questions with wording to show, sources or contacts, and a matching Gee topic |
+| `/rights?topic=hearing`    | Hearing information as a page with document and support links                     |
+| `/rights?topic=complaints` | A page with separate choices for hospital care, a doctor or a nurse               |
+| `/rights/data-sources`     | Searchable forms and sources with direct links to individual records              |
+| `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
+| `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
+| `/rights/why-gee`          | Short introduction with words the visitor can show                                |
+| `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
+
+Ask Gee opens in place from Home. A starter opens one answer in a single tap.
+Keep **Show this sentence** close to the answer. Opening a document must never suggest that a form was submitted.
+If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
+
+### 1.2 Companion site
+
+| Companion path                                     | Expected destination                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
+| `/landing`                                         | Four role choices, a story link and access to the official guide |
+| `/get-help` and `/get-help/`                       | Patient sign-in with the role already selected                   |
+| `/my-story`                                        | The shared public essay                                          |
+| `/rights/why-gee` and `/rights/operating-contract` | Public background and operating information                      |
+| `/rights/data-sources` and `/rights/privacy`       | Companion site sources and privacy information                   |
+
+The four choices describe the entry screen. Their presence says nothing about account availability.
+Verify that visitors can open the official guide without signing in. Choosing to read more must leave the
+acceptance checkbox unchecked. Keep this sign-in flow separate from the patient site's advocacy choices.
+
+## 2. Deep links, history and drafts
+
+Test each link from a fresh tab and from its in-page control. Confirm the same view opens either way.
+Check the page title, active navigation link and keyboard focus after each transition.
+
+1. Open `/rights/data-sources#form11`. Confirm the selected record's heading receives focus.
+2. Open `/get-help#extended-leave` from the guide. Switch to hearing support. The address should end in
+   `#review-hearing`. Press Back once to return to the guide without revisiting every support choice.
+3. Leave a synthetic draft in Ask Gee, open advocacy support, follow a source and return.
+   Confirm the same draft and earlier wording remain available. Guide links from an essay conversation
+   should announce that they open in a new tab.
+4. Choose **Clear chat and search**. Try Back, Forward and reopening Ask Gee. Discarded text must stay cleared.
+
+Keep drafts and reading positions in page memory. Keep free text out of URLs and browser history.
+Clearing the page cannot erase browser history. The candidate warns after 14 minutes of inactivity and allows
+one minute to choose **Keep reading**. Search text expires after 15 minutes or when leaving the sources view.
+
+## 3. Shared design and phone checks
+
+Review the shared essay, imagery, attribution and typography on both sites when changing common content.
+Check image metadata separately from appearance. Preserve each site's navigation and entry actions.
+
+At 320 and 390 pixels wide, open the keyboard and enlarge text to 200%. Check that the active size stays
+visible and keyboard focus returns to the control after selection. Use a screen reader to check that the
+focused question identifies its answer. In the sharing view, only the selected sentence and **Done** should
+appear. Let long text scroll while **Done** remains reachable. Closing should restore the original passage.
+
+## 4. Interpret verification results
+
+The offline preview uses fragment navigation and linked local documents. It disables report submission.
+Use the rendered candidate to exercise direct paths and query links on both simulated patient hostnames.
+Offline navigation alone cannot verify a server response.
+
+Local simulations exercised routes, history, focus and clearing. Chrome exited at startup, leaving real browser
+layout, physical phone keyboard behaviour and screen reader output unverified. Record those results separately
+for each site, including the route, viewport, text size, expected focus and actual outcome.

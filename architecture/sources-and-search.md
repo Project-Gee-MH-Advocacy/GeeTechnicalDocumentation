@@ -1,0 +1,71 @@
+# Sources and search
+
+A citation should open the exact record. A topic search should narrow the list.
+The two local builds of **Forms and sources** handle those tasks differently. Identify the build before comparing
+counts or reporting a search regression. Live behaviour remains unverified.
+
+## 1. Know what each count measures
+
+| Local material         | Scope                               | What to verify                                  |
+| ---------------------- | ----------------------------------- | ----------------------------------------------- |
+| Patient site candidate | 8 reviewed entries                  | Direct citations and one topic filter at a time |
+| Catalogue expansion    | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
+| Optional answer input  | 234 concepts and 87 references      | Which public material can support an answer     |
+
+Counting distinct URLs misses entries that share a destination.
+A concept in the optional answer input can draw on several references. Neither count measures catalogue coverage.
+
+## 2. Read an expansion entry
+
+The expansion embeds public catalogue rows in the page. The browser builds the search index locally.
+Keep original search text out of links, analytics and Ask Gee. Use synthetic queries in tests.
+
+| Fields                      | Meaning and checks                                                          |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `title`, `caption`, `url`   | Display title, optional descriptive text and primary HTTPS destination.     |
+| `id`, `seq`, `parts`, `ref` | Asset and sequence when available, passage references and public reference. |
+| `topics`, `tags`            | Arrays of topic keys and source type labels. Keep values unique per array.  |
+| `keywords`, `related`       | Curated search terms and an array of related label and HTTPS URL pairs.     |
+
+The snapshot contains 154 entries with an asset and sequence. Of these, 60 also have a public reference.
+The other 27 entries rely on a public reference alone. Preserve sequence zero as a valid value.
+A shared asset can cover several sections. Check the passage and destination before merging similar titles.
+
+## 3. Match numbers and preserve links
+
+The patient candidate associates each number with its qualifier. Searching for `Form 7 and section 25` should
+return both records. A trailing period in `Form 7.` should have no effect. The decimal in `§34.3` matters.
+
+The expansion matches all retained terms within a row. It normalises `Form #7` and `Form7` alike and treats
+`s. 22(5)` as a search for section 22. Prefer explicit qualifiers when testing. Numeric tokens require exact
+matches. Title matches generally outrank keyword matches, with catalogue order breaking ties.
+
+Keep public links stable across revisions. On `/rights/data-sources#form7`, the patient candidate selects the
+record and focuses its heading. The expansion prefills a search. Verify the intended record appears first.
+Test each existing fragment before replacing a build. A recognised link in one build may lack a matching preset
+in another.
+
+## 4. Predict filter counts
+
+In the expansion, selections use **OR within a group** and **AND across groups**. An empty group imposes no limit.
+Topic counts respect the search and selected source types. Type counts respect the search and selected topics.
+Each count ignores selections in its own group. **All** counts text matches before either group applies.
+
+Use three synthetic rows and leave search blank.
+
+| Title         | Topic        | Source type           |
+| ------------- | ------------ | --------------------- |
+| Sample form   | Forms        | BC Mental Health Form |
+| Sample notice | Review panel | BC Mental Health Form |
+| Sample rule   | Review panel | BC Mental Health Act  |
+
+Select **Forms** and **BC Mental Health Form**. Only Sample form appears. Review panel shows one match.
+Add **Review panel** and expect both forms. The Act count becomes one. **All** clears tag selections while
+retaining text. **Clear all** also resets search and restores focus. **Find a tag** narrows the buttons only.
+
+## 5. Review a catalogue change
+
+1. Confirm the publisher, edition, precise passage, conditions and verification date. Withhold unsupported wording.
+2. Update the entry and its related links. Preserve public references and check destinations independently.
+3. Repeat the [acceptance cases](../quality/acceptance-cases.md) for the affected build. Check direct links,
+   keyboard order, announced counts, no matches and clearing. Explain any count changes in the review.
