@@ -26,7 +26,7 @@ Keep the text-size control available alongside the navigation.
 | `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
 | `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
 | `/rights/why-gee`          | Short introduction with words the visitor can show                                |
-| `/rights/how-it-works`     | How the Agent works, including source checks, telemetry and testing               |
+| `/rights/how-it-works`     | How Gee works · Source code, architecture, request flow, testing and telemetry    |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
 Ask Gee opens in place from Home. A starter opens one answer in a single tap.
