@@ -22,23 +22,77 @@
 
 ## System architecture
 
-**Privacy by default.** Ask Gee matches the reader’s wording to public topics inside the browser. A reader can
-open the guide, find a form and get prepared help even when the model is unavailable. For an eligible question,
-the browser can send a coded selection to a Python service that calls [Amazon Bedrock](#amazon-bedrock-and-oracle).
-The original wording stays in the tab.
+**Privacy by default.** A reader asks, “How do I request an MHRB hearing?” Ask Gee can show the Form 7
+link for the Mental Health Review Board even when the model is offline. The browser matches the question
+to public topics and keeps the reader’s wording in the tab. For an eligible request, the
+[website](#website-and-api) can send the selected codes to a Python service that calls
+[Amazon Bedrock](#amazon-bedrock-and-oracle).
 
 ### Target architecture
 
-This diagram shows the [proposed Java integration](architecture/system-design.md#11-what-changes-in-the-completed-design).
-Follow `POST /gee-answer` for the model request. Page delivery and metrics collection have separate handlers.
-If verification fails, the service withholds the draft and the browser keeps local help available.
+The [proposed Java integration](architecture/system-design.md#11-what-changes-in-the-completed-design) adds
+a confirmation step before sending. Follow `POST /gee-answer` from the browser to the evidence checks and
+back. Page delivery and reporting can both continue when the model is unavailable.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/system-mobile.svg?v=529782bf6948">
-  <source media="(max-width: 1080px)" srcset="assets/system-compact.svg?v=c22a38be9705">
-  <img src="assets/system-architecture.svg?v=77d643523541" width="100%"
-       alt="Target design. Powered by AWS. API Gateway separates pages, answers and metrics. The orchestrator retrieves passages, Amazon Bedrock drafts and audits, and GeeFactCheckerOracle checks support before the browser displays an answer.">
+  <source media="(max-width: 559px)" srcset="assets/system-mobile.svg?v=d7c4c22b1bae">
+  <source media="(max-width: 879px)" srcset="assets/system-compact.svg?v=ffedebebd4ed">
+  <img src="assets/system-architecture.svg?v=61bad9e0b9ac" width="100%"
+       alt="Target design. Powered by AWS. The browser keeps the original question. API Gateway routes pages, answers and metrics separately. Only answer requests reach the orchestrator, Bedrock and Oracle. If a check fails, the guide remains available.">
 </picture>
+
+<p align="center">
+  <a href="assets/system-architecture.svg">Full-size diagram</a> &nbsp;·&nbsp;
+  <a href="#component-handoffs">Text walkthrough</a> &nbsp;·&nbsp;
+  <a href="#repository-index">Repository index</a>
+</p>
+
+### Component handoffs
+
+In the [hearing example](#decode-the-request-and-inspect-the-evidence), the reader’s question becomes
+`ask/7/18/next/0`. Those codes identify a request for a practical next step about review hearings, with
+the optional tally turned off. Even a topic code can reveal a sensitive interest.
+
+**1. From a question to a selection**
+
+The [web application](examples/GeeFrontendWebApplication.md) searches the local catalogue and keeps the active
+conversation in memory. [Routing](architecture/routing-logic.md) distinguishes a request to arrange a hearing
+from a follow-up about an interpreter. If the choice is unclear, the browser asks the reader.
+[Privacy safeguards](architecture/data-boundaries.md) let the reader inspect the proposed selection, change
+it or cancel. Editing a topic invalidates the previous confirmation.
+
+**2. From a selection to a checked answer**
+
+Amazon API Gateway routes `POST /gee-answer` to a dedicated AWS Lambda function. The
+[answer service](architecture/service-contract.md) validates access, consent, topic codes, style and the
+catalogue edition. It keeps the tally preference out of the model input. An availability check carries no
+question. A scheduled EventBridge probe records readiness in DynamoDB, and the service checks the budget
+again when the reader sends.
+
+| Component | Input and result | When processing stops |
+| --- | --- | --- |
+| [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) | Takes the selection, deadline and cancellation signal. The time budget includes queueing, retrieval, generation and verification. | A cancelled or expired request returns no draft. |
+| [GeeAgentMCP](#source-selection-prompts-and-model-profiles) and the catalogue | Resolve an approved source ID to its title, URL and edition. The catalogue supplies up to 128 passages from at most seven sources. | A title alone cannot support a claim. A changed edition needs a fresh review. |
+| [Generation and audit prompts](#generation-and-audit-contracts) | Bedrock receives a general question and reviewed passages. A second call audits the ordered draft against those passages. | Missing or unknown citations block the draft before the audit. |
+| [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md) | Compares each factual claim, the audit and the original evidence. Returns a verdict with supporting passage IDs. | A missing condition or unsupported number withholds the entire reply. |
+
+**3. From a verdict back to the reader**
+
+Only `READY` carries a draft and verdict. The service returns the excerpt behind each passage ID. The browser
+checks that the selection is still active and the [proof matches each citation](#decode-the-request-and-inspect-the-evidence).
+If the reader cleared the chat while the model was working, the reply stays off screen.
+
+**Two routes work independently of the answer.** If the model times out, the reader can still open Form 7.
+
+- `GET /rights` sends the [page renderer](#page-delivery-and-api-routes) to a cached or verified Amazon S3
+  bundle. The renderer selects the page and returns a fresh content security policy.
+- `POST /answer-metrics` accepts batches of counts. [GeeAgentTelemetry](examples/GeeAgentTelemetry.md)
+  separates client attempts from service outcomes. CloudWatch receives totals. A missing count never
+  triggers another model request.
+
+**Before release**, [GeeAwsInfrastructureCDK](examples/GeeAwsInfrastructureCDK.md) defines the infrastructure,
+[GeeTestingPlatform](examples/GeeTestingPlatform.md) exercises failures with fictional inputs, and
+[GeeTechnicalDocumentation](#release-checks) connects the interface contracts to the checks reviewers can run.
 
 ### What runs where
 

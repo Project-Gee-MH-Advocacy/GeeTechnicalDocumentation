@@ -1,8 +1,9 @@
 // Keep the desktop, compact and phone diagrams on the same architecture contract.
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const mark = readFileSync(new URL('../assets/hosted-on-aws.svg', import.meta.url), 'utf8')
-  .match(/<g aria-label="Powered by AWS"[^>]*>([\s\S]*?)\s*<\/g>\s*<\/g>\s*<\/svg>/)?.[1]
+const mark = readFileSync(new URL('../assets/hosted-on-aws.svg', import.meta.url), 'utf8').match(
+  /<g aria-label="Powered by AWS"[^>]*>([\s\S]*?)\s*<\/g>\s*<\/g>\s*<\/svg>/
+)?.[1]
 if (!mark) throw Error('Missing AWS mark')
 
 const icons = {
@@ -16,149 +17,317 @@ const icons = {
   check: 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6',
   clock: 'M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm0 5v5l4 2'
 }
-const ink = '#102542', muted = '#405675', teal = '#00685F', blue = '#1559A9', purple = '#5939B0'
+
+Object.assign(icons, {
+  fork: 'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 9v1q0 2 3 2h6q3 0 3-2V9M12 12v3',
+  lock: 'M4 10h16v11H4zM7 10V7a5 5 0 1 1 10 0v3M12 14v3',
+  layers: 'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  test: 'M7 3h10M9 3v7L3 20q0 1 2 1h14q2 0 2-1l-6-10V3M7 14h10M11 17h.5',
+  book: 'M5 2h14v20H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM3 20q0-2 2-2h14M8 7h7m-7 4h5',
+  hub: 'M6 9l6-4 6 4M6 15l6 4 6-4M12 9v6M9 12h6M3 9v6M21 9v6',
+  ok: 'M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2ZM7 12l3 3 7-7',
+  help: 'M2 12a10 10 0 1 1 20 0 10 10 0 1 1-20 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M5 5l4 4m6 6 4 4M19 5l-4 4M9 15l-4 4'
+})
+
+// All three layouts use the same contracts. A component is a responsibility,
+// not necessarily a separately deployed process.
+const browser = [
+  [
+    'browser',
+    'Read and search',
+    'GeeFrontendWebApplication',
+    'Open the guide, search the local',
+    'index and follow a source link.'
+  ],
+  [
+    'fork',
+    'Choose a topic',
+    'GeeHorizontalPromptAndRouting',
+    'Use context to match intent.',
+    'Clarify ambiguous requests.'
+  ],
+  [
+    'lock',
+    'Review and send',
+    'GeePrivacySafeguards',
+    'Preview the codes. A change',
+    'requires fresh confirmation.'
+  ]
+]
 const routes = [
-  ['page', blue, 'GET /rights', 'Page renderer', 'Verify the Amazon S3 bundle.', 'Count views in DynamoDB.'],
-  ['chat', purple, 'POST /gee-answer', 'Answer service', 'Check the selection, readiness', 'and budget before generation.'],
-  ['pulse', teal, 'POST /answer-metrics', 'Agent telemetry', 'Validate batches of counts.', 'Send totals to CloudWatch.']
+  [
+    'page',
+    'Page renderer',
+    'GET /rights',
+    'Verify the versioned S3 bundle.',
+    'Set a fresh page security nonce.',
+    'Count page loads in DynamoDB.'
+  ],
+  [
+    'chat',
+    'Answer service',
+    'POST /gee-answer',
+    'Check access, consent, style and',
+    '1–8 topic codes. Verify the edition,',
+    'model readiness and budget.'
+  ],
+  [
+    'pulse',
+    'GeeAgentTelemetry',
+    'POST /answer-metrics',
+    'Validate batches of counts.',
+    'Export totals to CloudWatch.',
+    'Keep attempts and views apart.'
+  ]
 ]
-const pipeline = [
-  ['source', '#85ECDA', 'Local catalogue', 'Match passages by edition.', 'MCP supplies metadata.'],
-  ['model', '#C7BAFF', 'Amazon Bedrock', 'Draft from the evidence.', 'Run a separate audit.'],
-  ['check', '#9CD3FF', 'GeeFactCheckerOracle', 'Match claims to passages.', 'Reject gaps and conflicts.']
+const agent = [
+  [
+    'source',
+    'Retrieve passages',
+    'GeeAgentMCP',
+    'Look up source metadata by ID.',
+    'Load passages from up to seven',
+    'sources in one catalogue edition.'
+  ],
+  [
+    'model',
+    'Amazon Bedrock',
+    'GeeLargeLanguageModelPrompts',
+    'Draft from the general question',
+    'and passages. Audit the claims',
+    'in a second call to the model.'
+  ],
+  [
+    'check',
+    'Verify every claim',
+    'GeeFactCheckerOracle',
+    'Compare claims with the sources.',
+    'Reject lost conditions, changed',
+    'numbers and unresolved conflicts.'
+  ]
 ]
+const release = [
+  [
+    'layers',
+    'Infrastructure',
+    'GeeAwsInfrastructureCDK',
+    'Define resources, permissions',
+    'and environment boundaries.'
+  ],
+  [
+    'test',
+    'Verification',
+    'GeeTestingPlatform',
+    'Test consent, citations, failures',
+    'and rollback with fictional data.'
+  ],
+  [
+    'book',
+    'Contracts',
+    'GeeTechnicalDocumentation',
+    'Trace an interface change to its',
+    'examples and acceptance tests.'
+  ]
+]
+
+const ink = '#0E223E',
+  slate = '#405673',
+  teal = '#006B62',
+  blue = '#1559A4',
+  violet = '#6040A4'
+const mint = '#79EDD2',
+  sky = '#93C9FF',
+  lilac = '#D1BEFF'
+const escapeText = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
 export function renderArchitecture(layout) {
-  const wide = layout === 'architecture', phone = layout === 'mobile'
-  const width = wide ? 960 : phone ? 360 : 520
-  const inset = wide ? 24 : phone ? 12 : 18
-  const mid = width / 2, span = width - inset * 2
-  const out = []
-  function box(x, y, w, h, fill, stroke = 'none', rx = 14) {
-    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`)
+  if (!['architecture', 'compact', 'mobile'].includes(layout)) throw Error('Unknown architecture layout')
+  const wide = layout === 'architecture',
+    phone = layout === 'mobile'
+  const tablet = layout === 'compact'
+  const w = wide ? 1024 : phone ? 360 : 632
+  const inset = wide ? 28 : phone ? 12 : 20
+  const inside = wide ? 20 : phone ? 15 : 22
+  const span = w - 2 * inset,
+    mid = w / 2,
+    col = wide ? (span - 32) / 3 : span
+  const base = inset + inside,
+    font = phone ? 15.4 : 17
+  const shapes = []
+  const put = (xml) => shapes.push(xml)
+  function rect(x, y, width, height, fill, stroke = 'none', r = 15) {
+    put(
+      `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`
+    )
   }
-  function label(x, y, value, size, colour = ink, weight = 400, anchor = 'start', spacing = 0) {
-    out.push(`<text x="${x}" y="${y}" font-size="${size}" fill="${colour}" font-weight="${weight}" text-anchor="${anchor}" letter-spacing="${spacing}">${value}</text>`)
+  function text(x, y, label, size = font, color = ink, weight = 400, spacing = 0, anchor = 'start') {
+    put(
+      `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${color}" letter-spacing="${spacing}" text-anchor="${anchor}">${escapeText(label)}</text>`
+    )
   }
-  function line(path, colour, transform = '') {
-    out.push(`<path d="${path}" fill="none" stroke="${colour}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" transform="${transform}"/>`)
+  function line(d, color, weight = 1.6, attrs = '') {
+    put(
+      `<path d="${d}" fill="none" stroke="${color}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round" ${attrs}/>`
+    )
   }
-  function icon(name, x, y, colour, scale = 1) {
-    line(icons[name], colour, `translate(${x} ${y}) scale(${scale})`)
+  function symbol(name, x, y, color, scale = 0.9) {
+    line(icons[name], color, 1.9, `transform="translate(${x} ${y}) scale(${scale})"`)
   }
-  function down(x, y, colour) {
-    line(`M${x} ${y}v19m-5-5 5 5 5-5`, colour)
+  function arrow(x, y, length, color, horizontal = false) {
+    line(horizontal ? `M${x} ${y}h${length}m-5-5 5 5-5 5` : `M${x} ${y}v${length}m-5-5 5 5 5-5`, color, 2)
   }
+  function group(y, title, color) {
+    text(inset + 2, y, title, phone ? 11.7 : 13.5, color, 700, 1.65)
+  }
+  // The contour lines echo the header and stay clear of the AWS mark.
+  const mast = wide ? 108 : 97
+  rect(0, 0, w, mast, 'url(#night)', 'none', 0)
+  put('<g clip-path="url(#header)">')
+  for (let i = 0; i < 12; i++) {
+    const start = wide ? 275 : w * 0.42
+    line(
+      `M${start} ${mast + 4} C${w * 0.52} ${mast - 4},${w * 0.52} ${20 + i * 8},${w * 0.66} ${51 + i * 5} S${w * 0.82} ${5 + i * 4},${w + 8} ${14 + i * 7}`,
+      '#58D6DE',
+      1.1,
+      `opacity="${wide ? 0.28 : 0.16}"`
+    )
+  }
+  put('</g>')
+  text(inset + 6, 33, 'TARGET DESIGN', 13, mint, 700, 2.1)
+  text(inset + 5, wide ? 79 : 70, 'ProjectGee.com', wide ? 39 : phone ? 25 : 30, '#FFFFFF', 700, -1)
+  const scale = phone ? 0.62 : 0.8,
+    markX = w - inset - (phone ? 54 : 70)
+  rect(markX - 82 * scale, mast / 2 - 45 * scale, 164 * scale, 90 * scale, '#FFFFFF', 'none', 11)
+  put(`<g transform="translate(${markX} ${mast / 2 - 31 * scale}) scale(${scale})">${mark}</g>`)
 
-  const left = inset + 16, right = width - left
-  label(left, 34, 'ProjectGee.com', wide ? 27 : 22, ink, 700, 'start', -0.6)
-  label(left, 56, 'TARGET DESIGN', wide ? 14 : 12, purple, 700, 'start', 1.6)
-  out.push(`<g transform="translate(${width - inset - 74} 11) scale(.78)">${mark}</g>`)
-
-  // Start at the browser and show all three routes through the same HTTP API.
-  const small = phone ? 15 : 16
-  box(inset, 74, span, wide ? 74 : 96, '#FFFFFF', '#CFDDEC')
-  icon('browser', left, wide ? 98 : 90, teal)
-  label(left + 35, wide ? 117 : 109, 'Browser', wide ? 22 : 19, teal, 700)
-  if (wide) {
-    label(left + 186, 106, 'Routing Logic', 19, ink, 700)
-    label(left + 186, 130, 'Search and answer locally', 17, muted)
-    label(left + 520, 106, 'Privacy review', 19, ink, 700)
-    label(left + 520, 130, 'Confirm choices before sharing', 17, muted)
-  } else {
-    label(left, 134, 'Routing Logic finds local guidance.', small, muted)
-    label(left, 155, 'Review the choices before sharing.', small, muted)
-  }
-  let y = wide ? 148 : 170
-  down(mid, y + 3, muted)
-  label(mid + 14, y + 17, 'HTTPS', 12, muted, 650)
-  y += 26
-  box(inset, y, span, wide ? 60 : 76, '#183955')
-  icon('api', left, y + 18, '#89E7DB')
-  label(left + 35, y + 37, 'Amazon API Gateway', wide ? 22 : 19, '#FFFFFF', 700)
-  label(wide ? right : left, y + (wide ? 36 : 60), 'GeePrivateBackend  ·  Java on AWS Lambda',
-    wide ? 17 : phone ? 14 : 16, '#D9ECFF', 500, wide ? 'end' : 'start')
-  y += wide ? 60 : 76
-  if (wide) {
-    routes.forEach(([name, colour, path, title, first, second], i) => {
-      const x = inset + 310 * i
-      down(x + 146, y + 3, colour)
-      box(x, y + 26, 292, 139, '#FFFFFF', i === 1 ? '#AC96E2' : '#D0DDEA')
-      icon(name, x + 17, y + 43, colour, .83)
-      label(x + 45, y + 59, path, 16, colour, 650)
-      label(x + 18, y + 91, title, 21, ink, 700)
-      label(x + 18, y + 119, first, 17, muted)
-      label(x + 18, y + 142, second, 17, muted)
+  // On mobile the gateway fans into three parallel routes along a left rail.
+  // Only the answer route continues to the orchestrator.
+  const routeH = tablet ? 102 : 161
+  const agentH = tablet ? 102 : 157
+  const infoH = tablet ? 92 : 134
+  function cards(rows, y, kind, height) {
+    const dark = kind === 'agent',
+      api = kind === 'routes'
+    const step = height + (dark ? 23 : 9)
+    rows.forEach(([icon, title, id, ...body], i) => {
+      const rail = api && !wide ? 16 : 0
+      const left = inset + (wide ? i * (col + 16) : rail)
+      const top = y + (wide ? 0 : i * step)
+      const accent = api ? [blue, teal, violet][i] : kind === 'release' ? slate : teal
+      const x = left + inside,
+        color = dark ? [sky, lilac, mint][i] : accent
+      const fill = api && i === 1 ? '#EBFAF5' : '#FFFFFF'
+      const stroke = api && i === 1 ? '#56BBA7' : '#CEDAE7'
+      rect(left, top, col - rail, height, dark ? '#162F4C' : fill, dark ? '#30516C' : stroke)
+      const titleY = top + (api ? 66 : tablet ? 39 : 35)
+      symbol(icon, x, titleY - 18, color, 0.86)
+      text(x + 29, titleY, title, phone ? 18.8 : 20.2, dark ? '#FFFFFF' : ink, 700, -0.38)
+      if (api) {
+        text(x, top + (tablet ? 38 : 29), id, 15.5, color, 700, 0.1)
+        if (!wide) {
+          const cy = top + height / 2
+          line(`M${inset} ${cy}h14`, '#7891AE')
+          put(`<circle cx="${inset}" cy="${cy}" r="3.6" fill="${accent}"/>`)
+        }
+      } else {
+        text(x, top + (tablet ? 65 : 61), id, phone ? 14.2 : 15.1, color, 600, -0.12)
+      }
+      const bodyX = tablet ? left + 288 : x
+      const bodyY = tablet ? top + height / 2 + 5 - (body.length - 1) * 11 : top + (api ? 96 : 91)
+      if (tablet) line(`M${bodyX - 14} ${top + 17}v${height - 34}`, dark ? '#395771' : '#D7E2ED', 1)
+      body.forEach((label, j) => text(bodyX, bodyY + j * 22, label, font, dark ? '#D7E6F5' : slate))
+      if (dark && i < rows.length - 1) {
+        if (wide) arrow(left + col + 2, top + height / 2, 12, sky, true)
+        else arrow(mid, top + height + 4, 14, sky)
+      }
     })
-    y += 165
-  } else {
-    // Show the two independent routes first so that only the answer feeds the pipeline.
-    y += 10
-    for (const i of [0, 2, 1]) {
-      const [name, colour, path, title, first, second] = routes[i]
-      box(inset, y, span, 111, '#FFFFFF', i === 1 ? '#AC96E2' : '#D0DDEA')
-      icon(name, left, y + 12, colour, .8)
-      label(left + 27, y + 28, path, small, colour, 650)
-      label(left, y + 53, title, 18, ink, 700)
-      label(left, y + 76, first, small, muted)
-      label(left, y + 96, second, small, muted)
-      y += 120
-    }
-    y -= 9
+    return y + height + (wide ? 0 : 2 * step)
   }
-
-  down(mid, y + 3, purple)
-  y += 26
-  const h = wide ? 274 : 466
-  box(inset, y, span, h, 'url(#agent)', 'none', 18)
-  label(left + 4, y + 36, 'GeeAgentOrchestrator', wide ? 23 : 20, '#FFFFFF', 700, 'start', -.5)
-  label(wide ? right - 4 : left + 4, y + (wide ? 35 : 59), 'One deadline for the whole request',
-    wide ? 17 : small, '#DDE4FF', 500, wide ? 'end' : 'start')
-  pipeline.forEach(([name, colour, title, first, second], i) => {
-    const x = wide ? inset + 20 + 302 * i : left + 4
-    const top = y + (wide ? 59 : 78 + 102 * i)
-    if (wide) {
-      box(x, top, 268, 137, '#203554', '#415675')
-      icon(name, x + 16, top + 13, colour)
-      label(x + 16, top + 63, title, 21, colour, 700, 'start', -.5)
-      label(x + 16, top + 92, first, 17, '#F3F7FF')
-      label(x + 16, top + 115, second, 17, '#F3F7FF')
-      if (i < 2) line(`M${x + 275} ${top + 68}h19m-5-5 5 5-5 5`, '#A7C7E6')
-    } else {
-      icon(name, x, top, colour)
-      label(x + 38, top + 19, title, 19, colour, 700, 'start', -.4)
-      label(x + 38, top + 44, first, small, '#F3F7FF')
-      label(x + 38, top + 65, second, small, '#F3F7FF')
-      if (i < 2) line(`M${x + 12} ${top + 34}v54m-4-4 4 4 4-4`, '#8DAAC9')
-    }
-  })
-  const rule = y + h - (wide ? 60 : 97)
-  line(`M${left + 4} ${rule}H${right - 4}`, '#3A5276')
-  label(left + 4, rule + (wide ? 36 : 27), 'Pass', wide ? 17 : small, '#85ECDA', 700)
-  label(left + 53, rule + (wide ? 36 : 27), 'Return proof to the active view.', wide ? 17 : small, '#FFFFFF')
-  const stop = wide ? left + 435 : left + 4
-  label(stop, rule + (wide ? 36 : 55), 'Fail', wide ? 17 : small, '#FFCF89', 700)
-  label(stop + 49, rule + (wide ? 36 : 55), wide ? 'Withhold the draft. Keep local help.' : 'Withhold the draft.', wide ? 17 : small, '#FFFFFF')
-  if (!wide) label(stop + 49, rule + 77, 'Keep local help.', small, '#FFFFFF')
-  y += h
-  icon('clock', left, y + 19, purple, .9)
-  label(left + 30, y + 36, 'Readiness', wide ? 17 : 16, purple, 700)
-  label(wide ? left + 148 : left, y + (wide ? 36 : 60), 'EventBridge checks every 30 minutes.', wide ? 17 : small, muted)
-  label(wide ? left + 467 : left, y + (wide ? 36 : 81), 'DynamoDB holds readiness and budget.', wide ? 17 : small, muted)
-  y += wide ? 57 : 101
-  line(`M${left} ${y}H${right}`, '#D1DFEB')
-  label(left, y + 29, 'AWS CDK in TypeScript  ·  Bash', wide ? 16 : 14, muted, 600)
-  label(phone ? left : right, y + (phone ? 51 : 29), 'GeeTestingPlatform', wide ? 16 : 14, muted, 600, phone ? 'start' : 'end')
-  const height = y + (phone ? 70 : 48)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
-  <title id="title">Project Gee · Target website architecture</title>
-  <desc id="desc">After local routing and consent, API Gateway sends choices to the answer service. The orchestrator retrieves reviewed passages, Amazon Bedrock drafts and GeeFactCheckerOracle verifies. Failed checks preserve local help. Page delivery and telemetry use separate routes.</desc>
+  group(mast + 35, '01   IN THE BROWSER', teal)
+  let y = cards(browser, mast + 51, 'browser', infoH)
+  arrow(mid, y + 2, 25, teal)
+  text(mid + 12, y + 19, 'HTTPS', 12, teal, 700, 1)
+  y += 30
+  const gatewayH = wide ? 67 : 82
+  rect(inset, y, span, gatewayH, '#0F4153')
+  symbol('api', base, y + (wide ? 21 : 15), mint, 1.05)
+  text(base + 38, y + (wide ? 42 : 35), 'Amazon API Gateway', phone ? 20 : 23, 'white', 700, -0.4)
+  text(
+    wide ? w - base : base,
+    y + (wide ? 40 : 62),
+    'Java 17 on AWS Lambda',
+    font,
+    '#CEEBF1',
+    500,
+    0,
+    wide ? 'end' : 'start'
+  )
+  y += gatewayH
+  if (wide) {
+    for (let i = 0; i < 3; i++) arrow(inset + col / 2 + i * (col + 16), y + 2, 23, [blue, teal, violet][i])
+  } else line(`M${inset + 16} ${y}q0 9-8 9t-8 9v${2 * (routeH + 9) + routeH / 2}`, '#7891AE')
+  y = cards(routes, y + (wide ? 28 : 18), 'routes', routeH)
+  if (wide) arrow(mid, y + 2, 25, teal)
+  else {
+    const start = y - (routeH + 9) - routeH / 2
+    line(`M${w - inset} ${start}h5q3 0 3 5V${y + 9}q0 5-5 5H${mid}`, teal, 2)
+    arrow(mid, y + 14, 13, teal)
+  }
+  y += 30
+  const headerH = wide ? 93 : 107,
+    blockH = headerH + (wide ? agentH : 3 * agentH + 46) + 20
+  rect(0, y, w, blockH, 'url(#night)', 'none', 0)
+  text(inset + 3, y + 28, '02   ANSWER REQUEST ONLY', phone ? 11.7 : 13.5, mint, 700, 1.6)
+  text(inset + 2, y + 63, 'GeeAgentOrchestrator', phone ? 24 : 30, 'white', 700, -0.7)
+  text(
+    wide ? w - inset : inset + 3,
+    y + (wide ? 61 : 88),
+    'One deadline across all three steps',
+    font,
+    '#C5DAED',
+    400,
+    0,
+    wide ? 'end' : 'start'
+  )
+  y = cards(agent, y + headerH, 'agent', agentH) + 20
+  const signalH = wide ? 78 : 101
+  rect(0, y, w, signalH, '#DDEBF7', 'none', 0)
+  symbol('clock', inset + 1, y + 17, blue)
+  text(inset + 30, y + 35, 'Model readiness', 18.5, ink, 700, -0.3)
+  const signal = wide
+    ? ['Amazon EventBridge schedules a probe every 30 minutes. DynamoDB stores the result by model and edition.']
+    : ['EventBridge runs a probe every 30 min.', 'DynamoDB stores the readiness result.']
+  signal.forEach((s, i) => text(inset + 2, y + 59 + i * 21, s, font, slate))
+  y += signalH
+  group(y + 34, '03   BACK IN THE BROWSER', teal)
+  const half = wide ? (span - 16) / 2 : span
+  for (const [i, item] of [
+    ['ok', 'Display the reply', 'Match the active selection, citations', 'and proof. Discard late responses.'],
+    ['help', 'If a check fails', 'Withhold the draft. Keep the guide,', 'sources and advocacy links available.']
+  ].entries()) {
+    const x = inset + (wide ? i * (half + 16) : 0),
+      top = y + 49 + (wide ? 0 : i * 120)
+    rect(x, top, half, 111, i ? '#F4F0FC' : '#E3F6EF', i ? '#DBCFED' : '#B9E4D6')
+    symbol(item[0], x + inside, top + 15, i ? violet : teal)
+    text(x + inside + 30, top + 34, item[1], 20, i ? violet : teal, 700, -0.4)
+    text(x + inside, top + 63, item[2], font, ink)
+    text(x + inside, top + 85, item[3], font, ink)
+  }
+  y += wide ? 188 : 308
+  line(`M${inset} ${y}h${span}`, '#A9BDD1', 1.3, 'stroke-dasharray="4 5"')
+  group(y + 31, 'BUILD AND RELEASE', slate)
+  const h = cards(release, y + 47, 'release', infoH) + inset
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
+  <title id="title">Project Gee · Target architecture</title>
+  <desc id="desc">The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
   <defs>
-    <linearGradient id="agent" x2="1" y2=".6"><stop stop-color="#0D3540"/><stop offset=".55" stop-color="#0C1C35"/><stop offset="1" stop-color="#21274F"/></linearGradient>
+    <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
+    <clipPath id="header"><rect width="${w}" height="${mast}"/></clipPath>
+    <clipPath id="frame"><rect width="${w}" height="${h}" rx="21"/></clipPath>
   </defs>
-  <rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="20" fill="#F2F6FB" stroke="#CDDBEB"/>
-  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-    ${out.join('\n    ')}
+  <g clip-path="url(#frame)" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+    <rect width="${w}" height="${h}" fill="#F4F8FC"/>
+    ${shapes.join('\n    ')}
   </g>
 </svg>
 `

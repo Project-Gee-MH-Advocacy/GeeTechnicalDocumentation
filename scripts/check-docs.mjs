@@ -128,6 +128,14 @@ const layouts = [
   'system-architecture', 'system-compact', 'system-mobile',
   'request-flow', 'request-compact', 'request-mobile'
 ]
+// Keep all three architecture diagrams in sync with the public package index.
+const componentIndex = readme.split('### Repository index')[1]?.split('### ')[0] ?? ''
+const components = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
+if (new Set(components).size < 11) errors.push('README.md → incomplete public component index')
+const architectureLabels = [
+  ...components, 'Answer service', 'Amazon API Gateway', 'AWS Lambda', 'S3', 'DynamoDB',
+  'EventBridge', 'CloudWatch', 'Model readiness', 'BUILD AND RELEASE'
+]
 for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
   if (!files.has(file)) {
@@ -158,8 +166,11 @@ for (const name of ['project-gee', ...layouts]) {
   }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
   requireLabels(file, visible, ['TARGET DESIGN', ...labels, ...routes, ...answerComponents])
-  if (name.startsWith('system-') && svg !== renderArchitecture(name.slice('system-'.length))) {
-    errors.push(`${file} → regenerate with node scripts/system-architecture.mjs`)
+  if (name.startsWith('system-')) {
+    requireLabels(file, visible, architectureLabels)
+    if (svg !== renderArchitecture(name.slice('system-'.length))) {
+      errors.push(`${file} → regenerate with node scripts/system-architecture.mjs`)
+    }
   }
   if (name.startsWith('request')) {
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
