@@ -49,11 +49,11 @@ across queueing, lookup, generation and verification. The caller owns the bounde
 
 [Routing Logic](../architecture/routing-logic.md) keeps the original question in the browser. The caller builds a
 `Selection` from intent, one to eight distinct approved topic codes, style and catalogue edition. Keep the tally
-preference out of this object. Require a new preview if the mapping changes.
+preference out of this object. Require another review if the mapping changes.
 
 The local catalogue supplies up to 128 reviewed passages from up to seven sources. A draft may cite one to
 three distinct source keys. The checker must return evidence for every citation. In the
-[proposed site integration](../README.md#request-flow), [GeeAgentMCP](GeeAgentMCP.md) would look up metadata
+[site integration design](../README.md#request-flow), [GeeAgentMCP](GeeAgentMCP.md) would look up metadata
 one public ID at a time and Amazon Bedrock would generate the draft. The Java library ships neither client.
 
 ## 3. Trace a synthetic answer

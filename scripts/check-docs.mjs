@@ -174,7 +174,7 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
-  requireLabels(file, visible, ['TARGET DESIGN', ...labels, ...routes, ...answerComponents])
+  requireLabels(file, visible, ['DESIGN', ...labels, ...routes, ...answerComponents])
   if (name.startsWith('system-')) {
     requireLabels(file, visible, architectureLabels)
     if (svg !== renderArchitecture(name.slice('system-'.length))) {

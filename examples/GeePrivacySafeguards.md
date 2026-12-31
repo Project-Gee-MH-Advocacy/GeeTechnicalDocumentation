@@ -17,7 +17,7 @@ A reader should be able to type a question, inspect a suggested public topic and
 GeePrivacySafeguards would define which information may leave the tab and how to test that boundary.
 
 The [MHRB fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L124)
-records only `status` while the reader previews the question. After confirmation it records
+records only `status` while the reader reviews the question. After confirmation it records
 `ask/7/18/next/0`. These are request bodies captured by a simulated service. They illustrate how
 the original text stays local and do not define a production wire format.
 
@@ -52,7 +52,7 @@ current selection. Editing it invalidates earlier consent.
 
 ## 2. Enforce both boundaries
 
-**Browser maintainers** own the preview and send action. Immediately before sending, compare the outgoing choices
+**Browser maintainers** own the review panel and send action. Immediately before sending, compare the outgoing choices
 with the visible review. Permit only approved codes for topics, question type, answer style and counting preference.
 Exclude health data, identifiers, drafts, search terms and conversation history. A readiness check carries no question.
 
@@ -83,7 +83,7 @@ hold a valid reply in flight and release it after the deadline or a clear action
 reply off screen. For the broader integration cases below, use an isolated browser and a simulated service.
 Record only pass or fail for each assertion.
 
-1. Map “paper kite” to a public test topic. Type it and decline the preview. Expect zero remote answer requests.
+1. Map “paper kite” to a public test topic. Type it and dismiss the selection without sending. Expect zero remote answer requests.
 2. Remove one of two synthetic topics. Confirm only the retained topic crosses with the reviewed choices.
 3. Give the simulated service an unexpected field directly. Expect rejection and zero source lookups.
 4. With the tally off, submit one local question and switch wording. Expect one start, one ready and no optional count.

@@ -74,18 +74,18 @@ Fail if both receive the same answer or either opens a document automatically.
 hearing question. Expect one coded answer request without an extra confirmation. Check that original wording
 and conversation history stay out of the request. Repeat with AI offline and expect no answer request.
 
-**Preview path.** Enable **Customize topics and answer style before sending** or use the offline fixture.
+**Review before sending.** Enable **Customize topics and answer style before sending** or use the offline fixture.
 Ask “How do I request an MHRB hearing?” with optional AI available. Expect a local hearing answer and a Form 7 link.
-Open the preview. Expect only the question-free status check so far. Confirm the hearing topic with the default
+Review the selection. Expect only the question-free status check so far. Confirm the hearing topic with the default
 answer style and tally off. Check that the service receives the approved codes once and that the reply includes
 a supported citation. Repeat offline and expect Form 7 without a send control.
 
 In separate sessions, append a fictional identifier or replace `MHRB` with `MHRBX`. Expect the privacy
 response and no send control. In the [offline regression](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs),
-local files and previews make no availability request. A simulated eligible host checks availability
+local files and test builds make no availability request. A simulated eligible host checks availability
 even when the service replies that it is offline.
 
-**Edited preview.** Ask “How can I see my medical records and correct mistakes?” Remove the access topic,
+**Edited selection.** Ask “How can I see my medical records and correct mistakes?” Remove the access topic,
 keep correction, choose written wording and switch the optional tally on. Before confirmation, expect no
 answer request. After Send, verify that only the final choices leave the browser. Reject original wording
 in requests, URLs, history state or persistent storage.
@@ -96,7 +96,7 @@ Simulate an unavailable service at startup. Ask “Can I request a hearing?”
 Expect a prepared answer with working source details. No AI send control should appear.
 Distinguish a readiness check from an answer request.
 
-In a fresh session with AI and **Customize** enabled, choose the hearing starter and confirm the preview.
+In a fresh session with AI and **Customize** enabled, choose the hearing starter and confirm the selection.
 Return a synthetic reply with duplicate citations.
 Expect an unavailable message, a link to advocacy and the original prepared answer.
 Reject any display of the unverified reply, including in the sentence view.
@@ -108,7 +108,7 @@ second attempt and no extra count when a late answer arrives.
 Hold a valid response until after the deadline. Verify that the client aborts the request, discards the late
 answer, keeps Form 7 and advocacy available and makes no automatic retry. The [target counters](#14-metrics-for-unfinished-attempts)
 should show one local `ready` and one `timed_out` across two starts. The offline fixture tests the interface and
-its numeric reports. Validate the proposed counter batches separately.
+its numeric reports. Validate the counter batches separately.
 
 ## 6. Frontend performance
 
@@ -138,9 +138,9 @@ Select **BC Mental Health Form** and **BC Mental Health Act** under Source types
 Compare visible records with the catalogue using OR within each group and AND across groups.
 Reject any record matching only one group. Clearing restores the original order.
 
-## 10. Offline preview
+## 10. Offline build
 
-Open the local preview with network access blocked. Follow the guide, open the linked essay and return.
+Open the local build with network access blocked. Follow the guide, open the linked essay and return.
 Choose a problem category. Expect a clear notice that submission is disabled.
 Fail on any report request or success confirmation.
 

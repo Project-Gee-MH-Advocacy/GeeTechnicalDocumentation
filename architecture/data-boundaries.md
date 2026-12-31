@@ -14,8 +14,8 @@
 Opening the guide, asking a local question and requesting an AI answer are different actions.
 The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
 presses **Send** for a supported topic and AI is ready. **Customize topics and answer style before sending**
-adds a preview. The [offline example](../README.md#run-the-example) and [target design](service-contract.md)
-use the preview path. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
+adds a review step. The [offline example](../README.md#run-the-example) and [design](service-contract.md)
+use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
 
 ## 1. What leaves the browser
 
@@ -26,11 +26,11 @@ use the preview path. The [privacy guide](../examples/GeePrivacySafeguards.md) d
 | Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
 | Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
 | Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
-| Send an eligible question with or without preview | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
+| Send an eligible question with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
-In the [offline browser tests](../README.md#run-the-example), a local file or preview skips the availability
+In the [offline browser tests](../README.md#run-the-example), a local file or test build skips the availability
 check. A simulated eligible host checks once at startup. An unavailable service leaves the Form 7 link visible
 without a Send control. No availability check counts as an attempt.
 
@@ -59,19 +59,19 @@ and target batch transport below as separate evidence.
 
 ## 2. One decision to send
 
-This sequence follows the preview path. A reader can open the rights guide without sending any question.
+This sequence follows the review step. A reader can open the rights guide without sending any question.
 
 ```mermaid
 sequenceDiagram
-    accTitle: Editing a selection invalidates its earlier preview
-    accDescr: Changes require an updated preview. A person can cancel or send only the current selection.
+    accTitle: Editing a selection invalidates its earlier approval
+    accDescr: Changes require a fresh review. A person can cancel or send only the current selection.
     actor V as Visitor
     participant B as Browser
     participant S as Service
     V->>B: Type a question
-    B-->>V: Preview public choices
+    B-->>V: Show public choices
     V->>B: Remove a topic
-    B-->>V: Refresh the preview
+    B-->>V: Refresh the review panel
     alt Cancel or close
         B->>B: Stop pending work
     else Send current choices
@@ -85,7 +85,7 @@ sequenceDiagram
     end
 ```
 
-Bind approval to the selection the visitor actually saw. A changed topic invalidates the old preview.
+Bind approval to the selection the visitor actually saw. A changed topic invalidates the earlier approval.
 A stale screen must never authorize a different request. The service checks the received values independently.
 Where the public catalogue and service editions differ, keep the local path usable and require a fresh review.
 
@@ -109,12 +109,12 @@ A failed report should be visible to its sender. A failed background counter mus
 **Target metrics.** Every explicit question and each confirmed optional Send increments a local start counter
 before validation. A separate count captures the first observed result, including cancellation, timeout or
 interruption. An abrupt exit can leave the outcome unknown. Emit no request for an individual local observation.
-The reference `POST /answer-metrics` route accepts numeric reports. The target design sends aggregate batches instead.
+The reference `POST /answer-metrics` route accepts numeric reports. The design sends aggregate batches instead.
 Exclude text, topics, identifiers, timestamps and URLs. Keep monitoring private and separate by site.
 
 The [Java telemetry collector](../examples/GeeAgentTelemetry.md) keeps client and service observations separate.
 Only a client with explicit opt-in can count a deliberate rephrase. The offline browser fixture uses numeric
-reports and cannot verify the proposed batch transport.
+reports and cannot verify the batch transport design.
 
 Protected access belongs to a separate service boundary. Never populate public catalogues, model prompts,
 documentation, traces or test fixtures with record contents. A client-side role choice grants no access.

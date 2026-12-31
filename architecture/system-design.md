@@ -15,7 +15,7 @@ Project Gee has two different entry experiences. The patient site provides infor
 account. The companion site has its own entry choices and access rules. The design keeps shared public content
 consistent while preventing the public experience from depending on protected records.
 
-The **reference** describes the reviewed site and fixtures. The **target design** shows how the packages
+The **reference** describes the reviewed site and fixtures. The **design** shows how the packages
 fit together. The [orchestrator](../examples/GeeAgentOrchestrator.md), [fact checker](../examples/GeeFactCheckerOracle.md)
 and [telemetry collector](../examples/GeeAgentTelemetry.md) have Java 17 implementations. Their library tests
 do not establish which versions the website uses.
@@ -54,7 +54,7 @@ aggregate counters. The template may already be cached. A page response includes
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
 
-The page counter above describes the reference delivery path. The proposed Ask Gee counters in section 3
+The page counter above describes the reference delivery path. The Ask Gee counters in section 3
 measure separate user actions. A single page can serve many attempts. For the target renderer, also record
 a page start before reading the bundle and a separate success, missing page or delivery error when known.
 Keep these counters independent of Ask Gee and never label them with a raw path or query.
@@ -65,10 +65,10 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 
 ### 1.1 What changes in the completed design
 
-The [architecture diagram](../README.md#target-architecture) and [hearing request](../README.md#request-flow)
-show the proposed public website after migration. The companion site has its own entry and protected operations.
+The [architecture diagram](../README.md#design) and [hearing request](../README.md#request-flow)
+show the Java integration design for the live site. The companion site has its own entry and protected operations.
 
-| Boundary          | Earlier implementation                                                                                   | Target design in the README                                                                                                     |
+| Boundary          | Earlier implementation                                                                                   | Design in the README                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
 | Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
@@ -103,7 +103,7 @@ The private development stack runs the libraries with a simulated model. The
 [confidence meter](../README.md#what-confidence-means) in the reviewed website code grades source support
 separately from Java evidence coverage. None of these checks establishes which build a visitor received.
 
-## 2. Target architecture by responsibility
+## 2. Design by responsibility
 
 The public package boundaries allow a user-facing change to be reviewed without distributing private service code.
 Keep calls in process where a separate network hop would add cost or latency without improving isolation.
@@ -145,13 +145,13 @@ orchestrator. The caller keeps the tally choice. The [service contract](service-
 defines the handoff.
 
 The orchestrator reads reviewed passages from up to seven sources in one local catalogue edition.
-The proposed [Model Context Protocol (MCP) adapter](../examples/GeeAgentMCP.md) identifies approved sources by ID. Metadata alone cannot support a claim.
+The [Model Context Protocol (MCP) adapter](../examples/GeeAgentMCP.md) identifies approved sources by ID. Metadata alone cannot support a claim.
 The generator supplies Amazon Bedrock with the general question and reviewed passages. The draft needs one to
 three distinct, relevant citations. [GeeFactCheckerOracle](../examples/GeeFactCheckerOracle.md) compares a separate audit with the draft and evidence.
 Unsupported numbers, omitted qualifications and unresolved conflicts block the reply. The browser still checks
 that the selection is current and the required supporting passages are present.
 
-**Measurement.** The target design uses `POST /answer-metrics` for validated aggregate batches.
+**Measurement.** The design uses `POST /answer-metrics` for validated aggregate batches.
 The delivery interface must distinguish the batch schema from earlier numeric signals. Roll out a compatible
 receiver before switching clients. Keep the optional usage tally, synthetic checks, traffic totals and browser
 attempts separate. CloudWatch receives operational totals. A background counter failure must neither delay
@@ -170,9 +170,9 @@ availability checks are separate operations. Neither increments the Ask Gee atte
 1. **Recognize locally.** [Routing Logic](routing-logic.md) selects a public intent. Ambiguity prompts a choice.
    Where a prepared response is sufficient, the interaction can end here.
 2. **Review.** The browser shows the general selection, purpose and destination. Removing a topic updates the
-   preview. A changed or cancelled selection cannot use an earlier approval.
+   review. A changed or cancelled selection cannot use an earlier approval.
 3. **Validate independently.** The private service checks the reviewed choices against the approved edition.
-   An unknown choice ends the external path. If the mapping changes, request a fresh preview.
+   An unknown choice ends the external path. If the mapping changes, request another review.
 4. **Retrieve.** The [orchestrator](../examples/GeeAgentOrchestrator.md) calls a local catalogue reader.
    Resolve approved [source metadata](../examples/GeeAgentMCP.md) to the exact passage and edition.
    A title or link alone is insufficient.

@@ -50,7 +50,7 @@ and dashboard reports. The beta suite also starts a temporary local HTTPS respon
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
 The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/056e97e195c6c00dbe879ad7891f6b4c1d100ce5/run.cjs) lists 13 suites. Use its matrix for the current count.
-The proposed evidence format and Bash example below illustrate the broader
+The evidence format and Bash example below illustrate the broader
 [acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 
 ## 1. Ownership
@@ -62,7 +62,7 @@ A passing test never authorises deployment.
 The public suite uses Java, Node.js, Playwright Chromium and Python with Moto for simulated cloud services.
 Keep test dependencies out of the visitor's download.
 
-## 2. Proposed runner contract
+## 2. Runner contract
 
 Supply a candidate build label, a nonempty list of required cases, a fixture version and a target environment.
 Start each case in a fresh session, block live traffic and discard temporary state after the case.

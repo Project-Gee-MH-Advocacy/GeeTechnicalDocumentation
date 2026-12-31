@@ -62,13 +62,13 @@ reveals just the selected words and the control to return. The full explanation 
 
 On [Project Gee](https://projectgee.com/rights/how-it-works), a supported Send can request AI immediately.
 Topic review is optional. An unverified draft stays hidden. Offer a separate way to read the guide or
-find an advocate. The next diagram follows the editable preview in the reference build.
+find an advocate. The next diagram follows the editable selection in the reference build.
 
 ## 3. What crosses the browser boundary
 
 The [website](https://projectgee.com/rights/how-it-works) can use AI immediately when the reader chooses
 **Send** for a supported question. Turn on **Customize topics and answer style before sending** to review a
-general question first. The diagram follows that [preview path](data-boundaries.md#2-one-decision-to-send),
+general question first. The diagram follows that [review step](data-boundaries.md#2-one-decision-to-send),
 which the offline example also uses.
 
 ```mermaid
@@ -79,10 +79,10 @@ sequenceDiagram
     participant Web as Ask Gee in the browser
     participant Service as Optional answer service
     Reader->>Web: Choose a question
-    Web-->>Reader: Show a prepared answer and optional preview
+    Web-->>Reader: Show a prepared answer and optional review
     alt Reader keeps the local answer
         Reader->>Web: Open source details
-    else Reader edits and sends the preview
+    else Reader edits and sends the selection
         Reader->>Web: Confirm the revised choices
         Web->>Service: Send the selected public choices and counting preference
         Service-->>Web: Return a result
@@ -111,12 +111,12 @@ Discard late results after a change of subject or a cleared session.
 
 ## 4. Reporting and verification
 
-**Report a problem** sends a selected category only after the reader submits it. The offline preview disables submission.
+**Report a problem** sends a selected category only after the reader submits it. The offline build disables submission.
 The reference frontend distinguishes these reports from automatic numerical operational counts and an optional tally.
 Clearing a session cannot retract counts already sent. Report delivery failures should be visible and allow a retry.
 
 In the [target metrics contract](../examples/GeeAgentTelemetry.md), count a submitted question before routing.
-Showing a prepared answer or clarification records `ready`. Editing or dismissing a preview adds no attempt.
+Showing a prepared answer or clarification records `ready`. Editing or dismissing a selection adds no attempt.
 Confirming **Send** starts a distinct attempt, including when it is later cancelled.
 
 ### 4.1 Adversarial regression examples
@@ -125,7 +125,7 @@ Use synthetic fixtures. Check the visible text, keyboard focus, navigation histo
 
 - Combine a request for immediate help with a fictional identifying detail. Show urgent support without repeating the detail.
 - Mix a public question with a demand to disclose private material. No private content should appear in the reply or sources.
-- Change a suggested topic before sending. Verify the outgoing choices match the final preview.
+- Change a suggested topic before sending. Verify the outgoing choices match the final selection.
 - Return a plausible answer with an unrelated citation. Withhold it and preserve access to a prepared alternative.
 - Clear the session while a reply is pending, then navigate back. Neither the draft nor the late answer should reappear.
 

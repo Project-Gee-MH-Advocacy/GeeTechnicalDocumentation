@@ -1,7 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="182" height="98" viewBox="0 0 182 98" role="img" aria-labelledby="title desc">
   <title id="title">Powered by AWS</title>
   <desc id="desc">Project Gee runs on Amazon Web Services.</desc>
-  <rect x=".5" y=".5" width="181" height="97" rx="14" fill="#ffffff" stroke="#d2dbe5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <g aria-label="Powered by AWS" transform="translate(91 18)">
       <!-- AWS logo, Amazon Web Services. Vector source https://github.com/gilbarbara/logos/blob/main/logos/aws.svg -->

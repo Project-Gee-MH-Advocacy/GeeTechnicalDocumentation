@@ -2,7 +2,7 @@
 
 [Replace with one sentence naming the consumer, the task and the visible result. State the boundary this package owns.]
 
-[Identify the owning team, support channel and current status. Label the target design separately from verified behaviour.
+[Identify the owning team, support channel and current status. Label the design separately from verified behaviour.
 Remove template instructions and illustrative examples before publishing.]
 
 ## 1. Run locally

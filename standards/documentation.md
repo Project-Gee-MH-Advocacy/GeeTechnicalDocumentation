@@ -58,7 +58,7 @@ a sequence for timing or handoffs, and a decision flow for branches. Choose a re
 show what crosses a boundary. Include the important failure or alternate route.
 Keep the diagram small enough to read on a phone. Split separate questions into separate diagrams.
 
-Label target designs and distinguish them from observed implementations. Every arrow should agree with the
+Label designs and distinguish them from observed implementations. Every arrow should agree with the
 adjacent prose and at least one interface, decision or test. Explain the failure case in plain text.
 Check the rendered result in GitHub across the supported layouts. See
 [GitHub diagram syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams).
@@ -92,7 +92,7 @@ Keep private evidence in its authorized location. A public document should expla
 
 Separate observed results from requirements, proposals and unknowns. Say precisely whether a check was local,
 mocked, browser-based or live. A simulated API response proves only what the consumer does with that response.
-Do not describe a local preview as a deployment.
+Do not describe a local build as a deployment.
 
 ## 5. Keep code and documentation in step
 
@@ -117,7 +117,7 @@ xmllint --nonet --noout assets/*.svg
 
 The first check validates internal links, image descriptions, diagram versions and the pinned test revision.
 It also regenerates the [website and Java comparison](../scripts/answer-paths.mjs) and
-[target architecture](../scripts/system-architecture.mjs) in memory to catch stale diagrams.
+[system architecture](../scripts/system-architecture.mjs) in memory to catch stale diagrams.
 The second compares the three request layouts with their [generator](../scripts/request-flow.mjs).
 The last command checks XML syntax.
 

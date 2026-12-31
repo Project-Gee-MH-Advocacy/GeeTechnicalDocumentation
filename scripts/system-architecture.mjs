@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const mark = readFileSync(new URL('../assets/hosted-on-aws.svg', import.meta.url), 'utf8').match(
   /<g aria-label="Powered by AWS"[^>]*>([\s\S]*?)\s*<\/g>\s*<\/g>\s*<\/svg>/
-)?.[1]
+)?.[1].replace(/#252F3E|#233750/g, '#FFFFFF')
 if (!mark) throw Error('Missing AWS mark')
 
 const icons = {
@@ -50,7 +50,7 @@ const browser = [
     'lock',
     'Review and send',
     'GeePrivacySafeguards',
-    'Preview the codes. A change',
+    'Review the codes. A change',
     'requires fresh confirmation.'
   ]
 ]
@@ -187,17 +187,16 @@ export function renderArchitecture(layout) {
     const start = wide ? 275 : w * 0.42
     line(
       `M${start} ${mast + 4} C${w * 0.52} ${mast - 4},${w * 0.52} ${20 + i * 8},${w * 0.66} ${51 + i * 5} S${w * 0.82} ${5 + i * 4},${w + 8} ${14 + i * 7}`,
-      '#58D6DE',
+      'url(#contours)',
       1.1,
       `opacity="${wide ? 0.28 : 0.16}"`
     )
   }
   put('</g>')
-  text(inset + 6, 33, 'TARGET DESIGN', 13, mint, 700, 2.1)
+  text(inset + 6, 33, 'DESIGN', 13, mint, 700, 2.1)
   text(inset + 5, wide ? 79 : 70, 'ProjectGee.com', wide ? 39 : phone ? 25 : 30, '#FFFFFF', 700, -1)
   const scale = phone ? 0.62 : 0.8,
     markX = w - inset - (phone ? 54 : 70)
-  rect(markX - 82 * scale, mast / 2 - 45 * scale, 164 * scale, 90 * scale, '#FFFFFF', 'none', 11)
   put(`<g transform="translate(${markX} ${mast / 2 - 31 * scale}) scale(${scale})">${mark}</g>`)
 
   // On mobile the gateway fans into three parallel routes along a left rail.
@@ -318,10 +317,11 @@ export function renderArchitecture(layout) {
   group(y + 31, 'BUILD AND RELEASE', slate)
   const h = cards(release, y + 47, 'release', infoH) + inset
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
-  <title id="title">Project Gee · Target architecture</title>
+  <title id="title">Project Gee · System architecture</title>
   <desc id="desc">The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
+    <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="0" x2="${w - inset - (phone ? 103 : 130)}"><stop offset="0.72" stop-color="#58D6DE"/><stop offset="1" stop-color="#58D6DE" stop-opacity="0"/></linearGradient>
     <clipPath id="header"><rect width="${w}" height="${mast}"/></clipPath>
     <clipPath id="frame"><rect width="${w}" height="${h}" rx="21"/></clipPath>
   </defs>

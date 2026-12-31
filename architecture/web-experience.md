@@ -65,7 +65,7 @@ Keep **Show this sentence** close to the answer. Opening a document must never s
 If a page cannot load, offer Home and independent advice. Offer **Retry** for temporary failures.
 
 **Follow a hearing request.** Turn on **Customize topics and answer style before sending** to reproduce the
-[preview](data-boundaries.md#2-one-decision-to-send). By default **Send** can use AI immediately when available.
+[topic review step](data-boundaries.md#2-one-decision-to-send). By default **Send** can use AI immediately when available.
 Ask “How do I request an MHRB hearing?” in Ask Gee. The prepared answer
 offers Form 7 even if AI is unavailable. Compare the link with the form reached through the hearing page
 and the [source catalogue](sources-and-search.md#3-match-numbers-and-preserve-links). The reader can open
@@ -119,7 +119,7 @@ appear. Let long text scroll while **Done** remains reachable. Closing should re
 
 ## 4. Interpret verification results
 
-The offline preview uses fragment navigation and linked local documents. It disables report submission.
+The offline build uses fragment navigation and linked local documents. It disables report submission.
 Use the rendered candidate to exercise direct paths and query links on both simulated patient hostnames.
 Offline navigation alone cannot verify a server response.
 

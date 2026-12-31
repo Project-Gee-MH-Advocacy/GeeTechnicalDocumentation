@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Proposed read-only tool** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
+**Read-only tool** · [Source catalogue](../architecture/sources-and-search.md) · [Coordinator](GeeAgentOrchestrator.md)
 
 GeeAgentMCP would let a Model Context Protocol (MCP) client look up one approved public source by catalogue ID.
 The reader could inspect the source title and edition before deciding whether to open it.
@@ -24,7 +24,7 @@ an edition, but the checker still needs the exact reviewed passage.
 ```mermaid
 sequenceDiagram
     accTitle: Reviewing a public source lookup
-    accDescr: The reader reviews a proposed lookup. The client sends one approved ID or cancels without sending.
+    accDescr: The reader reviews a source lookup. The client sends one approved ID or cancels without sending.
     actor Reader
     participant Client as MCP client
     participant Tool as Public source lookup
@@ -46,7 +46,7 @@ Require explicit consent for that selection. Declining sends nothing. Opening th
 The [MCP architecture overview](https://modelcontextprotocol.io/docs/learn/architecture) describes the protocol roles.
 The tool name and fields below are Project Gee proposals.
 
-## 2. Proposed tool contract
+## 2. Tool contract
 
 Use `lookup_public_source` for exact matches only. The arguments object accepts exactly one property,
 `sourceId`, a string matching `^[A-Z]{2,12}-[0-9]{3}$`. Reject unknown fields, whitespace and multiple IDs.
@@ -54,7 +54,7 @@ Accept no free text, questions, arbitrary URLs or conversation history.
 
 ### 2.1 Synthetic request and result
 
-The first block shows the `params` of a `tools/call` request. The second shows the proposed successful
+The first block shows the `params` of a `tools/call` request. The second shows a successful
 `structuredContent` object. Both omit the protocol envelope.
 
 ```json

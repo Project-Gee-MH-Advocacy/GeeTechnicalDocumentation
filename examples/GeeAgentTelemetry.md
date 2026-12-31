@@ -34,7 +34,7 @@ flowchart TD
 
 Count a submitted question before local Routing Logic runs. If the reader later confirms **Send** for an optional
 answer, count that distinct request too. A local answer followed by Send yields two starts. Typing, editing a
-preview, checking availability and redisplaying an answer add none. A displayed clarification closes the local
+selection, checking availability and redisplaying an answer add none. A displayed clarification closes the local
 attempt as `ready`. Choosing a clarification option that submits a new question starts a fresh attempt.
 
 Use an in-memory guard per attempt. Ignore duplicate clicks and internal retries. The first terminal result wins.
@@ -76,7 +76,7 @@ repeat the request or cause a replay of an uncertain delivery.
 Call `exportTo(sink)` from a separate worker. The sink runs synchronously and needs its own deadline.
 A failed delivery returns `DROPPED`. New increments remain pending for the next batch. The library keeps
 no persistent history. The browser route `POST /answer-metrics` and CloudWatch delivery in the
-[site design](../README.md#target-architecture) are separate integration work.
+[site design](../README.md#design) are separate integration work.
 
 ## 3. Interpret the numbers
 
@@ -95,7 +95,7 @@ unique visitors or answer accuracy.
 
 Use these cases for browser integration. The Java tests exercise the collector in isolation.
 
-1. Submit a question with a prepared answer. Dismiss its preview. Expect one start, one ready and no answer request.
+1. Submit a question with a prepared answer. Dismiss its review panel. Expect one start, one ready and no answer request.
 2. Confirm Send, retry a transient local catalogue read, then clear the chat. A late reply must leave one additional client start and one cancellation.
 3. Race a deadline against a reply in both orders. Expect exactly one terminal result each time.
 4. Disconnect during a request, then simulate an unobservable exit in a separate run. Expect two starts and

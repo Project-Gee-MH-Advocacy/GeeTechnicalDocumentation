@@ -15,7 +15,7 @@
 
 `GeeAgentPipelineDev` defines one private Java 17 Lambda in `ca-central-1` for fictional library scenarios.
 It has no public URL, API Gateway, model permission or patient data store. The
-[website architecture](../README.md#target-architecture) is a separate design.
+[website architecture](../README.md#design) is a separate design.
 
 **Verify locally**
 
@@ -36,7 +36,7 @@ use fake commands to exercise identity checks, digest changes and failures. Neit
 ```mermaid
 flowchart TD
     accTitle: Review the isolated DEV stack
-    accDescr: Check the tested archive, environment and proposed changes before verifying a DEV deployment.
+    accDescr: Check the tested archive, environment and the change set before verifying a DEV deployment.
     A["Tested Java archive"] --> B{"Digest and DEV identity match?"}
     B -->|Yes| C["Review template diff"]
     C --> D{"Expected changes only?"}
@@ -67,9 +67,9 @@ before changing either side.
   templates from public examples. The DEV stack grants the function write access to its log group.
   Logs expire after seven days and stack deletion removes the group.
 
-## 3. Proposed stack boundaries
+## 3. Stack boundaries
 
-For the proposed website, group resources by how they change and recover. These illustrative stacks are
+For the website design, group resources by how they change and recover. These illustrative stacks are
 outside the DEV implementation.
 
 | Stack           | Owns                                      | Change to review carefully                 |
@@ -107,7 +107,7 @@ If a smoke check fails after a successful DEV update, rollback requires operator
 verified CDK revision and matching archive, review the diff and repeat the smoke checks. Keep a failed first
 deployment isolated while investigating.
 
-For the proposed website, pause an unexplained replacement. For an intentional migration, establish how to preserve writes, verify a restored
+For the website design, pause an unexplained replacement. For an intentional migration, establish how to preserve writes, verify a restored
 copy and keep older consumers working. Rolling back a template cannot reconstruct lost data.
 
 Record the reviewed revision, environment class, expected difference, observed difference and recovery evidence.

@@ -11,10 +11,10 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Target design · GeePrivateBackend (private) · Java**
+**Design · GeePrivateBackend (private) · Java**
 
 The browser offers a local answer before asking the reader to share a selection. The private backend decides
-whether to accept it. The routes below describe the [target architecture](system-design.md#21-follow-the-three-public-routes).
+whether to accept it. The routes below describe the [system architecture](system-design.md#21-follow-the-three-public-routes).
 The Java libraries define the in-process contracts. Verify the deployed service separately.
 
 ## 1. Separate the operations
@@ -34,7 +34,7 @@ It cannot establish permission. Keep the protected flow separate and deny it whe
 ### 1.1 From consent to a checked reply
 
 1. **Private caller.** Check consent, access, allowed codes, style and tally preference. Resolve the exact
-   catalogue edition and require another preview if the mapping changed. Recheck readiness and spending limits
+   catalogue edition and require another review if the mapping changed. Recheck readiness and spending limits
    at Send. Keep the tally preference in the caller.
 2. **[Orchestrator](../examples/GeeAgentOrchestrator.md).** Pass `Selection(intent, topics, style, edition)`,
    the remaining time and a cancellation signal to `run`. The shared deadline covers queueing, local lookup,
@@ -86,7 +86,7 @@ No live calls are needed.
 1. Return a supported statement with its appointment condition and matching reference. Expect an answer
    and a way to inspect the source.
 2. Return the same text with an unrelated source. Expect the client to withhold it.
-3. Change the catalogue edition between preview and send. If the mapping no longer holds, require a fresh preview.
+3. Change the catalogue edition between review and send. If the mapping no longer holds, require another review.
 4. Clear the exchange before the result. Verify the result never appears, including after navigation.
 5. Simulate an unavailable counter. Confirm the answer request is not repeated.
 

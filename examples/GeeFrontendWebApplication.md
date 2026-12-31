@@ -72,7 +72,7 @@ duplicate pass. This checks the example’s acceptance condition only. Browser t
 
 Start with semantic HTML, CSS and native JavaScript. Render readable source links in HTML before enhancing the page
 with filters. Keep the initial download small and avoid a framework for interactions the browser already supports.
-For any proposed dependency, explain the missing capability and measure its effect on load and interaction time.
+For each new dependency, explain the missing capability and measure its effect on load and interaction time.
 
 Use Java for backend work, AWS CDK in TypeScript for infrastructure and Bash for scripts. Keep these responsibilities
 outside browser code. Local filtering needs no service request. Opening Ask Gee starts a separate interaction governed
@@ -97,7 +97,7 @@ Reserve the empty-results message for a successful search with no matches.
 
 ## 4. Verify speed and access
 
-**Proposed performance budget.** After the catalogue loads, each filter change should make zero network requests.
+**Example performance budget.** After the catalogue loads, each filter change should make zero network requests.
 For a candidate build, record compressed script bytes and the median time from input to painted results over ten identical searches. Use the same browser, device, catalogue
 and cache state for both builds. Target no increase over the measured baseline. Investigate regressions before acceptance.
 

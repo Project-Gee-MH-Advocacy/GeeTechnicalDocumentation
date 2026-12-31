@@ -67,7 +67,7 @@ Start with the two schedules. Resolve the applicable edition before calling the 
 add the bulletin and declare the conflict in the catalogue. These are human review examples. An automated
 fixture must also register any accepted paraphrase and its required qualifiers.
 
-| Proposed May claim                        | Decision and reason                               |
+| Sample May claim                        | Decision and reason                               |
 | ----------------------------------------- | ------------------------------------------------- |
 | Saturday opening is 10:00 by appointment. | Supported by edition 2, Saturday row.             |
 | Anyone can walk in at 10:00 on Saturdays. | Withhold. Edition 2 requires an appointment.      |

@@ -52,7 +52,7 @@ An unmeasured dependency change is incomplete.
 4. Repeat with optional scripts disabled, then with the answer service unavailable. Confirm the guide and advocacy
    actions remain usable. Check keyboard focus and 200% text alongside speed.
 5. Compare with the last accepted baseline. Investigate regressions and document any approved trade-off.
-   With no baseline, publish a reproducible first measurement and mark targets as proposed.
+   With no baseline, publish a reproducible first measurement and label estimates separately from measured results.
    A local median cannot establish production performance.
 
 ## 2. Java services
@@ -96,7 +96,7 @@ Exercise success, missing input, a path containing spaces, failure halfway throu
 
 ## 5. Migration
 
-Distinguish the current implementation from the [target architecture](../README.md#target-architecture).
+Distinguish the current implementation from the [system architecture](../README.md#design).
 Identify which revision and environment support each claim. A successful simulation establishes the behaviour
 of the tested code with its fixtures. Verify deployed integrations separately.
 

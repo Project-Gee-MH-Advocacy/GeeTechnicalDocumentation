@@ -43,17 +43,17 @@ to public topics and keeps the reader’s wording in the tab. For an eligible re
 [website](#website-and-api) can send the selected codes to a Python service that calls
 [Amazon Bedrock](#amazon-bedrock-and-oracle).
 
-### Target architecture
+### Design
 
-The [proposed Java integration](architecture/system-design.md#11-what-changes-in-the-completed-design) adds
+The [Java integration design](architecture/system-design.md#11-what-changes-in-the-completed-design) adds
 a confirmation step before sending. Follow `POST /gee-answer` from the browser to the evidence checks and
 back. Page delivery and reporting can both continue when the model is unavailable.
 
 <picture>
-  <source media="(max-width: 559px)" srcset="assets/system-mobile.svg?v=d7c4c22b1bae">
-  <source media="(max-width: 879px)" srcset="assets/system-compact.svg?v=ffedebebd4ed">
-  <img src="assets/system-architecture.svg?v=61bad9e0b9ac" width="100%"
-       alt="Target design. Powered by AWS. The browser keeps the original question. API Gateway routes pages, answers and metrics separately. Only answer requests reach the orchestrator, Bedrock and Oracle. If a check fails, the guide remains available.">
+  <source media="(max-width: 559px)" srcset="assets/system-mobile.svg?v=28a01bc882ec">
+  <source media="(max-width: 879px)" srcset="assets/system-compact.svg?v=68bdfdfa865d">
+  <img src="assets/system-architecture.svg?v=27f7196ca661" width="100%"
+       alt="Design. Powered by AWS. The browser keeps the original question. API Gateway routes pages, answers and metrics separately. Only answer requests reach the orchestrator, Bedrock and Oracle. If a check fails, the guide remains available.">
 </picture>
 
 <p align="center">
@@ -73,7 +73,7 @@ the optional tally turned off. Even a topic code can reveal a sensitive interest
 The [web application](examples/GeeFrontendWebApplication.md) searches the local catalogue and keeps the active
 conversation in memory. [Routing](architecture/routing-logic.md) distinguishes a request to arrange a hearing
 from a follow-up about an interpreter. If the choice is unclear, the browser asks the reader.
-[Privacy safeguards](architecture/data-boundaries.md) let the reader inspect the proposed selection, change
+[Privacy safeguards](architecture/data-boundaries.md) let the reader inspect the selection, change
 it or cancel. Editing a topic invalidates the previous confirmation.
 
 **2. From a selection to a checked answer**
@@ -105,7 +105,7 @@ If the reader cleared the chat while the model was working, the reply stays off 
   separates client attempts from service outcomes. CloudWatch receives totals. A missing count never
   triggers another model request.
 
-**Before release**, [GeeAwsInfrastructureCDK](examples/GeeAwsInfrastructureCDK.md) defines the infrastructure,
+**For each release**, [GeeAwsInfrastructureCDK](examples/GeeAwsInfrastructureCDK.md) defines the infrastructure,
 [GeeTestingPlatform](examples/GeeTestingPlatform.md) exercises failures with fictional inputs, and
 [GeeTechnicalDocumentation](#release-checks) connects the interface contracts to the checks reviewers can run.
 
@@ -113,11 +113,11 @@ If the reader cleared the chat while the model was working, the reply stays off 
 
 | Path | How an answer is produced | How to verify it |
 | --- | --- | --- |
-| [ProjectGee.com reference](#website-and-api) | Browser routing and prepared answers. For eligible requests, Python on AWS Lambda selects passages, calls Bedrock to draft and audit, then returns evidence for the browser to check. | [Run the browser example](#run-the-example) for routing and response handling. Check the served build separately to establish what is live. |
+| [Live website](#website-and-api) | Browser routing and prepared answers. For eligible requests, Python on AWS Lambda selects passages, calls Bedrock to draft and audit, then returns evidence for the browser to check. | [Run the browser example](#run-the-example) for routing and response handling. Verify the deployed version against the served build. |
 | [Java development stack](#java-development-stack) | The Java example runs **GeeAgentOrchestrator** and **GeeFactCheckerOracle** with fictional inputs and a simulated model. | [Run the Java 17 tests](#run-the-java-17-tests) to reproduce claim decisions, timeouts and cancellation. |
-| [Target integration](#request-flow) | The browser asks for confirmation. A Java service retrieves evidence, drafts and verifies under one deadline. The browser exports counts in batches. | Trace the [service contract](architecture/service-contract.md) and [acceptance cases](quality/acceptance-cases.md) before connecting the components. |
+| [Java integration design](#request-flow) | The browser asks for confirmation. A Java service retrieves evidence, drafts and verifies under one deadline. The browser exports counts in batches. | Trace the [service contract](architecture/service-contract.md) and [acceptance cases](quality/acceptance-cases.md) before connecting the components. |
 
-The comparison below follows the [published website reference](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock)
+The comparison below follows the [live website](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock)
 and the [Java development example](examples/GeeAwsInfrastructureCDK.md). It shows which path calls Bedrock
 and which uses synthetic responses.
 
@@ -135,7 +135,7 @@ The request includes intent, topic codes, style and tally preference. Search ter
 in the tab. A topic can still reveal a sensitive interest. Bedrock may process the general question and public sources
 in Canada or the United States.
 
-To preview a topic first, open **How Gee answers** and select **Customize topics and answer style before sending**.
+To review a topic first, open **How Gee answers** and select **Customize topics and answer style before sending**.
 Follow the [reader’s walkthrough](https://projectgee.com/rights/how-it-works) or inspect the
 [route and keyboard checks](architecture/web-experience.md#11-patient-site).
 The [timing sample](quality/acceptance-cases.md#one-minute-on-aws) reports response delivery separately from answer quality.
@@ -216,12 +216,12 @@ run `node web/run.cjs` from its root.
 
 ### Follow the test
 
-The test simulates the preview setting. Follow each action to its assertion in the test code.
+The test simulates the topic review setting. Follow each action to its assertion in the test code.
 
 | Action | Expected result |
 | --- | --- |
 | [Open the guide with AI offline](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L42-L54) | The prepared reply still has the Form 7 link. |
-| [Open the preview](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L122) | Only `status` has been sent. It carries no question. |
+| [Review the selection](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L122) | Only `status` has been sent. It carries no question. |
 | [Confirm the topic](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L123-L129) | The browser sends `ask/7/18/next/0`. The reply cites `A25` and links to section 25. |
 | [Remove the proof or repeat a citation](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L175-L192) | The draft stays hidden. Form 7 and **Find an advocate** remain available. |
 | [Let the request time out or clear the chat](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L222-L253) | The browser ignores a late reply. It never resends the question automatically. |
@@ -233,7 +233,7 @@ request. In this revision the body is `ask/7/18/next/0`.
 
 | Field | Value | Meaning in the fixture |
 | --- | --- | --- |
-| Operation | `ask` | Request an answer after preview |
+| Operation | `ask` | Request an answer after review |
 | Intent | `7` | “How can someone ask for” |
 | Topic | `18` | “review hearings” |
 | Style | `next` | Explain the answer and a practical next step |
@@ -275,7 +275,7 @@ still showing the same question and independently accepting the reply.
 
 ### From a topic code to a checked answer
 
-The [published website reference](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock)
+The [live website](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock)
 describes a two-call Bedrock flow. The [versioned prompt contracts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/evaluations/ask-gee.md)
 let you review the expected inputs, outputs and audit decisions independently of any deployed build.
 
@@ -351,7 +351,7 @@ draft. Neutral requests do not count. See the [worked Java decision](#reproduce-
   The [Java Model Context Protocol (MCP) library](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/41ffb756e408f4df4910ffe1912facaac57a5841/README.md#2-inspect-the-contract)
   looks up metadata by approved ID. A successful `lookup_public_source` for fictional `DEMO-007` returns
   the ID, title, edition and URL. The orchestrator still needs the actual passage. Connecting the library
-  to the website is part of the target design.
+  to the website is part of the design.
 - **Model.** The reference configuration includes Amazon Nova 2 Lite and a conditional Claude Sonnet profile.
   Readiness checks determine which profile can serve a request. A configured model name cannot identify the live model.
 - **Instructions.** Keep the [Ask Gee prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee)
@@ -362,14 +362,14 @@ draft. Neutral requests do not count. See the [worked Java decision](#reproduce-
 
 ## Request flow
 
-The **target design** extends the [hearing example](#run-the-example) through the proposed Java service.
+The **Java design** extends the [hearing example](#run-the-example) through the Java service contract.
 Steps 1–3 take place in the tab. Steps 4–8 require a confirmed selection. Step 9 checks whether the reader
 is still looking at the same question.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg?v=be41fa81b17b">
-  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg?v=75fc049547f8">
-  <img src="assets/request-flow.svg?v=5f10552546ea" width="100%"
+  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg?v=836dce671771">
+  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg?v=abbe9c12edef">
+  <img src="assets/request-flow.svg?v=80b39ddf6159" width="100%"
        alt="How do I request an MHRB hearing? The browser offers Form 7. After confirmation, the service matches passages, Amazon Bedrock drafts and audits, and GeeFactCheckerOracle checks claims. The browser discards stale replies.">
 </picture>
 
@@ -381,12 +381,12 @@ A startup `status` request checks availability without sending a question. It st
    Match the hearing topic or ask for clarification.
 2. **Show the prepared answer.** Check the wording and source links. Show Form 7 and section 25.
    Close the local attempt as `ready`. When AI is offline, the prepared guidance remains available.
-3. **Review the selection.** The preview reads “How can someone ask for review hearings in B.C.?”
-   Editing updates the preview. Dismissing it sends no answer request.
+3. **Review the selection.** The question reads “How can someone ask for review hearings in B.C.?”
+   Editing updates the question. Dismissing it sends no answer request.
 4. **Send this question to AI** starts a second attempt. The browser sends the confirmed selection
    to the answer service. The reader’s wording stays in the tab.
 5. **Validate on the server.** Recheck access, intent, 1–8 distinct approved topics, style, tally choice,
-   readiness and budget. If the selection changed meaning, require a new preview. Keep the tally out of model inputs.
+   readiness and budget. If the selection changed meaning, require another review. Keep the tally out of model inputs.
 6. **Retrieve the evidence.** Match passages from one catalogue edition under a shared deadline.
    Only a transient local read can be retried, once, within the time left.
 7. **Draft and audit.** Use the general question and reviewed passages. Require 1–3 distinct citations.
@@ -440,7 +440,7 @@ A safety failure can block even a fully supported draft. With zero factual claim
 
 ## Outcomes and failure paths
 
-In the **target telemetry design**, one question can start two attempts. If Form 7 appears and the optional
+In the **telemetry design**, one question can start two attempts. If Form 7 appears and the optional
 request times out, the browser counts two starts, one `ready` and one `timed_out`. A late reply changes neither.
 
 | Outcome | First check | What the reader sees |
@@ -471,7 +471,7 @@ Compare the same population and time window. A local answer followed by a confir
 two client starts and one service start. Adding them would double-count the confirmed request.
 In a live dashboard an attempt may also cross a reporting interval. Check pending work before interpreting a gap.
 
-The planned `POST /answer-metrics` batches exclude text, topic codes, source IDs, URLs, timestamps and visitor IDs.
+In this design, `POST /answer-metrics` batches exclude text, topic codes, source IDs, URLs, timestamps and visitor IDs.
 A lost batch must never delay an answer or cause a resend. Compare operational totals with latency and errors
 separately from page views, synthetic probes and optional usage totals.
 
@@ -522,7 +522,7 @@ diagnose from a final answer alone.
 | --- | --- | --- |
 | [Routing](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/9a007399cb711281e7afc2cf555cac8387f5834a/README.md#1-try-it-locally) | Call `route('Form 7 or Form 11?')`. | A `clarify` result with `hearing` and `opinion`. The reader chooses a purpose before any form opens. |
 | [Follow-up context](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/9a007399cb711281e7afc2cf555cac8387f5834a/src/routing.mjs) | Call `route('For my hearing', { topic: 'interpreter' })`. | The primary topic stays `interpreter`. The result sets `forTopic` to `hearing`. |
-| [Review gate](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8fd0738d40212f6768c641a0e3c85fcb3f57c641/README.md#3-connect-a-review) | Preview the selection and change a topic before confirmation. | The old ticket cannot release the edited selection. Review the new choices. |
+| [Review gate](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8fd0738d40212f6768c641a0e3c85fcb3f57c641/README.md#3-connect-a-review) | Review the selection and change a topic before confirmation. | The old ticket cannot release the edited selection. Review the new choices. |
 | [Recipient validation](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8fd0738d40212f6768c641a0e3c85fcb3f57c641/test/privacy.test.mjs) | Confirm unchanged choices once, then reuse the ticket or change the recipient’s catalogue. | A ticket is single-use. The recipient independently checks which codes it permits. |
 
 ### Run the Java 17 tests
@@ -576,7 +576,7 @@ to record which checks actually ran.
 
 When enabled, the [documentation workflow](.github/workflows/documentation.yml) runs the browser example on pushes and pull requests.
 The [contributor suite](examples/GeeTestingPlatform.md) also checks the Java contract. Live AWS behaviour and the
-planned telemetry batches need separate verification.
+telemetry batch format need separate verification.
 
 For a CDK change, use the [local template and operator checks](examples/GeeAwsInfrastructureCDK.md).
 The template tests inspect the generated resources. The operator tests use simulated commands so failures
@@ -604,7 +604,7 @@ Pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/Ge
 with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.txt).
 Replace the package, task and write scope to match your change. Supply only the relevant, reviewed package files.
 
-### Preview and check the documentation locally
+### Check the documentation locally
 
 Read the guides on GitHub or use a Markdown viewer with Mermaid support. To work locally, clone the repository
 with Git. Use Node.js 24 for the checks and `xmllint` for SVG syntax.
@@ -617,14 +617,14 @@ node scripts/request-flow.mjs --check
 xmllint --nonet --noout assets/*.svg
 ```
 
-Edit the [implementation comparison](scripts/answer-paths.mjs), [target architecture](scripts/system-architecture.mjs)
+Edit the [implementation comparison](scripts/answer-paths.mjs), [system architecture](scripts/system-architecture.mjs)
 or [request flow](scripts/request-flow.mjs). Run the corresponding generator with Node.js, then
 `node scripts/check-docs.mjs --refresh-images` to refresh the image links. Repeat the checks above.
-Preview the rendered README at desktop, compact and phone widths and check the text alternatives.
+Inspect the rendered README at desktop, compact and phone widths and check the text alternatives.
 The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remains visible in standalone views.
 
 When a boundary changes, update the relevant chapter, this overview and the affected acceptance cases together.
-Preview diagrams, follow links and reproduce examples against the named source. If guidance proves inaccurate,
+Check diagrams, follow links and reproduce examples against the named source. If guidance proves inaccurate,
 correct or revert the affected documentation and recheck its consumers. Documentation changes do not deploy software.
 
 ---

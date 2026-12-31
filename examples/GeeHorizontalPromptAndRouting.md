@@ -54,7 +54,7 @@ when relevant, the active general topic. The consumer should receive one of thes
 
 - **Prepared response.** Present the selected explanation or alternate wording and preserve its source.
 - **Clarification.** Offer distinct labelled choices. Leave the earlier subject unchanged until a choice is made.
-- **Optional preview.** Let the reader review and change the general question before deciding whether to send it.
+- **Optional review.** Let the reader review and change the general question before deciding whether to send it.
 - **Fallback.** Explain what remains unclear and offer a safe starting point. Keep urgent support visible when needed.
 
 The website owns presentation, keyboard focus and cancellation. Only an explicit send authorises the approved
@@ -75,7 +75,7 @@ Test with fictional topics and a simulated answer service. Check visible text, f
 
 1. Choose opening hours, then request simpler wording. Expect the same subject and source.
 2. Switch to reservation instructions. A follow-up should now refer to the reservation process.
-3. Cancel a preview. Expect zero answer requests and focus back on the initiating control.
+3. Cancel a selection. Expect zero answer requests and focus back on the initiating control.
 4. Cancel after sending and start another task. A late reply must leave the new task untouched.
    Cancellation cannot recall a request already sent.
 
