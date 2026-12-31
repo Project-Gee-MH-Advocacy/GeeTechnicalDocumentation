@@ -109,11 +109,11 @@ function render(layout) {
   section(boundary + size(51, 38), 'AFTER CONSENT', 'M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2', iris)
   label(width - margin, boundary + size(51, 38), 'ATTEMPT 2  ·  AI', size(15, 11.5, 12.5), iris, 650, 1.3, 'end')
   y = boundary + size(109, 86, 87)
-  step(4, 'Send confirmed choices', 'POST /gee-answer validates intent, topics and style.')
+  step(4, 'Send confirmed choices', 'POST /gee-answer · GeeRpcFormat checks the internal selection.')
   step(5, 'Check readiness', 'Check the budget. Start GeeAgentOrchestrator.',
     'Timeout? Stop without retrying.')
-  step(6, 'Match the evidence', 'Match passages and editions from up to 7 sources.')
-  step(7, 'Draft and audit', 'Cite 1–3 sources. Audit the draft separately.')
+  step(6, 'Match the evidence', 'Use one edition and up to seven sources.')
+  step(7, 'Draft and audit', 'GeeAgentBusinessLogicImpl selects draft and audit prompts.')
   step(8, 'Verify each claim', 'Compare the audit with the cited passages.',
     'Any gap? Withhold the draft.')
   step(9, 'Show the reply', 'Check the proof and the active request.',
@@ -124,12 +124,12 @@ function render(layout) {
   section(y, 'ASYNC METRICS', 'M1 13h5l4-10 4.5 18L18 13h5', mint)
   if (mobile) y += 24
   label(mobile ? margin : width - margin, y, 'POST /answer-metrics', size(17, 13.5), mint, 600, 0, mobile ? 'start' : 'end')
-  y = lines('Count each start and its first observed outcome.', y + size(35, 25), margin)
-  y = lines('CloudWatch tracks totals, latency and errors.', y + size(28, 21), margin)
+  y = lines('Count every start, even when no ending arrives.', y + size(35, 25), margin)
+  y = lines('Count only the first outcome. Export totals to CloudWatch.', y + size(28, 21), margin)
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
@@ -149,11 +149,11 @@ ${out.join('\n')}
 }
 
 for (const layout of ['flow', 'compact', 'mobile']) {
-  const path = `assets/request-${layout}.svg`
+  const path = new URL(`../assets/request-${layout}.svg`, import.meta.url)
   const svg = render(layout)
   if (process.argv.includes('--check')) {
     if (readFileSync(path, 'utf8') !== svg) {
-      throw Error(path + ' is out of date. Run node scripts/request-flow.mjs')
+      throw Error(path.pathname + ' is out of date. Run node scripts/request-flow.mjs')
     }
   } else {
     writeFileSync(path, svg)

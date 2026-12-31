@@ -1,12 +1,13 @@
 // Two independent executions. Stack the columns on smaller screens.
 import { writeFileSync } from 'node:fs'
+import { mark } from './aws-mark.mjs'
 
 const website = {
   title: 'ProjectGee.com', tag: 'WEBSITE CODE', colour: '#00675D', tint: '#DCFAF2', bg: '#0B3C42',
   steps: [
     ['Browser', 'Match the question locally.', 'Send codes for eligible topics.'],
     ['API Gateway and Lambda', 'Java 21 checks the topic codes', 'and selects reviewed passages.'],
-    ['Amazon Bedrock', 'Find Answer drafts a reply.', 'Fact Check audits the claims.'],
+    ['Amazon Bedrock', 'gee-find-answer drafts a reply.', 'gee-fact-check audits each claim.'],
     ['Oracle confidence', 'The browser checks each citation,', 'its evidence and any grade.']
   ],
   output: ['If the draft fails', 'Keep the guide and sources available.']
@@ -14,9 +15,9 @@ const website = {
 const development = {
   title: 'DEV agent', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
   steps: [
-    ['Private Lambda', 'Load a fictional scenario.', 'No public requests or Bedrock calls.'],
-    ['GeeAgentOrchestrator', 'Load the test passages.', 'Apply one deadline to all steps.'],
-    ['Simulated model', 'Supply a fixed draft and audit', 'for the selected test case.'],
+    ['GeePrivateBackend', 'Count the start. GeeRpcFormat', 'checks the v1 request.'],
+    ['GeeAgentOrchestrator', 'Set one deadline for retrieval,', 'drafting and verification.'],
+    ['GeeAgentBusinessLogicImpl', 'Simulated model callbacks draft', 'and audit a fictional answer.'],
     ['GeeFactCheckerOracle', 'Check each claim and citation', 'against the trusted passages.']
   ],
   output: ['If verification fails', 'Return an outcome without the draft.']
@@ -31,7 +32,9 @@ export function renderPaths(layout) {
   const top = phone ? 64 : 78
   const stride = phone ? 86 : 97
   const height = top + stride * 4 + (phone ? 82 : 92)
-  const total = wide ? height : 2 * height + gap
+  const banner = phone ? 80 : 92
+  const startY = banner + gap
+  const total = startY + (wide ? height : 2 * height + gap)
   const out = []
   function text(x, y, message, size, colour, weight = 400, anchor = 'start', spacing = 0) {
     out.push(`<text x="${x}" y="${y}" fill="${colour}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" letter-spacing="${spacing}">${message}</text>`)
@@ -69,11 +72,16 @@ export function renderPaths(layout) {
     text(margin + 30, bottom + (phone ? 51 : 55), output[1], phone ? 15 : 18, '#4E382C')
     out.push('</g>')
   }
-  draw(website, 0, 0)
-  draw(development, wide ? panel + gap : 0, wide ? 0 : height + gap)
+  out.push(`<rect width="${width}" height="${banner}" rx="20" fill="#0C263D"/>`)
+  text(margin, phone ? 26 : 31, 'SYSTEM ARCHITECTURE', phone ? 11 : 13, '#87EBD9', 700, 'start', 1.5)
+  text(margin, phone ? 57 : 67, 'Two answer paths', phone ? 23 : 31, '#FFFFFF', 700, 'start', -.7)
+  const scale = phone ? .61 : .78
+  out.push(`<g transform="translate(${width - margin - 72*scale} ${banner/2 - 31*scale}) scale(${scale})">${mark}</g>`)
+  draw(website, 0, startY)
+  draw(development, wide ? panel + gap : 0, startY + (wide ? 0 : height + gap))
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${total}" viewBox="0 0 ${width} ${total}" role="img" aria-labelledby="title desc">
   <title id="title">Website answer service and the Java development stack</title>
-  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java stack runs GeeFactCheckerOracle on synthetic data without calling Bedrock. A failed check withholds the draft.</desc>
+  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     ${out.join('\n    ')}
   </g>

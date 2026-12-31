@@ -1,10 +1,7 @@
 // Keep the desktop, compact and phone diagrams on the same architecture contract.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
+import { mark } from './aws-mark.mjs'
 
-const mark = readFileSync(new URL('../assets/hosted-on-aws.svg', import.meta.url), 'utf8').match(
-  /<g aria-label="Powered by AWS"[^>]*>([\s\S]*?)\s*<\/g>\s*<\/g>\s*<\/svg>/
-)?.[1].replace(/#252F3E|#233750/g, '#FFFFFF')
-if (!mark) throw Error('Missing AWS mark')
 
 const icons = {
   browser: 'M2 4h20v16H2zM2 9h20M5 6.5h.3M8 6.5h.3',
@@ -67,9 +64,9 @@ const routes = [
     'chat',
     'Answer service',
     'POST /gee-answer',
-    'Check access, consent, style and',
-    '1–8 topic codes. Verify the edition,',
-    'model readiness and budget.'
+    'GeePrivateBackend · Private',
+    'Check consent, access, codes,',
+    'edition, readiness and budget.'
   ],
   [
     'pulse',
@@ -273,7 +270,7 @@ export function renderArchitecture(layout) {
     arrow(mid, y + 14, 13, teal)
   }
   y += 30
-  const headerH = wide ? 93 : 107,
+  const headerH = wide ? 126 : phone ? 163 : 142,
     blockH = headerH + (wide ? agentH : 3 * agentH + 46) + 20
   rect(0, y, w, blockH, 'url(#night)', 'none', 0)
   text(inset + 3, y + 28, '02   ANSWER REQUEST ONLY', phone ? 11.7 : 13.5, mint, 700, 1.6)
@@ -288,6 +285,11 @@ export function renderArchitecture(layout) {
     0,
     wide ? 'end' : 'start'
   )
+  const contractLine = wide ? 96 : 117
+  text(inset + 3, y + contractLine, 'GeeRpcFormat  ·  Validate v1 messages', phone ? 15.4 : 17, sky, 600, -0.2)
+  text(phone ? inset + 3 : w - inset, y + contractLine + (phone ? 24 : 0),
+    phone || tablet ? 'GeeAgentBusinessLogicImpl' : 'GeeAgentBusinessLogicImpl  ·  Select prompts and check evidence',
+    phone ? 15.4 : 17, lilac, 600, -0.2, phone ? 'start' : 'end')
   y = cards(agent, y + headerH, 'agent', agentH) + 20
   const signalH = wide ? 78 : 101
   rect(0, y, w, signalH, '#DDEBF7', 'none', 0)
@@ -318,7 +320,7 @@ export function renderArchitecture(layout) {
   const h = cards(release, y + 47, 'release', infoH) + inset
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
   <title id="title">Project Gee · System architecture</title>
-  <desc id="desc">Java integration design. The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. Only the answer service invokes the orchestrator. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
+  <desc id="desc">Java integration design. The browser handles search, routing and privacy. API Gateway separates page delivery, answers and counts. GeePrivateBackend validates internal messages with GeeRpcFormat. GeeAgentBusinessLogicImpl connects the orchestrator to its prompts and evidence. It retrieves evidence, calls Bedrock and checks every claim. A failed check leaves the guide available. The release tools run separately.</desc>
   <defs>
     <linearGradient id="night" x2="1" y2=".25"><stop stop-color="#091B33"/><stop offset="1" stop-color="#0C3549"/></linearGradient>
     <linearGradient id="contours" gradientUnits="userSpaceOnUse" x1="0" x2="${w - inset - (phone ? 103 : 130)}"><stop offset="0.72" stop-color="#58D6DE"/><stop offset="1" stop-color="#58D6DE" stop-opacity="0"/></linearGradient>

@@ -29,7 +29,7 @@ const index = overview.split('### Repository index')[1]?.split(/^##+ /m)[0] || '
 const roots = new Map([[guide, here]])
 for (const [, name, href] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\)/gm)) {
   if (href !== org + name) errors.add('Check the repository link for ' + name)
-  if (name !== guide) roots.set(name, resolve(here, '..', name))
+  if (name !== guide && name !== 'GeePrivateBackend') roots.set(name, resolve(here, '..', name))
 }
 if (roots.size < 2) errors.add('No packages found in the repository index')
 if (process.argv.includes('--include-private')) roots.set('GeePrivateBackend', resolve(here, '../GeePrivateBackend'))

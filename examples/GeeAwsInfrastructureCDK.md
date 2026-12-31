@@ -37,7 +37,10 @@ use fake commands to exercise identity checks, digest changes and failures. Neit
 flowchart TD
     accTitle: Review the isolated DEV stack
     accDescr: Check the tested archive, environment and the change set before verifying a DEV deployment.
-    A["Tested Java archive"] --> B{"Digest and DEV identity match?"}
+    R["GeeRpcFormat v1"] --> L["GeeAgentBusinessLogicImpl"]
+    L --> A["Tested agent.jar"]
+    H["Handler and telemetry"] --> A
+    A --> B{"Digest and DEV identity match?"}
     B -->|Yes| C["Review template diff"]
     C --> D{"Expected changes only?"}
     D -->|Approved| E["Deploy to DEV"]
@@ -55,8 +58,9 @@ The operator wrapper checks the `java21` runtime and deployed digest before test
 The `unsupported`, `missing`, `stale` and `unsafe` cases and a malformed request return `unavailable`.
 The other three named cases check cancellation, timeout and interruption. Record the revision alongside the results.
 
-The [17-request Java contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/74eadb08a90ef68ea22f0429d26cb19d26e32fd0/agent/README.md) checks an adapter locally.
-Neither local test requires a deployed stack.
+The [17-request Java contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/agent/README.md) checks an adapter locally.
+Neither local test requires a deployed stack. The [three-archive backend build](../README.md#private-java-packages)
+provides the combined `agent.jar`. A library JAR does not contain the handler.
 
 ## 2. Ownership and dependencies
 

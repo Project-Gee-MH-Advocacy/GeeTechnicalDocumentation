@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/74e3b2830da6dc1a3baf520aac81d625811a3807)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../README.md#run-the-example)
+**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/fc54539085090084cbae33c30d3daae369de1312)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../README.md#run-the-example)
 
 The public package ships four links in HTML. JavaScript adds search, filters and an optional guide to
 choosing a source. **Show sources** applies the confirmed choice locally. It opens no document and makes
@@ -22,7 +22,7 @@ Three catalogues appear in this guide. Use the four records below for the packag
 regression tests and the [website catalogue](../architecture/sources-and-search.md#1-know-what-each-count-measures)
 for the expanded search. Their result counts differ.
 
-Use the [integration runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/README.md) to check the assembled modules, matching records, stale clicks,
+Use the [integration runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/modules/README.md) to check the assembled modules, matching records, stale clicks,
 clearing and first outcomes. These tests simulate page controls. Review keyboard access and layout in an actual browser.
 
 ## 1. Follow a search
@@ -57,21 +57,21 @@ Use Node.js 24, Git, Bash and either `sha256sum` or `shasum` in a new directory.
 ```bash
 git clone https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication.git &&
 cd GeeFrontendWebApplication &&
-git checkout --detach 74e3b2830da6dc1a3baf520aac81d625811a3807 &&
+git checkout --detach fc54539085090084cbae33c30d3daae369de1312 &&
 bash scripts/build.sh &&
 node scripts/serve.mjs
 ```
 
 The build fetches two public JavaScript modules and checks their contents against
-[modules.lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/74e3b2830da6dc1a3baf520aac81d625811a3807/modules.lock).
+[modules.lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/fc54539085090084cbae33c30d3daae369de1312/modules.lock).
 With matching routing and privacy checkouts in the same parent directory, run
 `GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh` instead of the network build.
 
-Expect three search tests, five guide outcomes and `Ready in dist/`. Open the loopback address printed by
+Expect three search tests, five baseline guide attempts, the guide regression checks and `Ready in dist/`. Open the loopback address printed by
 the server. Press Ctrl+C to stop it. Restart it after rebuilding. Only the generated `dist/` is needed to serve the page.
 
 Try **Form 7 or Form 11?** in the guide. Choose a topic, then edit it before confirmation. The old choice
-must stop working. [The integration tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/8da2eb280cc9db7b7d12b1b7964b74295f9323d1/modules/source-finder.test.mjs#L72-L113)
+must stop working. [The integration tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/modules/source-finder.test.mjs#L72-L124)
 also check late events and confirm the interaction makes no fetch calls.
 
 ## 3. Implementation requirements
@@ -89,6 +89,9 @@ Start with **All** for each independent case. Use the four records shipped in th
 | Search for `Form 7 and section 25` | Show both distinct records. |
 | Choose **Forms** after that search | Show only the form. Keep both matches under All. |
 | Search for `Form 25` | Never match Section 25 as a form. |
+| Click twice after asking **Form 7 or Form 11?** | Keep the same choices and count a single completed clarification. |
+| Ask **Interpreter for hearing or rights advice meeting?** | Choose the meeting, then type **simpler**. Keep the meeting context. |
+| Enter wording that has no match | Keep urgent support and the advocacy link visible alongside the fallback. |
 | Edit the topic after making a choice | Ignore a late click on the prior confirmation. |
 | Choose **Clear all** | Restore all four records and focus the empty search field. |
 

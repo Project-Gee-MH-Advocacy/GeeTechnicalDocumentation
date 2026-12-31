@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="520" height="1152" viewBox="0 0 520 1152">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="520" height="1218" viewBox="0 0 520 1218">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The service checks readiness and budget before orchestration. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
-    <clipPath id="frame"><rect width="520" height="1152" rx="18"/></clipPath>
+    <clipPath id="frame"><rect width="520" height="1218" rx="18"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
     <rect width="520" height="429" fill="url(#local)"/>
-    <rect y="429" width="520" height="608" fill="url(#service)"/>
-    <rect y="1037" width="520" height="115" fill="#102C3D"/>
-    <path d="M0 429H520M0 1037H520" stroke="#3D4D70"/>
+    <rect y="429" width="520" height="652" fill="url(#service)"/>
+    <rect y="1081" width="520" height="137" fill="#102C3D"/>
+    <path d="M0 429H520M0 1081H520" stroke="#3D4D70"/>
   </g>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <path transform="translate(24 20) scale(0.9)" d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM7 9h10M7 13h6" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -49,57 +49,60 @@
     <text x="74" y="516" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Send confirmed choices</text>
     <path d="M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4" transform="translate(74 524) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="99" y="539" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">API Gateway · Java on Lambda</text>
-    <text x="74" y="564" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">POST /gee-answer validates intent, topics and style.</text>
-    <path d="M40 530V586" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 555l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="606" r="16" fill="#C2B5FF"/>
-    <text x="40" y="611" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">5</text>
-    <text x="74" y="612" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Check readiness</text>
-    <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(301 597) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="612" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">DynamoDB</text>
-    <text x="74" y="637" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the budget. Start GeeAgentOrchestrator.</text>
-    <path d="M74 652v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
-    <text x="90" y="661" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Timeout? Stop without retrying.</text>
-    <path d="M40 626V683" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 652l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="703" r="16" fill="#C2B5FF"/>
-    <text x="40" y="708" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
-    <text x="74" y="709" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Match the evidence</text>
-    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" transform="translate(301 694) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="709" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Local catalogue</text>
-    <text x="74" y="734" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Match passages and editions from up to 7 sources.</text>
-    <path d="M40 723V756" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 737l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="776" r="16" fill="#C2B5FF"/>
-    <text x="40" y="781" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">7</text>
-    <text x="74" y="782" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Draft and audit</text>
-    <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" transform="translate(301 767) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="782" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Amazon Bedrock</text>
-    <text x="74" y="807" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Cite 1–3 sources. Audit the draft separately.</text>
-    <path d="M40 796V829" stroke="#9CD3FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 810l5 5 5-5" fill="none" stroke="#9CD3FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="849" r="16" fill="#9CD3FF"/>
-    <text x="40" y="854" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">8</text>
-    <text x="74" y="855" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Verify each claim</text>
-    <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(301 840) scale(0.8)" stroke="#9CD3FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="855" fill="#9CD3FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">GeeFactCheckerOracle</text>
-    <text x="74" y="880" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Compare the audit with the cited passages.</text>
-    <path d="M74 895v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
-    <text x="90" y="904" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Any gap? Withhold the draft.</text>
-    <path d="M40 869V926" stroke="#93C9FF" stroke-opacity=".4" stroke-width="1.6"/>
-    <path d="M35 895l5 5 5-5" fill="none" stroke="#93C9FF" stroke-linejoin="round" stroke-width="2"/>
-    <circle cx="40" cy="946" r="16" fill="#93C9FF"/>
-    <text x="40" y="951" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">9</text>
-    <text x="74" y="952" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Show the reply</text>
-    <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25" transform="translate(301 937) scale(0.8)" stroke="#93C9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="326" y="952" fill="#93C9FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Browser</text>
-    <text x="74" y="977" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the proof and the active request.</text>
-    <path d="M74 992v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
-    <text x="90" y="1001" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Cancelled? Discard late replies.</text>
-    <path transform="translate(24 1060) scale(0.9)" d="M1 13h5l4-10 4.5 18L18 13h5" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <text x="55" y="1076" fill="#7DEAD8" font-size="13" font-weight="650" letter-spacing="1.4" text-anchor="start">ASYNC METRICS</text>
-    <text x="496" y="1076" fill="#7DEAD8" font-size="13.5" font-weight="600" letter-spacing="0" text-anchor="end">POST /answer-metrics</text>
-    <text x="24" y="1101" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Count each start and its first observed outcome.</text>
-    <text x="24" y="1122" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">CloudWatch tracks totals, latency and errors.</text>
+    <text x="74" y="564" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">POST /gee-answer · GeeRpcFormat</text>
+    <text x="74" y="586" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">checks the internal selection.</text>
+    <path d="M40 530V608" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 566l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="628" r="16" fill="#C2B5FF"/>
+    <text x="40" y="633" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">5</text>
+    <text x="74" y="634" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Check readiness</text>
+    <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(301 619) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="634" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">DynamoDB</text>
+    <text x="74" y="659" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the budget. Start GeeAgentOrchestrator.</text>
+    <path d="M74 674v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="90" y="683" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Timeout? Stop without retrying.</text>
+    <path d="M40 648V705" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 674l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="725" r="16" fill="#C2B5FF"/>
+    <text x="40" y="730" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
+    <text x="74" y="731" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Match the evidence</text>
+    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" transform="translate(301 716) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="731" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Local catalogue</text>
+    <text x="74" y="756" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Use one edition and up to seven sources.</text>
+    <path d="M40 745V778" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 759l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="798" r="16" fill="#C2B5FF"/>
+    <text x="40" y="803" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">7</text>
+    <text x="74" y="804" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Draft and audit</text>
+    <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" transform="translate(301 789) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="804" fill="#C2B5FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Amazon Bedrock</text>
+    <text x="74" y="829" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">GeeAgentBusinessLogicImpl</text>
+    <text x="74" y="851" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">selects draft and audit prompts.</text>
+    <path d="M40 818V873" stroke="#9CD3FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 843l5 5 5-5" fill="none" stroke="#9CD3FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="893" r="16" fill="#9CD3FF"/>
+    <text x="40" y="898" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">8</text>
+    <text x="74" y="899" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Verify each claim</text>
+    <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(301 884) scale(0.8)" stroke="#9CD3FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="899" fill="#9CD3FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">GeeFactCheckerOracle</text>
+    <text x="74" y="924" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Compare the audit with the cited passages.</text>
+    <path d="M74 939v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="90" y="948" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Any gap? Withhold the draft.</text>
+    <path d="M40 913V970" stroke="#93C9FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M35 939l5 5 5-5" fill="none" stroke="#93C9FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="40" cy="990" r="16" fill="#93C9FF"/>
+    <text x="40" y="995" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">9</text>
+    <text x="74" y="996" fill="#F9FBFF" font-size="19" font-weight="650" letter-spacing="-0.4" text-anchor="start">Show the reply</text>
+    <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25" transform="translate(301 981) scale(0.8)" stroke="#93C9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="326" y="996" fill="#93C9FF" font-size="15.5" font-weight="600" letter-spacing="-0.18" text-anchor="start">Browser</text>
+    <text x="74" y="1021" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Check the proof and the active request.</text>
+    <path d="M74 1036v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="90" y="1045" fill="#FFD491" font-size="15" font-weight="550" letter-spacing="0" text-anchor="start">Cancelled? Discard late replies.</text>
+    <path transform="translate(24 1104) scale(0.9)" d="M1 13h5l4-10 4.5 18L18 13h5" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="55" y="1120" fill="#7DEAD8" font-size="13" font-weight="650" letter-spacing="1.4" text-anchor="start">ASYNC METRICS</text>
+    <text x="496" y="1120" fill="#7DEAD8" font-size="13.5" font-weight="600" letter-spacing="0" text-anchor="end">POST /answer-metrics</text>
+    <text x="24" y="1145" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Count every start, even when no ending arrives.</text>
+    <text x="24" y="1166" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Count only the first outcome.</text>
+    <text x="24" y="1188" fill="#D5E1F2" font-size="16.5" font-weight="400" letter-spacing="0" text-anchor="start">Export totals to CloudWatch.</text>
   </g>
 </svg>

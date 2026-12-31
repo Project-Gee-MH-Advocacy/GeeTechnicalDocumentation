@@ -145,6 +145,11 @@ It checks each package title, shared navigation, local verification note and Act
 It follows linked READMEs and checks Markdown targets and headings within and between those checkouts.
 A missing checkout or a stale heading fails the check. Correct the link or restore the expected checkout and rerun.
 
+Keep the [repository index](../README.md#repository-index) alphabetical. Label restricted repositories
+and links clearly and give public contributors a runnable example. Document nested packages with their
+own diagrams, compatibility rules and build commands under their parent repository. Update the inventory
+in the [pause check](../scripts/check-actions-pause.sh) when a repository is added or renamed.
+
 If you also have the private backend beside the public repositories, add `--include-private`.
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
 Review pinned historical links, source files, rendered diagrams and external websites separately.

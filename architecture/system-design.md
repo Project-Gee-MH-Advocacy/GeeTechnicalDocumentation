@@ -135,6 +135,35 @@ Keep calls in process where a separate network hop would add cost or latency wit
 The [package directory](../README.md#packages) links all twelve repositories to their guides.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
+### Private DEV package boundaries
+
+The [private Java packages](../README.md#private-java-packages) build inside GeePrivateBackend.
+They sit behind the DEV handler. A public browser does not send a synthetic scenario.
+
+```mermaid
+flowchart TD
+    accTitle: Follow one private DEV request
+    accDescr: The handler counts the start, validates the request and calls the business package. Failed checks still produce an outcome.
+    A["Legacy or v1 request"] --> B["Count the start"]
+    B --> C{"GeeRpcFormat accepts input?"}
+    C -->|Yes| D["GeeAgentBusinessLogicImpl"]
+    D --> E["GeeAgentOrchestrator"]
+    E --> F["Fictional draft and review"]
+    F --> G{"GeeFactCheckerOracle accepts?"}
+    G -->|Yes| H["Answer with evidence"]
+    C -->|No| I["Outcome without a draft"]
+    G -->|No| I
+    H --> J["Record first outcome"]
+    I --> J
+    J --> K["Validate response and return"]
+    J -.-> L["Schedule aggregate export"]
+```
+
+A valid message can still carry an unsupported claim. The format library checks fields and consistency.
+The business package supplies the prompt pair, the orchestrator enforces one deadline and Oracle compares
+the review with the original passages. If the export fails, retry only the outstanding counts.
+Keep model calls and private records outside the synthetic handler.
+
 ### 2.1 Follow the three public routes
 
 **Page delivery.** Both public hostnames reach the same HTTP API. A page request such as `GET /rights` selects the

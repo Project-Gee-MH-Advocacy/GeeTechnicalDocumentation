@@ -85,7 +85,7 @@ for (const [file, { body }] of pages) {
 const readme = pages.get('README.md').body
 const routes = ['POST /gee-answer', 'POST /answer-metrics']
 const question = 'How do I request an MHRB hearing?'
-const branding = 'Powered by AWS'
+const branding = 'Hosted on AWS'
 const answerComponents = ['Amazon Bedrock', 'GeeFactCheckerOracle', 'GeeAgentOrchestrator']
 function requireLabels(file, text, labels) {
   for (const label of labels) {
@@ -118,9 +118,20 @@ const layouts = [
 // Keep all three architecture diagrams in sync with the public package index.
 const componentIndex = readme.split('### Repository index')[1]?.split('### ')[0] ?? ''
 const components = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
-if (new Set(components).size < 11) errors.push('README.md → incomplete public component index')
+const inventory = read('scripts/check-actions-pause.sh').match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
+if (inventory.length < 12 || new Set(components).size !== inventory.length ||
+    [...inventory].sort().join('|') !== components.join('|')) {
+  errors.push('README.md → list each repository in the pause audit exactly once in alphabetical order')
+}
+if (!/^\| \[GeePrivateBackend\]\([^)]+\) \*\*Private\*\*/m.test(componentIndex)) {
+  errors.push('README.md → identify the private repository')
+}
+const privatePackages = ['GeeAgentBusinessLogicImpl', 'GeeRpcFormat']
+for (const name of privatePackages) {
+  requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/${name}/README.md)`])
+}
 const architectureLabels = [
-  ...components, 'Answer service', 'Amazon API Gateway', 'AWS Lambda', 'S3', 'DynamoDB',
+  ...components, ...privatePackages, 'Answer service', 'Amazon API Gateway', 'AWS Lambda', 'S3', 'DynamoDB',
   'EventBridge', 'CloudWatch', 'Model readiness', 'BUILD AND RELEASE'
 ]
 for (const name of ['project-gee', ...layouts]) {
@@ -144,7 +155,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', ...answerComponents
+      branding, 'ProjectGee.com', 'WEBSITE CODE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
@@ -160,6 +171,7 @@ for (const name of ['project-gee', ...layouts]) {
     }
   }
   if (name.startsWith('request')) {
+    requireLabels(file, visible, privatePackages)
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
     if (steps.length !== 9 || steps.some(([, x, y], i) =>
       x !== steps[0][1] || (i > 0 && Number(y) <= Number(steps[i - 1][2])))) {

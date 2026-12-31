@@ -233,6 +233,11 @@ The start must precede validation and any network operation. Duplicate clicks, i
 add no counts. Repeat with a failed counter and verify the same visible behaviour. Inspect an exported batch for
 disallowed fields. Fail on any text, topic, URL, timestamp, identifier or per-attempt network call for a local action.
 
+**Source finder regression.** Ask **Form 7 or Form 11?**, click again without entering new text, then
+dismiss the choices. Expect exactly one start and one `ready`, with no cancellation. Start a fresh lookup
+and edit it before confirmation. The stale choice must have no effect. The [integration harness](../examples/GeeFrontendWebApplication.md#3-implementation-requirements)
+exercises the page controls and the guide tests check the counters.
+
 **Separate client and service totals.** Show a local answer, confirm Send, then clear the request before
 the reply arrives. Expect two client starts, one `ready` and one `cancelled`. Simulate a service that
 finishes before learning of the cancellation. Its one start and one `ready` belong to a separate collector.
