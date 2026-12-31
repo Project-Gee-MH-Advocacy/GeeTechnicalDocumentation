@@ -1,45 +1,43 @@
-<a href="architecture/system-design.md#1-delivery-architecture">
-  <img align="right" width="156" src="assets/hosted-on-aws.svg" alt="Hosted on AWS">
-</a>
+# Project Gee <img align="right" width="146" src="assets/hosted-on-aws.svg" alt="Hosted on AWS">
 
-# Project Gee
-
-Engineering guide for [projectgee.com](https://projectgee.com/), where involuntary patients in British Columbia
-can learn about their rights and find an independent advocate.
+[Project Gee](https://projectgee.com/) helps involuntary patients in British Columbia understand their rights
+and find an independent advocate.
 
 ## 1. System architecture
 
+<p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/system-mobile.svg">
   <img src="assets/system-architecture.svg" width="100%"
        alt="Ask Gee routes questions locally or, with approval, to a checked AI answer. Every attempt emits metrics.">
 </picture>
+</p>
 
 **Target design.** [Routing Logic](architecture/routing-logic.md) runs in the browser. Only an explicit **Send**
-shares reviewed choices with the private Java service. If an answer fails its checks, the guide stays available.
+shares reviewed choices with the private Java service. The guide stays available if verification fails.
 
-[Metrics](examples/GeeAgentTelemetry.md) start at submission, even if the attempt never finishes.
-Counts exclude question text, topics and identifiers.
+[Metrics](examples/GeeAgentTelemetry.md) start at submission and exclude question text, topics and identifiers.
 
 <details>
 <summary>How Gee verifies an optional answer</summary>
 
 ```mermaid
-flowchart TD
+flowchart LR
     accTitle: Checking a proposed answer
     accDescr: The generator and checker use the same reviewed passage. The browser ignores obsolete replies.
-    P["Reviewed passage"] --> B["Amazon Bedrock"]
+    P["Passage"] --> B["Bedrock"]
     P --> F["Fact checker"]
     B -->|Draft| F
-    F -->|Verdict| C["Browser checks current request"]
+    F --> C["Browser"]
     C -->|Supported| D["Cited answer"]
     C -->|Unverified| H["Fallback"]
-    C -->|Obsolete| X["Discard reply"]
+    C -->|Obsolete| X["Discard"]
 ```
 
 The [orchestrator](examples/GeeAgentOrchestrator.md) resolves an approved source to its exact passage and edition.
-The checker compares each claim with that evidence. The browser ignores late results, including a fallback
-for a cancelled request. See [system design](architecture/system-design.md) for delivery on AWS and proposed changes.
+Amazon Bedrock drafts a response. The checker compares each claim with the passage. The browser discards any
+reply for an obsolete request, even if it passed verification. See [system design](architecture/system-design.md)
+for the AWS hosting details and proposed changes.
 
 </details>
 
@@ -69,8 +67,8 @@ These guides describe package responsibilities and proposed interfaces. See
 | [GeeTechnicalDocumentation](README.md)                                                                  | Architecture and engineering standards                                |
 | [GeeTestingPlatform](examples/GeeTestingPlatform.md)                                                    | Synthetic checks and test evidence                                    |
 
-Use `Gee` followed by descriptive PascalCase. Repositories are public by default. Keep the backend and other
-explicitly private work private. Check every file and its history before publication.
+Use `Gee` followed by descriptive PascalCase. New repositories are public unless designated private.
+Check every file and its history before publication.
 
 [Technology choices](standards/technology.md) · [Coding standards](standards/engineering.md) ·
 [Documentation standards](standards/documentation.md) · [Review and release](standards/review-and-release.md)
