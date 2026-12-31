@@ -1,10 +1,25 @@
 # GeeTestingPlatform
 
-**Draft package README · Worked example**
+[GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)
+runs Project Gee's public tests on GitHub Actions. Fork the repository and run `node web/run.cjs`
+with Node.js 24 to check routing, consent, citations and search. The web checks need no package installation.
 
-GeeTestingPlatform would evaluate builds against the [acceptance cases](../quality/acceptance-cases.md).
-The public repository starts empty. The runner and report below are proposals.
-The Bash exercise runs independently.
+For the full suite, use Python 3.12 and Node.js 24 from the root of your fork.
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm test
+```
+
+[GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/actions/workflows/tests.yml)
+runs each suite independently on branch pushes and pull requests. You can also start a run on your fork.
+Browser checks cover 132 chat cases and 420 guided conversations. They use synthetic fixtures and
+a simulated generator. Contributors need no cloud credentials or private application checkout.
+
+Read the [contribution guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/CONTRIBUTING.md)
+to add a regression test. The proposed evidence format and Bash example below illustrate the broader
+[acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 
 ## 1. Ownership
 
@@ -12,8 +27,8 @@ Platform maintainers own isolation, repeatable fixtures, result codes and report
 Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
 A passing test never authorises deployment.
 
-Use native HTML, CSS and JavaScript for browser fixtures, Java for backend tests, TypeScript for AWS CDK
-assertions and Bash for orchestration. Keep testing dependencies out of the visitor's download.
+The public suite uses Node.js, Playwright Chromium and standard-library Python.
+Keep test dependencies out of the visitor's download.
 
 ## 2. Proposed runner contract
 
