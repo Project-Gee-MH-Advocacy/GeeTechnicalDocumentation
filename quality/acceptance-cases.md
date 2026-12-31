@@ -28,12 +28,14 @@ navigation. Opening a form must never indicate submission.
 
 ### Guide navigation
 
-1. Compare the eight main links, order and destinations on Home, My Story, both topic pages and every
+1. Compare the nine main links, order and destinations on Home, My Story, both topic pages and every
    [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
 2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
    visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
-3. From Testing, open Privacy and Data Sources (KB). Confirm search loads, the main parent stays active and
-   only one guide link is current. Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
+3. From Testing, open Privacy and confirm **How Gee works** stays active. Open **Data Sources (KB)**.
+   Verify that search loads, **Knowledge Base** becomes the current main link and only one guide link is current.
+   Open **Knowledge Base** directly from the main menu and verify the same catalogue opens with no filter.
+   Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
 4. Open **Our Stats**, refresh and use Back. Verify the active link and title on each transition.
    Change the selected build and confirm that the answer chart and explanation agree. Simulate a missing
    entry counter. An unavailable value must stay distinct from a measured zero.

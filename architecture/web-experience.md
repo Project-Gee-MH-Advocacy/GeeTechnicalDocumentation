@@ -26,11 +26,12 @@ each host. The companion reference is a separate build. Record the served revisi
 
 Home and Landing share a page. On every public patient page, including My Story, render the same main menu in order.
 
-**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Why "G"? · How Gee works · Our Stats**
+**My Story · Know your rights · Find an advocate · Review hearings · Complaints · Knowledge Base · Why "G"? · How Gee works · Our Stats**
 
 Through 680 pixels, the left **Menu** button expands the links inline. Escape closes them and returns focus.
 Above 680 pixels the links stay visible. Keep text sizing available in either layout. Give the current topic its own
-active link. Privacy and Data Sources (KB) use How Gee works as their parent location.
+active link. Privacy keeps **How Gee works** active. On the catalogue, including links to filtered results,
+mark **Knowledge Base** as the current page and keep **Data Sources (KB)** selected in the second bar.
 
 [Our Stats](https://projectgee.com/rights/how-it-works?view=stats) selects a separate view of the existing
 How Gee works page. Check the query string on direct entry and when using Back. Only **Our Stats** should be
