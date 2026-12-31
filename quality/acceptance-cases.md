@@ -27,7 +27,16 @@ Fail if both receive the same answer or either opens a document automatically.
 
 ## 4. Privacy before sending
 
-Ask “How do I request a review hearing?” with optional AI available. Edit the suggested topics.
+Ask “How do I request an MHRB hearing?” with optional AI available. Expect a local hearing answer and a Form 7 link.
+Open the preview. Expect only the question-free status check so far. Confirm the hearing topic with the default
+answer style and tally off. Check that the service receives the approved codes once and that the reply includes
+a supported citation. Repeat offline and expect Form 7 without a send control.
+
+In separate sessions, append a fictional identifier or replace MHRB with an unknown word. Expect the privacy
+response and no send control. Run the [offline regression](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
+with `node web/run.cjs` from the testing repository.
+
+Repeat with “How do I request a review hearing?” and edit the suggested topics.
 Before explicit confirmation, expect no AI answer request. After confirmation, compare the outgoing choices
 with the final preview. Reject original wording in requests, URLs, history state or persistent storage.
 
@@ -45,6 +54,11 @@ Reject any display of the unverified reply, including in the sentence view.
 Expect two starts, one local `ready` and one optional `unavailable`. Keeping the prepared answer visible
 cannot change the optional result. Repeat with a cancellation before the reply. Expect `cancelled` for the
 second attempt and no extra count when a late answer arrives.
+
+Hold a valid response until after the deadline. Verify that the client aborts the request, discards the late
+answer, keeps Form 7 and advocacy available and makes no automatic retry. The [target counters](#14-metrics-for-unfinished-attempts)
+should show one local `ready` and one `timed_out` across two starts. The offline fixture tests the interface and
+its numeric reports. Validate the proposed counter batches separately.
 
 ## 6. Frontend performance
 

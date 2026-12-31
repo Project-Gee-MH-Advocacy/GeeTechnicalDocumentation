@@ -1,117 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="380" height="1510" viewBox="0 0 380 1510">
-  <title id="title">Ask Gee · MHRB hearing · How do I ask for a review hearing in BC?</title>
-  <desc id="desc">Target design. The browser checks availability separately, then routes the question and shows prepared Form 7 guidance. Only a confirmed selection goes to the Java service. The orchestrator checks readiness and budget, matches reviewed passages and requests a draft. Independent evidence checks and a current browser request are required for display. Failed checks leave the local answer available. A cleared request stays cleared.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="360" height="1469" viewBox="0 0 360 1469">
+  <title id="title">How do I request an MHRB hearing?</title>
+  <desc id="desc">Target design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. The orchestrator checks sources, Bedrock drafts and the fact checker verifies. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
-    <linearGradient id="top" x1="0" y1="0" x2="1" y2=".75"><stop stop-color="#0D3B43"/><stop offset="1" stop-color="#0C1D35"/></linearGradient>
-    <linearGradient id="aws" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#222950"/><stop offset="1" stop-color="#111C36"/></linearGradient>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102742"/><stop offset="1" stop-color="#0D1B31"/></linearGradient>
-    <clipPath id="edge"><rect width="380" height="1510" rx="18"/></clipPath>
+    <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
+    <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
+    <clipPath id="frame"><rect width="360" height="1469" rx="18"/></clipPath>
   </defs>
-  <g clip-path="url(#edge)">
-  <rect x="0" y="0" width="380" height="1510" rx="0" fill="url(#top)"/>
-  <rect x="0" y="550" width="380" height="960" rx="0" fill="url(#aws)"/>
-  <rect x="0" y="1140" width="380" height="370" rx="0" fill="url(#base)"/>
-  <path d="M0 550H380" stroke="#475C80" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M0 1140H380" stroke="#475C80" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <g clip-path="url(#frame)">
+    <rect width="360" height="516" fill="url(#local)"/>
+    <rect y="516" width="360" height="774" fill="url(#service)"/>
+    <rect y="1290" width="360" height="179" fill="#102C3D"/>
+    <path d="M0 516H360M0 1290H360" stroke="#3D4D70"/>
   </g>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-  <path d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM7 9h10M7 13h6" stroke="#79EBD5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 19) scale(0.9)"/>
-  <text x="48" y="35" font-size="12" font-weight="700" fill="#79EBD5" letter-spacing="1.45">ASK GEE</text>
-  <text x="360" y="35" font-size="12" font-weight="700" fill="#A9C0D9" letter-spacing="1.45" text-anchor="end">TARGET DESIGN</text>
-  <text x="19" y="82" font-size="34" font-weight="700" fill="#F6FAFF" letter-spacing="-0.92">MHRB hearing</text>
-  <text x="20" y="116" font-size="21" font-weight="500" fill="#79EBD5" letter-spacing="-0.25">“How do I ask for a review</text>
-  <text x="20" y="142" font-size="21" font-weight="500" fill="#79EBD5" letter-spacing="-0.25">hearing in BC?”</text>
-  <rect x="19" y="164" width="342" height="72" rx="12" fill="#0E2B40" stroke="#356070"/>
-  <path d="M2 12h5l3-8 4 16 3-8h5" stroke="#79EBD5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(30 175) scale(0.9)"/>
-  <text x="62" y="192" font-size="15.5" font-weight="700" fill="#79EBD5" letter-spacing="-0.22" font-family="Menlo, Consolas, monospace">POST /gee-answer</text>
-  <text x="34" y="219" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Availability · no question · 0 starts</text>
-  <text x="20" y="269" font-size="12" font-weight="700" fill="#79EBD5" letter-spacing="1.45">BROWSER</text>
-  <path d="M108 264H174" stroke="#35516A" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="360" y="269" font-size="12" font-weight="700" fill="#79EBD5" letter-spacing="1.45" text-anchor="end">ATTEMPT 1  /  SUBMIT</text>
-  <path d="M35 321V365" stroke="#79EBD5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 341l4 4 4-4" stroke="#79EBD5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M35 403V447" stroke="#79EBD5" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 423l4 4 4-4" stroke="#79EBD5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="35" cy="302" r="15.5" fill="#79EBD5"/>
-  <text x="35" y="307.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">1</text>
-  <text x="65" y="308" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Route locally</text>
-  <text x="65" y="332" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Match the intent and hearing topic.</text>
-  <text x="65" y="353" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">The original text stays in this tab.</text>
-  <circle cx="35" cy="384" r="15.5" fill="#79EBD5"/>
-  <text x="35" y="389.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">2</text>
-  <text x="65" y="390" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Show prepared guidance</text>
-  <text x="65" y="414" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Check wording and sources. Open</text>
-  <text x="65" y="435" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">the Board’s Form 7 page or stop here.</text>
-  <circle cx="35" cy="466" r="15.5" fill="#79EBD5"/>
-  <text x="35" y="471.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">3</text>
-  <text x="65" y="472" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Review before sending</text>
-  <text x="65" y="496" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Request · Review hearings</text>
-  <text x="65" y="517" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Answer and next step · Tally off</text>
-  <text x="20" y="583" font-size="12" font-weight="700" fill="#C5B9FF" letter-spacing="1.45">OPTIONAL ANSWER</text>
-  <path d="M175 578H198" stroke="#48537D" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="360" y="583" font-size="12" font-weight="700" fill="#C5B9FF" letter-spacing="1.45" text-anchor="end">ATTEMPT 2  /  SEND</text>
-  <path d="M35 641V707" stroke="#C5B9FF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 672l4 4 4-4" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M35 745V811" stroke="#C5B9FF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 776l4 4 4-4" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M35 849V915" stroke="#C5B9FF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 880l4 4 4-4" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M35 953V1019" stroke="#C5B9FF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".42"/>
-  <path d="M31 984l4 4 4-4" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="35" cy="622" r="15.5" fill="#C5B9FF"/>
-  <text x="35" y="627.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">4</text>
-  <text x="65" y="628" font-size="17" font-weight="700" fill="#F6FAFF" letter-spacing="-0.4" font-family="Menlo, Consolas, monospace">POST /gee-answer</text>
-  <text x="65" y="652" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Validate intent, 1–8 distinct topics,</text>
-  <text x="65" y="673" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">style and tally choice.</text>
-  <path d="M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(65 682) scale(0.82)"/>
-  <text x="91" y="697" font-size="15.5" font-weight="700" fill="#C5B9FF" letter-spacing="-0.2">API Gateway → Java on Lambda</text>
-  <circle cx="35" cy="726" r="15.5" fill="#C5B9FF"/>
-  <text x="35" y="731.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">5</text>
-  <text x="65" y="732" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Start the orchestrator</text>
-  <text x="65" y="756" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Check readiness and budget. Apply</text>
-  <text x="65" y="777" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">one deadline across all stages.</text>
-  <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(65 786) scale(0.82)"/>
-  <text x="91" y="801" font-size="15.5" font-weight="700" fill="#C5B9FF" letter-spacing="-0.2">DynamoDB</text>
-  <circle cx="35" cy="830" r="15.5" fill="#C5B9FF"/>
-  <text x="35" y="835.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">6</text>
-  <text x="65" y="836" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Resolve up to 7 sources</text>
-  <text x="65" y="860" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Get metadata for one ID at a time.</text>
-  <text x="65" y="881" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Match each passage and its edition.</text>
-  <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(65 890) scale(0.82)"/>
-  <text x="91" y="905" font-size="15.5" font-weight="700" fill="#C5B9FF" letter-spacing="-0.2">MCP adapter</text>
-  <circle cx="35" cy="934" r="15.5" fill="#C5B9FF"/>
-  <text x="35" y="939.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">7</text>
-  <text x="65" y="940" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Request a draft</text>
-  <text x="65" y="964" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Send the general question and</text>
-  <text x="65" y="985" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">reviewed passages for a cited draft.</text>
-  <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(65 994) scale(0.82)"/>
-  <text x="91" y="1009" font-size="15.5" font-weight="700" fill="#C5B9FF" letter-spacing="-0.2">Amazon Bedrock</text>
-  <circle cx="35" cy="1038" r="15.5" fill="#C5B9FF"/>
-  <text x="35" y="1043.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">8</text>
-  <text x="65" y="1044" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Verify the draft</text>
-  <text x="65" y="1068" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Require 1–3 distinct, relevant citations.</text>
-  <text x="65" y="1089" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Audit claims against the cited text.</text>
-  <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" stroke="#C5B9FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(65 1098) scale(0.82)"/>
-  <text x="91" y="1113" font-size="15.5" font-weight="700" fill="#C5B9FF" letter-spacing="-0.2">Fact checker</text>
-  <text x="20" y="1175" font-size="12" font-weight="700" fill="#8FCBFF" letter-spacing="1.45">BACK IN THE BROWSER</text>
-  <path d="M208 1170H360" stroke="#39536D" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="35" cy="1211" r="15.5" fill="#8FCBFF"/>
-  <text x="35" y="1216.3" font-size="15.5" font-weight="700" fill="#0C1B32" text-anchor="middle">9</text>
-  <text x="65" y="1217" font-size="19" font-weight="700" fill="#F6FAFF" letter-spacing="-0.45">Check the reply</text>
-  <text x="65" y="1241" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Verify the active request, reply</text>
-  <text x="65" y="1262" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">format and supporting passages.</text>
-  <path d="M4 12l5 5L20 6" stroke="#79EBD5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 1283) scale(0.89)"/>
-  <text x="55" y="1299" font-size="17" font-weight="700" fill="#79EBD5" letter-spacing="-0.2">Verified</text>
-  <text x="55" y="1320" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Show the reply and sources.</text>
-  <path d="M4 12h16" stroke="#FFCE92" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 1334) scale(0.89)"/>
-  <text x="55" y="1350" font-size="17" font-weight="700" fill="#FFCE92" letter-spacing="-0.2">Unavailable</text>
-  <text x="55" y="1371" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Keep the prepared answer.</text>
-  <path d="M5 5l14 14M5 19L19 5" stroke="#8FCBFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 1385) scale(0.89)"/>
-  <text x="55" y="1401" font-size="17" font-weight="700" fill="#8FCBFF" letter-spacing="-0.2">Cleared or expired</text>
-  <text x="55" y="1422" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Discard the late reply.</text>
-  <path d="M20 1440H360" stroke="#39536D" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M4 19v-5m7 5V4m7 15V9" stroke="#8FCBFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(20 1453) scale(0.9)"/>
-  <text x="52" y="1470" font-size="15.6" font-weight="700" fill="#8FCBFF" letter-spacing="-0.23" font-family="Menlo, Consolas, monospace">POST /answer-metrics</text>
-  <text x="20" y="1492" font-size="15.8" font-weight="400" fill="#D1DEEF" letter-spacing="-0.12">Send counts in a separate batch.</text>
+    <path transform="translate(18 20) scale(0.9)" d="M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM7 9h10M7 13h6" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="49" y="36" fill="#7DEAD8" font-size="12" font-weight="650" letter-spacing="1.4" text-anchor="start">ASK GEE</text>
+    <text x="342" y="36" fill="#D5E1F2" font-size="11.5" font-weight="600" letter-spacing="1.3" text-anchor="end">TARGET DESIGN</text>
+    <text x="18" y="80" fill="#F9FBFF" font-size="29" font-weight="670" letter-spacing="-0.85" text-anchor="start">How do I request</text>
+    <text x="18" y="114" fill="#7DEAD8" font-size="29" font-weight="670" letter-spacing="-0.85" text-anchor="start">an MHRB hearing?</text>
+    <text x="18" y="152" fill="#7DEAD8" font-size="15" font-weight="600" letter-spacing="0" text-anchor="start">POST /gee-answer</text>
+    <text x="18" y="174" fill="#D5E1F2" font-size="14" font-weight="400" letter-spacing="0" text-anchor="start">Availability only · No question · No attempt</text>
+    <text x="18" y="207" fill="#7DEAD8" font-size="12" font-weight="650" letter-spacing="1.5" text-anchor="start">BROWSER</text>
+    <text x="342" y="207" fill="#7DEAD8" font-size="11.5" font-weight="650" letter-spacing="1.3" text-anchor="end">ATTEMPT 1  /  SUBMIT</text>
+    <circle cx="33" cy="243" r="15" fill="#7DEAD8"/>
+    <text x="33" y="248" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">1</text>
+    <text x="62" y="249" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Routing Logic</text>
+    <text x="62" y="272" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Match the hearing topic locally.</text>
+    <text x="62" y="292" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Keep the original words in the tab.</text>
+    <path d="M33 262V310" stroke="#7DEAD8" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 283l5 5 5-5" fill="none" stroke="#7DEAD8" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="329" r="15" fill="#7DEAD8"/>
+    <text x="33" y="334" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">2</text>
+    <text x="62" y="335" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Show the prepared answer</text>
+    <text x="62" y="358" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Check the wording and sources</text>
+    <text x="62" y="378" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">before showing Form 7.</text>
+    <path d="M62 392v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="78" y="401" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">AI offline? Keep the local answer.</text>
+    <path d="M33 348V419" stroke="#7DEAD8" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 381l5 5 5-5" fill="none" stroke="#7DEAD8" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="438" r="15" fill="#7DEAD8"/>
+    <text x="33" y="443" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">3</text>
+    <text x="62" y="444" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Review the selection</text>
+    <text x="62" y="467" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Edit the topic, style and tally</text>
+    <text x="62" y="487" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">choice or stop without sending.</text>
+    <path transform="translate(18 538) scale(0.9)" d="M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2" stroke="#C2B5FF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="49" y="554" fill="#C2B5FF" font-size="12" font-weight="650" letter-spacing="1.4" text-anchor="start">OPTIONAL AI</text>
+    <text x="342" y="554" fill="#C2B5FF" font-size="11.5" font-weight="650" letter-spacing="1.3" text-anchor="end">ATTEMPT 2  /  SEND</text>
+    <circle cx="33" cy="596" r="15" fill="#C2B5FF"/>
+    <text x="33" y="601" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">4</text>
+    <text x="62" y="602" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">POST /gee-answer</text>
+    <path d="M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4" transform="translate(62 610) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="87" y="625" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">API Gateway · Java on Lambda</text>
+    <text x="62" y="648" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Validate intent, 1–8 distinct topic</text>
+    <text x="62" y="668" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">codes, style and tally choice.</text>
+    <path d="M33 615V686" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 648l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="705" r="15" fill="#C2B5FF"/>
+    <text x="33" y="710" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">5</text>
+    <text x="62" y="711" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Agent orchestrator</text>
+    <path d="M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" transform="translate(62 719) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="87" y="734" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">DynamoDB</text>
+    <text x="62" y="757" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Recheck readiness and budget. Apply</text>
+    <text x="62" y="777" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">one deadline end to end.</text>
+    <path d="M62 791v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="78" y="800" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">Timeout? Never resend automatically.</text>
+    <path d="M33 724V818" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 768l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="837" r="15" fill="#C2B5FF"/>
+    <text x="33" y="842" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">6</text>
+    <text x="62" y="843" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Resolve up to 7 sources</text>
+    <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" transform="translate(62 851) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="87" y="866" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">MCP adapter</text>
+    <text x="62" y="889" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Look up one ID at a time. Match</text>
+    <text x="62" y="909" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">each passage and edition.</text>
+    <path d="M33 856V927" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 889l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="946" r="15" fill="#C2B5FF"/>
+    <text x="33" y="951" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">7</text>
+    <text x="62" y="952" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Generate a draft</text>
+    <path d="M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6" transform="translate(62 960) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="87" y="975" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">Amazon Bedrock</text>
+    <text x="62" y="998" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Draft from reviewed passages and a</text>
+    <text x="62" y="1018" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">general question.</text>
+    <path d="M33 965V1036" stroke="#C2B5FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 998l5 5 5-5" fill="none" stroke="#C2B5FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="1055" r="15" fill="#C2B5FF"/>
+    <text x="33" y="1060" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">8</text>
+    <text x="62" y="1061" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Verify the evidence</text>
+    <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(62 1069) scale(0.8)" stroke="#C2B5FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="87" y="1084" fill="#C2B5FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">Fact checker</text>
+    <text x="62" y="1107" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Require 1–3 distinct citations.</text>
+    <text x="62" y="1127" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Check each claim and number.</text>
+    <path d="M62 1141v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="78" y="1150" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">Unsupported? Withhold the draft.</text>
+    <path d="M33 1074V1168" stroke="#93C9FF" stroke-opacity=".4" stroke-width="1.6"/>
+    <path d="M28 1118l5 5 5-5" fill="none" stroke="#93C9FF" stroke-linejoin="round" stroke-width="2"/>
+    <circle cx="33" cy="1187" r="15" fill="#93C9FF"/>
+    <text x="33" y="1192" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">9</text>
+    <text x="62" y="1193" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Back in the browser</text>
+    <text x="62" y="1216" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Check the request is current. Show</text>
+    <text x="62" y="1236" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the reply and sources.</text>
+    <path d="M62 1250v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>
+    <text x="78" y="1259" fill="#FFD491" font-size="14" font-weight="550" letter-spacing="0" text-anchor="start">Cancelled? Discard late replies.</text>
+    <path transform="translate(18 1313) scale(0.9)" d="M1 13h5l4-10 4.5 18L18 13h5" stroke="#7DEAD8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="49" y="1329" fill="#7DEAD8" font-size="12" font-weight="650" letter-spacing="1.4" text-anchor="start">ASYNC METRICS</text>
+    <text x="18" y="1353" fill="#7DEAD8" font-size="13.5" font-weight="600" letter-spacing="0" text-anchor="start">POST /answer-metrics</text>
+    <text x="18" y="1378" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">The browser counts each start and the</text>
+    <text x="18" y="1398" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">first outcome it sees.</text>
+    <text x="18" y="1419" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">CloudWatch tracks batch totals, service</text>
+    <text x="18" y="1439" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">latency and errors.</text>
   </g>
 </svg>

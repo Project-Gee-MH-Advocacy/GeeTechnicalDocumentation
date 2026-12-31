@@ -44,25 +44,21 @@ or model context. Engineering prompts stay outside the patient request path.
 
 ## 2. Sample request flow
 
-**“How do I ask for a review hearing in BC?”** Ask Gee answers in the browser and links to the
-[Mental Health Review Board (MHRB) instructions for Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
-Opening the instructions or asking Gee for an answer does not file a hearing application.
-
-The diagram follows the [target design](architecture/system-design.md#11-what-changes-in-the-completed-design).
-The [browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/033fbad5d9b549ff981143fe8c95f69d706fddfc/web/consent.cjs#L96-L109)
-uses this exact question and a simulated service.
+In the [target design](architecture/system-design.md#11-what-changes-in-the-completed-design), the browser first shows
+[Form 7 and the instructions](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/) from BC’s Mental Health Review Board (MHRB).
+The reader can stop here or ask for a checked AI reply. Neither action submits a hearing application.
 
 <p>
 <picture>
   <source media="(max-width: 640px)" srcset="assets/request-mobile.svg">
   <img src="assets/request-flow.svg" width="100%"
-       alt="MHRB hearing. The browser prepares Form 7 guidance locally. Send starts a separate request. The browser checks the reply, keeps local help on failure and discards late results.">
+       alt="How do I request an MHRB hearing? Gee shows Form 7 locally. After consent, the service validates choices, retrieves evidence and checks the draft. The browser rejects stale replies and batches counts separately.">
 </picture>
 </p>
 
 **Why does `POST /gee-answer` appear twice?** On an eligible host, the first call checks availability at startup
 without a question. The reader can submit the question, inspect sources and edit the preview locally.
-The second call happens only after **Send this question to AI**.
+The answer request uses the same route only after the reader confirms **Send this question to AI**.
 
 <details>
 <summary>Follow the data through all nine steps</summary>
@@ -71,7 +67,7 @@ The second call happens only after **Send this question to AI**.
    The request matches review hearings. An ambiguous question can produce a clarification instead.
 2. **Check the local answer.** Verify the prepared wording, actions and source references before rendering.
    The reader sees suggested wording, Form 7 and section 25 of the *Mental Health Act*. The local attempt
-   ends as `ready`. If the availability check failed, the prepared answer still works and Send stays hidden.
+   ends as `ready`. If AI is unavailable, the prepared answer still works and Send stays hidden.
 3. **Preview the selection.** The preview reads “How can someone ask for review hearings in B.C.?”
    The reader keeps **Answer and next step** and leaves the optional tally off. Editing a topic updates the
    preview. Dismissing it ends this path without an answer request.
@@ -96,50 +92,59 @@ The second call happens only after **Send this question to AI**.
 
 </details>
 
-<details>
-<summary>Reproduce the browser behaviour and three failure cases</summary>
+### Outcomes and failure paths
 
-From the root of [GeeTestingPlatform at 033fbad5](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/033fbad5d9b549ff981143fe8c95f69d706fddfc),
-run the four browser suites with Node.js 24. They use in-memory fixtures and require no AWS credentials.
+| Event | What the reader sees | Browser outcome |
+| --- | --- | --- |
+| AI is offline before Send | Form 7 and the local answer remain available. | Local `ready` only |
+| A confirmed reply passes all checks | The answer and its supporting sources appear. | `ready` |
+| Validation, service or evidence checks fail | Gee withholds the draft and offers local help and **Find an advocate**. | `unavailable` |
+| The deadline expires | Local guidance remains. Gee ignores a late reply and never resends automatically. | `timed_out` |
+| The reader clears a pending request | The conversation stays cleared even if the service finishes. | `cancelled` |
+| A connection loss or session expiry stops the request | The attempt ends without an automatic retry. | `interrupted` |
+| The tab closes without an observed result | The outcome remains unknown. | Start only |
+
+### What to measure
+
+The browser counts `started` before local routing and again before validating a confirmed send.
+Only the first observed outcome closes each attempt. **A local answer followed by an AI timeout gives two
+starts, one ready and one timeout.** A later service success cannot change those counts.
+
+<details>
+<summary>Trace counts, latency and errors to CloudWatch</summary>
+
+| Where | What to record | What to check |
+| --- | --- | --- |
+| Browser memory | [Starts and first outcomes](examples/GeeAgentTelemetry.md) | Exclude edits, availability checks, duplicate clicks and retries. |
+| `POST /answer-metrics` | Batches of approved totals | API Gateway routes them to the telemetry function. Failed delivery never blocks an answer or repeats a request. |
+| CloudWatch | Validated counts and separate service latency and error metrics | Compare service failures and slow responses with browser timeouts. A successful API call cannot prove the browser displayed an answer. |
+
+Exclude question text, topics, source IDs, timestamps, URLs and visitor identifiers from counter batches.
+Keep page views, synthetic checks and optional usage tallies separate. An abrupt exit can lose an unsent batch.
+See the [unfinished-attempt cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts).
+
+</details>
+
+<details>
+<summary>Run the MHRB regression locally or in GitHub Actions</summary>
+
+From the root of [GeeTestingPlatform at cb03378c](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9),
+run the four offline web test groups with Node.js 24. They use in-memory fixtures and require no AWS credentials.
 
 ```bash
 node web/run.cjs
 ```
 
-The consent suite checks that the preview starts closed and only Send adds an answer request.
-The accepted reply links to section 25. The [failure cases](quality/acceptance-cases.md#5-unavailable-ai-and-malformed-replies)
-exercise the browser’s fallback behaviour.
+The [consent test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
+asks “How do I request an MHRB hearing?” and checks that the local answer links to Form 7, even offline.
+It also checks the privacy response when a fictional identifier accompanies the question.
+The preview starts closed. Only Send adds an answer request. The accepted reply links to section 25.
 
-| Simulated event                    | Expected browser behaviour                                                               |
-| ---------------------------------- | ---------------------------------------------------------------------------------------- |
-| Offline at startup                 | Show prepared guidance without the Send control.                                         |
-| The reply repeats one citation     | Reject the entire reply, including sentence view. Keep local help and the advocacy link. |
-| The reader clears before the reply | Abort the pending request. A late success cannot restore the conversation.               |
-
-</details>
-
-<details>
-<summary>How do we count requests that never finish?</summary>
-
-Record a start before validation. The first outcome observed by the browser closes the attempt.
-If the tab closes before a result arrives, the start still counts and the outcome stays unknown.
-Timeouts, interruptions and cancellations never trigger an automatic resend.
-
-| Reader action or event                  | Starts | Observed outcomes                 |
-| --------------------------------------- | ------ | --------------------------------- |
-| Keep the local answer                   | 1      | One ready                         |
-| Request and receive a verified reply    | 2      | Two ready                         |
-| Evidence fails verification             | 2      | One ready, one unavailable        |
-| Clear while waiting for AI              | 2      | One ready, one cancelled          |
-| The AI request reaches its deadline     | 2      | One ready, one timed out          |
-| The connection drops during the request | 2      | One ready, one interrupted        |
-| The tab closes before the reply arrives | 2      | One ready, second outcome unknown |
-
-[Telemetry](examples/GeeAgentTelemetry.md) batches approved totals through `POST /answer-metrics`.
-Exclude text, topics and visitor identifiers. The optional rephrasing tally is separate. A lost batch
-can leave the service with fewer observations. Never replay a question to repair a counter.
-The [acceptance cases](quality/acceptance-cases.md#14-metrics-for-unfinished-attempts)
-distinguish what the browser counts from what the service receives.
+Repeat with duplicate citations, a timeout or a cleared conversation. The
+[failure cases](quality/acceptance-cases.md#5-unavailable-ai-and-malformed-replies)
+check that an unsupported or late reply cannot appear. The [documentation workflow](.github/workflows/documentation.yml)
+runs the pinned fixture on pushes and pull requests. It uses a simulated service and numeric reports.
+The target AWS services and telemetry batches need separate verification.
 
 </details>
 
@@ -191,17 +196,19 @@ Replace the package, task and write scope to match your change. Supply only the 
 <summary>Preview the documentation or report a correction</summary>
 
 Read the guides on GitHub or use a Markdown viewer with Mermaid support. To work locally, clone the repository
-with Git and list its Markdown files.
+with Git. Use Node.js 24 for the checks and `xmllint` for SVG syntax.
 
 ```bash
 git clone https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation.git
 cd GeeTechnicalDocumentation
-git ls-files '*.md'
+node scripts/check-docs.mjs
+node scripts/request-flow.mjs --check
+xmllint --nonet --noout assets/*.svg
 ```
 
-The listing should include this README, architecture guides, standards, templates and examples. If a diagram appears
-as source text, use GitHub's rendered Markdown view. Each diagram also has a text explanation.
-Check both diagrams at desktop and phone widths. Keep their text alternatives and route labels in sync.
+The checks validate local references and headings, diagram labels and the two generated request layouts.
+Edit [the shared request flow](scripts/request-flow.mjs), then run `node scripts/request-flow.mjs` to regenerate both SVGs.
+Preview the rendered README at desktop and phone widths and check the text alternatives.
 The architecture SVGs embed the [AWS mark](assets/hosted-on-aws.svg) so it remains visible in standalone views.
 
 When a boundary changes, update the relevant chapter, this overview and the affected acceptance cases together.

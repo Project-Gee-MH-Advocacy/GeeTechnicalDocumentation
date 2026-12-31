@@ -1,0 +1,53 @@
+name: Documentation
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentation:
+    name: README, diagrams and MHRB regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check local links, anchors, diagrams and route labels
+        run: |
+          node scripts/check-docs.mjs
+          node scripts/request-flow.mjs --check
+      - name: Check SVG syntax
+        run: |
+          if ! command -v xmllint >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libxml2-utils
+          fi
+          xmllint --nonet --noout assets/*.svg
+      - name: Fetch the reviewed offline web tests
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Project-Gee-MH-Advocacy/GeeTestingPlatform
+          ref: cb03378c2b9bee8b29eb0c411263a1713ef428c9
+          sparse-checkout: web
+          path: regression
+          persist-credentials: false
+      - name: Run the MHRB example and web tests
+        working-directory: regression
+        run: |
+          grep -Fq 'How do I request an MHRB hearing?' web/consent.cjs
+          node web/run.cjs

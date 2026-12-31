@@ -1,0 +1,117 @@
+// Run with Node 24 from any directory. Only repository links are checked.
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+
+const root = resolve(import.meta.dirname, '..')
+const files = new Set()
+const pages = new Map()
+const diagrams = new Set()
+const errors = []
+let links = 0
+
+function scan(dir) {
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    if (['.git', 'node_modules', 'regression'].includes(entry.name)) continue
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) scan(path)
+    if (entry.isFile()) files.add(path)
+  }
+}
+
+// Ignore example snippets. Preserve line breaks so headings keep their boundaries.
+function prose(source) {
+  let fence
+  return source.split(/\r?\n/).map(line => {
+    if (fence) {
+      if (fence.test(line)) fence = undefined
+      return ''
+    }
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})/)?.[1]
+    if (!marker) return line
+    fence = new RegExp(`^ {0,3}${marker[0]}{${marker.length},}\\s*$`)
+    return ''
+  }).join('\n')
+}
+
+// GitHub-style anchors for the ATX headings used here, including duplicate titles.
+function headings(body) {
+  const ids = new Set()
+  for (const [, title] of body.matchAll(/^ {0,3}#{1,6}[ \t]+(.+)$/gm)) {
+    const slug = title.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replaceAll(' ', '-')
+    let id = slug
+    for (let i = 1; ids.has(id); i++) id = `${slug}-${i}`
+    ids.add(id)
+  }
+  return ids
+}
+
+function checkLink(from, href) {
+  if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href)) return
+  links++
+  const [path, fragment] = href.split('#')
+  const file = decodeURIComponent(path.split('?')[0])
+  const target = file ? join(dirname(from), file) : from
+  if (!files.has(target)) errors.push(`${from} → missing file ${href}`)
+  else if (fragment && pages.has(target) && !pages.get(target).ids.has(decodeURIComponent(fragment))) {
+    errors.push(`${from} → unknown heading ${href}`)
+  }
+}
+
+scan('')
+const read = path => readFileSync(join(root, path), 'utf8')
+for (const file of files) {
+  if (!file.endsWith('.md')) continue
+  const body = prose(read(file))
+  pages.set(file, { body, ids: headings(body) })
+}
+
+for (const [file, { body }] of pages) {
+  for (const [, href] of body.matchAll(/(?:\]\(|^ {0,3}\[[^\]\n]+\]:)\s*<?([^\s)>]+)/gm)) {
+    checkLink(file, href)
+  }
+  for (const [tag] of body.matchAll(/<(?:source|img)\b[^>]*>/gi)) {
+    if (/^<img/i.test(tag) && !tag.match(/\salt=(["'])(.*?)\1/is)?.[2].trim()) {
+      errors.push(`${file} → missing image alt text`)
+    }
+    for (const [, urls] of tag.matchAll(/\ssrc(?:set)?=["']([^"']+)["']/gi)) {
+      for (const candidate of urls.split(',')) {
+        const url = candidate.trim().split(/\s+/)[0]
+        checkLink(file, url)
+        if (file === 'README.md') diagrams.add(url)
+      }
+    }
+  }
+}
+
+const readme = pages.get('README.md').body
+const routes = ['POST /gee-answer', 'POST /answer-metrics']
+const question = 'How do I request an MHRB hearing?'
+const branding = 'Powered by AWS'
+function requireLabels(file, text, labels) {
+  for (const label of labels) {
+    if (!text.includes(label)) errors.push(`${file} → missing “${label}”`)
+  }
+}
+
+requireLabels('README.md', readme, [branding, question, ...routes])
+for (const name of ['system-architecture', 'system-mobile', 'request-flow', 'request-mobile']) {
+  const file = `assets/${name}.svg`
+  if (!diagrams.has(file)) errors.push(`README.md → missing diagram ${file}`)
+  if (!files.has(file)) continue
+  const svg = read(file)
+  for (const tag of ['title', 'desc']) {
+    const label = svg.match(new RegExp(`<${tag}\\b[^>]*>([^<]*)</${tag}>`))?.[1]
+    if (!label?.trim()) errors.push(`${file} → missing ${tag}`)
+  }
+  const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
+    .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
+  const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
+  requireLabels(file, visible, [...labels, ...routes])
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exitCode = 1
+} else {
+  console.log(`Checked ${pages.size} Markdown files, ${links} local references and four README diagrams.`)
+}
