@@ -32,7 +32,7 @@
     <text x="411" y="65" font-size="21" fill="#112039" font-weight="700">Routing Logic</text>
     <text x="411" y="91" font-size="17.5" fill="#425570" font-weight="400">Local answers and search</text>
     <path transform="translate(714,56) scale(1.1250)" d="M12 2Q8 5 3.5 6v6q0 6 8.5 10 8.5-4 8.5-10V6Q16 5 12 2ZM8 12l3 3 5-6" fill="none" stroke="#5F39AD" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="754" y="65" font-size="21" fill="#112039" font-weight="700">Privacy safeguards</text>
+    <text x="754" y="65" font-size="21" fill="#112039" font-weight="700">Privacy review</text>
     <text x="754" y="91" font-size="17.5" fill="#425570" font-weight="400">Confirm what to send</text>
     <path d="M530 127v28" fill="none" stroke="#425570" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M-9 -5L0 0 -9 5Z" fill="#425570" transform="translate(530 122) rotate(-90)"/>
@@ -95,7 +95,7 @@
     <text x="412" y="573" font-size="17" fill="#425570" font-weight="400">Audit claims and citations</text>
     <path transform="translate(756,395) scale(0.9167)" d="M3 3v18h19M8 16v-4m5 4V6m5 10V9" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="788" y="413" font-size="19" fill="#112039" font-weight="650">CloudWatch</text>
-    <text x="788" y="437" font-size="17" fill="#425570" font-weight="400">Track answer quality,</text>
+    <text x="788" y="437" font-size="17" fill="#425570" font-weight="400">Track outcome counts,</text>
     <text x="788" y="459" font-size="17" fill="#425570" font-weight="400">latency and errors</text>
     <path d="M759 484H1017" fill="none" stroke="#D7E1EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
     <path transform="translate(756,503) scale(0.9167)" d="M12 2a10 10 0 1 1-10 10A10 10 0 0 1 12 2Zm-5 10 3.5 3.5 6-7" fill="none" stroke="#036B61" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>

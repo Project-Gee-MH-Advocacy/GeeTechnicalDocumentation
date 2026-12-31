@@ -1,15 +1,24 @@
-# Project Gee
+<h1 align="center"><img src="assets/project-gee.svg" width="100%" alt="Project Gee"></h1>
 
-[Project Gee](https://projectgee.com/) helps people held under British Columbia’s *Mental Health Act*
-understand their rights and find an independent advocate.
+<p align="center">
+  <strong>Understand your rights. Find an independent advocate.</strong><br>
+  <a href="https://projectgee.com/">Project Gee</a> is a guide for people held under British Columbia’s <em>Mental Health Act</em>.
+</p>
 
-[Architecture](#1-system-architecture) · [Request flow](#2-sample-request-flow) ·
-[Run the example](#run-the-example) · [Packages](#3-work-in-a-gee-package) · [Standards](#4-engineering-standards)
+<p align="center">
+  <a href="#system-architecture">Architecture</a> ·
+  <a href="#request-flow">Request flow</a> ·
+  <a href="#run-the-example">Run the example</a> ·
+  <a href="#packages">Packages</a> ·
+  <a href="#engineering-standards">Standards</a>
+</p>
 
-## 1. System architecture
+<a name="1-system-architecture"></a>
+
+## System architecture
 
 **The original question stays in the browser.** In the [target design](architecture/system-design.md#11-what-changes-in-the-completed-design),
-Ask Gee finds a local answer first. The reader chooses what to share for an optional AI reply.
+Ask Gee finds a local answer first. The optional AI service receives only the choices the reader confirms.
 
 <picture>
   <source media="(max-width: 479px)" srcset="assets/system-mobile.svg">
@@ -19,7 +28,7 @@ Ask Gee finds a local answer first. The reader chooses what to share for an opti
 </picture>
 
 <details>
-<summary>What crosses each boundary?</summary>
+<summary>What stays in the browser and what reaches AWS?</summary>
 
 | Component | Data and behaviour |
 | --- | --- |
@@ -38,11 +47,13 @@ and model context. Engineering prompts stay outside the patient request path.
 
 </details>
 
-## 2. Sample request flow
+<a name="2-sample-request-flow"></a>
 
-A reader asks about a **Mental Health Review Board (MHRB)** hearing. They can stop at
-[Form 7 and the Board’s instructions](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/).
-Neither opening the form nor asking Gee for help submits an application.
+## Request flow
+
+A reader asks how to request a **Mental Health Review Board (MHRB) hearing**.
+Ask Gee shows [Form 7 and the Board’s instructions](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/)
+even when AI is unavailable. The reader can stop there. Gee never submits the application.
 
 <picture>
   <source media="(max-width: 479px)" srcset="assets/request-mobile.svg">
@@ -51,8 +62,14 @@ Neither opening the form nor asking Gee for help submits an application.
        alt="How do I request an MHRB hearing? The browser shows Form 7. After consent, the service checks the selection, retrieves evidence and verifies a draft. The browser rejects late replies.">
 </picture>
 
-**Why does `POST /gee-answer` appear twice?** At startup, the browser checks availability without sending a question or starting an attempt.
-Only **Send this question to AI** sends the approved selection. Editing the preview stays local.
+<details>
+<summary>Why does <code>POST /gee-answer</code> appear twice?</summary>
+
+On page load, the browser checks availability. This sends no question and starts no attempt.
+The reader can edit or dismiss the preview locally. Only **Send this question to AI** sends the
+confirmed selection and starts the second attempt.
+
+</details>
 
 <details>
 <summary>What each of the nine steps checks</summary>
@@ -88,27 +105,35 @@ Only **Send this question to AI** sends the approved selection. Editing the prev
 
 ### Run the example
 
-From the root of [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9), run the offline tests with Node.js 24.
-No package installation or AWS credentials are required.
+Run the offline browser tests from the root of [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9)
+with **Node.js 24**. No dependencies to install or AWS credentials to configure.
 
 ```bash
 node web/run.cjs
 ```
 
-Expect **four passing test groups**. The [MHRB case](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
-checks that Form 7 appears offline, that previewing sends no question and that clearing a request prevents a late reply from appearing.
+**Four test groups should pass.** The [MHRB test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs)
+checks that the Form 7 link appears offline, previewing sends no question and clearing the conversation
+keeps a late reply off the screen.
 
-[GitHub Actions](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
-runs the [same fixture](.github/workflows/documentation.yml) on pushes and pull requests. The service is simulated.
+<details>
+<summary>What does GitHub Actions verify?</summary>
+
+The [documentation workflow](.github/workflows/documentation.yml) checks local links, diagram labels and all three layouts.
+It runs the same browser tests on pushes and pull requests. The tests simulate the service.
 AWS and the proposed telemetry batches need separate verification.
+
+[View test runs](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/actions/workflows/documentation.yml)
+
+</details>
 
 ### Outcomes and failure paths
 
-**One question can start two attempts.** If the local answer appears and the AI request times out,
-the browser counts two starts, one `ready` and one `timed_out`. A late success cannot change that result.
+**One question can start two attempts.** If the reader sees Form 7 and the optional AI request times out,
+the browser records two starts, one `ready` and one `timed_out`. A late reply changes neither result.
 
 <details>
-<summary>See the outcome for each failure or cancellation</summary>
+<summary>How the browser handles failures and cancellations</summary>
 
 The browser counts `started` before routing a question and again before validating a confirmed send.
 Only the first observed outcome closes each attempt. If AI is offline at startup, the local answer counts
@@ -142,7 +167,9 @@ Keep page views, synthetic checks and optional usage tallies separate. An abrupt
 
 </details>
 
-## 3. Work in a Gee package
+<a name="3-work-in-a-gee-package"></a>
+
+## Packages
 
 | Area | Start here |
 | --- | --- |
@@ -169,21 +196,20 @@ Keep page views, synthetic checks and optional usage tallies separate. An abrupt
 
 </details>
 
-## 4. Engineering standards
+<a name="4-engineering-standards"></a>
+
+## Engineering standards
+
+- [Technology](standards/technology.md) — Use native browser features, Java services, TypeScript for AWS CDK and Bash for automation.
+- [Code](standards/engineering.md) — Define the contract, handle failures explicitly and test the boundaries.
+- [Documentation](standards/documentation.md) — Include a diagram, a worked example and a way to verify it.
+- [Review and release](standards/review-and-release.md) — Record [test evidence](quality/acceptance-cases.md) and explain how to recover if the change fails.
+
+<details>
+<summary>Start a package or review a change</summary>
 
 Use `Gee` followed by a descriptive name in PascalCase. New repositories are public unless designated private.
 Review every file and its history before publication.
-
-- [Technology](standards/technology.md) — Prefer native browser features. Use Java for services, TypeScript for AWS CDK
-  and Bash for automation.
-- [Code](standards/engineering.md) — Define the contract, handle failures explicitly and test the boundaries.
-- [Documentation](standards/documentation.md) — Give every package a README with a diagram, a worked example
-  and a way to verify it.
-- [Review and release](standards/review-and-release.md) — Record [test evidence](quality/acceptance-cases.md)
-  and explain how to recover if the change fails.
-
-<details>
-<summary>Draft a package README or review a change</summary>
 
 Start with the [README template](templates/package-readme.md) and
 [frontend example](examples/GeeFrontendWebApplication.md). Use a [decision record](templates/decision-record.md)

@@ -20,7 +20,7 @@ function render(layout) {
 
   // Wrap at word boundaries, keeping the same wording on all screens.
   function lines(value, y, x = body) {
-    const limit = x === body ? size(72, 35, 50) : size(80, 41, 56)
+    const limit = x === body ? size(72, 35, 52) : size(80, 41, 56)
     const font = size(20, 15, 16.5)
     if (value.length > limit) {
       const breaks = [...value.matchAll(/ /g)].map(match => match.index)
@@ -41,6 +41,8 @@ function render(layout) {
   // Step numbers have one vertical axis. Each service sits beside its action on
   // desktop. Stack long service names wherever they compete for space.
   const services = {
+    1: ['Routing Logic', 'M4 20v-3a5 5 0 0 1 5-5h5a5 5 0 0 0 5-5V3m-4 4 4-4 4 4M11 12h4a4 4 0 0 1 4 4v5l-4-4m4 4 4-4'],
+    9: ['Browser', 'M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM2 9h20M6 6h.25M10 6h.25'],
     4: ['API Gateway · Java on Lambda', 'M2 7l5-4 5 4-5 4zM2 7v9l5 4 5-4V7M7 11v9M13 12h9m-4-4 4 4-4 4'],
     5: ['DynamoDB', 'M3 6a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0'],
     6: ['MCP adapter', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
@@ -63,11 +65,11 @@ function render(layout) {
     label(body, y, title, size(25, 18, 19), ink, 650, -0.4)
     if (services[n]) {
       const [name, icon] = services[n]
-      const stacked = mobile || (compact && n === 4)
+      const stacked = (mobile && n >= 4 && n <= 8) || (compact && n === 4)
       if (stacked) y += 23
-      const x = stacked ? body : compact ? 301 : 526
-      add(`<path d="${icon}" transform="translate(${x} ${y - size(18, 15)}) scale(${size(1, 0.8)})" stroke="${iris}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)
-      label(x + size(33, 25), y, name, size(19, 15, 15.5), iris, 600, -0.18)
+      const x = stacked ? body : mobile ? (n === 1 ? 219 : 248) : compact ? 301 : 526
+      add(`<path d="${icon}" transform="translate(${x} ${y - size(18, 15)}) scale(${size(1, 0.8)})" stroke="${colour}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)
+      label(x + size(33, 25), y, name, size(19, 15, 15.5), colour, 600, -0.18)
     }
     y = lines(description, y + size(31, 23, 25))
     if (stop) {
@@ -76,7 +78,7 @@ function render(layout) {
       label(body + 16, y, stop, size(18, 14, 15), warning, 550)
     }
     last = cy
-    y += size(59, 43, 45)
+    y += size(61, 44, 48)
   }
 
   section(size(51, 36), 'ASK GEE', 'M5 3h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-8l-6 4v-4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM7 9h10M7 13h6', mint)
@@ -91,30 +93,30 @@ function render(layout) {
   // This check runs on load. It is independent of both attempts.
   const header = size(151, 152, 116)
   label(margin, header, 'POST /gee-answer', size(18, 15), mint, 600)
-  label(size(233, margin, 172), header + (mobile ? 22 : 0), 'Availability only · No question · No attempt', size(18, 14), secondary)
-  const start = header + size(36, 55, 34)
+  label(size(233, margin, 172), header + (mobile ? 22 : 0), 'On load · Check availability without a question', size(18, 14), secondary)
+  const start = header + size(53, 66, 44)
   label(margin, start, 'BROWSER', size(15.5, 12, 13), mint, 650, 1.5)
-  label(width - margin, start, 'ATTEMPT 1  /  SUBMIT', size(15, 11.5, 12.5), mint, 650, 1.3, 'end')
+  label(width - margin, start, 'ATTEMPT 1  ·  LOCAL', size(15, 11.5, 12.5), mint, 650, 1.3, 'end')
 
   y = start + size(49, 40, 40)
-  step(1, 'Routing Logic', 'Match the hearing topic inside the browser.')
-  step(2, 'Show Form 7', 'Verify local guidance and sources.',
-    'AI offline? Keep Form 7 available.')
-  step(3, 'Review what to share', 'Choose the topic, style and tally preference.')
+  step(1, 'Find the topic', 'Match the question to the review hearing topic.')
+  step(2, 'Show Form 7', 'Check the local answer and link to the Board.',
+    'AI offline? The form stays available.')
+  step(3, 'Preview the optional AI request', '“How can someone ask for review hearings in B.C.?”')
 
   const boundary = y - size(22, 14)
   last = null
-  section(boundary + size(51, 38), 'OPTIONAL AI', 'M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2', iris)
-  label(width - margin, boundary + size(51, 38), 'ATTEMPT 2  /  SEND', size(15, 11.5, 12.5), iris, 650, 1.3, 'end')
+  section(boundary + size(51, 38), 'AFTER CONSENT', 'M6 10h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15v2', iris)
+  label(width - margin, boundary + size(51, 38), 'ATTEMPT 2  ·  AI', size(15, 11.5, 12.5), iris, 650, 1.3, 'end')
   y = boundary + size(109, 86, 87)
-  step(4, 'POST /gee-answer', 'Validate intent, 1–8 topic codes and preferences.')
-  step(5, 'Agent orchestrator', 'Set a deadline. Check readiness and budget.',
+  step(4, 'Send confirmed choices', 'POST /gee-answer validates intent, topics and style.')
+  step(5, 'Run the orchestrator', 'Check readiness and budget. Set one deadline.',
     'Timeout? Stop without retrying.')
-  step(6, 'Match the sources', 'Verify editions and passages for up to 7 sources.')
-  step(7, 'Draft the reply', 'Use the general question and reviewed passages.')
-  step(8, 'Check every claim', 'Verify facts and numbers against 1–3 citations.',
+  step(6, 'Match the evidence', 'Verify passages and editions for up to 7 sources.')
+  step(7, 'Draft the reply', 'Use the previewed question and reviewed passages.')
+  step(8, 'Verify each claim', 'Check facts and numbers against 1–3 citations.',
     'Unsupported? Withhold the draft.')
-  step(9, 'Display the answer', 'Render only if the request is still active.',
+  step(9, 'Show the reply', 'Only the active request can show an answer.',
     'Cancelled? Discard late replies.')
 
   const metrics = y - size(20, 12)
@@ -122,8 +124,8 @@ function render(layout) {
   section(y, 'ASYNC METRICS', 'M1 13h5l4-10 4.5 18L18 13h5', mint)
   if (mobile) y += 24
   label(mobile ? margin : width - margin, y, 'POST /answer-metrics', size(17, 13.5), mint, 600, 0, mobile ? 'start' : 'end')
-  y = lines('Count each start and the first outcome the browser sees.', y + size(35, 25), margin)
-  y = lines('CloudWatch tracks totals, service latency and errors.', y + size(28, 21), margin)
+  y = lines('Count each start and its first observed outcome.', y + size(35, 25), margin)
+  y = lines('CloudWatch tracks totals, latency and errors.', y + size(28, 21), margin)
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>

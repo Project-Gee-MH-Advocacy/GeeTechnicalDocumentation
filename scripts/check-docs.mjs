@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const files = new Set()
 const pages = new Map()
-const diagrams = new Set()
+const images = new Set()
 const errors = []
 let links = 0
 
@@ -42,6 +42,8 @@ function headings(body) {
     for (let i = 1; ids.has(id); i++) id = `${slug}-${i}`
     ids.add(id)
   }
+  // Older bookmarks still point at the original numbered section names.
+  for (const [, name] of body.matchAll(/<a\b[^>]*\sname=["']([^"']+)["']/gi)) ids.add(name)
   return ids
 }
 
@@ -69,6 +71,9 @@ for (const [file, { body }] of pages) {
   for (const [, href] of body.matchAll(/(?:\]\(|^ {0,3}\[[^\]\n]+\]:)\s*<?([^\s)>]+)/gm)) {
     checkLink(file, href)
   }
+  for (const [, href] of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
+    checkLink(file, href)
+  }
   for (const [tag] of body.matchAll(/<(?:source|img)\b[^>]*>/gi)) {
     if (/^<img/i.test(tag) && !tag.match(/\salt=(["'])(.*?)\1/is)?.[2].trim()) {
       errors.push(`${file} → missing image alt text`)
@@ -77,7 +82,7 @@ for (const [file, { body }] of pages) {
       for (const candidate of urls.split(',')) {
         const url = candidate.trim().split(/\s+/)[0]
         checkLink(file, url)
-        if (file === 'README.md') diagrams.add(url)
+        if (file === 'README.md') images.add(url)
       }
     }
   }
@@ -95,9 +100,9 @@ function requireLabels(file, text, labels) {
 
 requireLabels('README.md', readme, [branding, question, ...routes])
 const layouts = ['system-architecture', 'system-compact', 'system-mobile', 'request-flow', 'request-compact', 'request-mobile']
-for (const name of layouts) {
+for (const name of ['project-gee', ...layouts]) {
   const file = `assets/${name}.svg`
-  if (!diagrams.has(file)) errors.push(`README.md → missing diagram ${file}`)
+  if (!images.has(file)) errors.push(`README.md → missing image ${file}`)
   if (!files.has(file)) continue
   const svg = read(file)
   for (const tag of ['title', 'desc']) {
@@ -106,6 +111,10 @@ for (const name of layouts) {
   }
   const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
+  if (name === 'project-gee') {
+    requireLabels(file, visible, ['Project Gee'])
+    continue
+  }
   const labels = name.startsWith('system') ? [branding, 'GET /rights'] : [question]
   requireLabels(file, visible, [...labels, ...routes])
   if (name.startsWith('request')) {

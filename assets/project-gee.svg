@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="232" viewBox="0 0 960 232" role="img" aria-labelledby="title desc">
+  <title id="title">Project Gee</title>
+  <desc id="desc">Two overlapping speech bubbles represent a question and a checked answer.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".4">
+      <stop stop-color="#081429"/>
+      <stop offset=".63" stop-color="#0C1C35"/>
+      <stop offset="1" stop-color="#111B3C"/>
+    </linearGradient>
+    <radialGradient id="tide">
+      <stop stop-color="#08BAA9" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#08BAA9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dusk">
+      <stop stop-color="#6559F4" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#6559F4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="question" x1=".1" x2=".8" y2="1">
+      <stop stop-color="#99FFF1"/>
+      <stop offset=".48" stop-color="#27DCC7"/>
+      <stop offset="1" stop-color="#057AA6"/>
+    </linearGradient>
+    <linearGradient id="answer" x1=".1" x2=".7" y2="1">
+      <stop stop-color="#D8E6FF" stop-opacity=".85"/>
+      <stop offset=".48" stop-color="#9997FF" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#5F55ED" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".35" y2="1">
+      <stop stop-color="white" stop-opacity=".95"/>
+      <stop offset=".64" stop-color="white" stop-opacity=".1"/>
+      <stop offset="1" stop-color="white" stop-opacity=".46"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="960" height="232" rx="27"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="232" fill="url(#night)"/>
+    <ellipse cx="665" cy="30" rx="320" ry="220" fill="url(#tide)"/>
+    <ellipse cx="853" cy="205" rx="303" ry="252" fill="url(#dusk)"/>
+    <g transform="translate(630 33) rotate(-7 91 68)">
+      <path d="M64 0H118C156 0 181 26 181 64S155 128 118 128H84Q64 143 24 149Q42 137 44 125C17 117 0 95 0 64S24 0 64 0Z" fill="url(#question)" stroke="url(#edge)" stroke-width="2"/>
+      <g fill="#07303F">
+        <circle cx="52" cy="63" r="9"/>
+        <circle cx="83" cy="63" r="9"/>
+        <circle cx="114" cy="63" r="9"/>
+      </g>
+    </g>
+    <g transform="translate(761 83) rotate(8 68 56)">
+      <path d="M54 0H92C124 0 146 22 146 53Q146 89 113 103Q114 113 130 125Q105 123 84 107H54C21 107 0 85 0 53S23 0 54 0Z" fill="url(#answer)" stroke="url(#edge)" stroke-width="2"/>
+      <path d="M50 53L67 70L98 36" stroke="#FFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+  <text x="56" y="146" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="-4.2" word-spacing="4" fill="#F9FBFF">Project Gee</text>
+</svg>

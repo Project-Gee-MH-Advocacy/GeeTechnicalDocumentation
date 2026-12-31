@@ -48,15 +48,15 @@
     <rect x="49" y="387" width="455" height="108" rx="14" fill="#fff" stroke="#D7E1EB" stroke-width="1.35"/>
     <text x="66" y="414" font-size="18" fill="#5F39AD" font-weight="700" text-anchor="start">Agent orchestrator</text>
     <text x="487" y="414" font-size="16" fill="#5F39AD" font-weight="600" text-anchor="end">POST /gee-answer</text>
-    <text x="66" y="438" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Validate choices, budget and deadline.</text>
-    <text x="66" y="460" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">MCP identifies the source editions. Amazon Bedrock</text>
-    <text x="66" y="482" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">drafts a reply. The fact checker verifies each claim.</text>
+    <text x="66" y="438" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Check the selection, budget and deadline.</text>
+    <text x="66" y="460" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">MCP finds sources. Amazon Bedrock drafts a reply.</text>
+    <text x="66" y="482" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">The fact checker verifies each claim.</text>
     <path d="M28 528h18m-5-4 5 4-5 4" fill="none" stroke="#036B61" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="49" y="507" width="455" height="86" rx="14" fill="#fff" stroke="#D7E1EB" stroke-width="1.35"/>
     <text x="66" y="534" font-size="18" fill="#036B61" font-weight="700" text-anchor="start">Agent telemetry</text>
     <text x="487" y="534" font-size="16" fill="#036B61" font-weight="600" text-anchor="end">POST /answer-metrics</text>
-    <text x="66" y="558" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Count starts and the first known outcome separately.</text>
-    <text x="66" y="580" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">CloudWatch tracks timing and errors without raw text.</text>
+    <text x="66" y="558" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">Count each start and its first observed outcome.</text>
+    <text x="66" y="580" font-size="16.5" fill="#425570" font-weight="400" text-anchor="start">CloudWatch tracks totals, latency and errors.</text>
     <rect x="16" y="606" width="488" height="74" rx="14" fill="#E9EFF8" stroke="#DBE4F1" stroke-width="1.35"/>
     <text x="32" y="630" font-size="17" fill="#112039" font-weight="650" text-anchor="start">Service readiness</text>
     <text x="32" y="651" font-size="16" fill="#425570" font-weight="400" text-anchor="start">EventBridge runs a check every 30 minutes.</text>
