@@ -39,7 +39,7 @@ flowchart TD
     F -->|No| H
 ```
 
-The caller binds the draft to its [v2 audit](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/evaluations/ask-gee.md)
+The caller binds the draft to its [v2 audit](../ENGINEERING.md#generation-and-audit-contracts)
 and supplies the relevant conflicts. `FactCheckerOracle.verify` checks the original passage or a paraphrase
 approved by the catalogue owner. Changed numbers and missing qualifications can still block an answer.
 The [orchestrator](GeeAgentOrchestrator.md) must check cancellation and the deadline before returning a result.

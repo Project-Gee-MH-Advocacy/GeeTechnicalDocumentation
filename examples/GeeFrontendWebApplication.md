@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/tree/fc54539085090084cbae33c30d3daae369de1312)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
+**[Local source finder](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)** · [Search contract](../architecture/sources-and-search.md) · [Browser fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
 
 The public package ships four links in HTML. JavaScript adds search, filters and an optional guide to
 choosing a source. **Show sources** applies the confirmed choice locally. It opens no document and makes
@@ -22,7 +22,7 @@ Three catalogues appear in this guide. Use the four records below for the packag
 regression tests and the [website catalogue](../architecture/sources-and-search.md#1-know-what-each-count-measures)
 for the expanded search. Their result counts differ.
 
-Use the [integration runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/modules/README.md) to check the assembled modules, matching records, stale clicks,
+Maintainers can use the [integration runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) to check the assembled modules, matching records, stale clicks,
 clearing and first outcomes. These tests simulate page controls. Review keyboard access and layout in an actual browser.
 
 ## 1. Follow a search
@@ -52,26 +52,32 @@ search, the guide and the filter. All four records return and focus moves back t
 
 ## 2. Run the source finder
 
-Use Node.js 24, Git, Bash and either `sha256sum` or `shasum` in a new directory.
+Run the three public search tests with Node.js 24 and Git in a new directory.
 
 ```bash
 git clone https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication.git &&
 cd GeeFrontendWebApplication &&
-git checkout --detach fc54539085090084cbae33c30d3daae369de1312 &&
+node --test test/*.test.mjs
+```
+
+For a full preview, use Bash, either `sha256sum` or `shasum` and Git credentials for the private
+[routing and prompts package](GeeLargeLanguageModelPrompts.md). Continue in the frontend directory.
+
+```bash
 bash scripts/build.sh &&
 node scripts/serve.mjs
 ```
 
-The build fetches two public JavaScript modules and checks their contents against
-[modules.lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/fc54539085090084cbae33c30d3daae369de1312/modules.lock).
-With matching routing and privacy checkouts in the same parent directory, run
+The build checks the routing and privacy modules against
+[modules.lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock).
+With matching `GeeLargeLanguageModelPrompts` and `GeePrivacySafeguards` checkouts in the same parent directory, run
 `GEE_SOURCES="$(cd .. && pwd)" bash scripts/build.sh` instead of the network build.
 
 Expect three search tests, five baseline guide attempts, the guide regression checks and `Ready in dist/`. Open the loopback address printed by
 the server. Press Ctrl+C to stop it. Restart it after rebuilding. Only the generated `dist/` is needed to serve the page.
 
 Try **Form 7 or Form 11?** in the guide. Choose a topic, then edit it before confirmation. The old choice
-must stop working. [The integration tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/modules/source-finder.test.mjs#L72-L124)
+must stop working. [The integration tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/source-finder.test.mjs)
 also check late events and confirm the interaction makes no fetch calls.
 
 ## 3. Implementation requirements
@@ -115,4 +121,4 @@ Repeat the combined search and a single-record search. Keep the public source ti
 
 ---
 
-[← Packages](../README.md#packages) &nbsp;·&nbsp; [Routing Logic →](GeeHorizontalPromptAndRouting.md)
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Routing Logic →](GeeLargeLanguageModelPrompts.md)

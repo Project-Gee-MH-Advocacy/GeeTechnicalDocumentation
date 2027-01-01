@@ -8,7 +8,11 @@ cat >"$tmp/gh" <<'FAKE'
 #!/usr/bin/env bash
 case "$*" in
   *repos\?per_page=100*)
-    if [[ $CASE == legacy ]]; then echo GeePrivateBackend; else echo GeeBackendService; fi ;;
+    case "$CASE" in
+      legacy) echo GeePrivateBackend ;;
+      horizontal) echo GeeHorizontalPromptAndRouting ;;
+      *) echo GeeBackendService ;;
+    esac ;;
   *GeeBackendService/actions/permissions*)
     if [[ $CASE == off ]]; then echo false; else printf 'true\tselected\ttrue\n'; fi ;;
   *GeeBackendService/actions/workflows*)
@@ -18,6 +22,7 @@ case "$*" in
   *GeeBackendService*) printf 'true\tmain\n' ;;
   *GeePrivateBackend/actions/permissions*)
     if [[ $CASE == legacy ]]; then echo true; else echo false; fi ;;
+  *GeeHorizontalPromptAndRouting/actions/permissions*) echo true ;;
   */permissions*) echo false ;;
   */workflows*)
     if [[ $CASE == unreadable ]]; then exit 1; fi
@@ -28,10 +33,10 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing extra legacy unreadable; do
+for scenario in off missing extra legacy horizontal unreadable; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1
   fi
 done
-echo 'Six offline Actions audit scenarios passed'
+echo 'Seven offline Actions audit scenarios passed'

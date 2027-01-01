@@ -107,7 +107,7 @@ Readers can [open the citations](https://projectgee.com/rights/how-it-works#chec
 The [answer service](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock) handles two kinds of selection.
 
 - **General question.** The service can select up to seven sources. The answer cites one to three. Changing
-  `next` to `written` in the [question template](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/prompts/ask-gee/question.json)
+  `next` to `written` in the [private question template](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/ask-gee/question.json)
   changes the requested style while keeping the same subject.
 - **Guided question.** One goal assigns passages to the sentences the model will write. The browser checks
   the ordered source references and a proof row for each sentence. It also checks that the answer, citations,
@@ -142,8 +142,8 @@ A neutral request adds nothing to that denominator. Use `accepted()` for the dec
 
 ### Generation and audit contracts
 
-The [public v2 examples](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/evaluations/ask-gee.md#2-pair-the-answer-and-checker)
-describe three intermediate model outputs. The focused example in that revision uses a reviewed follow-up.
+The [private v2 examples](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/evaluations/ask-gee.md#2-pair-the-answer-and-checker)
+describe three intermediate model outputs. The focused example uses a reviewed follow-up.
 The [website’s guided path](#from-a-topic-code-to-a-checked-answer) has a separate contract. The browser
 receives the checked answer and its evidence.
 
@@ -169,9 +169,8 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
   to the website is part of the design.
 - **Model.** The site names Amazon Nova 2 Lite. A conditional Claude Sonnet profile also appears in configuration.
   Check the served build and its readiness record before attributing a request to a model.
-- **Instructions.** Keep the [Ask Gee prompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts#1-ask-gee)
-  and [v2 audit](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/c56df867e69d6a2beaa5dff4291784d6e55ab4b2/evaluations/ask-gee.md)
-  together. The audit checks each claim and the suggested question separately. Engineering prompts stay outside the reader’s request.
+- **Instructions.** Keep each generation prompt with its matching [audit](#generation-and-audit-contracts) in the
+  [private prompts package](examples/GeeLargeLanguageModelPrompts.md). The audit checks each claim and the suggested question separately. Engineering prompts stay outside the reader’s request.
 
 ## Website and API
 
@@ -242,8 +241,9 @@ In the [expanded catalogue](architecture/sources-and-search.md#4-predict-filter-
 with **OR**, as do selected source types. The two groups combine with **AND**. Counts for one group respect
 the query and the other group’s selections. This lets a reader see which other choices still have matching records.
 The offline fixture tests one topic at a time.
-The [four-record source finder](examples/GeeFrontendWebApplication.md) is a separate public application.
-It uses the routing and privacy modules to filter local records without a model request.
+The [four-record source finder](examples/GeeFrontendWebApplication.md) has public search tests.
+The full build imports the browser module from the [private prompts package](examples/GeeLargeLanguageModelPrompts.md)
+and the public privacy module to filter local records without a model request.
 
 ### Reading Our Stats
 
@@ -506,9 +506,9 @@ and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers)
 main pushes. Each has its own AWS role and live checks. The migration pause ended on 1 January 2027 UTC.
 Keep repository Actions on during publishing. Keep the other four workflows manually disabled.
 
-Test the audit offline with `bash scripts/test-actions-pause.sh`. The six cases include a repository
-shutdown with both DEV definitions still active, a missing job, an additional job, the retired backend
-being enabled and unavailable API access. Check both repository and workflow settings after any move.
+Test the audit offline with `bash scripts/test-actions-pause.sh`. The seven cases cover the expected setup,
+repository shutdown with both DEV jobs active, a missing or additional job, either legacy repository
+being enabled and an unavailable API. Check both repository and workflow settings after any move.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
@@ -523,9 +523,9 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 [DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/scripts/test-dev.sh) to simulate
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
-Maintainers with access to the 12 active repositories and the former backend can run [the read-only audit](scripts/check-actions-pause.sh)
-with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks 12 current repositories
-and the retired backend if it appears in the repository inventory. It fails on missing access, an unexpected active workflow, disabled DEV workflows,
+Maintainers can run [the read-only audit](scripts/check-actions-pause.sh) with `bash scripts/check-actions-pause.sh`
+and an authenticated GitHub CLI. It checks the 11 active repositories and, when visible, the former
+backend and standalone routing repositories. It fails on missing access, an unexpected active workflow, disabled DEV workflows,
 a public backend, missing pinning or an unexpected repository setting. It never changes permissions.
 
 | Website stage | What it checks |
@@ -560,6 +560,6 @@ Start with the [README template](templates/package-readme.md) and
 for a design choice, a [runbook](templates/runbook.md) for recovery and the
 [review template](.github/pull_request_template.md) for evidence.
 
-Pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
+Maintainers with private repository access can pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
 with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.txt).
 Replace the package, task and write scope to match your change. Supply only the relevant, reviewed package files.

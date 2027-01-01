@@ -150,7 +150,7 @@ and links clearly and give public contributors a runnable example. Document nest
 own diagrams, compatibility rules and build commands under their parent repository. Update the inventory
 in the [pause check](../scripts/check-actions-pause.sh) when a repository is added or renamed.
 
-If you also have the private backend beside the public repositories, add `--include-private`.
+If you also have the private `GeeBackendService` and `GeeLargeLanguageModelPrompts` checkouts alongside the public repositories, add `--include-private`.
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
 Review pinned historical links, source files, rendered diagrams and external websites separately.
 

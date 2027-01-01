@@ -40,14 +40,14 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 
 ## Help us get the next question right
 
-“Can someone stay with me?” asks for company. “Why do I have to stay?” asks about detention. Combine them into “Can someone stay with me if I have to stay?” and Gee should ask which question to answer first. [See all three routing tests](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/main/test/routing.test.mjs).
+“Can someone stay with me?” asks for company. “Why do I have to stay?” asks about detention. Combine them into “Can someone stay with me if I have to stay?” and Gee should ask which question to answer first. [See how Gee distinguishes these questions](architecture/routing-logic.md#2-decisions-in-context).
 
 **What would someone say instead?** A fictional question and the result you expected are enough to get started. Keep personal stories and patient records out of public issues and pull requests.
 
 | If you work on… | Try this first |
 | --- | --- |
 | Plain language or advocacy | [Suggest a question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Point out any wording that gets in the way. |
-| Design and accessibility | [Try the source finder](LOCAL_DEVELOPMENT.md#preview-the-source-finder) with a keyboard. After clearing the filters, can you start another search without reaching for a mouse? |
+| Design and accessibility | Try the [public source catalogue](https://projectgee.com/rights/data-sources) with a keyboard. Can you reach each source and return to the list? |
 | Search and testing | [Add a search case](LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
 | AI and verification | [Give Oracle a misleading draft](PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
 
@@ -70,7 +70,7 @@ The browser matches a question to public topics. When someone presses **Send** o
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
 
-The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 CloudFormation stacks and 254 stack resources**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
+The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation stacks and 254 stack resources**. The [repository index](#repository-index) lists **11 active repositories**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -102,9 +102,9 @@ The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 C
 <summary><strong>Every package, including the two private Java libraries</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=79dd399b9bf5">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=b0d599080bf7">
-  <img src="assets/packages-architecture.svg?v=4a92d2ec0db0" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=033e8c0bb688">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=51fbe0ec8b56">
+  <img src="assets/packages-architecture.svg?v=cc3e99b2b04b" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 [Go from a component to its source](PACKAGES.md#follow-the-code)
@@ -152,7 +152,7 @@ The website’s **Oracle confidence** describes how much of a reply has supporti
 
 ## Packages
 
-Start with the [package guide](PACKAGES.md#follow-the-code) to find the files behind a feature. The public frontend is a small source finder you can run locally. The patient website and its API live in the private backend. You can change the public routing, prompts, verification and test packages independently.
+Start with the [package guide](PACKAGES.md#follow-the-code) to find the files behind a feature. The frontend and its [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder) are public. A full build also needs the browser module from the private prompts repository. The patient website and API live in the private backend.
 
 ### Repository index
 
@@ -165,8 +165,7 @@ Start with the [package guide](PACKAGES.md#follow-the-code) to find the files be
 | [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
 | [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | [Claims, evidence and verdicts](examples/GeeFactCheckerOracle.md) |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
-| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | [Local topic selection](examples/GeeHorizontalPromptAndRouting.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | [Generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) **Private** | [Local topic selection](examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | [Architecture and standards](architecture/system-design.md) |
 | [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | [Offline website behaviour](examples/GeeTestingPlatform.md) |

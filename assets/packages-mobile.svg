@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1710" viewBox="0 0 360 1710" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1727" viewBox="0 0 360 1727" role="img" aria-labelledby="title desc">
 <title id="title">Code and contracts</title>
 <desc id="desc">Project Gee, 31 December 2026. Follow arrows within a row. Cards without arrows describe related components. The deployed website, AWS operations, development workloads and package designs have separate boundaries. See architecture/aws.md and PACKAGES.md for the text equivalent.</desc>
 <g font-family="Arial,Helvetica,sans-serif">
-<rect y="0" width="360" height="1710" rx="18" fill="#f1f5fa"/>
+<rect y="0" width="360" height="1727" rx="18" fill="#f1f5fa"/>
 <rect x="0" y="0" width="360" height="80" rx="18" fill="#11263e" stroke="none"/>
-<text x="14" y="25" font-size="11.5" fill="#99edda" font-weight="700" data-right="346">04    /    SOURCE   /   12 REPOSITORIES</text>
+<text x="14" y="25" font-size="11.5" fill="#99edda" font-weight="700" data-right="346">04    /    SOURCE   /   11 ACTIVE REPOSITORIES</text>
 <text x="14" y="58" font-size="24" fill="white" font-weight="700" data-right="346">Code and contracts</text>
-<text x="14" y="107" font-size="16" fill="#12475d" font-weight="700" data-right="346">Public source finder</text>
+<text x="14" y="107" font-size="16" fill="#12475d" font-weight="700" data-right="346">Source finder</text>
 <text x="14" y="127" font-size="14" fill="#425472" font-weight="400" data-right="346">Two pinned dependencies</text>
 <rect x="14" y="139" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="168" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeFrontendWebApplication</text>
 <text x="29" y="189" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Four-record demo</text>
 <rect x="14" y="212" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="241" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeHorizontalPromptAndRouting</text>
-<text x="29" y="262" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Topic and clarification</text>
+<text x="29" y="241" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeLargeLanguageModelPrompts</text>
+<text x="29" y="262" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Private · Routing and prompts</text>
 <rect x="14" y="285" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="314" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeePrivacySafeguards</text>
 <text x="29" y="335" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">One-use confirmation</text>
@@ -21,7 +21,7 @@
 <text x="14" y="405" font-size="14" fill="#425472" font-weight="400" data-right="346">Java 21 on AWS Lambda</text>
 <rect x="14" y="417" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="446" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeBackendService</text>
-<text x="29" y="467" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Site and Java gateway</text>
+<text x="29" y="467" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Private · Site and gateway</text>
 <rect x="14" y="490" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <image data-icon="Lambda" x="27" y="504" width="38" height="38" href="data:image/png;base64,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"/>
 <text x="77" y="519" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">gee-find-answer</text>
@@ -41,40 +41,43 @@
 <rect x="14" y="841" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="870" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeAgentOrchestrator</text>
 <text x="29" y="891" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">One shared deadline</text>
-<text x="14" y="942" font-size="16" fill="#12475d" font-weight="700" data-right="346">Public libraries used by the DEV build</text>
-<rect x="14" y="956" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="985" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeLargeLanguageModelPrompts</text>
-<text x="29" y="1006" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Draft and audit templates</text>
-<rect x="14" y="1029" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="1058" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeFactCheckerOracle</text>
-<text x="29" y="1079" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Check every claim</text>
-<rect x="14" y="1102" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="1131" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeAgentTelemetry</text>
-<text x="29" y="1152" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Record attempt outcomes</text>
-<text x="14" y="1203" font-size="16" fill="#12475d" font-weight="700" data-right="346">Independent tools and verification</text>
-<rect x="14" y="1217" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="1246" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeAgentMCP</text>
-<text x="29" y="1267" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Source metadata lookup</text>
-<rect x="14" y="1290" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<image data-icon="CDK" x="27" y="1304" width="38" height="38" href="data:image/png;base64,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"/>
-<text x="77" y="1319" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">AWS CDK</text>
-<text x="77" y="1340" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">GeeAwsInfrastructureCDK</text>
-<rect x="14" y="1363" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="1392" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeTestingPlatform</text>
-<text x="29" y="1413" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">13 contributor suites</text>
-<text x="14" y="1464" font-size="16" fill="#12475d" font-weight="700" data-right="346">Where to start</text>
-<rect x="14" y="1478" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<text x="29" y="1507" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeTechnicalDocumentation</text>
-<text x="29" y="1528" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Design and release checks</text>
-<rect x="14" y="1551" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<rect x="27" y="1565" width="38" height="38" rx="8" fill="#e1f1f4" stroke="none"/>
-<path transform="translate(30 1568)" d="M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>
-<text x="77" y="1580" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">PACKAGES.md</text>
-<text x="77" y="1601" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Find a first contribution</text>
-<rect x="14" y="1624" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
-<rect x="27" y="1638" width="38" height="38" rx="8" fill="#e1f1f4" stroke="none"/>
-<path transform="translate(30 1641)" d="M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>
-<text x="77" y="1653" font-size="15.5" fill="#11263e" font-weight="700" data-right="336">LOCAL_DEVELOPMENT.md</text>
-<text x="77" y="1674" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Run one fictional case</text>
+<text x="14" y="941" font-size="16" fill="#12475d" font-weight="700" data-right="346">Drafting and verification</text>
+<text x="14" y="961" font-size="14" fill="#425472" font-weight="400" data-right="346">DEV build</text>
+<rect x="14" y="973" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<rect x="27" y="987" width="38" height="38" rx="8" fill="#e1f1f4" stroke="none"/>
+<path transform="translate(30 990)" d="M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<text x="77" y="1002" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">Prompt catalogue</text>
+<text x="77" y="1023" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Private · Draft and audit</text>
+<rect x="14" y="1046" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<text x="29" y="1075" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeFactCheckerOracle</text>
+<text x="29" y="1096" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Check every claim</text>
+<rect x="14" y="1119" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<text x="29" y="1148" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeAgentTelemetry</text>
+<text x="29" y="1169" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Record attempt outcomes</text>
+<text x="14" y="1220" font-size="16" fill="#12475d" font-weight="700" data-right="346">Independent tools and verification</text>
+<rect x="14" y="1234" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<text x="29" y="1263" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeAgentMCP</text>
+<text x="29" y="1284" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Source metadata lookup</text>
+<rect x="14" y="1307" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<image data-icon="CDK" x="27" y="1321" width="38" height="38" href="data:image/png;base64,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"/>
+<text x="77" y="1336" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">AWS CDK</text>
+<text x="77" y="1357" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">GeeAwsInfrastructureCDK</text>
+<rect x="14" y="1380" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<text x="29" y="1409" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeTestingPlatform</text>
+<text x="29" y="1430" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">13 contributor suites</text>
+<text x="14" y="1481" font-size="16" fill="#12475d" font-weight="700" data-right="346">Where to start</text>
+<rect x="14" y="1495" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<text x="29" y="1524" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeeTechnicalDocumentation</text>
+<text x="29" y="1545" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Design and release checks</text>
+<rect x="14" y="1568" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<rect x="27" y="1582" width="38" height="38" rx="8" fill="#e1f1f4" stroke="none"/>
+<path transform="translate(30 1585)" d="M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<text x="77" y="1597" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">PACKAGES.md</text>
+<text x="77" y="1618" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Find a first contribution</text>
+<rect x="14" y="1641" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
+<rect x="27" y="1655" width="38" height="38" rx="8" fill="#e1f1f4" stroke="none"/>
+<path transform="translate(30 1658)" d="M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21" stroke="#0f5868" fill="none" stroke-linejoin="round" stroke-width="2"/>
+<text x="77" y="1670" font-size="15.5" fill="#11263e" font-weight="700" data-right="336">LOCAL_DEVELOPMENT.md</text>
+<text x="77" y="1691" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">Run one fictional case</text>
 </g>
 </svg>

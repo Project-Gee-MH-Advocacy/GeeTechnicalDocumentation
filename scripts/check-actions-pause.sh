@@ -5,17 +5,19 @@ owner=Project-Gee-MH-Advocacy
 repos=(
   GeeAgentMCP GeeAgentOrchestrator GeeAgentTelemetry GeeAwsInfrastructureCDK
   GeeBackendService GeeFactCheckerOracle GeeFrontendWebApplication
-  GeeHorizontalPromptAndRouting GeeLargeLanguageModelPrompts GeePrivacySafeguards
+  GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeTechnicalDocumentation GeeTestingPlatform
 )
-# Retain coverage of the former backend without listing it as an active component.
+# Check superseded repositories separately while they remain accessible.
 inventory=$(gh api --hostname github.com --paginate "users/$owner/repos?per_page=100" --jq '.[].name')
 # Also check private repositories visible to the authenticated maintainer.
 accessible=$(gh api --hostname github.com --paginate "user/repos?per_page=100" --jq '.[] | select(.owner.login=="Project-Gee-MH-Advocacy") | .name')
-if grep -Fxq GeePrivateBackend <<< "$inventory
+for legacy in GeePrivateBackend GeeHorizontalPromptAndRouting; do
+  if grep -Fxq "$legacy" <<< "$inventory
 $accessible"; then
-  repos+=(GeePrivateBackend)
-fi
+    repos+=("$legacy")
+  fi
+done
 issues=0
 for repo in "${repos[@]}"; do
   api="repos/$owner/$repo/actions"

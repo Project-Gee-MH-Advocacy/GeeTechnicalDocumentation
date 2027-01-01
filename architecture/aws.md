@@ -161,12 +161,12 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=79dd399b9bf5">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=b0d599080bf7">
-  <img src="../assets/packages-architecture.svg?v=4a92d2ec0db0" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=033e8c0bb688">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=51fbe0ec8b56">
+  <img src="../assets/packages-architecture.svg?v=cc3e99b2b04b" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
-The [package guide](../PACKAGES.md) follows the public code down to individual files. The source finder uses pinned routing and privacy modules. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The [package guide](../PACKAGES.md) identifies which repositories require access. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
 
 ## Stack inventory
 

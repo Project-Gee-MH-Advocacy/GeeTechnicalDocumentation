@@ -38,16 +38,22 @@ Look for one additional search case and the same four passing groups. This exerc
 
 ## Preview the source finder
 
-From your projects directory, clone the [frontend](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication). Use Git, Bash, Node.js 24 and either `sha256sum` or `shasum`.
+Anyone can run the three [frontend](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) search tests with Git and Node.js 24. Start in your projects directory.
 
 ```bash
 git clone https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication.git
 cd GeeFrontendWebApplication
+node --test test/*.test.mjs
+```
+
+**Full preview requires private access.** The build uses Bash, a SHA-256 utility and Git credentials with read access to `GeeLargeLanguageModelPrompts`. If you already have both module checkouts, use the [offline build](#check-several-repositories-together) instead.
+
+```bash
 bash scripts/build.sh
 node scripts/serve.mjs
 ```
 
-The build fetches two public modules from GitHub at the revisions in [`modules.lock`](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock). It checks the file digests, runs the tests and replaces its generated `dist/` directory. Wait for `Ready in dist/`, then open the printed `http://127.0.0.1` address, including its port.
+The build checks the routing and privacy modules against the revisions and digests in [`modules.lock`](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock), runs the tests and replaces its generated `dist/` directory. Only `src/routing.mjs` from the private package goes into the browser build. Wait for `Ready in dist/`, then open the printed `http://127.0.0.1` address, including its port.
 
 1. Search for **Form 7 and Section 25**. You should see two records.
 2. Choose **Forms** to isolate the application. Select **All** to restore both.
@@ -57,12 +63,12 @@ The server keeps built files in memory. Stop it with **Ctrl+C**, rebuild and res
 
 ### Check several repositories together
 
-With the two checkouts above present, run the following from their **parent directory**. Keep the repository names as shown.
+The assembled page check uses four public repositories and the private `GeeLargeLanguageModelPrompts` checkout. Start in the **parent directory** of the frontend and test checkouts above. Use the [integration guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) for exact revisions when reproducing a run.
 
 ```bash
-for repo in GeeHorizontalPromptAndRouting GeePrivacySafeguards GeeAgentTelemetry
+for repo in GeeLargeLanguageModelPrompts GeePrivacySafeguards GeeAgentTelemetry
 do
-  git clone "https://github.com/Project-Gee-MH-Advocacy/$repo.git"
+  git clone "https://github.com/Project-Gee-MH-Advocacy/$repo.git" || exit 1
 done
 cd GeeTestingPlatform
 bash modules/check.sh
@@ -78,9 +84,9 @@ Clone the repository you want to change, then run the commands in its root. Each
 
 | Repository | What you can check | Local command |
 | --- | --- | --- |
-| [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | Which topic wins and when Gee should ask for clarification | `bash scripts/test.sh` · Node.js 24 |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Search, filtering and record matching | `node --test test/*.test.mjs` · Node.js 24 |
+| [GeeLargeLanguageModelPrompts](examples/GeeLargeLanguageModelPrompts.md) **Private** | Topic selection and clarification, plus all 11 rendered instructions | `bash scripts/test.sh` for routing with Node.js 24 and `bash scripts/verify.sh` for prompts with jq and a SHA-256 utility |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Whether an edit or reset invalidates consent | `bash scripts/test.sh` · Node.js 24 |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Read a rendered instruction and verify all 11 variants locally | `bash scripts/render.sh v2 single` then `bash scripts/verify.sh` · jq and a SHA-256 utility |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Look up public source metadata by ID | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Exercise shared deadlines and cancellation | `bash scripts/test.sh` · JDK 21 |
 | [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |

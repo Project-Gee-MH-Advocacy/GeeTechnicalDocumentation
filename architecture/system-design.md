@@ -126,13 +126,12 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeBackendService (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
 | GeeFactCheckerOracle          | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
-| GeeHorizontalPromptAndRouting | Clarification, local intent and follow-up behaviour         | Network requests and final evidence decisions    |
-| GeeLargeLanguageModelPrompts  | Ask Gee prompt revisions and separate engineering prompts  | Approval of generated answers or deployments     |
+| GeeLargeLanguageModelPrompts (private) | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
 | GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
-The [package directory](../README.md#packages) links all twelve repositories to their guides.
+The [package directory](../README.md#packages) lists the eleven active repositories.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### Private DEV package boundaries

@@ -146,13 +146,16 @@ const layouts = [
 const componentIndex = readme.split('### Repository index')[1]?.split('### ')[0] ?? ''
 const components = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
 const inventory = read('scripts/check-actions-pause.sh').match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
-if (inventory.length < 12 || new Set(components).size !== inventory.length ||
+if (inventory.length !== 11 || components.length !== inventory.length || new Set(components).size !== inventory.length ||
     [...inventory].sort().join('|') !== components.join('|')) {
-  errors.push('README.md → list each repository in the pause audit exactly once in alphabetical order')
+  errors.push('README.md → list each active repository exactly once in alphabetical order')
 }
-if (!/^\| \[GeeBackendService\]\([^)]+\) \*\*Private\*\*/m.test(componentIndex)) {
-  errors.push('README.md → identify the private repository')
+const privateRepos = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\([^)]+\) \*\*Private\*\*/gm)].map(match => match[1])
+if (privateRepos.join('|') !== 'GeeBackendService|GeeLargeLanguageModelPrompts') {
+  errors.push('README.md → mark the backend and prompt catalogue as private')
 }
+requireLabels('README.md', readme, [components.length + ' active repositories'])
+
 const privatePackages = ['GeeAgentBusinessLogicImpl', 'GeeRpcFormat']
 for (const name of privatePackages) {
   requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/${name}/README.md)`])
@@ -219,6 +222,9 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   if (family === 'system' || views.includes(family)) {
+    if (family === 'system' || family === 'packages') {
+      requireLabels(file, visible, [...components, components.length + ' ACTIVE REPOSITORIES'])
+    }
     if (family === 'system') {
       requireLabels(file, visible, architectureLabels)
       requireLabels(file, svg, Object.keys(icons).map(key => 'data-icon="' + key + '"'))
