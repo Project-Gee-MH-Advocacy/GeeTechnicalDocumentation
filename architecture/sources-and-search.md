@@ -19,10 +19,33 @@ Open the public [Knowledge Base](https://projectgee.com/rights/data-sources).
 It shares the [guide navigation](web-experience.md#11-patient-site). Verify that a record link still opens
 the selected source after navigating away and back. Keep “Forms and sources” for fixtures that use that label.
 
+### Find a question
+
+In the [classic guide](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/site.js), **Find a question** searches six main questions,
+18 related questions and links to 17 source guides. These groups overlap in subject. A result count includes matching links.
+The [Knowledge Base](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/app.js) searches the underlying records.
+**Browse by question** has 17 guides plus the default option. Clearing the filters restores 250 records in this build.
+
+| Try in the base page | Expect | Regression to catch |
+| --- | --- | --- |
+| Find a question → `interpreter` → Enter | Focus moves to the open answer, proof visible. The field clears. | Query leaks into the URL or focus stays behind. |
+| `talk to a lawyer` then `see my chart` | Legal help, then medical records | Hearing paperwork outranks representation. |
+| `fix my record` | A source link to `/rights/data-sources#guide-correction` | Access and correction collapse into one result. |
+| `zzzzzzz` | No-match message and all six starting choices | Empty screen with no recovery. |
+| Knowledge Base → `wrong information` | First source key `HIMFIX` | The correction source is missing. |
+| Choose “What should I bring to my hearing?” | 13 matching records | Filtering silently resets the selected question. |
+
+[Run the browser checks](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/check.cjs) against the [base page](../LOCAL_DEVELOPMENT.md#test-both-rights-readers).
+Check the separately packaged V22 view on its own. A pass in the four-link source finder or eight-entry fixture
+cannot establish the behaviour of either reader.
+
 ## 1. Know what each count measures
 
 | Local material         | Scope                               | What to verify                                  |
 | ---------------------- | ----------------------------------- | ----------------------------------------------- |
+| Classic reader at `b0a62de` | 24 questions and 17 source guides | Keyboard focus, result links and no-match recovery |
+| Knowledge Base at `b0a62de` | 250 records | Source IDs, question filters and Back |
+| Java gateway at `b0a62de` | 432 catalogue entries, 176 plans, 146 sources | Evidence selection and proof, independently of search order |
 | [Local source finder](../examples/GeeFrontendWebApplication.md) | 4 links in HTML | Two forms and two sections, with local topic choices |
 | Offline browser fixture | 8 reviewed entries                  | Direct citations and one topic filter at a time |
 | Earlier catalogue expansion | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |

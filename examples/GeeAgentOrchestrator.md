@@ -47,7 +47,7 @@ across queueing, lookup, generation and verification. The caller owns the bounde
 
 ## 2. Keep the handoff narrow
 
-[Routing Logic](../architecture/routing-logic.md) keeps the original question in the browser. The caller builds a
+[Routing Logic](../architecture/routing-logic.md) keeps the original rights wording in the browser. The caller builds a
 `Selection` from intent, one to eight distinct approved topic codes, style and catalogue edition. Keep the tally
 preference out of this object. Require another review if the mapping changes.
 

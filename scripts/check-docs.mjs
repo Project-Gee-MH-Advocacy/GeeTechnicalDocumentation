@@ -118,7 +118,9 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'PACKAGES.md', 'architecture/aws.md', 'ENGINEERING.md'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'PACKAGES.md', 'architecture/aws.md', 'architecture/verification.md', 'GET /statistics/summary', 'ENGINEERING.md'])
+requireLabels('architecture/service-contract.md', read('architecture/service-contract.md'),
+  [...routes, 'GET /statistics/summary', 'X-Gee-Answer', 'status', 'ask/', 'chat/', 'consent', 'history'])
 requireLabels('LOCAL_DEVELOPMENT.md', read('LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'scripts/trace-answer.mjs'])
 requireLabels('standards/technology.md', read('standards/technology.md'), ['JDK 21', 'Java 21'])
 for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeAgentFactChecker', 'GeeTestingPlatform']) {
@@ -247,7 +249,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'DEPLOYED', 'Fact Checker confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...internalPackages, ...answerComponents
+      branding, 'ProjectGee.com', 'RIGHTS', 'Revision router', 'Source support', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...internalPackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
@@ -255,6 +257,10 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   if (family === 'system' || views.includes(family)) {
+    if (family === 'site' || family === 'system') {
+      requireLabels(file, visible, ['GET /rights', ...routes, 'GET /statistics/summary', 'Revision router',
+        'Rights codes', 'Everyday chat', 'Only after consent', 'Up to three earlier pairs'])
+    }
     if (family === 'system' || family === 'packages') {
       requireLabels(file, visible, [...components, ...internalPackages, components.length + ' ACTIVE REPOSITORIES'])
       const cards = [...svg.matchAll(/<g data-package="(\w+)">/g)].map(m => m[1]).sort()

@@ -13,14 +13,20 @@
 
 [Full map](../assets/system-architecture.svg) · [Public website](#public-website) · [Lambda runtimes](#lambda-runtime-inventory) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
 
-**31 December 2026 · Canada Central (`ca-central-1`).** The original stack inventory recorded 19 Project Gee CloudFormation stacks with 254 managed resources. They include previews, retired services and development tools. The diagrams show that snapshot. A later check found four API integrations, including the statistics summary. Arrows show the direction of a request or event. Boxes without arrows group related components.
+**31 December 2026 · Canada Central (`ca-central-1`).** The original stack inventory recorded 19 Project Gee CloudFormation stacks
+with 254 managed resources, including previews, retired services and development tools. A later inspection found four
+API integrations. The website diagram combines those routes with the [1 January source review](verification.md).
+The other cloud views retain the December snapshot. Arrows show request or event flow. Unconnected cards group related components.
+
+**Evidence limit.** The January review checked builds and public pages. No new AWS configuration, schedule, runtime,
+stack count or deployed code digest was verified. Confirm those directly before planning a release.
 
 ## Public website
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=d31f4c40663e">
-  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=415f5465eb9d">
-  <img src="../assets/site-architecture.svg?v=12bf55c2ef16" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=9edb3d5d0919">
+  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=1076b61a1e83">
+  <img src="../assets/site-architecture.svg?v=495ee7e6d3ac" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
 </picture>
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
@@ -28,13 +34,22 @@
 | API Gateway route | Integration at inspection | What to check first |
 | --- | --- | --- |
 | `$default` | Page Lambda, 10-second timeout | Domain mapping, route, bundle version, cache and response headers |
-| `POST /gee-answer` | Python 3.13 router, 28-second timeout, then a Java 21 gateway with a 25-second timeout and two Java workers | Page and catalogue revision, availability, codes, proof and active selection |
+| `POST /gee-answer` | Python 3.13 router, 28-second timeout, then a Java 21 gateway with a 25-second timeout with separate draft and review workers | Page and catalogue revision, availability, consent, request type and active selection |
 | `POST /answer-metrics` | Regional metrics Lambda, Python 3.13, 6-second timeout | Allowed numeric measurements and delivery to CloudWatch |
 | `GET /statistics/summary` | Java 21 public summary, 12-second timeout | Published aggregate values and freshness |
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
 
-**An answer.** The gateway checks the catalogue edition and selects passages from its bundle. Before model input leaves the service it checks the profile, destinations and text logging settings. It calls `gee-find-answer` for a draft and `gee-fact-check` for review. Separate roles let each worker invoke Bedrock. The gateway can inspect profiles and invoke the workers. The template lists Nova 2 Lite and a conditional Sonnet profile. Configuration alone cannot identify the model that answered a particular request. The request may use an allowed cross-region profile. The Lambda region cannot guarantee where inference occurs.
+**Selecting a gateway.** The [Java router in source](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Router.java)
+checks the origin, page revision and request type. It passes the minimum fields to one matching target.
+It needs an enabled chat revision for approved messages and never replays failed calls.
+The [migration plan](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/deploy/README.md) preserves both slots.
+A successful rehearsal gives no evidence that the Python router has been replaced.
+
+**Everyday chat.** The [gateway](service-contract.md#website-requests) screens the message and up to three exchanges.
+The draft worker handles conversation without the rights audit. Check the reply before displaying it.
+
+**A rights answer.** The gateway checks the catalogue edition and selects passages from its bundle. Before model input leaves the service it checks the profile, destinations and text logging settings. It calls `gee-find-answer` for a draft and `gee-fact-check` for review. Separate roles let each worker invoke Bedrock. The gateway can inspect profiles and invoke the workers. The template lists Nova 2 Lite and a conditional Sonnet profile. Configuration alone cannot identify the model that answered a particular request. The request may use an allowed cross-region profile. The Lambda region cannot guarantee where inference occurs.
 
 The DynamoDB table in the answer stack supports readiness and counting. Page and visitor totals use separate regional tables. The public [Knowledge Base](https://projectgee.com/rights/data-sources) searches a catalogue in the browser. The vector knowledge base in [development](#development-systems) has a different purpose. The deployed answer template showed no Bedrock knowledge-base retrieval path.
 
@@ -42,7 +57,7 @@ The DynamoDB table in the answer stack supports readiness and counting. Page and
 
 ### Lambda runtime inventory
 
-On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route table above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) and diagrams predate the second answer revision, router and statistics endpoint.
+On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route table above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) predates the second answer revision, router and statistics endpoint.
 
 | Runtime | Functions | Responsibilities |
 | --- | ---: | --- |
@@ -182,7 +197,7 @@ This review did not change AWS resources or send a request to the DEV applicatio
   <img src="../assets/packages-architecture.svg?v=7220efbbfeba" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-The [package map](../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The [package map](../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins browser modules from two private repositories, GeeLargeLanguageModelPrompts and GeePrivacySafeguards. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
 
 ## Stack inventory
 

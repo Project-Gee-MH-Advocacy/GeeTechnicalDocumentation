@@ -4,6 +4,11 @@
 
 **“Can a lawyer help with my hearing?”** should bring up legal support before a hearing application. You can test that distinction with Git and Node.js 24. The example runs in memory with fictional data. It needs no AWS account, API keys or browser installation.
 
+**Pick the right checkout.** The first example exercises a simulated browser. For the actual website,
+[test both rights readers](#test-both-rights-readers). For a change to a shell script or Java code,
+[check the owning repository](#verify-shell-scripts-and-java-coverage). The [verification report](architecture/verification.md)
+records the revisions and results separately.
+
 ## Add one search case
 
 Use a Bash terminal. Start in a directory where you keep projects. If you already have a [fork of GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/fork), clone your fork in place of the URL below.
@@ -107,13 +112,60 @@ The service runner needs a full JDK 21, including the compiler and release files
 
 ### Check answer routing and rollback
 
-Run from the [backend checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) with JDK 21 and Bash.
+Run from the [backend checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) with JDK 21, Node.js 24 and Bash.
 
 ```sh
 bash outputs/AWS/gee-com/build.sh test
 ```
 
 The build tests the packaged Java router with fictional requests and exercises both deployment slots. It checks consent, request filtering, single delivery, version mismatches and rollback. The [offline planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) produces local files. The build and the planner both run offline.
+
+### Test both rights readers
+
+Use a clean `GeeBackendService` checkout, JDK 21, Bash and Node.js 24. Start from the repository root.
+Choose two new paths. The [assembler](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/rights21/README.md)
+refuses to overwrite a file or extend a page twice.
+
+```bash
+bash outputs/AWS/gee-com/build.sh patient ../base.html
+sh outputs/AWS/gee-com/rights21/assemble.sh ../base.html ../with-guide.html
+node outputs/AWS/gee-com/fact-checker-test.cjs ../base.html
+node outputs/AWS/gee-com/fact-checker-test.cjs ../with-guide.html
+```
+
+Both builds should pass the simulated consent, privacy, cancellation and proof cases. The base page contains
+the classic reader. The extended page also contains V22. Check a plain `/rights` visit, a topic link,
+a fragment and `/rights?view=classic` separately. A failed guide integrity check must leave the classic reader usable.
+When packaging, take the digest **after** assembly and keep the previous page with its matching gateway revision.
+
+For the [classic search and chat checks](architecture/sources-and-search.md#find-a-question), install the
+[testing platform dependencies](#run-the-full-suite) in a sibling checkout first. This command uses those
+modules and bundled Chromium. Its browser requests are intercepted locally.
+
+```bash
+CI=1 NODE_PATH="$PWD/../GeeTestingPlatform/node_modules" node outputs/AWS/gee-com/check.cjs ../base.html
+```
+
+Expect five passing widths. If Chromium is missing, install the browser for the same Playwright version.
+Keep both generated HTML files outside Git and remove them after comparison.
+
+### Verify shell scripts and Java coverage
+
+Run from `GeeTestingPlatform` with sibling checkouts named after their repositories. The first check needs
+JDK 21 and the tools used by the scripts. It runs [a separate Java test for each shell entry point](standards/technology.md#4-bash-automation).
+The coverage runner additionally needs Node.js 24, Git, Bash, jq and JaCoCo 0.8.16.
+Set `JACOCO_LIB` to the directory containing `jacocoagent.jar` and `jacococli.jar`.
+
+```bash
+java test/ScriptTests.java ../GeeTechnicalDocumentation
+java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform
+```
+
+Expect two shell tests in this guide. The second command measures the testing platform's Java code.
+Replace the final repository argument with `--all` on either command for all 11 checkouts. This requires
+both private packages and the backend's pinned dependency commits locally. The coverage runner does no fetching.
+[Apply the thresholds per repository](standards/review-and-release.md#2-match-tests-to-risk).
+A missing dependency blocks that check. A successful shell test alone says nothing about branch coverage.
 
 ## Run the full suite
 

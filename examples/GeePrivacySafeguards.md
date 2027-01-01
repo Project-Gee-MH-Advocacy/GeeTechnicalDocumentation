@@ -18,8 +18,9 @@ in memory. Run `bash scripts/test.sh` in the package root with Node.js 24 and Ba
 The [source finder](GeeFrontendWebApplication.md) uses `createReviewGate` to confirm local choices.
 **Show sources** filters the current page without sending anything.
 
-The following example describes a separate caller with a simulated service. On the website,
-[Customize](../architecture/data-boundaries.md) adds the review step.
+The example below simulates a rights question. On the website, **Customize** adds a review step for rights
+codes. [Everyday chat](../architecture/data-boundaries.md#everyday-chat) has a separate consent decision
+and can send screened text. A single-use rights ticket grants no permission for that exchange.
 
 The [MHRB fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L124)
 records only `status` while the reader reviews the question. After confirmation it records

@@ -8,6 +8,9 @@ Someone asking that question might never type *review panel*. Gee should still h
 
 [**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**AI operating contract**](contract/Gee-Operating-Contract.md) &nbsp; · &nbsp; [**Set up locally**](LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](assets/system-architecture.svg)
 
+**[Verification report · 1 January 2027](architecture/verification.md)** — Compare the source, offline tests,
+public pages and last AWS inventory. Start here before making a claim about production.
+
 ## Table of contents
 
 1. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
@@ -15,7 +18,7 @@ Someone asking that question might never type *review panel*. Gee should still h
 3. [System architecture](#system-architecture) — Follow a question from the browser to AWS.
 4. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
 5. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
-6. [Java 21 migration](#java-21-migration) — See which components run Java in production and which still need a rollout.
+6. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
 7. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
 
 <a name="run-the-example"></a>
@@ -51,26 +54,37 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 | Search and testing | [Add a search case](LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
 | AI and verification | [Give the Fact Checker a misleading draft](PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
 
-All four tasks use public material. You can start without AWS credentials or access to the private application. [Find the right package](PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
+All four tasks use public material. You can start without AWS credentials or private repository access. [Find the right package](PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
 
 ## System architecture
 
-The browser matches a question to public topics. When someone presses **Send** or chooses a suggestion, Gee can send the topic codes to the answer service. The original wording stays in the tab. Even a topic code can reveal something sensitive. [See what leaves the browser](architecture/data-boundaries.md).
+**What leaves the browser depends on the question.** [Compare the requests](architecture/data-boundaries.md) before changing a prompt or a test.
 
-**Hosted on AWS.** Amazon API Gateway routes page requests, answers, numeric reports and public statistics to four separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
+| Reader action | What the website build can send |
+| --- | --- |
+| Search the loaded guide or Knowledge Base | The browser filters locally. Opening a result can request a public page. |
+| Ask about rights | Codes for the question, topics, style, counting and any follow-up. The reader’s wording stays local. Even a code can be sensitive. |
+| Allow everyday chat | The screened message and up to three recent chat exchanges can go to Amazon Bedrock. Declining keeps the message local. |
+| Enter private details or raise an immediate safety concern | Local help. The browser excludes the message from model requests. |
+
+**Hosted on AWS.** The [last route inspection](architecture/aws.md#public-website) found four API integrations.
+The answer router selects the revision that matches the page. Numeric reports and public statistics have separate routes.
+A failed report leaves the answer visible. A failed model call leaves the prepared guide available.
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=d31f4c40663e">
-  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=415f5465eb9d">
-  <img src="assets/site-architecture.svg?v=12bf55c2ef16" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=9edb3d5d0919">
+  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=1076b61a1e83">
+  <img src="assets/site-architecture.svg?v=495ee7e6d3ac" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
 </picture>
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
 
-The diagrams reflect the earlier [31 December 2026 audit](architecture/aws.md). It covered **19 CloudFormation stacks and 254 stack resources**. The [repository index](#repository-index) lists **11 active repositories**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
+The [31 December 2026 inventory](architecture/aws.md) counted **19 CloudFormation stacks and 254 stack resources**
+across production, previews, development and retired services. The website diagram combines the later route inspection
+with the [request paths in source](architecture/verification.md). The [repository index](#repository-index) covers **11 active repositories**.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -131,13 +145,15 @@ The diagrams reflect the earlier [31 December 2026 audit](architecture/aws.md). 
 
 ## Amazon Bedrock and Fact Checker
 
-An eligible **`POST /gee-answer`** request goes through three steps.
+When a reader asks about rights, **`POST /gee-answer`** can start three steps.
 
 1. **Select evidence.** Build a general question from the topic codes and find relevant passages in the catalogue.
 2. **Draft and review.** `gee-find-answer` asks Amazon Bedrock to draft an explanation. The Fact Checker (`gee-fact-check`) asks the same model to compare each claim with the passages. Both calls can make the same mistake.
 3. **Check before display.** The service validates the reply. The browser checks the citations, excerpts and active conversation before showing the answer and its sources.
 
-A `status` request checks readiness without generating an answer. **`POST /answer-metrics`** carries numeric reports separately.
+A `status` request checks readiness without generating an answer. Everyday chat uses a separate
+[consent and screening path](architecture/data-boundaries.md#everyday-chat). It has no rights citation grade.
+**`POST /answer-metrics`** carries numeric reports separately. **`GET /statistics/summary`** reads public totals.
 
 <a name="reproduce-a-fact-checker-decision"></a>
 <a name="decode-the-request-and-inspect-the-evidence"></a>
@@ -146,7 +162,7 @@ A `status` request checks readiness without generating an answer. **`POST /answe
 
 Suppose a source says *“The room opens at 10:00 by appointment only.”* A reply that says *“The room opens at 10:00”* gets the time right but leaves out the condition that decides whether the trip is worth making. The [Java verifier](ENGINEERING.md#reproduce-a-fact-checker-decision) rejects that wording.
 
-The website’s **Fact Checker confidence** describes how much of a reply has supporting evidence. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) or [trace a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
+The chat heading **Source support** shows the **Fact Checker confidence** grade in the reviewed build. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) or [trace a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
 
 <a name="3-work-in-a-gee-package"></a>
 
@@ -154,7 +170,7 @@ The website’s **Fact Checker confidence** describes how much of a reply has su
 
 **9 public repositories and 2 private repositories** make up the active project. The [package guide](PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](PACKAGES.md#build-dependencies) show which other packages need to pick it up.
 
-Anyone can run the [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full build needs read access to two private repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
+Anyone can run the [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full source finder build needs read access to two private repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
 ### Repository index
 
@@ -193,11 +209,11 @@ The [public contracts](architecture/service-contract.md) describe the interfaces
 
 ## Java 21 migration
 
-**Source code.** The 11 active Project Gee repositories have no Python source files or Python dependency manifests on `main`. Use Java 21 for services, deployment logic and their tests. Keep shell scripts small. The browser uses JavaScript, CDK uses TypeScript and the web test harness uses Node.js.
+**Source code.** The 11 repositories in the [review](architecture/verification.md) had no Python source files or Python dependency manifests. Use Java 21 for services, deployment logic and their tests. Keep shell scripts small. The browser uses JavaScript, CDK uses TypeScript and the web test harness uses Node.js.
 
-**Deployed services.** The [Lambda inventory](architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
+**31 December 2026 snapshot.** The [Lambda inventory](architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
 
-| Component | What runs today | Where to check the Java code |
+| Component | Last inspection or local test | Where to check the Java code |
 | --- | --- | --- |
 | Answer routing | A Python router selects a revision. Its Java 21 gateway calls separate Java workers for drafting and fact checking. | [Java router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/outputs/AWS/gee-com/ai/Router.java) and [release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) |
 | Website and metrics | Python functions serve the page and accept numeric reports. Java 21 serves the public statistics summary. | [Page, metrics and summary handlers](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/prod/java) |
@@ -214,7 +230,9 @@ The [public contracts](architecture/service-contract.md) describe the interfaces
 
 ## Engineering deep dive
 
-The Java release exercised **432 catalogue entries, 176 guided plans and 146 sources**. In one routing test we sent each worker a task meant for the other. In the [router migration tests](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/pull/8), the workers replayed **538 simulated drafts and 479 simulated reviews**. You can explore the same failure mode by changing the [request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
+The [offline gateway tests](architecture/verification.md) exercised **432 catalogue entries, 176 guided and procedural plans
+and 146 sources**. The workers accepted **701 simulated draft calls and 583 reviews** only on the intended handler.
+To try a failure yourself, change the [request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
 
 The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) checks **420 fictional conversations with 1,140 replies** and another **132 contract cases**. These fixtures let contributors repeat a failure locally. A production release needs separate verification.
 

@@ -9,7 +9,7 @@ The same hearing question lets us test three things independently. Can the reade
 | [Hearing example](#run-the-example) | A public, pinned browser simulation with a deliberately simplified reply |
 | [Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) | Generation, evidence and the limits of a second model call |
 | [Website and API](#website-and-api) | Codes, routes, source search and the difference between a successful check and a useful answer |
-| [Two Java builds](#java-integration-design) | The live answer gateway, the simulated development agent and a proposed integration |
+| [Two Java builds](#java-integration-design) | The website answer gateway, the simulated development agent and a proposed integration |
 | [Outcomes](#outcomes-and-failure-paths) | Why a server success and a cleared conversation can both be correct |
 | [Release checks](#release-checks) | Test scope, version boundaries and rollback |
 
@@ -89,9 +89,9 @@ without a grade. Test [the current confidence rules](#what-confidence-means) sep
 
 ## Amazon Bedrock and Fact Checker
 
-**Two private workers share one model.** Find Answer drafts a reply. Fact Check asks the same
-model to compare the draft with the selected passages. The gateway checks the operation and revision on both replies.
-Only the gateway has a public route. Both calls can still make the same mistake.
+**Two private workers share one model for rights answers.** Find Answer drafts a reply. Fact Check asks the same
+model to compare it with the selected passages. The router selects the gateway revision that matches the browser.
+The gateway checks the operation and revision on both replies. Both model calls can make the same mistake.
 Readers can [open the citations](https://projectgee.com/rights/how-it-works#checks) to check the wording themselves.
 
 ### From a topic code to a checked answer
@@ -121,8 +121,8 @@ also reject a reply for a different sequence.
 
 ### What confidence means
 
-Suppose the source says **“The room opens at 10:00 by appointment only.”** The **Fact Checker confidence**
-meter describes the evidence behind the reply. A supported paraphrase can earn High.
+Suppose the source says **“The room opens at 10:00 by appointment only.”** The **Source support** label in chat
+shows the Fact Checker confidence grade. A supported paraphrase can earn High.
 
 | Reader sees | Example | Why |
 | --- | --- | --- |
@@ -174,12 +174,19 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 
 ## Website and API
 
-**What leaves the browser?** On the website, **Send** and suggested questions can request AI immediately.
-For a preview, open **How Gee answers** and turn on **Customize topics and answer style before sending**.
-The request includes intent, topic codes, style and tally preference. A follow-up can add up to ten
-[codes for earlier and current choices](architecture/data-boundaries.md#coded-follow-ups).
-Search terms, typed messages and the transcript stay in the tab. A topic can still reveal a sensitive interest. Bedrock may process the general question and public sources
-in Canada or the United States.
+**Inspect the request before interpreting a test.** The hearing example covers the first row below.
+A single endpoint accepts several request types. [Compare their fields and limits](architecture/service-contract.md#website-requests).
+
+| Mode | Decision in the browser | What crosses the boundary |
+| --- | --- | --- |
+| Reviewed rights question | Enable **Customize topics and answer style before sending**, review and confirm | Intent, topics, style, count choice and up to ten [follow-up codes](architecture/data-boundaries.md#coded-follow-ups) |
+| Default rights question | With AI ready, **Send** or an eligible suggestion in an empty composer can submit immediately | Same codes. No wording or transcript. [Check the suggestion rule](architecture/verification.md#suggestions-and-consent). |
+| Open-ended chat | Allow chat or approve a single message. Decline to keep it local. | Screened text and up to three recent successful pairs. Bedrock may process them in Canada or the United States. |
+| Search, basic greeting, safety or privacy block | Handle locally | No model request for that input |
+
+The [chat handler](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Answer.java) checks the message and context, calls the draft worker
+with `chat_reply` and screens the result. It never uses the rights evidence grade for conversation.
+Keep chat history out of rights requests, metrics, persistent storage and logs.
 
 Follow the [reader’s walkthrough](https://projectgee.com/rights/how-it-works) or inspect the
 [route and keyboard checks](architecture/web-experience.md#11-patient-site).
@@ -192,8 +199,12 @@ with the tally off. Failed evidence checks do not offer that retry.
 | Route | Reference behaviour |
 | --- | --- |
 | `GET /rights` | Amazon API Gateway forwards the request. The renderer selects the page by host and path and verifies the Amazon S3 bundle on load. An unknown route returns 404 and an unusable bundle returns 503. |
-| `POST /gee-answer` | A status check sends no question. An answer request carries the coded selection. The [30-minute model rule](architecture/aws.md#what-runs-on-a-timer) was disabled at inspection. DynamoDB holds the readiness result for the model and edition. |
+| `POST /gee-answer` | The router matches the page revision. `status` checks readiness. `ask/` carries codes. `chat/` requires consent and a chat-enabled revision. |
 | `POST /answer-metrics` | Numeric reports contribute to operational totals in CloudWatch. Page loads, optional question-type counts and style totals stay separate. |
+| `GET /statistics/summary` | A separate handler returns public aggregates. Check freshness independently of page delivery and report submission. |
+
+The [last AWS inspection](architecture/aws.md#public-website) found a disabled 30-minute model rule.
+The presence of a schedule in source cannot establish readiness.
 
 A direct visit to `/rights?topic=hearing` exercises more than the navigation menu. The renderer resolves the
 host and route, reuses a cached template when available or loads the pinned bundle, and returns the chosen
@@ -225,6 +236,9 @@ is filled out, the next step differs from the guidance after someone says they s
 For an eligible hearing request, routing can show Form 7 immediately. Add a fictional identifier and the
 [privacy case](quality/acceptance-cases.md#4-privacy-before-sending) stays local. Urgent support remains
 visible even when sharing is blocked. Clearing the chat must also prevent a late reply from restoring it.
+
+The [classic guide search](architecture/sources-and-search.md#find-a-question) covers six main questions and 18 related ones.
+It links to 17 source guides. Test it in the base page before packaging the optional V22 reader.
 
 **Knowledge Base** opens the [public catalogue](https://projectgee.com/rights/data-sources) from the main navigation.
 The browser searches titles, public references and curated keywords locally. Try these inputs against the
@@ -272,15 +286,15 @@ These figures apply only to those tests.
 
 ## Java integration design
 
-**Two builds, two purposes.** The deployed Java 21 gateway selects evidence and calls two private Bedrock workers.
-The DEV build exercises a separate set of libraries with a simulated model. The [AWS inventory](architecture/aws.md#public-website)
-lists the live functions. The nine-step diagram below describes a proposed integration with the development libraries.
+**Two builds, two purposes.** The website gateway selects evidence for rights questions and calls two Bedrock workers.
+DEV exercises a separate set of libraries with a simulated model. The [AWS inventory](architecture/aws.md) records
+a dated runtime inspection. The nine-step diagram below describes a proposed integration with the development libraries.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=e9c8cae1281c">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=318cc3ae757a">
-  <img src="assets/paths-wide.svg?v=bc8d48153554" width="100%"
-       alt="Java builds. The deployed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Fact Checker confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeAgentFactChecker checks the evidence.">
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=bcb4e6285c5e">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=9a0dba5e2b2f">
+  <img src="assets/paths-wide.svg?v=4c92042eb30a" width="100%"
+       alt="Java builds. For rights questions, the website gateway calls Amazon Bedrock to draft and audit. The browser checks proof and shows Source support. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeAgentFactChecker checks the evidence.">
 </picture>
 
 The [proposed integration](architecture/system-design.md#11-what-changes-in-the-completed-design)
@@ -408,6 +422,9 @@ selection, loads the fictional passages and verifies the draft. Only a supported
 Change the version to `2` and the same caller receives `{"version":1,"outcome":"unavailable"}`.
 An older caller can still send `{"scenario":"map"}` and receive the original unversioned response.
 These messages exercise the private adapter. The [website example](#run-the-example) uses public topic codes.
+
+Check the [DEV telemetry example](examples/GeeAgentTelemetry.md#dev-service-export) separately.
+A successful response can coexist with a failed export. Do not retry an answer to recover a missing count.
 
 **Check a release candidate.** Run `bash agent/scripts/test-build.sh` to rebuild all three archives,
 exercise both request formats and check recovery after a corrupt input. Only `agent.jar` contains the

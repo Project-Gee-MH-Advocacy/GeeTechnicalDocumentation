@@ -11,11 +11,33 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Proposed Java design** · [Deployment snapshot](aws.md#public-website) · [Website gateway and DEV agent](../ENGINEERING.md#java-integration-design)
+[Website source review](verification.md) · [AWS inventory](aws.md) · [Website gateway and DEV agent](../ENGINEERING.md#java-integration-design)
 
-The browser offers a local answer before asking the reader to share a selection. The backend decides
-whether to accept it. The routes below describe the [system architecture](system-design.md#21-follow-the-three-public-routes).
-The Java libraries define the in-process contracts. Verify the deployed service separately.
+### Website requests
+
+The following table describes the [browser bridge](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/bridge.js), [revision router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Router.java)
+and [gateway](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Answer.java) in the reviewed website source. Deployment requires a separate check.
+
+| Operation | Request | Failure to test |
+| --- | --- | --- |
+| Check readiness | `POST /gee-answer` with `status` and no question | An offline response leaves the guide readable. No draft or audit runs. |
+| Ask about rights | Same route with `ask/`, intent, one to eight topic codes, style, count flag and optional follow-up codes | Reject unsupported codes. Withhold failed evidence. Never send free text. |
+| Chat after permission | Same route with `chat/` followed by JSON containing exactly `consent: true`, `message` and `history` | Decline locally. Reject malformed input or a disabled chat revision. Withhold unsafe text. |
+| Submit a report | `POST /answer-metrics` with numeric fields | A failed report cannot cause another answer request. |
+| Read public statistics | `GET /statistics/summary` | Distinguish an unavailable summary from a zero count. |
+
+**Version selection.** The router validates the origin and matches `X-Gee-Answer` to a configured revision.
+It forwards a valid request once. An old tab must never cause an automatic replay against the other revision.
+A matching revision alone does not authorize chat.
+
+**Chat bounds.** The whole body including the prefix must fit in 16,384 UTF-8 bytes.
+Allow at most 480 Unicode code points for the message and each prior user turn, 720 for each assistant reply
+and three ordered `user` and `assistant` pairs. No extra fields. The gateway checks every turn before model use.
+A malformed body can return HTTP 400. A well-formed but disallowed message can return HTTP 200 with state
+`withheld`. Check the state before displaying anything. Only a current, screened `chat` response carries chat text.
+
+**Scope of the remaining sections.** The [proposed Java integration](system-design.md) uses reviewed rights
+selections and aggregate batches. Its in-process library types and counters describe that design.
 
 ## 1. Separate the operations
 
