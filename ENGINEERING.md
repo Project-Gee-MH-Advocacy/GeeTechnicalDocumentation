@@ -506,6 +506,10 @@ and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers)
 main pushes. Each has its own AWS role and live checks. The migration pause ended on 1 January 2027 UTC.
 Keep repository Actions on during publishing. Keep the other four workflows manually disabled.
 
+Test the audit offline with `bash scripts/test-actions-pause.sh`. The six cases include a repository
+shutdown with both DEV definitions still active, a missing job, an additional job, the retired backend
+being enabled and unavailable API access. Check both repository and workflow settings after any move.
+
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
 The [manual AWS build](architecture/aws.md#manual-aws-dev-verification) is historical. CodeBuild
@@ -521,7 +525,7 @@ nine invocations without accessing AWS. Only the map scenario can return answer 
 
 Maintainers with access to the 12 active repositories and the former backend can run [the read-only audit](scripts/check-actions-pause.sh)
 with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks 12 current repositories
-and the retired backend. It fails on missing access, an unexpected active workflow, disabled DEV workflows,
+and the retired backend if it appears in the repository inventory. It fails on missing access, an unexpected active workflow, disabled DEV workflows,
 a public backend, missing pinning or an unexpected repository setting. It never changes permissions.
 
 | Website stage | What it checks |

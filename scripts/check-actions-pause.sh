@@ -9,9 +9,15 @@ repos=(
   GeeTechnicalDocumentation GeeTestingPlatform
 )
 # Retain coverage of the former backend without listing it as an active component.
-legacy=(GeePrivateBackend)
+inventory=$(gh api --hostname github.com --paginate "users/$owner/repos?per_page=100" --jq '.[].name')
+# Also check private repositories visible to the authenticated maintainer.
+accessible=$(gh api --hostname github.com --paginate "user/repos?per_page=100" --jq '.[] | select(.owner.login=="Project-Gee-MH-Advocacy") | .name')
+if grep -Fxq GeePrivateBackend <<< "$inventory
+$accessible"; then
+  repos+=(GeePrivateBackend)
+fi
 issues=0
-for repo in "${repos[@]}" "${legacy[@]}"; do
+for repo in "${repos[@]}"; do
   api="repos/$owner/$repo/actions"
   if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '[.enabled,.allowed_actions,.sha_pinning_required] | @tsv') ||
      ! states=$(gh api --hostname github.com --paginate "$api/workflows?per_page=100" \

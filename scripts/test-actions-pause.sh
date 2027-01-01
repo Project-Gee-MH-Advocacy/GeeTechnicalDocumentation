@@ -7,6 +7,8 @@ trap 'rm -rf "$tmp"' EXIT
 cat >"$tmp/gh" <<'FAKE'
 #!/usr/bin/env bash
 case "$*" in
+  *repos\?per_page=100*)
+    if [[ $CASE == legacy ]]; then echo GeePrivateBackend; else echo GeeBackendService; fi ;;
   *GeeBackendService/actions/permissions*)
     if [[ $CASE == off ]]; then echo false; else printf 'true\tselected\ttrue\n'; fi ;;
   *GeeBackendService/actions/workflows*)
