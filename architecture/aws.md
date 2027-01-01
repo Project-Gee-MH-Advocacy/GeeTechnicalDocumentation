@@ -11,9 +11,9 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-[Full map](../assets/system-architecture.svg) · [Public website](#public-website) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
+[Full map](../assets/system-architecture.svg) · [Public website](#public-website) · [Lambda runtimes](#lambda-runtime-inventory) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
 
-**31 December 2026 · Canada Central (`ca-central-1`).** The account had 19 Project Gee CloudFormation stacks with 254 managed resources. They include previews, retired services and development tools. Three integrations serve the ProjectGee.com API. Arrows show the direction of a request or event. Boxes without arrows group related components.
+**31 December 2026 · Canada Central (`ca-central-1`).** The original stack inventory recorded 19 Project Gee CloudFormation stacks with 254 managed resources. They include previews, retired services and development tools. The diagrams show that snapshot. A later check found four API integrations, including the statistics summary. Arrows show the direction of a request or event. Boxes without arrows group related components.
 
 ## Public website
 
@@ -28,8 +28,9 @@
 | API Gateway route | Integration at inspection | What to check first |
 | --- | --- | --- |
 | `$default` | Page Lambda, 10-second timeout | Domain mapping, route, bundle version, cache and response headers |
-| `POST /gee-answer` | Java 21 gateway, 25-second timeout, two private Java 21 workers | Page and catalogue revision, availability, codes, proof and active selection |
+| `POST /gee-answer` | Python 3.13 router, 28-second timeout, then a Java 21 gateway with a 25-second timeout and two Java workers | Page and catalogue revision, availability, codes, proof and active selection |
 | `POST /answer-metrics` | Regional metrics Lambda, Python 3.13, 6-second timeout | Allowed numeric measurements and delivery to CloudWatch |
+| `GET /statistics/summary` | Java 21 public summary, 12-second timeout | Published aggregate values and freshness |
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
 
@@ -37,7 +38,22 @@ These are function timeouts. The browser and the application can stop earlier. T
 
 The DynamoDB table in the answer stack supports readiness and counting. Page and visitor totals use separate regional tables. The public [Knowledge Base](https://projectgee.com/rights/data-sources) searches a catalogue in the browser. The vector knowledge base in [development](#development-systems) has a different purpose. The deployed answer template showed no Bedrock knowledge-base retrieval path.
 
-**Java release.** The answer stack retained its API route, table and log group. Two workers and their roles bring the stack to 13 resources. We checked all three deployed code digests against the build, then sent a fictional hearing question with counting off. The catalogue and gateway both reported edition `204e4eda1f894ba3`. The page renderer and the [development agent](../ENGINEERING.md#java-integration-design) ship separately.
+**Earlier Java release.** The answer stack retained its API route, table and log group. Two workers and their roles brought the stack to 13 resources at that point. We checked all three deployed code digests against the build, then sent a fictional hearing question with counting off. The catalogue and gateway both reported edition `204e4eda1f894ba3`. The page renderer and the [development agent](../ENGINEERING.md#java-integration-design) ship separately.
+
+### Lambda runtime inventory
+
+On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route table above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) and diagrams predate the second answer revision, router and statistics endpoint.
+
+| Runtime | Functions | Responsibilities |
+| --- | ---: | --- |
+| Java 21 | 11 | Two answer gateways, four drafting and review workers, four media and text processors, one statistics summary |
+| Python 3.13 | 11 | Page renderer, answer router, regional page, totals, metrics, two login functions, two previews, page switch and retired site notice |
+| Python 3.12 | 2 | Synthetic chat and model watcher |
+| Node.js 24 | 2 | DEV web application and site health check |
+
+The counts describe configured functions, including previews and retired endpoints. They do not measure traffic. Count each function once, regardless of its published versions. To repeat the check, list functions in each enabled region, inspect runtime and handler, then match the website’s API Gateway integrations to the functions that receive requests.
+
+The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) builds changes locally. Before switching traffic, check the packaged handler, immutable object version, role and active page revision. Rehearse rollback and verify the current page, an older tab and the new revision. Recheck the deployed runtime and code digest after each change.
 
 ## Delivery and operations
 
@@ -195,7 +211,7 @@ The rows below count CloudFormation resource records by function. Names are desc
 | Model watch | Development | 11 |
 | **All 19 stacks** | **Canada Central** | **254** |
 
-**How to read the total.** The 254 records include 21 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 32 IAM roles, 23 log groups and 17 alarms. The website accounts for three of the 21 route records. The regional API accounts for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
+**How to read the total.** The original 254 records include 21 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 32 IAM roles, 23 log groups and 17 alarms. The website accounted for three of the 21 route records. The regional API accounted for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
 
 ## Account context
 

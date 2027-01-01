@@ -17,12 +17,12 @@ A package description alone provides no evidence that a language migration has s
 | Area               | Required direction                              | Evidence at review                                    |
 | ------------------ | ----------------------------------------------- | ----------------------------------------------------- |
 | Browser            | HTML, CSS, native JavaScript, minimal libraries | Transferred bytes, request count and interaction cost |
-| Backend services   | Java                                            | Typed contracts, compatibility and failure tests      |
+| Backend services   | Java 21                                            | Typed contracts, compatibility and failure tests      |
 | AWS infrastructure | AWS CDK in TypeScript                           | Synthesized template assertions and a reviewed diff   |
-| Automation         | Bash                                            | Syntax check, safe rerun and failure exit status      |
+| Automation         | Java 21 for logic and tests, shell for small scripts | Safe rerun, failure propagation and rollback tests |
 
 Do not introduce Python into application code, infrastructure, build steps, tests or scripts.
-Use the toolchain of the component under test for its tests. Bash coordinates tools.
+Use JDK 21 for service and operator tests. Keep browser and CDK assertions with their respective toolchains.
 
 **Documentation tooling.** Write guides in Markdown. Use Mermaid for most diagrams and editable SVGs
 where the layout changes with screen width. This repository uses Node.js 24 to check links, generate
@@ -84,15 +84,18 @@ Keep account-specific values, generated deployment artifacts and secret material
 Read the [CDK guidance](https://docs.aws.amazon.com/cdk/v2/guide/best-practices.html) and
 [CDK testing guide](https://docs.aws.amazon.com/cdk/v2/guide/testing.html).
 
-## 4. Bash automation
+<a name="4-bash-automation"></a>
 
-**STACK-04.** Declare Bash explicitly. Check required tools and arguments before writes. Quote expansions and
-use arrays for arguments. Never evaluate user-supplied shell text. Use strict error handling where compatible,
+## 4. Automation and small shell scripts
+
+**STACK-04.** Keep parsing, validation, deployment decisions and recovery logic in Java 21. A small shell script can locate a checkout, prepare temporary files, compile classes and invoke the tool. Declare the shell explicitly. Use POSIX `sh` for portable launchers and Bash where an existing script needs its features.
+
+Check required tools and arguments before writes. Quote expansions and forward arguments with `"$@"`. Never evaluate user-supplied shell text. Use strict error handling where compatible,
 check expected nonzero statuses deliberately and preserve the failing exit code. Avoid tracing sensitive values.
 Make destructive operations explicit and separate verification from publication.
 
 A script should identify its target, describe intended changes in a read-only mode, fail on unexpected drift,
-use a unique temporary directory and clean up only its own files. Run `bash -n` and ShellCheck where available.
+use a unique temporary directory and clean up only its own files. Run `sh -n` or `bash -n` with the declared interpreter and use ShellCheck where available.
 Exercise success, missing input, a path containing spaces, failure halfway through and a second identical run.
 
 ## 5. Migration

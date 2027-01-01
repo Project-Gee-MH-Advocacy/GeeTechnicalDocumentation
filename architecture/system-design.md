@@ -49,7 +49,7 @@ sequenceDiagram
     end
 ```
 
-The reference renderer runs on AWS Lambda using Python. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
+The [deployed renderer](aws.md#lambda-runtime-inventory) runs on Python 3.13. The repository includes a Java 21 replacement. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
 aggregate counters. The template may already be cached. A page response includes a per-response content security
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
@@ -74,7 +74,7 @@ show the proposed Java integration for the website. The older companion design h
 | Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
 | Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The Fact Checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
 | Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
-| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
+| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. A small shell launcher starts the Java 21 operator. The testing platform exercises failure and rollback.       |
 
 The reference evidence includes the patient site and regional stack definitions, the answer handler and browser
 bridge, and the patient release candidate. Do not infer which version is live from a diagram, version string or
@@ -86,7 +86,7 @@ The [public explanation](https://projectgee.com/rights/how-it-works) describes t
 The website implementation at `33826bf` used a Python answer handler. The [Java 21 gateway](../README.md#java-and-bash-migration)
 packages the reviewed catalogue with its own Lambda handler. It sends drafting and review to separate private Java functions.
 Each worker can call Bedrock with an approved model profile. Neither worker can invoke the other. The DEV agent uses a simulated model.
-The production page renderer runs separately on Python 3.13.
+A separate router selects the gateway revision. See the [deployment inventory](aws.md#lambda-runtime-inventory) for the router and renderer runtimes.
 
 1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
    **Customize** lets the reader inspect or change those codes first. A status check carries no question.
@@ -238,7 +238,7 @@ reproduction. A degraded mode must preserve privacy and leave an independent sup
 
 ## 5. Build, release and change ownership
 
-**Target stack.** Use native web technologies, Java backend services, TypeScript AWS CDK and Bash automation.
+**Target stack.** Use native web technologies, TypeScript for AWS CDK and Java 21 for services, operators and tests. Limit shell to small scripts.
 Test each package independently, then verify the assembled application. The
 [documentation workflow](../.github/workflows/documentation.yml), currently disabled, defines checks for the guides and a pinned browser fixture.
 It does not deploy either site.

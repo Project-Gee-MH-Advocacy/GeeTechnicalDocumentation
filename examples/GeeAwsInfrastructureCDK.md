@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/README.md)
+**Isolated DEV stack** · [TypeScript source](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/lib/dev-stack.ts) · [Operator guide](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/README.md)
 
 `GeeAgentPipelineDev` defines one private Java 21 Lambda in `ca-central-1` for fictional library scenarios.
 It has no public URL, API Gateway, model permission or patient data store. The
@@ -19,16 +19,16 @@ It has no public URL, API Gateway, model permission or patient data store. The
 
 **Verify locally**
 
-From the package checkout, use Node.js 24, npm, Bash, OpenSSL and jq.
+From the package checkout, use JDK 21, Node.js 24, npm, a POSIX shell and jq.
 
 ```bash
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
-bash scripts/test-dev.sh
+sh scripts/test-dev.sh
 ```
 
-Installation may need network access. [Template tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/test/dev.test.ts) check
-the function, permissions, logging and absence of public routes. [Operator tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/scripts/test-dev.sh)
+Installation may need network access. [Template tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/test/dev.test.ts) check
+the function, permissions, logging and absence of public routes. [Operator tests](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/test/DevTest.java)
 use fake commands to exercise identity checks, digest changes and failures. Neither suite deploys to AWS.
 
 ## 1. Review a change
@@ -54,7 +54,7 @@ flowchart TD
 Synthesis converts TypeScript definitions into CloudFormation templates. Compare the result with a baseline for the
 same environment. A local comparison cannot detect drift in deployed resources.
 
-The operator wrapper checks the `java21` runtime and deployed digest before testing nine requests. Only `map` returns an answer.
+The [Java operator](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/scripts/Dev.java) checks the `java21` runtime and deployed digest before testing nine requests. Only `map` returns an answer.
 The `unsupported`, `missing`, `stale` and `unsafe` cases and a malformed request return `unavailable`.
 The other three named cases check cancellation, timeout and interruption. Record the revision alongside the results.
 
@@ -70,7 +70,7 @@ before changing either side.
 
 - Use TypeScript for AWS CDK only. Pin a compatible Node.js runtime, CDK CLI, TypeScript compiler,
   `aws-cdk-lib` and `constructs`. Keep the dependency lockfile under review.
-- Use Bash for repeatable checks. Keep template assertions close to the CDK definitions.
+- Use a small shell launcher to run the Java 21 operator and tests. Keep template assertions close to the CDK definitions.
 - Keep the tested Java archive in the private release process. Exclude it, deployment inventories and generated
   templates from public examples. The DEV stack grants the function write access to its log group.
   Logs expire after seven days and stack deletion removes the group.
