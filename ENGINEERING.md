@@ -501,15 +501,15 @@ The public Java adapter accepts fictional cases. It does not need the private ho
 
 ## Release checks
 
-**DEV web** · The [31 December DEV deployment](architecture/aws.md#github-actions-for-dev-web) used a private backend workflow.
-That build checked the web handler before a separate job updated AWS. The [settings audit](scripts/check-actions-pause.sh)
-compares the repositories against that snapshot, including its DEV exception. A fully paused setup will differ.
-Keep workflows paused while verifying documentation locally.
+**DEV deployments** · The backend has two enabled workflows for [DEV web](architecture/aws.md#github-actions-for-dev-web)
+and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Each has its own build,
+AWS role and live checks. The [settings audit](scripts/check-actions-pause.sh) requires both workflows,
+four disabled backend workflows and eleven disabled repositories. Keep all other workflows paused.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
 The [manual AWS build](architecture/aws.md#manual-aws-dev-verification) is historical. CodeBuild
-has no role in the GitHub DEV web workflow. The website promotion stages below remain paused.
+has no role in the GitHub DEV workflows. The website promotion stages below remain paused.
 
 **Backend maintainers only.** Run `bash agent/scripts/test-lock.sh` before fetching dependencies.
 Run `bash ci/check-release.sh` to check the pinned contributor suite, release commands, preview, monitor and gateway locally.

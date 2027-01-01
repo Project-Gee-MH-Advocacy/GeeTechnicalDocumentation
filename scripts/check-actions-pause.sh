@@ -16,14 +16,14 @@ for repo in "${repos[@]}"; do
   if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '.enabled') ||
      ! counts=$(gh api --hostname github.com "$api/workflows?per_page=100" \
        --jq '[.total_count, ([.workflows[] | select(.state == "disabled_manually")] | length),
-         ([.workflows[] | select(.state == "active" and .path == ".github/workflows/dev-web.yml")] | length)] | @tsv'); then
+         ([.workflows[] | select(.state == "active" and (.path == ".github/workflows/dev-web.yml" or .path == ".github/workflows/dev-workers.yml"))] | length)] | @tsv'); then
     echo "$repo could not be verified" >&2
     issues=1
     continue
   fi
   read -r total paused dev <<< "$counts"
   allowed=0
-  [[ "$repo" != GeePrivateBackend ]] || allowed=1
+  [[ "$repo" != GeePrivateBackend ]] || allowed=2
   printf '%s  enabled=%s  paused=%s/%s\n' "$repo" "$enabled" "$paused" "$total"
   if [[ "$enabled" != "$expected" || ! "$total" =~ ^[1-9][0-9]*$ || "$dev" != "$allowed" || "$paused" != "$((total-allowed))" ]]; then
     issues=1

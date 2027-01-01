@@ -69,7 +69,8 @@ The health log group retains seven days, the answer log group 14 days and the si
 
 ### GitHub Actions for DEV web
 
-The private backend builds the IAM-protected DEV web app on relevant changes to main or a manual
+The web workflow requires private repository visibility. While the repository is public, its build is skipped.
+The backend builds the IAM-protected DEV web app on relevant changes to main or a manual
 main-branch run. GitHub Actions replaces CodeBuild for this path. The build tests fictional requests
 and outputs the SHA-256 of the web handler. Only a successful build unlocks the deployment job.
 
@@ -81,6 +82,25 @@ job attempts to restore the previous code unless a newer revision has replaced i
 On 31 December 2026 UTC, a push triggered a successful GitHub build and CloudFormation update.
 The running code matched the tested source. The signed request returned HTTP 200 and the anonymous
 request returned HTTP 403. The processing workers, Java agent, Alpha, Gamma and public sites have separate release paths.
+
+### GitHub Actions for DEV workers
+
+Relevant main pushes or a manual main run start a separate Java 21 build. Processing and deployment
+tests gate a single ZIP containing seven fictional samples. A separate job checks the revision and
+SHA-256, uses short-lived AWS credentials and pins the encrypted object version. A busy queue or
+unexpected deployed code blocks the change. Keep synthetic submissions paused during runtime changes.
+
+CloudFormation updates the text, image, audio and video functions together. Each live code hash must
+match the build. In-memory checks process two text, one image, two audio and two video samples without
+creating records or starting transcription. An unchanged release repeats the checks. On a failed live
+check, the job attempts to restore the previous template if no newer change has replaced it.
+
+On 1 January 2027 UTC the push build of `ed62dbaf` passed eight processing and six deployment tests.
+All four workers switched from Python to Java 21. Their deployed hashes matched the tested ZIP and all
+seven live fixture checks passed. All four queue connections remained enabled. A repeat build verified
+the same package and all seven fixtures without updating the stack. These checks cover the
+worker code in memory. They do not exercise a full queued submission or start paid transcription.
+
 The following audit describes the earlier AWS build path, which has no automatic handoff to DEV.
 
 ### Manual AWS DEV verification
