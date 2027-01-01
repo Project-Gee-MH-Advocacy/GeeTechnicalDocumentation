@@ -1,7 +1,7 @@
 // Run with Node 24 from any directory. Only repository links are checked.
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
-import { headings, prose } from './markdown.mjs'
+import { headings, prose, repositoryEntries } from './markdown.mjs'
 import { renderPaths } from './answer-paths.mjs'
 import { icons } from './icons.mjs'
 import { renderArchitecture, sizes, views } from './system-architecture.mjs'
@@ -158,7 +158,7 @@ const repositories = [...active, ...catalogue.additionalRepositories]
 const expectedIndex = repositories.map(item => item.name).sort()
 const internalPackages = internal.map(item => item.name).sort()
 const componentIndex = readme.split('### Repository index')[1]?.split(/^##+ /m)[0] ?? ''
-const rows = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \| ([^|]+) \| [^|]+ \|$/gm)]
+const rows = [...repositoryEntries(componentIndex)]
 const listed = rows.map(match => match[1])
 const audit = read('documentation/scripts/check-actions-pause.sh')
 const inventory = audit.match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
@@ -171,7 +171,6 @@ if (new Set(expectedIndex).size !== repositories.length || listed.join('|') !== 
   errors.push('README.md → list and audit each public repository once in alphabetical order')
 }
 const org = 'https://github.com/Project-Gee-MH-Advocacy/'
-requireLabels('README.md', componentIndex, ['| Repository | Type | What it owns |'])
 for (const {name, visibility} of repositories) {
   if (visibility !== 'public') errors.push(name + ' → expected a public repository')
 }
@@ -181,9 +180,12 @@ for (const [, name, url, type] of rows) {
 }
 requireLabels('README.md', readme, [components.length + ' repositories and ' + internal.length + ' internal Java packages',
   repositories.length + ' public repositories'])
+const backendPackages = readme.split('### Inside GeeBackendService')[1]?.split(/^##+ /m)[0] ?? ''
 for (const {name,owner} of internal) {
   if (!components.includes(owner)) errors.push(name + ' → unknown host repository')
-  requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])
+  // The dated diagram still groups libraries that now have a separate repository.
+  const path = expectedIndex.includes(name) ? name : owner+'/blob/main/agent/'+name+'/README.md'
+  requireLabels('README.md', backendPackages, ['['+name+']('+org+path+')'])
 }
 for (const {name,successor,status} of catalogue.history) {
   const packages = read('documentation/PACKAGES.md')
@@ -196,11 +198,11 @@ for (const {name,successor,status} of catalogue.history) {
     requireLabels('documentation/PACKAGES.md', packages, ['['+name+']('+org+name+')',successor])
   }
 }
-const directory = [...read('documentation/PACKAGES.md').matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(m => m[1]).sort()
+const directory = [...read('documentation/PACKAGES.md').matchAll(/^- \*\*(?:Package|Component)\*\* — \[(Gee\w+)\]\(/gm)].map(m => m[1]).sort()
 if (directory.join('|') !== items.map(i => i.name).sort().join('|')) {
   errors.push('documentation/PACKAGES.md → include each active repository and internal package once')
 }
-const owners = [...read('documentation/architecture/system-design.md').matchAll(/^\| (Gee\w+)\s/gm)].map(m => m[1])
+const owners = [...read('documentation/architecture/system-design.md').matchAll(/^- \*\*Package\*\* — (Gee\w+)$/gm)].map(m => m[1])
 if (owners.join('|') !== components.join('|')) errors.push('documentation/architecture/system-design.md → check repository responsibilities')
 const aws = read('documentation/architecture/aws.md')
 const snapshot = JSON.parse(read('documentation/architecture/stack-counts.json'))
@@ -215,7 +217,8 @@ for (const { name, scope, types } of snapshot.stacks) {
     n += quantity
     counts.set(type, (counts.get(type) || 0) + quantity)
   }
-  requireLabels('documentation/architecture/aws.md', aws, ['| ' + name + ' | ' + scope + ' | ' + n + ' |'])
+  const entry = '- **Stack role** — ' + name + '\n  - **Scope** — ' + scope + '\n  - **Resources** — ' + n + '\n'
+  requireLabels('documentation/architecture/aws.md', aws, [entry])
   total += n
 }
 requireLabels('README.md', readme, [platform.size + ' CloudFormation stacks', total + ' stack resources'])

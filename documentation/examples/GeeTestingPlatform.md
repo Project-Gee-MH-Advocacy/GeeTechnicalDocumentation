@@ -15,19 +15,39 @@
 
 Choose the smallest check that exercises your change. Run these commands from the test repository root.
 
-| Change | Command | What to expect |
-| --- | --- | --- |
-| Browser guidance | `node web/run.cjs` | Four groups covering routing, search, consent and evidence |
-| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five public checkouts, including the [prompts](GeeLargeLanguageModelPrompts.md) and [privacy](GeePrivacySafeguards.md) repositories |
-| Java integration | `bash agent/test.sh` | Accept the conforming stub and reject faulty adapters |
-| [Service contracts](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/services/README.md) | `java services/Run.java` | Run 36 service contracts and five operational exercises against in-memory fixtures |
-| Gateway reports | `bash tests/gateway.sh unit` | Validate the fixed conversation set and reject incomplete reports |
-| Dashboard data | `bash telemetry/run.sh` | Check synthetic counts, report boundaries and dashboard output |
-| Beta alarms | `bash beta/monitoring.sh` | Validate the offline alarm and notification fixtures |
-| Suite inventory | `node run.cjs --matrix` | One entry per contributor suite |
-| All contributor tests | `npm test` | Every selected suite passes after setup |
-| Shell entry points | `java test/ScriptTests.java ../GeeTechnicalDocumentation` | Run each script's paired Java test in the named checkout |
-| Java coverage | `java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform` | Measure application and tool classes for one repository |
+- **Change** — Browser guidance
+  - **Command** — `node web/run.cjs`
+  - **What to expect** — Four groups covering routing, search, consent and evidence
+- **Change** — [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md)
+  - **Command** — `bash modules/check.sh`
+  - **What to expect** — Exercise the assembled page in a simulated DOM with five public checkouts, including the [prompts](GeeLargeLanguageModelPrompts.md) and [privacy](GeePrivacySafeguards.md) repositories
+- **Change** — Java integration
+  - **Command** — `bash agent/test.sh`
+  - **What to expect** — Accept the conforming stub and reject faulty adapters
+- **Change** — [Service contracts](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/services/README.md)
+  - **Command** — `java services/Run.java`
+  - **What to expect** — Run 36 service contracts and five operational exercises against in-memory fixtures
+- **Change** — Gateway reports
+  - **Command** — `bash tests/gateway.sh unit`
+  - **What to expect** — Validate the fixed conversation set and reject incomplete reports
+- **Change** — Dashboard data
+  - **Command** — `bash telemetry/run.sh`
+  - **What to expect** — Check synthetic counts, report boundaries and dashboard output
+- **Change** — Beta alarms
+  - **Command** — `bash beta/monitoring.sh`
+  - **What to expect** — Validate the offline alarm and notification fixtures
+- **Change** — Suite inventory
+  - **Command** — `node run.cjs --matrix`
+  - **What to expect** — One entry per contributor suite
+- **Change** — All contributor tests
+  - **Command** — `npm test`
+  - **What to expect** — Every selected suite passes after setup
+- **Change** — Shell entry points
+  - **Command** — `java test/ScriptTests.java ../GeeTechnicalDocumentation`
+  - **What to expect** — Run each script's paired Java test in the named checkout
+- **Change** — Java coverage
+  - **Command** — `java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform`
+  - **What to expect** — Measure application and tool classes for one repository
 
 The [README example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) pins just the offline web checks. Those require only
 Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/agent/README.md) runs 17 synthetic requests against
@@ -125,11 +145,15 @@ Expect three lines in order, `7 PASS`, `7 FAIL` and `7 BLOCKED`. The exercise it
 Emit one row per required case with the build, fixture version, environment, case number, evidence grade,
 expected observation, actual observation, outcome and reason. Keep observations to counts or safe categories.
 
-| Grade     | Evidence                                      | Limits                                  |
-| --------- | --------------------------------------------- | --------------------------------------- |
-| Simulated | Controlled observations or test doubles       | Cannot establish browser behaviour      |
-| Browser   | Isolated browser exercising a candidate build | Cannot confirm physical keyboard layout |
-| Device    | Named device class and interaction observed   | Covers only the tested configuration    |
+- **Grade** — Simulated
+  - **Evidence** — Controlled observations or test doubles
+  - **Limits** — Cannot establish browser behaviour
+- **Grade** — Browser
+  - **Evidence** — Isolated browser exercising a candidate build
+  - **Limits** — Cannot confirm physical keyboard layout
+- **Grade** — Device
+  - **Evidence** — Named device class and interaction observed
+  - **Limits** — Covers only the tested configuration
 
 The contributor runner exits `1` if any check fails, `2` if a suite cannot finish and none fail,
 or `0` if every selected suite passes. Require browser evidence for case 7. A simulation alone leaves that requirement open.

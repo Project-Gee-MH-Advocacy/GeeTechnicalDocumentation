@@ -13,6 +13,11 @@ export function prose(source) {
   }).join('\n')
 }
 
+// Each repository has one type and one ownership description in the index.
+export function repositoryEntries(index) {
+  return index.matchAll(/^- \*\*Repository\*\* — \[(Gee\w+)\]\(([^)\n]+)\)\n  - \*\*Type\*\* — (.+)\n  - \*\*What it owns\*\* — \S.*$/gm)
+}
+
 // GitHub-style anchors for the ATX headings used here, including duplicate titles.
 export function headings(body) {
   const ids = new Set()

@@ -14,12 +14,18 @@
 Edition 1.0 · These choices govern new Project Gee implementation work. They are a target for migration.
 A package description alone provides no evidence that a language migration has shipped.
 
-| Area               | Required direction                              | Evidence at review                                    |
-| ------------------ | ----------------------------------------------- | ----------------------------------------------------- |
-| Browser            | HTML, CSS, native JavaScript, minimal libraries | Transferred bytes, request count and interaction cost |
-| Backend services   | Java 21                                            | Typed contracts, compatibility and failure tests      |
-| AWS infrastructure | AWS CDK in TypeScript                           | Synthesized template assertions and a reviewed diff   |
-| Automation         | Java 21 for logic and tests, shell for small scripts | Safe rerun, failure propagation and rollback tests |
+- **Area** — Browser
+  - **Required direction** — HTML, CSS, native JavaScript, minimal libraries
+  - **Evidence at review** — Transferred bytes, request count and interaction cost
+- **Area** — Backend services
+  - **Required direction** — Java 21
+  - **Evidence at review** — Typed contracts, compatibility and failure tests
+- **Area** — AWS infrastructure
+  - **Required direction** — AWS CDK in TypeScript
+  - **Evidence at review** — Synthesized template assertions and a reviewed diff
+- **Area** — Automation
+  - **Required direction** — Java 21 for logic and tests, shell for small scripts
+  - **Evidence at review** — Safe rerun, failure propagation and rollback tests
 
 Do not introduce Python into application code, infrastructure, build steps, tests or scripts.
 Use JDK 21 for service and operator tests. Keep browser and CDK assertions with their respective toolchains.

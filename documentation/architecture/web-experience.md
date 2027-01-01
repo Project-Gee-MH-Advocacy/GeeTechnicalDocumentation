@@ -38,13 +38,16 @@ current in that view. A reload can change the combined entry count. It must leav
 
 The second navigation bar belongs to these five destinations. Use the same order on all five.
 
-| Link | What the reader can do |
-| --- | --- |
-| [Overview](https://projectgee.com/rights/how-it-works) | Follow an interpreter question, review the topic before sending, or read the guide. |
-| [Answer checks](https://projectgee.com/rights/how-it-works#checks) | Inspect citations and learn why a draft can be withheld. |
-| [Testing](https://projectgee.com/rights/how-it-works#testing) | Compare safety examples with a [timed delivery check](../quality/acceptance-cases.md#one-minute-on-aws). |
-| [Privacy](https://projectgee.com/rights/privacy) | Distinguish automatic counts, optional reports and local clearing. |
-| [Data Sources (KB)](https://projectgee.com/rights/data-sources) | Search the loaded catalogue and open a source. |
+- **Link** — [Overview](https://projectgee.com/rights/how-it-works)
+  - **What the reader can do** — Follow an interpreter question, review the topic before sending, or read the guide.
+- **Link** — [Answer checks](https://projectgee.com/rights/how-it-works#checks)
+  - **What the reader can do** — Inspect citations and learn why a draft can be withheld.
+- **Link** — [Testing](https://projectgee.com/rights/how-it-works#testing)
+  - **What the reader can do** — Compare safety examples with a [timed delivery check](../quality/acceptance-cases.md#one-minute-on-aws).
+- **Link** — [Privacy](https://projectgee.com/rights/privacy)
+  - **What the reader can do** — Distinguish automatic counts, optional reports and local clearing.
+- **Link** — [Data Sources (KB)](https://projectgee.com/rights/data-sources)
+  - **What the reader can do** — Search the loaded catalogue and open a source.
 
 `#checks` and `#testing` select views. The [technical deep dive](https://projectgee.com/rights/how-it-works#deep-dive) is a heading within Overview. Opening it moves focus to that heading and keeps Overview selected.
 
@@ -52,19 +55,28 @@ Changing views updates the title, heading, focus and
 current link. Direct loads and Back or Forward should show the same view. Keep catalogue fragments available for
 source records. Opening a guide page should never initiate a model answer.
 
-| Patient path               | Expected destination                                                              |
-| -------------------------- | --------------------------------------------------------------------------------- |
-| `/` and `/landing`         | Home with the guide, story and Ask Gee choices                                    |
-| `/rights`                  | Six questions with wording to show, sources or contacts, and a matching Gee topic |
-| `/rights?topic=hearing`    | Hearing information as a page with document and support links                     |
-| `/rights?topic=complaints` | A page with separate choices for hospital care, a doctor or a nurse               |
-| `/rights/data-sources`     | Searchable forms and sources with direct links to individual records              |
-| `/get-help`                | Advocacy options for hospital, extended leave and review hearings                 |
-| `/rights/privacy`          | Privacy information and a clear action when a chat or search is active            |
-| `/rights/why-gee`          | The story behind the name Gee                                |
-| `/rights/how-it-works`     | How Gee works · Overview, Answer checks, Testing, Privacy and Data Sources (KB)    |
-| `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
-| `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
+- **Patient path** — `/` and `/landing`
+  - **Expected destination** — Home with the guide, story and Ask Gee choices
+- **Patient path** — `/rights`
+  - **Expected destination** — Six questions with wording to show, sources or contacts, and a matching Gee topic
+- **Patient path** — `/rights?topic=hearing`
+  - **Expected destination** — Hearing information as a page with document and support links
+- **Patient path** — `/rights?topic=complaints`
+  - **Expected destination** — A page with separate choices for hospital care, a doctor or a nurse
+- **Patient path** — `/rights/data-sources`
+  - **Expected destination** — Searchable forms and sources with direct links to individual records
+- **Patient path** — `/get-help`
+  - **Expected destination** — Advocacy options for hospital, extended leave and review hearings
+- **Patient path** — `/rights/privacy`
+  - **Expected destination** — Privacy information and a clear action when a chat or search is active
+- **Patient path** — `/rights/why-gee`
+  - **Expected destination** — The story behind the name Gee
+- **Patient path** — `/rights/how-it-works`
+  - **Expected destination** — How Gee works · Overview, Answer checks, Testing, Privacy and Data Sources (KB)
+- **Patient path** — `/rights/how-it-works?view=stats`
+  - **Expected destination** — Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts
+- **Patient path** — `/my-story`
+  - **Expected destination** — Standalone essay with chapter navigation and text-size controls
 
 **Know your rights.** In the [base page](sources-and-search.md#find-a-question), **Find a question** searches
 24 questions locally. Press Enter on “interpreter” to open the related answer and focus its summary.
@@ -98,14 +110,18 @@ the form or find an advocate without confirming an AI request.
 
 ### 1.2 Companion site
 
-| Companion path                                     | Expected destination                                             |
-| -------------------------------------------------- | ---------------------------------------------------------------- |
-| `/landing`                                         | Four role choices, a story link and access to the official guide |
-| `/get-help` and `/get-help/`                       | Patient sign-in with the role already selected                   |
-| `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
-| `/my-story`                                        | The shared public essay                                          |
-| `/rights/why-gee` and `/rights/operating-contract` | Public background and operating information                      |
-| `/rights/data-sources` and `/rights/privacy`       | Companion site sources and privacy information                   |
+- **Companion path** — `/landing`
+  - **Expected destination** — Four role choices, a story link and access to the official guide
+- **Companion path** — `/get-help` and `/get-help/`
+  - **Expected destination** — Patient sign-in with the role already selected
+- **Companion path** — `/rights/how-it-works?view=stats`
+  - **Expected destination** — Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts
+- **Companion path** — `/my-story`
+  - **Expected destination** — The shared public essay
+- **Companion path** — `/rights/why-gee` and `/rights/operating-contract`
+  - **Expected destination** — Public background and operating information
+- **Companion path** — `/rights/data-sources` and `/rights/privacy`
+  - **Expected destination** — Companion site sources and privacy information
 
 The four choices describe the entry screen. Their presence says nothing about account availability.
 Verify that visitors can open the official guide without signing in. Choosing to read more must leave the

@@ -1,7 +1,7 @@
 // Node.js 24. Read only the guide and named sibling checkouts. No API or credentials.
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve, sep } from 'node:path'
-import { headings, prose } from './markdown.mjs'
+import { headings, prose, repositoryEntries } from './markdown.mjs'
 import inventory from '../architecture/packages.json' with { type: 'json' }
 
 const guide = 'GeeTechnicalDocumentation'
@@ -31,7 +31,7 @@ const roots = new Map([[guide, here]])
 const mapped = inventory.groups.flatMap(group => group.items).filter(item => !item.owner)
 const repositories = new Map([...mapped, ...inventory.additionalRepositories].map(item => [item.name, item]))
 const restricted = new Set()
-for (const [, name, href] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \|/gm)) {
+for (const [, name, href] of repositoryEntries(index)) {
   if (href !== org + name) errors.add('Check the repository link for ' + name)
   const item = repositories.get(name)
   if (!item) {

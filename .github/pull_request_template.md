@@ -7,17 +7,20 @@ Explain the main trade-off. Identify affected packages and anything intentionall
 
 ## 2. Evidence
 
-Identify the tested revision, local commands, results and any skipped checks. GitHub Actions is disabled. Replace the example row with actual results.
+Identify the tested revision, local commands, results and any skipped checks. GitHub Actions is disabled. Replace the example with actual results.
 Use **Passed**, **Failed**, **Blocked** or **Not run** and explain any missing evidence.
 Include a negative case for a behaviour change. Use synthetic data in public reviews.
 
-| Requirement              | Check and environment     | Expected result           | Observed result |
-| ------------------------ | ------------------------- | ------------------------- | --------------- |
-| Clear a pending response | Resolve after Clear, mock | Discarded text stays gone | Not run         |
+- **Requirement** — Clear a pending response
+  - **Check and environment** — Resolve after Clear, mock
+  - **Expected result** — Discarded text stays gone
+  - **Observed result** — Not run
 
-- [ ] I checked affected links and reproduced the changed examples.
-- [ ] For layout changes, I recorded the GitHub viewport widths and checked reading order, text alternatives and clipping.
-- [ ] I reviewed the diff for secrets, personal content, private service details and unintended files.
+Mark each item **Done**, **Pending** or **Not applicable**.
+
+- I checked affected links and reproduced the changed examples.
+- For layout changes, I recorded the GitHub viewport widths and checked reading order, text alternatives and clipping.
+- I reviewed the diff for secrets, personal content, private service details and unintended files.
 
 ## 3. Risk and recovery
 

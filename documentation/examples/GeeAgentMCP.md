@@ -86,12 +86,14 @@ Tool maintainers own input validation and public eligibility. Client maintainers
 display. Keep client prompts free of secrets. The tool must have no access to protected collections.
 A valid ID alone never establishes that a record is public.
 
-| Condition                         | Required behaviour                                        |
-| --------------------------------- | --------------------------------------------------------- |
-| Invalid arguments                 | Reject before lookup. Do not echo input.                  |
-| Unknown or ineligible ID          | Return the same unavailable result for either condition.  |
-| Catalogue unavailable or stale    | Withhold metadata and offer a deliberate retry.           |
-| Cancelled or superseded selection | Stop pending work where possible and ignore late replies. |
+- **Condition** — Invalid arguments
+  - **Required behaviour** — Reject before lookup. Do not echo input.
+- **Condition** — Unknown or ineligible ID
+  - **Required behaviour** — Return the same unavailable result for either condition.
+- **Condition** — Catalogue unavailable or stale
+  - **Required behaviour** — Withhold metadata and offer a deliberate retry.
+- **Condition** — Cancelled or superseded selection
+  - **Required behaviour** — Stop pending work where possible and ignore late replies.
 
 Cancellation cannot retract data already sent. A retry requires a fresh review before another external request.
 

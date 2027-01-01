@@ -24,16 +24,22 @@ and an adjacent explanation. A masthead can identify the project. The diagram st
 For an empty repository, keep a clearly labelled proposal until the first authorized documentation change.
 Never infer a working service from a repository name.
 
-| Reader question                  | Required evidence                                                                |
-| -------------------------------- | -------------------------------------------------------------------------------- |
-| What can I accomplish?           | Named consumer, problem, result, ownership, non-goals and maturity               |
-| Where does this fit?             | Diagram, text equivalent, upstream inputs, downstream effects and trust boundary |
-| How do I see it work?            | Prerequisites, working directory, real commands, expected result and cleanup     |
-| What can I rely on?              | Interface, types, units, defaults, side effects, errors and compatibility        |
-| Where do I change one behaviour? | Worked example from source of truth to result with a regression check            |
-| What happens to private data?    | Fields, purpose, destination, retention, consent and prohibited logging          |
-| What if it fails?                | Recognizable symptom, safe diagnosis, failure state, recovery and verification   |
-| How do I know this is current?   | Revision or status, applicable evidence, owner or issue route and review trigger |
+- **Reader question** — What can I accomplish?
+  - **Required evidence** — Named consumer, problem, result, ownership, non-goals and maturity
+- **Reader question** — Where does this fit?
+  - **Required evidence** — Diagram, text equivalent, upstream inputs, downstream effects and trust boundary
+- **Reader question** — How do I see it work?
+  - **Required evidence** — Prerequisites, working directory, real commands, expected result and cleanup
+- **Reader question** — What can I rely on?
+  - **Required evidence** — Interface, types, units, defaults, side effects, errors and compatibility
+- **Reader question** — Where do I change one behaviour?
+  - **Required evidence** — Worked example from source of truth to result with a regression check
+- **Reader question** — What happens to private data?
+  - **Required evidence** — Fields, purpose, destination, retention, consent and prohibited logging
+- **Reader question** — What if it fails?
+  - **Required evidence** — Recognizable symptom, safe diagnosis, failure state, recovery and verification
+- **Reader question** — How do I know this is current?
+  - **Required evidence** — Revision or status, applicable evidence, owner or issue route and review trigger
 
 Keep the first screen useful. A reader should see the package purpose and either the first safe action or the
 system overview without scrolling through badges or a file tree. Add descriptive links to long sections.
@@ -81,7 +87,7 @@ Keep the advocacy link visible. Check that the page does not claim there were ze
 Define acronyms on first use. Use one title. Number reference chapters and subsections such as `## 1. Setup`
 and `### 1.1 Requirements`. Landing pages can use short unnumbered headings. Preserve published anchors when
 renaming sections. Aim for 128 characters per prose line. Keep a blank line after headings and before lists.
-Keep table columns aligned where practical. Never wrap a literal command, link destination,
+Use CommonMark lists with clear labels for comparisons. Use plain lists for checklists and bold text for warnings. Never wrap a literal command, link destination,
 citation, official form number or source identifier just to fit a width.
 
 ## 4. Keep claims traceable

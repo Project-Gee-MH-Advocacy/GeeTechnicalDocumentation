@@ -26,14 +26,24 @@ In the [classic guide](https://github.com/Project-Gee-MH-Advocacy/GeeBackendServ
 The [Knowledge Base](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/app.js) searches the underlying records.
 **Browse by question** has 17 guides plus the default option. Clearing the filters restores 250 records in this build.
 
-| Try in the base page | Expect | Regression to catch |
-| --- | --- | --- |
-| Find a question → `interpreter` → Enter | Focus moves to the open answer, proof visible. The field clears. | Query leaks into the URL or focus stays behind. |
-| `talk to a lawyer` then `see my chart` | Legal help, then medical records | Hearing paperwork outranks representation. |
-| `fix my record` | A source link to `/rights/data-sources#guide-correction` | Access and correction collapse into one result. |
-| `zzzzzzz` | No-match message and all six starting choices | Empty screen with no recovery. |
-| Knowledge Base → `wrong information` | First source key `HIMFIX` | The correction source is missing. |
-| Choose “What should I bring to my hearing?” | 13 matching records | Filtering silently resets the selected question. |
+- **Try in the base page** — Find a question → `interpreter` → Enter
+  - **Expect** — Focus moves to the open answer, proof visible. The field clears.
+  - **Regression to catch** — Query leaks into the URL or focus stays behind.
+- **Try in the base page** — `talk to a lawyer` then `see my chart`
+  - **Expect** — Legal help, then medical records
+  - **Regression to catch** — Hearing paperwork outranks representation.
+- **Try in the base page** — `fix my record`
+  - **Expect** — A source link to `/rights/data-sources#guide-correction`
+  - **Regression to catch** — Access and correction collapse into one result.
+- **Try in the base page** — `zzzzzzz`
+  - **Expect** — No-match message and all six starting choices
+  - **Regression to catch** — Empty screen with no recovery.
+- **Try in the base page** — Knowledge Base → `wrong information`
+  - **Expect** — First source key `HIMFIX`
+  - **Regression to catch** — The correction source is missing.
+- **Try in the base page** — Choose “What should I bring to my hearing?”
+  - **Expect** — 13 matching records
+  - **Regression to catch** — Filtering silently resets the selected question.
 
 [Run the browser checks](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/check.cjs) against the [base page](../LOCAL_DEVELOPMENT.md#test-both-rights-readers).
 Check the separately packaged V22 view on its own. A pass in the four-link source finder or eight-entry fixture
@@ -41,18 +51,36 @@ cannot establish the behaviour of either reader.
 
 ## 1. Know what each count measures
 
-| Local material         | Scope                               | What to verify                                  |
-| ---------------------- | ----------------------------------- | ----------------------------------------------- |
-| Classic reader at `b0a62de` | 24 questions and 17 source guides | Keyboard focus, result links and no-match recovery |
-| Knowledge Base at `b0a62de` | 250 records | Source IDs, question filters and Back |
-| Java gateway at `b0a62de` | 432 catalogue entries, 176 plans, 146 sources | Evidence selection and proof, independently of search order |
-| [Local source finder](../examples/GeeFrontendWebApplication.md) | 4 links in HTML | Two forms and two sections, with local topic choices |
-| Offline browser fixture | 8 reviewed entries                  | Direct citations and one topic filter at a time |
-| Earlier catalogue expansion | 181 entries across 171 primary URLs | 12 topics and 21 source types                   |
-| Earlier answer input | 234 concepts and 87 references | Which public material can support an answer |
-| Shared browser catalogue | 250 entries across 222 primary URLs | 93 distinct populated asset IDs, 15 topic labels and 22 source types |
-| Matching service snapshot | 256 general topics and 83 guided goals | 87 general source keys plus 58 additional keys |
-| Java candidate at `e50b9a6` | 256 base terms and 83 guided goals before expansion | 87 general and 59 guided source keys, 146 distinct keys in all |
+- **Local material** — Classic reader at `b0a62de`
+  - **Scope** — 24 questions and 17 source guides
+  - **What to verify** — Keyboard focus, result links and no-match recovery
+- **Local material** — Knowledge Base at `b0a62de`
+  - **Scope** — 250 records
+  - **What to verify** — Source IDs, question filters and Back
+- **Local material** — Java gateway at `b0a62de`
+  - **Scope** — 432 catalogue entries, 176 plans, 146 sources
+  - **What to verify** — Evidence selection and proof, independently of search order
+- **Local material** — [Local source finder](../examples/GeeFrontendWebApplication.md)
+  - **Scope** — 4 links in HTML
+  - **What to verify** — Two forms and two sections, with local topic choices
+- **Local material** — Offline browser fixture
+  - **Scope** — 8 reviewed entries
+  - **What to verify** — Direct citations and one topic filter at a time
+- **Local material** — Earlier catalogue expansion
+  - **Scope** — 181 entries across 171 primary URLs
+  - **What to verify** — 12 topics and 21 source types
+- **Local material** — Earlier answer input
+  - **Scope** — 234 concepts and 87 references
+  - **What to verify** — Which public material can support an answer
+- **Local material** — Shared browser catalogue
+  - **Scope** — 250 entries across 222 primary URLs
+  - **What to verify** — 93 distinct populated asset IDs, 15 topic labels and 22 source types
+- **Local material** — Matching service snapshot
+  - **Scope** — 256 general topics and 83 guided goals
+  - **What to verify** — 87 general source keys plus 58 additional keys
+- **Local material** — Java candidate at `e50b9a6`
+  - **Scope** — 256 base terms and 83 guided goals before expansion
+  - **What to verify** — 87 general and 59 guided source keys, 146 distinct keys in all
 
 The shared browser catalogue and matching service rows describe the application snapshot `33826bf` reviewed on 31 December 2026, separate from the web fixture.
 Count catalogue rows, distinct primary URLs and the union of source keys separately. The earlier 145 keys and current 146 keys identify
@@ -66,12 +94,14 @@ A concept in the optional answer input can draw on several references. Neither c
 The expansion embeds public catalogue rows in the page. The browser builds the search index locally.
 Keep original search text out of links, analytics and Ask Gee. Use synthetic queries in tests.
 
-| Fields                      | Meaning and checks                                                          |
-| --------------------------- | --------------------------------------------------------------------------- |
-| `title`, `caption`, `url`   | Display title, optional descriptive text and primary HTTPS destination.     |
-| `id`, `seq`, `parts`, `ref` | Asset and sequence when available, passage references and public reference. |
-| `topics`, `tags`            | Arrays of topic keys and source type labels. Keep values unique per array.  |
-| `keywords`, `related`       | Curated search terms and an array of related label and HTTPS URL pairs.     |
+- **Fields** — `title`, `caption`, `url`
+  - **Meaning and checks** — Display title, optional descriptive text and primary HTTPS destination.
+- **Fields** — `id`, `seq`, `parts`, `ref`
+  - **Meaning and checks** — Asset and sequence when available, passage references and public reference.
+- **Fields** — `topics`, `tags`
+  - **Meaning and checks** — Arrays of topic keys and source type labels. Keep values unique per array.
+- **Fields** — `keywords`, `related`
+  - **Meaning and checks** — Curated search terms and an array of related label and HTTPS URL pairs.
 
 The earlier 181-entry snapshot contains 154 entries with an asset and sequence. Of these, 60 also have a public reference.
 The other 27 entries rely on a public reference alone. Preserve sequence zero as a valid value.
@@ -102,12 +132,14 @@ is absent. Search by its full name and inspect the destination.
 [search fixture](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/search.cjs).
 The fixture checks the following record keys in order.
 
-| Input | Visible records |
-| --- | --- |
-| Direct link ending in `#form7` | `form7` |
-| Topic link ending in `#hearing` | `form7`, `review`, `clas` |
-| Search for `Form 7 and section 25` | `form7`, `review` |
-| Search for `Form 25` | No matches |
+- **Input** — Direct link ending in `#form7`
+  - **Visible records** — `form7`
+- **Input** — Topic link ending in `#hearing`
+  - **Visible records** — `form7`, `review`, `clas`
+- **Input** — Search for `Form 7 and section 25`
+  - **Visible records** — `form7`, `review`
+- **Input** — Search for `Form 25`
+  - **Visible records** — No matches
 
 Check heading focus and the destination in a rendered browser. Test the expanded filters separately.
 
@@ -119,11 +151,15 @@ Each count ignores selections in its own group. **All** counts text matches befo
 
 Use three synthetic rows and leave search blank.
 
-| Title         | Topic        | Source type           |
-| ------------- | ------------ | --------------------- |
-| Sample form   | Forms        | BC Mental Health Form |
-| Sample notice | Review panel | BC Mental Health Form |
-| Sample rule   | Review panel | BC Mental Health Act  |
+- **Title** — Sample form
+  - **Topic** — Forms
+  - **Source type** — BC Mental Health Form
+- **Title** — Sample notice
+  - **Topic** — Review panel
+  - **Source type** — BC Mental Health Form
+- **Title** — Sample rule
+  - **Topic** — Review panel
+  - **Source type** — BC Mental Health Act
 
 Select **Forms** and **BC Mental Health Form**. Only Sample form appears. Review panel shows one match.
 Add **Review panel** and expect both forms. The Act count becomes one. **All** clears tag selections while

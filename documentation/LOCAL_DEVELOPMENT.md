@@ -85,18 +85,32 @@ For an offline frontend build, run `GEE_SOURCES="$(cd .. && pwd)" bash scripts/b
 
 ## Test a package
 
-Clone the repository you want to change, then run the commands in its root. Each row works independently unless it names a sibling checkout.
+Clone the repository you want to change, then run the commands in its root. Each example works independently unless it names a sibling checkout.
 
-| Repository | What you can check | Local command |
-| --- | --- | --- |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Search, filtering and record matching | `node --test test/*.test.mjs` · Node.js 24 |
-| [GeeLargeLanguageModelPrompts](examples/GeeLargeLanguageModelPrompts.md) | Topic selection and clarification, plus all 11 rendered instructions | `bash scripts/test.sh` for routing with Node.js 24 and `bash scripts/verify.sh` for prompts with jq and a SHA-256 utility |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Whether an edit or reset invalidates consent | `bash scripts/test.sh` · Node.js 24 |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Look up public source metadata by ID | `bash scripts/test.sh` · JDK 21 |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Exercise shared deadlines and cancellation | `bash scripts/test.sh` · JDK 21 |
-| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Count attempts, including incomplete ones | `bash scripts/test.sh` · JDK 21. For browser compatibility, run `bash scripts/check-contract.sh` with Node.js 24 and a sibling `GeePrivacySafeguards`. |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Inspect the generated DEV template and test operator safeguards with simulated tools | `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test` and `sh scripts/test-dev.sh` · JDK 21, Node.js 24, npm and jq |
+- **Repository** — [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)
+  - **What you can check** — Search, filtering and record matching
+  - **Local command** — `node --test test/*.test.mjs` · Node.js 24
+- **Repository** — [GeeLargeLanguageModelPrompts](examples/GeeLargeLanguageModelPrompts.md)
+  - **What you can check** — Topic selection and clarification, plus all 11 rendered instructions
+  - **Local command** — `bash scripts/test.sh` for routing with Node.js 24 and `bash scripts/verify.sh` for prompts with jq and a SHA-256 utility
+- **Repository** — [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)
+  - **What you can check** — Whether an edit or reset invalidates consent
+  - **Local command** — `bash scripts/test.sh` · Node.js 24
+- **Repository** — [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)
+  - **What you can check** — Look up public source metadata by ID
+  - **Local command** — `bash scripts/test.sh` · JDK 21
+- **Repository** — [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)
+  - **What you can check** — Exercise shared deadlines and cancellation
+  - **Local command** — `bash scripts/test.sh` · JDK 21
+- **Repository** — [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker)
+  - **What you can check** — Check which claims have enough supporting evidence
+  - **Local command** — `bash scripts/test.sh` · JDK 21
+- **Repository** — [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)
+  - **What you can check** — Count attempts, including incomplete ones
+  - **Local command** — `bash scripts/test.sh` · JDK 21. For browser compatibility, run `bash scripts/check-contract.sh` with Node.js 24 and a sibling `GeePrivacySafeguards`.
+- **Repository** — [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK)
+  - **What you can check** — Inspect the generated DEV template and test operator safeguards with simulated tools
+  - **Local command** — `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test` and `sh scripts/test-dev.sh` · JDK 21, Node.js 24, npm and jq
 
 For Java, check both `java -version` and `javac -version`. The four libraries require **JDK 21**, including the compiler. Their scripts compile into temporary directories and remove the classes on exit. The following focused checks also run in `GeeTestingPlatform` without a browser.
 

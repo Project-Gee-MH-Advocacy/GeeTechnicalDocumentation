@@ -29,11 +29,15 @@ Test the most damaging plausible failure before cosmetic edge cases. Keep unrela
 regression check. For example, resolve an answer after a person clears the conversation. If the discarded text
 returns, withhold the release and require a test that resolves the pending promise after clearing.
 
-| Finding | Examples                                                           | Decision                             |
-| ------- | ------------------------------------------------------------------ | ------------------------------------ |
-| Blocker | Disclosure, unsafe guidance, access bypass, destructive data loss  | Stop. Contain exposure and retest.   |
-| Major   | Wrong result, broken quickstart, lost fallback, misleading diagram | Resolve before accepting the change. |
-| Minor   | Local clarity or maintenance issue with a specific cost            | Fix or record a bounded follow-up.   |
+- **Finding** — Blocker
+  - **Examples** — Disclosure, unsafe guidance, access bypass, destructive data loss
+  - **Decision** — Stop. Contain exposure and retest.
+- **Finding** — Major
+  - **Examples** — Wrong result, broken quickstart, lost fallback, misleading diagram
+  - **Decision** — Resolve before accepting the change.
+- **Finding** — Minor
+  - **Examples** — Local clarity or maintenance issue with a specific cost
+  - **Decision** — Fix or record a bounded follow-up.
 
 An unverified critical assumption is a reason to withhold approval even when no defect was demonstrated.
 An independent review must identify its scope and evidence. An assistant's verdict cannot authorize a release.
@@ -51,14 +55,18 @@ Compare exact counts before rounding. Never average repositories together. Recor
 separate from the 13 contributor suites. The [coverage runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/4ea383acd238441d0759637bb0483b59f10e2d36/test/JavaCoverage.java)
 includes unexecuted application classes. It excludes tests, helpers and code owned by other repositories.
 
-| Change              | Minimum meaningful check                                                         |
-| ------------------- | -------------------------------------------------------------------------------- |
-| Local interaction   | Keyboard path, empty state, focus recovery, repeated input and mobile layout     |
-| Service contract    | Current and previous consumers, malformed data, denial, expiry and timeout       |
-| Side-effecting work | Duplicate request, uncertain outcome, interrupted operation and reconciliation   |
-| Evidence or prompt  | Unsupported claim, missing qualification, conflict, stale edition and fallback   |
-| Infrastructure      | Template assertions, intended diff, denied access, recovery and replacement risk |
-| Documentation       | Clean walkthrough, rendered diagrams, valid links and reproducible examples      |
+- **Change** — Local interaction
+  - **Minimum meaningful check** — Keyboard path, empty state, focus recovery, repeated input and mobile layout
+- **Change** — Service contract
+  - **Minimum meaningful check** — Current and previous consumers, malformed data, denial, expiry and timeout
+- **Change** — Side-effecting work
+  - **Minimum meaningful check** — Duplicate request, uncertain outcome, interrupted operation and reconciliation
+- **Change** — Evidence or prompt
+  - **Minimum meaningful check** — Unsupported claim, missing qualification, conflict, stale edition and fallback
+- **Change** — Infrastructure
+  - **Minimum meaningful check** — Template assertions, intended diff, denied access, recovery and replacement risk
+- **Change** — Documentation
+  - **Minimum meaningful check** — Clean walkthrough, rendered diagrams, valid links and reproducible examples
 
 Capture the revision, environment, fixture, exact check and observed outcome.
 Record **Passed**, **Failed**, **Blocked** or **Not run** with a reason. Never count a skipped required check
