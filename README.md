@@ -128,6 +128,7 @@ The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation sta
 <a name="request-flow"></a>
 <a name="website-and-api"></a>
 <a name="page-delivery-and-api-routes"></a>
+<a name="amazon-bedrock-and-fact-checker"></a>
 
 ## Amazon Bedrock and Oracle
 
@@ -140,6 +141,7 @@ An eligible **`POST /gee-answer`** request goes through three steps.
 A `status` request checks readiness without generating an answer. **`POST /answer-metrics`** carries numeric reports separately.
 
 <a name="reproduce-an-oracle-decision"></a>
+<a name="reproduce-a-fact-checker-decision"></a>
 <a name="decode-the-request-and-inspect-the-evidence"></a>
 
 ### What confidence means
