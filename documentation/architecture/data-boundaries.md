@@ -12,7 +12,7 @@
 </p>
 
 Start with the action, then inspect the request. **Rights questions use codes. Everyday chat can send text.**
-Both paths share `POST /gee-answer` and a question-free readiness check. [Contract §9.2](../contract/Gee-Operating-Contract.md#92-what-may-leave-the-device)
+Both paths share `POST /gee-answer` and a question-free readiness check. [Contract §9.2](../../GEE-OPERATING-CONTRACT.md#92-what-may-leave-the-device)
 defines the permitted content. The [source review](verification.md) identifies the tested build.
 The [offline hearing example](../ENGINEERING.md#run-the-example) exercises reviewed rights requests only.
 

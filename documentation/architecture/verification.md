@@ -50,7 +50,7 @@ A branch name or a matching catalogue alone cannot identify a deployed page.
 
 ### Suggestions and consent
 
-[Contract v1.28 §4.1](../contract/Gee-Operating-Contract.md#41-turn-taking-and-suggested-prompts) says a suggestion
+[Contract v1.28 §4.1](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/c29acb3a71ab4aa116cac01fc592649984540622/contract/Gee-Operating-Contract.md#41-turn-taking-and-suggested-prompts) says a suggestion
 normally fills the composer. It allows clearly labelled immediate replies in a designated local preset interface.
 The [website code](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ask.js) calls the submission path on a tap when the composer is empty.
 With AI ready and **Customize** off, an eligible rights suggestion can therefore send codes.
@@ -59,7 +59,7 @@ A draft blocks the tap. **Customize** adds review before the coded request.
 This difference matters even when no wording leaves the tab. A topic can reveal a sensitive interest.
 Before accepting that flow as compliant, verify whether the local preset exception applies to this networked path.
 Otherwise align the browser with the fill-first rule or obtain a reviewed change to the controlling contract.
-The [backend contract](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/Gee-Operating-Contract.md) and the [published copy](../contract/Gee-Operating-Contract.md)
+The [backend contract](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/Gee-Operating-Contract.md) and the [published copy at the time](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/c29acb3a71ab4aa116cac01fc592649984540622/contract/Gee-Operating-Contract.md)
 matched byte for byte. Change the upstream source through review and regenerate the copy.
 
 ## 3. Reproduction record
