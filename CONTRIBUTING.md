@@ -20,7 +20,7 @@ Include the phrase, the result you got, what you expected and why. For a change 
 1. Fork the relevant repository. Branch from its current default branch. The [local guide](LOCAL_DEVELOPMENT.md) walks through a search regression from start to finish.
 2. Show the existing result with a failing test or reproducible steps. Add a passing comparison so a fix for one phrase cannot silently break the other.
 3. Change the smallest piece that explains the difference. Update the example, contract or diagram if its meaning changed.
-4. Run the [checks for the affected package](LOCAL_DEVELOPMENT.md#test-a-package). For a dependency change, the [assembled page check](LOCAL_DEVELOPMENT.md#check-several-repositories-together) needs the private prompts repository. If you lack access, include your [public search test results](LOCAL_DEVELOPMENT.md#preview-the-source-finder) and ask a maintainer to run that check.
+4. Run the [checks for the affected package](LOCAL_DEVELOPMENT.md#test-a-package). For a dependency change, the [assembled page check](LOCAL_DEVELOPMENT.md#check-several-repositories-together) needs the private prompts and privacy repositories. If you lack access, include your [public search test results](LOCAL_DEVELOPMENT.md#preview-the-source-finder) and ask a maintainer to run that check.
 5. Open a pull request against the upstream repository. Show the before and after, the revision, commands and results, and any checks you could not run. GitHub Actions is paused.
 
 A useful review answers two questions. What can the reader do now? What remains available if that step fails?

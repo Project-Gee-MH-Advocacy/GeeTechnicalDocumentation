@@ -16,7 +16,7 @@
         },
         {
           "name": "GeePrivacySafeguards",
-          "visibility": "public",
+          "visibility": "private",
           "role": "One-use confirmation"
         }
       ]
@@ -27,7 +27,7 @@
       "items": [
         {
           "name": "GeeBackendService",
-          "visibility": "private",
+          "visibility": "public",
           "role": "Website, API and DEV agent"
         },
         {

@@ -114,7 +114,7 @@ separately from Java evidence coverage. None of these checks establishes which b
 
 ## 2. Design by responsibility
 
-The public package boundaries allow a user-facing change to be reviewed without distributing private service code.
+Public repositories expose source code. Access to deployed services and private dependencies is controlled separately.
 Keep calls in process where a separate network hop would add cost or latency without improving isolation.
 
 | Package                       | Owns                                                        | Does not own                                     |
@@ -124,10 +124,10 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeAgentOrchestrator          | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
 | GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
 | GeeAwsInfrastructureCDK       | CDK definition for a private DEV Java function      | Application decisions or prompts                 |
-| GeeBackendService (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
+| GeeBackendService             | Protected operations, independent validation and API access | Access to deployment credentials or data        |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
 | GeeLargeLanguageModelPrompts (private) | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
-| GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
+| GeePrivacySafeguards (private) | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
@@ -136,7 +136,7 @@ Keep engineering prompts outside the patient request path. Review patient-facing
 
 ### Private DEV package boundaries
 
-The [private Java packages](../ENGINEERING.md#private-java-packages) build inside GeeBackendService.
+The [Java DEV packages](../ENGINEERING.md#java-dev-packages) build inside GeeBackendService.
 GeeRpcFormat validates the request and reply. GeeAgentBusinessLogicImpl uses the shared orchestrator, prompts and Fact Checker inside the handler. These two packages share the backend revision. The browser build only needs the topic selector from the prompts repository.
 
 ```mermaid

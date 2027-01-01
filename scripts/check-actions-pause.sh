@@ -23,7 +23,7 @@ for repo in "${repos[@]}"; do
   expected=false
   wanted=''
   visibility=public
-  if [[ "$repo" == GeeBackendService || "$repo" == GeeLargeLanguageModelPrompts ]]; then
+  if [[ "$repo" == GeePrivacySafeguards || "$repo" == GeeLargeLanguageModelPrompts ]]; then
     visibility=private
   fi
   if ! actual=$(gh api --hostname github.com "repos/$owner/$repo" --jq '.visibility + "/" + .default_branch') ||

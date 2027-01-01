@@ -243,7 +243,7 @@ the query and the other group’s selections. This lets a reader see which other
 The offline fixture tests one topic at a time.
 The [four-record source finder](examples/GeeFrontendWebApplication.md) has public search tests.
 The full build imports the browser module from the [private prompts package](examples/GeeLargeLanguageModelPrompts.md)
-and the public privacy module to filter local records without a model request.
+and the browser module from [GeePrivacySafeguards](examples/GeePrivacySafeguards.md), also private, to filter local records without a model request.
 
 ### Reading Our Stats
 
@@ -311,8 +311,8 @@ again when the reader sends.
 
 | Component | Input and result | When processing stops |
 | --- | --- | --- |
-| [GeeRpcFormat](#private-java-packages) | Checks the internal messages passed between components. The public website keeps its own [wire format](architecture/service-contract.md). | An unknown version or unexpected field stops the handoff. |
-| [GeeAgentBusinessLogicImpl](#private-java-packages) | Connects the selected evidence and pinned prompts to the draft and review operations. | Without matching evidence, return the outcome alone. |
+| [GeeRpcFormat](#java-dev-packages) | Checks the internal messages passed between components. The public website keeps its own [wire format](architecture/service-contract.md). | An unknown version or unexpected field stops the handoff. |
+| [GeeAgentBusinessLogicImpl](#java-dev-packages) | Connects the selected evidence and pinned prompts to the draft and review operations. | Without matching evidence, return the outcome alone. |
 | [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) | Takes the selection, deadline and cancellation signal. The time budget includes queueing, retrieval, generation and verification. | A cancelled or expired request returns no draft. |
 | [GeeAgentMCP](#source-selection-prompts-and-model-profiles) and the catalogue | Resolve an approved source ID to its title, URL and edition. The catalogue supplies up to 128 passages from at most seven sources. | A title alone cannot support a claim. A changed edition needs a fresh review. |
 | [Generation and audit prompts](#generation-and-audit-contracts) | Bedrock receives a general question and reviewed passages. A second call audits the ordered draft against those passages. | Missing or unknown citations block the draft before the audit. |
@@ -378,7 +378,7 @@ A startup `status` request checks availability without sending a question. It st
 
 The Java 21 agent in **GeeBackendService** runs fictional scenarios through a simulated model.
 The handler counts a start before validating the input and schedules an aggregate export even when
-validation fails. The [two private packages](#private-java-packages) build separately from the handler.
+validation fails. The [two internal packages](#java-dev-packages) build separately from the handler.
 
 In the `map` case the reader gets a cited answer. In `unsupported` the agent withholds the draft.
 In `cancel` it stops before returning an answer.
@@ -391,9 +391,11 @@ In `cancel` it stops before returning an answer.
 | [CDK operator tests](examples/GeeAwsInfrastructureCDK.md#1-review-a-change) | Simulated AWS commands | Nine invocations without cloud access |
 | [DEV smoke check](examples/GeeAwsInfrastructureCDK.md) | After a private DEV deployment | Check that the runtime is `java21`, the digest matches and only `map` returns text across the same nine cases |
 
-### Private Java packages
+<a name="private-java-packages"></a>
 
-Both packages live under `agent/` in **GeeBackendService**. The source links below require repository access.
+### Java DEV packages
+
+Both packages are public under `agent/` in **GeeBackendService**. The RPC build works offline. The business logic build also needs read access to **GeeLargeLanguageModelPrompts**.
 Anyone can run the [public adapter tests](LOCAL_DEVELOPMENT.md#test-a-package) with Bash and JDK 21.
 
 | Package | Contract | Run from the backend root |
@@ -497,16 +499,15 @@ separately from page views, synthetic probes and optional usage totals.
 ## Testing the public contracts
 
 The [local development guide](LOCAL_DEVELOPMENT.md#test-a-package) lists the Bash and JDK 21 checks.
-The public Java adapter accepts fictional cases. It does not need the private host, cloud credentials or a model endpoint.
+The public Java adapter accepts fictional cases. It does not need the deployed service, cloud credentials or a model endpoint.
 
 ## Release checks
 
-**DEV deployments** · Only private GeeBackendService runs [DEV web](architecture/aws.md#github-actions-for-dev-web)
-and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Both start on relevant
-main pushes. Each has its own AWS role and live checks. The migration pause ended on 1 January 2027 UTC.
-Keep repository Actions on during publishing. Keep the other four workflows manually disabled.
+**DEV deployments** · GeeBackendService defines workflows for [DEV web](architecture/aws.md#github-actions-for-dev-web)
+and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Both require a private repository.
+GitHub skips these jobs while the source is public. Each workflow has its own AWS role and live checks.
 
-Test the audit offline with `bash scripts/test-actions-pause.sh`. The ten cases cover the expected setup,
+Test the audit offline with `bash scripts/test-actions-pause.sh`. The twelve cases cover repository visibility,
 repository shutdown with both DEV jobs active, a missing or additional job, an enabled history repository, a public
 prompt catalogue and an unavailable API. GeeAgentFactChecker has no workflows. Its empty workflow list passes
 only when GitHub confirms that Actions is disabled. Check both repository and workflow settings after any move.

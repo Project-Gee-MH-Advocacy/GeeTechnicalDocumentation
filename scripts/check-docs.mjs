@@ -148,7 +148,7 @@ const items = catalogue.groups.flatMap(group => group.items)
 const active = items.filter(item => !item.owner)
 const internal = items.filter(item => item.owner)
 const components = active.map(item => item.name).sort()
-const privatePackages = internal.map(item => item.name).sort()
+const internalPackages = internal.map(item => item.name).sort()
 const componentIndex = readme.split('### Repository index')[1]?.split(/^##+ /m)[0] ?? ''
 const listed = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
 const audit = read('scripts/check-actions-pause.sh')
@@ -162,7 +162,7 @@ if (listed.join('|') !== components.join('|') || inventory.sort().join('|') !== 
 }
 const org = 'https://github.com/Project-Gee-MH-Advocacy/'
 const privateRepos = active.filter(r => r.visibility === 'private').map(r => r.name).sort()
-if (privateRepos.join('|') !== 'GeeBackendService|GeeLargeLanguageModelPrompts') {
+if (privateRepos.join('|') !== 'GeeLargeLanguageModelPrompts|GeePrivacySafeguards') {
   errors.push('architecture/packages.json → verify both private repositories')
 }
 for (const {name, visibility} of active) {
@@ -173,7 +173,7 @@ for (const {name, visibility} of active) {
 requireLabels('README.md', readme, [components.length + ' active repositories',
   (components.length-privateRepos.length)+' public repositories and '+privateRepos.length+' private repositories'])
 for (const {name,owner} of internal) {
-  if (!privateRepos.includes(owner)) errors.push(name + ' → unknown private host')
+  if (!components.includes(owner)) errors.push(name + ' → unknown host repository')
   requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])
 }
 for (const {name,successor} of catalogue.history) {
@@ -207,7 +207,7 @@ requireLabels('architecture/aws.md', aws, [platform.size + ' Project Gee CloudFo
   counts.get('Lambda::Function') + ' Lambda functions', counts.get('ApiGatewayV2::Route') + ' route records',
   counts.get('IAM::Role') + ' IAM roles', counts.get('Logs::LogGroup') + ' log groups', counts.get('CloudWatch::Alarm') + ' alarms'])
 const architectureLabels = [
-  ...components, ...privatePackages, 'Amazon API Gateway', 'Amazon Bedrock', 'DynamoDB', 'Amazon S3',
+  ...components, ...internalPackages, 'Amazon API Gateway', 'Amazon Bedrock', 'DynamoDB', 'Amazon S3',
   'Java 21 on AWS Lambda', 'EventBridge', 'CloudWatch', 'gee-find-answer', 'gee-fact-check', ...routes,
   'GET /rights', 'Service Quotas', 'AWS Backup', 'Amazon S3 Vectors', 'Amazon GuardDuty'
 ]
@@ -240,7 +240,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'DEPLOYED', 'Fact Checker confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...privatePackages, ...answerComponents
+      branding, 'ProjectGee.com', 'DEPLOYED', 'Fact Checker confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...internalPackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)
@@ -249,7 +249,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (family === 'system' || views.includes(family)) {
     if (family === 'system' || family === 'packages') {
-      requireLabels(file, visible, [...components, ...privatePackages, components.length + ' ACTIVE REPOSITORIES'])
+      requireLabels(file, visible, [...components, ...internalPackages, components.length + ' ACTIVE REPOSITORIES'])
       const cards = [...svg.matchAll(/<g data-package="(\w+)">/g)].map(m => m[1]).sort()
       if (cards.join('|') !== directory.join('|')) errors.push(file+' → verify package ownership cards')
     }
@@ -262,7 +262,7 @@ for (const name of ['project-gee', ...layouts]) {
     }
   }
   if (family === 'request') {
-    requireLabels(file, visible, ['JAVA INTEGRATION DESIGN', question, ...routes, ...answerComponents, ...privatePackages])
+    requireLabels(file, visible, ['JAVA INTEGRATION DESIGN', question, ...routes, ...answerComponents, ...internalPackages])
     const steps = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g)]
     if (steps.length !== 9 || steps.some(([, x, y], i) =>
       x !== steps[0][1] || (i > 0 && Number(y) <= Number(steps[i - 1][2])))) {

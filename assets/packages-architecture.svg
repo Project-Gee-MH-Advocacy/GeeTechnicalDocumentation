@@ -21,27 +21,27 @@
 <text x="368.3333333333333" y="266" font-size="16" fill="#3d536d" font-weight="400" data-right="655.6666666666666">Routing, drafts and audits</text>
 </g>
 <g data-package="GeePrivacySafeguards">
-<rect x="682.6666666666666" y="186" width="313.3333333333333" height="102" rx="12" fill="white" stroke="#cedae5"/>
-<text x="697.6666666666666" y="210" font-size="12" fill="#006b5a" font-weight="700" data-right="985">PUBLIC REPOSITORY</text>
+<rect x="682.6666666666666" y="186" width="313.3333333333333" height="102" rx="12" fill="#fff5e8" stroke="#cedae5"/>
+<text x="697.6666666666666" y="210" font-size="12" fill="#8c430d" font-weight="700" data-right="985">PRIVATE REPOSITORY</text>
 <text x="697.6666666666666" y="240" font-size="18.5" fill="#11263e" font-weight="700" data-right="985">GeePrivacySafeguards</text>
 <text x="697.6666666666666" y="266" font-size="16" fill="#3d536d" font-weight="400" data-right="985">One-use confirmation</text>
 </g>
 <text x="24" y="325" font-size="19" fill="#12475d" font-weight="700" data-right="996">Backend   ·   Two Java packages live inside the host</text>
 <g data-package="GeeBackendService">
-<rect x="24" y="339" width="313.3333333333333" height="102" rx="12" fill="#fff5e8" stroke="#cedae5"/>
-<text x="39" y="363" font-size="12" fill="#8c430d" font-weight="700" data-right="326.3333333333333">PRIVATE REPOSITORY</text>
+<rect x="24" y="339" width="313.3333333333333" height="102" rx="12" fill="white" stroke="#cedae5"/>
+<text x="39" y="363" font-size="12" fill="#006b5a" font-weight="700" data-right="326.3333333333333">PUBLIC REPOSITORY</text>
 <text x="39" y="393" font-size="18.5" fill="#11263e" font-weight="700" data-right="326.3333333333333">GeeBackendService</text>
 <text x="39" y="419" font-size="16" fill="#3d536d" font-weight="400" data-right="326.3333333333333">Website, API and DEV agent</text>
 </g>
 <g data-package="GeeRpcFormat">
 <rect x="353.3333333333333" y="339" width="313.3333333333333" height="102" rx="12" fill="#f5f1ff" stroke="#cedae5"/>
-<text x="368.3333333333333" y="363" font-size="12" fill="#674899" font-weight="700" data-right="655.6666666666666">PRIVATE PACKAGE</text>
+<text x="368.3333333333333" y="363" font-size="12" fill="#674899" font-weight="700" data-right="655.6666666666666">INTERNAL PACKAGE</text>
 <text x="368.3333333333333" y="393" font-size="18.5" fill="#11263e" font-weight="700" data-right="655.6666666666666">GeeRpcFormat</text>
 <text x="368.3333333333333" y="419" font-size="16" fill="#3d536d" font-weight="400" data-right="655.6666666666666">Message and asset schemas</text>
 </g>
 <g data-package="GeeAgentBusinessLogicImpl">
 <rect x="682.6666666666666" y="339" width="313.3333333333333" height="102" rx="12" fill="#f5f1ff" stroke="#cedae5"/>
-<text x="697.6666666666666" y="363" font-size="12" fill="#674899" font-weight="700" data-right="985">PRIVATE PACKAGE</text>
+<text x="697.6666666666666" y="363" font-size="12" fill="#674899" font-weight="700" data-right="985">INTERNAL PACKAGE</text>
 <text x="697.6666666666666" y="393" font-size="18.5" fill="#11263e" font-weight="700" data-right="985">GeeAgentBusinessLogicImpl</text>
 <text x="697.6666666666666" y="419" font-size="16" fill="#3d536d" font-weight="400" data-right="985">Draft and review callbacks</text>
 </g>

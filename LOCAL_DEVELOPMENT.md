@@ -46,14 +46,14 @@ cd GeeFrontendWebApplication
 node --test test/*.test.mjs
 ```
 
-**Full preview requires private access.** The build uses Bash, a SHA-256 utility and Git credentials with read access to `GeeLargeLanguageModelPrompts`. If you already have both module checkouts, use the [offline build](#check-several-repositories-together) instead.
+**Full preview requires private access.** The build uses Bash, a SHA-256 utility and Git credentials with read access to `GeeLargeLanguageModelPrompts` and `GeePrivacySafeguards`. If you already have both module checkouts, use the [offline build](#check-several-repositories-together) instead.
 
 ```bash
 bash scripts/build.sh
 node scripts/serve.mjs
 ```
 
-The build checks the routing and privacy modules against the revisions and digests in [`modules.lock`](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock), runs the tests and replaces its generated `dist/` directory. Only `src/routing.mjs` from the private package goes into the browser build. Wait for `Ready in dist/`, then open the printed `http://127.0.0.1` address, including its port.
+The build checks the routing and privacy modules against the revisions and digests in [`modules.lock`](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock), runs the tests and replaces its generated `dist/` directory. The build copies `src/routing.mjs` and `src/privacy.mjs` from the two private repositories. Wait for `Ready in dist/`, then open the printed `http://127.0.0.1` address, including its port.
 
 1. Search for **Form 7 and Section 25**. You should see two records.
 2. Choose **Forms** to isolate the application. Select **All** to restore both.
@@ -63,7 +63,7 @@ The server keeps built files in memory. Stop it with **Ctrl+C**, rebuild and res
 
 ### Check several repositories together
 
-The assembled page check uses four public repositories and the private `GeeLargeLanguageModelPrompts` checkout. Start in the **parent directory** of the frontend and test checkouts above. Use the [integration guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) for exact revisions when reproducing a run.
+The assembled page check uses three public repositories and the private `GeeLargeLanguageModelPrompts` and `GeePrivacySafeguards` checkouts. Start in the **parent directory** of the frontend and test checkouts above. Use the [integration guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) for exact revisions when reproducing a run.
 
 ```bash
 for repo in GeeLargeLanguageModelPrompts GeePrivacySafeguards GeeAgentTelemetry
@@ -86,7 +86,7 @@ Clone the repository you want to change, then run the commands in its root. Each
 | --- | --- | --- |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Search, filtering and record matching | `node --test test/*.test.mjs` · Node.js 24 |
 | [GeeLargeLanguageModelPrompts](examples/GeeLargeLanguageModelPrompts.md) **Private** | Topic selection and clarification, plus all 11 rendered instructions | `bash scripts/test.sh` for routing with Node.js 24 and `bash scripts/verify.sh` for prompts with jq and a SHA-256 utility |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Whether an edit or reset invalidates consent | `bash scripts/test.sh` · Node.js 24 |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) **Private** | Whether an edit or reset invalidates consent | `bash scripts/test.sh` · Node.js 24 |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Look up public source metadata by ID | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Exercise shared deadlines and cancellation | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |

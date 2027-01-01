@@ -102,9 +102,9 @@ The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation sta
 <summary><strong>Package map · 9 public repositories, 2 private repositories and 2 internal Java packages</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=78fb5fbca439">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=7be123eb3254">
-  <img src="assets/packages-architecture.svg?v=742a59908d99" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=24dac7ad6396">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=3fea9baee418">
+  <img src="assets/packages-architecture.svg?v=7220efbbfeba" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
 [Find the source](PACKAGES.md#follow-the-code) · [Trace build dependencies](PACKAGES.md#build-dependencies)
@@ -154,7 +154,7 @@ The website’s **Fact Checker confidence** describes how much of a reply has su
 
 **9 public repositories and 2 private repositories** make up the active project. The [package guide](PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](PACKAGES.md#build-dependencies) show which other packages need to pick it up.
 
-**GeeLargeLanguageModelPrompts is private.** Anyone can run the [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder). A full source finder build needs read access to copy the reviewed browser module. The model instructions stay out of the browser.
+Anyone can run the [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full build needs read access to two private repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
 ### Repository index
 
@@ -165,16 +165,18 @@ The website’s **Fact Checker confidence** describes how much of a reply has su
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Public | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Public | [Client and service counts](examples/GeeAgentTelemetry.md) |
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Public | [TypeScript CDK for the private Java DEV function](examples/GeeAwsInfrastructureCDK.md) |
-| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
+| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Public | [Website API](architecture/aws.md#public-website) and [Java DEV packages](ENGINEERING.md#java-dev-packages) |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Public | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
 | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | **Private** | [Browser routing](examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Public | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | **Private** | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Public | [Architecture and standards](architecture/system-design.md) |
 | [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Public | [13 contributor suites and source finder integration](examples/GeeTestingPlatform.md) |
 
-### Inside the private backend
+<a name="inside-the-private-backend"></a>
 
-Two Java 21 packages live under `GeeBackendService/agent/`. They share the backend’s access controls and Git history.
+### Inside GeeBackendService
+
+Both Java 21 packages are public under `GeeBackendService/agent/`. Access to deployed DEV services requires separate AWS permissions.
 
 - [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, model callbacks and evidence checks.
 - [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and asset schemas.
@@ -219,4 +221,4 @@ The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) che
 | Can the server finish after a reader cancels? | [Shared deadline](ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](ENGINEERING.md#outcomes-and-failure-paths) |
 | What’s deployed, and how do I check a change? | [Stack inventory](architecture/aws.md#stack-inventory) · [Acceptance cases](quality/acceptance-cases.md) · [Engineering standards](standards/engineering.md) · [Release checks](ENGINEERING.md#release-checks) |
 
-GitHub Actions is paused in this documentation repository. Only the private backend runs [DEV web](architecture/aws.md#github-actions-for-dev-web) and [DEV workers](architecture/aws.md#github-actions-for-dev-workers). Run documentation checks locally. Include the revision, commands and local results with your change. [Check the documentation](LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)
+GitHub Actions is paused in this documentation repository. The [DEV web](architecture/aws.md#github-actions-for-dev-web) and [DEV worker](architecture/aws.md#github-actions-for-dev-workers) jobs skip builds and deployments while GeeBackendService is public. Run documentation checks locally. Include the revision, commands and local results with your change. [Check the documentation](LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)

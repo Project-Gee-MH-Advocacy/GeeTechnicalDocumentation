@@ -13,7 +13,7 @@
 
 **Proposed Java design** · [Deployment snapshot](aws.md#public-website) · [Website gateway and DEV agent](../ENGINEERING.md#java-integration-design)
 
-The browser offers a local answer before asking the reader to share a selection. The private backend decides
+The browser offers a local answer before asking the reader to share a selection. The backend decides
 whether to accept it. The routes below describe the [system architecture](system-design.md#21-follow-the-three-public-routes).
 The Java libraries define the in-process contracts. Verify the deployed service separately.
 

@@ -151,7 +151,7 @@ own diagrams, compatibility rules and build commands under their parent reposito
 Keep historical repositories separate and give each internal package its parent repository. Regenerate the
 [architecture diagrams](../scripts/system-architecture.mjs) and check both README modes after an access change.
 
-If you also have the private `GeeBackendService` and `GeeLargeLanguageModelPrompts` checkouts alongside the public repositories, add `--include-private`.
+If you also have the private `GeePrivacySafeguards` and `GeeLargeLanguageModelPrompts` checkouts alongside the public repositories, add `--include-private`.
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
 Review pinned historical links, source files, rendered diagrams and external websites separately.
 

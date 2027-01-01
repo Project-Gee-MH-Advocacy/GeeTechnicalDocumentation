@@ -219,7 +219,7 @@ export function renderArchitecture(layout, part = 'system') {
       for (const [i, entry] of items.entries()) {
         const { name, role, visibility, owner } = entry
         const x = pad + (narrow ? 0 : i*(w+gap))
-        const access = owner ? 'PRIVATE PACKAGE' : visibility.toUpperCase()+' REPOSITORY'
+        const access = owner ? 'INTERNAL PACKAGE' : visibility.toUpperCase()+' REPOSITORY'
         const tint = owner ? '#674899' : visibility === 'private' ? '#8c430d' : '#006b5a'
         const background = owner ? '#f5f1ff' : visibility === 'private' ? '#fff5e8' : 'white'
         const cdk = name === 'GeeAwsInfrastructureCDK'

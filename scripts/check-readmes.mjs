@@ -48,8 +48,9 @@ for (const [name, root] of roots) {
   if (!body.includes(nav)) errors.add(name + ' needs the shared navigation')
   if (!body.includes('> **Local verification**')) errors.add(name + ' needs a local check')
   if (name === 'GeeBackendService') {
-    if (!body.includes('GitHub Actions runs only [DEV web]') || !body.includes('[DEV workers](#github-actions-for-dev-workers)')) {
-      errors.add('Describe the two private DEV workflows')
+    if (!body.includes('[DEV web](#github-actions-for-dev-web)') || !body.includes('[DEV workers](#github-actions-for-dev-workers)') ||
+        !body.includes('github.event.repository.private == true') || !body.includes('While this repository is public, GitHub skips')) {
+      errors.add('Describe the two DEV workflows and their private repository requirement')
     }
   } else if (overview.includes('GitHub Actions is paused') !== body.includes('GitHub Actions is paused')) {
     errors.add(name + ' disagrees with the guide on the GitHub Actions pause')

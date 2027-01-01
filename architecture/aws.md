@@ -69,11 +69,11 @@ The health log group retains seven days, the answer log group 14 days and the si
 
 ### GitHub Actions for DEV web
 
-The move to private **GeeBackendService** paused Actions and copied workflows that referenced the
-retired repository. On 1 January 2027 UTC both DEV roles and workflows moved to the private repository’s
-immutable identity on main. Leave the deprecated repository disabled. Avoid skip-CI directives on DEV pushes.
+**GeeBackendService is public.** Both DEV builds require `github.event.repository.private == true`.
+GitHub skips them in the public repository. Access to the AWS functions remains restricted.
+The verified deployments below ran when the repository was private.
 
-Web handler, workflow and build changes trigger DEV web. Changing the shared identity check triggers both
+Web handler, workflow and build changes match the DEV web trigger. Changes to the shared identity check match both
 workflows. Each build must pass before its deployment receives temporary AWS credentials. Revision
 `c59a1749` triggered both automatically. The web job passed nine tests and verified the live digest,
 signed HTTP 200 and anonymous HTTP 403. The build already matched AWS, so it skipped the stack write.
@@ -89,8 +89,8 @@ request returned HTTP 403. The processing workers, Java agent, Alpha, Gamma and 
 
 ### GitHub Actions for DEV workers
 
-Worker inputs, tests, packaging and workflow changes on main trigger a Java 21 build.
-The same private push passed eight processing tests, six deployment tests and all seven live fixture
+The worker build has the same private-repository requirement as DEV web. It watches worker inputs, tests, packaging and workflow changes on main.
+The earlier private push passed eight processing tests, six deployment tests and all seven live fixture
 checks. The deployed ZIP already matched the build, so CloudFormation needed no changes.
 
 Processing and deployment
@@ -125,7 +125,7 @@ was disabled and the pipeline did not poll for changes.
 The pipeline ends at Verify. A successful build establishes which source revision passed the build checks.
 It does not establish that the DEV application, Alpha, Gamma or a public site changed. For a deployment
 claim, check the target independently. Maintainers can find the execution and artifact checks in the
-private backend README under **Manual AWS DEV verification**.
+backend README under **Manual AWS DEV verification**.
 
 ### What reaches AWS DEV after CodeBuild
 
@@ -161,12 +161,12 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=78fb5fbca439">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=7be123eb3254">
-  <img src="../assets/packages-architecture.svg?v=742a59908d99" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=24dac7ad6396">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=3fea9baee418">
+  <img src="../assets/packages-architecture.svg?v=7220efbbfeba" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-The [package map](../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the private backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The [package map](../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
 
 ## Stack inventory
 
