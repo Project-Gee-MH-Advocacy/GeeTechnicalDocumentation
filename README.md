@@ -2,11 +2,13 @@
 
 **Project Gee helps people held under B.C.’s *Mental Health Act* find out what they can do next.** The [rights guide](https://projectgee.com/rights) brings together plain-language explanations, official forms and a way to reach an independent advocate. Anyone can use it without an account.
 
+The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for every chat reply. It explains how Gee must protect personal information and respond to urgent requests for help. When answering questions about rights, Gee must cite its sources and say what it can’t verify.
+
 > “How do I get someone to review why I’m being held?”
 
 Someone asking that question might never type *review panel*. Gee should still help them find [Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). If a generated explanation fails its evidence checks, the form and the link to an advocate should still be there. [Try breaking the example yourself](documentation/LOCAL_DEVELOPMENT.md#replay-the-evidence-example).
 
-[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**AI operating contract**](GEE-OPERATING-CONTRACT.md) &nbsp; · &nbsp; [**Set up locally**](documentation/LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](documentation/assets/system-architecture.svg)
+[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Set up locally**](documentation/LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](documentation/assets/system-architecture.svg)
 
 **[Verification report · 1 January 2027](documentation/architecture/verification.md)** — Compare the source, offline tests,
 public pages and last AWS inventory. Start here before making a claim about production.
