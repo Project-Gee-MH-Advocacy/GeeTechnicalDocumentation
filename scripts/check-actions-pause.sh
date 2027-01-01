@@ -33,7 +33,7 @@ for repo in "${repos[@]}"; do
   fi
   if [[ "$repo" == GeeBackendService ]]; then
     expected=true
-    wanted=$(printf '%s\n' .github/workflows/dev-web.yml .github/workflows/dev-workers.yml)
+    wanted=$(printf '%s\n' .github/workflows/dev-web.yml .github/workflows/dev-workers.yml .github/workflows/public-contract.yml)
     if [[ "$enabled" != $'true\tselected\ttrue' ]]; then
       echo "Check the backend action allowlist and SHA pinning" >&2
       issues=1

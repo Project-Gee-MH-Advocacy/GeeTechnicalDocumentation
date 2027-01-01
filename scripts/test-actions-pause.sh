@@ -12,6 +12,7 @@ case "$*" in
   *GeeBackendService/actions/workflows*)
     printf 'active\t.github/workflows/dev-web.yml\n'
     [[ $CASE == missing ]] || printf 'active\t.github/workflows/dev-workers.yml\n'
+    [[ $CASE == no_contract ]] || printf 'active\t.github/workflows/public-contract.yml\n'
     if [[ $CASE == extra ]]; then printf 'active\t.github/workflows/agent.yml\n'; fi ;;
   *GeeBackendService*)
     if [[ $CASE == backend_private ]]; then echo private/main; else echo public/main; fi ;;
@@ -37,10 +38,10 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing extra history backend_private privacy_public prompts_public unreadable checker_enabled checker_unreadable checker_active; do
+for scenario in off missing no_contract extra history backend_private privacy_public prompts_public unreadable checker_enabled checker_unreadable checker_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1
   fi
 done
-echo 'Twelve offline Actions audit scenarios passed'
+echo 'Thirteen offline Actions audit scenarios passed'

@@ -507,7 +507,12 @@ The public Java adapter accepts fictional cases. It does not need the deployed s
 and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Both require a private repository.
 GitHub skips these jobs while the source is public. Each workflow has its own AWS role and live checks.
 
-Test the audit offline with `bash scripts/test-actions-pause.sh`. The twelve cases cover repository visibility,
+**Public AI contract** · Push corrections to the [source Markdown](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/outputs/Gee-Operating-Contract.md)
+on the backend’s main branch. [Contract publication](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/actions/workflows/public-contract.yml)
+updates [this copy](contract/Gee-Operating-Contract.md) automatically. It compares the full text and
+checks hourly for missed changes. Direct edits to the copy will be replaced. Actions stays off in this repository.
+
+Test the audit offline with `bash scripts/test-actions-pause.sh`. The thirteen cases cover repository visibility,
 repository shutdown with both DEV jobs active, a missing or additional job, an enabled history repository, a public
 prompt catalogue and an unavailable API. GeeAgentFactChecker has no workflows. Its empty workflow list passes
 only when GitHub confirms that Actions is disabled. Check both repository and workflow settings after any move.
