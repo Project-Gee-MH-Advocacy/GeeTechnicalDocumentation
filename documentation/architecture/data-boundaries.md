@@ -18,26 +18,48 @@ The [offline hearing example](../ENGINEERING.md#run-the-example) exercises revie
 
 ## 1. What leaves the browser
 
-| Action                     | Information sent by the feature                   | Information excluded                           |
-| -------------------------- | ------------------------------------------------- | ---------------------------------------------- |
-| Load a page                | Public route and ordinary web request metadata    | Unsent questions and private records           |
-| Search the loaded index    | No search request                                 | Query, keystrokes and chosen text              |
-| Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
-| Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
-| Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
-| Ask a rights question, with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
-| Continue a supported rights topic | Same fields plus up to ten follow-up codes | Earlier questions, replies and free text |
-| Decline chat or use a prepared greeting | No chat request | Message and prior exchanges |
-| Approve everyday chat | Consent, screened message and up to three recent successful chat pairs | Drafts, blocked turns, rights questions and local replies |
-| Trigger a safety or privacy block | Local response, no model input | Entire submission, including any valid topic mixed in |
-| Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
-| Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
+- **Action** — Load a page
+  - **Information sent by the feature** — Public route and ordinary web request metadata
+  - **Information excluded** — Unsent questions and private records
+- **Action** — Search the loaded index
+  - **Information sent by the feature** — No search request
+  - **Information excluded** — Query, keystrokes and chosen text
+- **Action** — Start Ask Gee on an eligible host
+  - **Information sent by the feature** — A question-free availability check
+  - **Information excluded** — Draft, prior conversation and topic choices
+- **Action** — Get a prepared reply with AI offline
+  - **Information sent by the feature** — No request for an AI answer
+  - **Information excluded** — Original wording and draft
+- **Action** — Review topics with **Customize**
+  - **Information sent by the feature** — No answer request until explicit confirmation
+  - **Information excluded** — Rejected topics and original wording
+- **Action** — Ask a rights question, with or without review
+  - **Information sent by the feature** — Intent, selected topic codes, style, count choice
+  - **Information excluded** — Original question, draft, transcript and files
+- **Action** — Continue a supported rights topic
+  - **Information sent by the feature** — Same fields plus up to ten follow-up codes
+  - **Information excluded** — Earlier questions, replies and free text
+- **Action** — Decline chat or use a prepared greeting
+  - **Information sent by the feature** — No chat request
+  - **Information excluded** — Message and prior exchanges
+- **Action** — Approve everyday chat
+  - **Information sent by the feature** — Consent, screened message and up to three recent successful chat pairs
+  - **Information excluded** — Drafts, blocked turns, rights questions and local replies
+- **Action** — Trigger a safety or privacy block
+  - **Information sent by the feature** — Local response, no model input
+  - **Information excluded** — Entire submission, including any valid topic mixed in
+- **Action** — Report a problem
+  - **Information sent by the feature** — A category selected by the visitor
+  - **Information excluded** — Message contents and a transcript
+- **Action** — Open an external source
+  - **Information sent by the feature** — A new request to the chosen destination
+  - **Information excluded** — No automatic transfer of the draft
 
 In the [offline browser tests](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example), a local file or test build skips the availability
 check. A simulated eligible host checks once at startup. An unavailable service leaves the Form 7 link visible
 without a Send control. No availability check counts as an attempt.
 
-The table describes feature payloads. Ordinary network requests can reveal a destination and connection metadata.
+The list describes feature payloads. Ordinary network requests can reveal a destination and connection metadata.
 A public topic may reveal a sensitive interest. A topic code is therefore not an anonymity guarantee.
 The consent notice names Canada and the United States. A service region alone cannot establish where a model ran.
 Check destinations, permissions and logging settings independently before release.
@@ -62,13 +84,16 @@ In the reviewed website build, tapping a suggestion with an empty composer submi
 With **Customize topics and answer style before sending**, an eligible selection waits for **Send this question to AI**.
 [Compare the contract and browser behaviour](verification.md#suggestions-and-consent) before treating that default as approved.
 
-| Data | Scope and lifetime described to readers |
-| --- | --- |
-| Conversation and draft | Held in the tab until reset, close or 15 minutes of inactivity. Approved chat text can already have left the device. |
-| Automatic reply counts | The owner sees ten-second totals. Older figures are grouped and expire within 15 months. |
-| Optional reports and counts | Ratings and bug categories are deliberate actions. Optional question-type and style totals have no dates or individual records. |
-| Visits | Both sites share the entry-page total. Daily counts expire after 30 days. The combined total remains. |
-| Technical logs | The notice describes 30 days. The [December inspection](aws.md#what-runs-on-a-timer) found different retention periods for HTTP, answer and health logs. |
+- **Data** — Conversation and draft
+  - **Scope and lifetime described to readers** — Held in the tab until reset, close or 15 minutes of inactivity. Approved chat text can already have left the device.
+- **Data** — Automatic reply counts
+  - **Scope and lifetime described to readers** — The owner sees ten-second totals. Older figures are grouped and expire within 15 months.
+- **Data** — Optional reports and counts
+  - **Scope and lifetime described to readers** — Ratings and bug categories are deliberate actions. Optional question-type and style totals have no dates or individual records.
+- **Data** — Visits
+  - **Scope and lifetime described to readers** — Both sites share the entry-page total. Daily counts expire after 30 days. The combined total remains.
+- **Data** — Technical logs
+  - **Scope and lifetime described to readers** — The notice describes 30 days. The [December inspection](aws.md#what-runs-on-a-timer) found different retention periods for HTTP, answer and health logs.
 
 When optional counting is on, the service adds separate totals for question type and answer style
 after accepting an answer. It does not count a pair of choices or keep a list of topic IDs in those totals.

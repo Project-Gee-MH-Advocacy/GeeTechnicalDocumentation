@@ -90,16 +90,22 @@ Editing either field cancels a pending choice. The page clears local state on ex
 
 Start with **All** for each independent case. Use the four records shipped in the HTML.
 
-| Action | Expected browser behaviour |
-| --- | --- |
-| Search for `Form 7 and section 25` | Show both distinct records. |
-| Choose **Forms** after that search | Show only the form. Keep both matches under All. |
-| Search for `Form 25` | Never match Section 25 as a form. |
-| Click twice after asking **Form 7 or Form 11?** | Keep the same choices and count a single completed clarification. |
-| Ask **Interpreter for hearing or rights advice meeting?** | Choose the meeting, then type **simpler**. Keep the meeting context. |
-| Enter wording that has no match | Keep urgent support and the advocacy link visible alongside the fallback. |
-| Edit the topic after making a choice | Ignore a late click on the prior confirmation. |
-| Choose **Clear all** | Restore all four records and focus the empty search field. |
+- **Action** — Search for `Form 7 and section 25`
+  - **Expected browser behaviour** — Show both distinct records.
+- **Action** — Choose **Forms** after that search
+  - **Expected browser behaviour** — Show only the form. Keep both matches under All.
+- **Action** — Search for `Form 25`
+  - **Expected browser behaviour** — Never match Section 25 as a form.
+- **Action** — Click twice after asking **Form 7 or Form 11?**
+  - **Expected browser behaviour** — Keep the same choices and count a single completed clarification.
+- **Action** — Ask **Interpreter for hearing or rights advice meeting?**
+  - **Expected browser behaviour** — Choose the meeting, then type **simpler**. Keep the meeting context.
+- **Action** — Enter wording that has no match
+  - **Expected browser behaviour** — Keep urgent support and the advocacy link visible alongside the fallback.
+- **Action** — Edit the topic after making a choice
+  - **Expected browser behaviour** — Ignore a late click on the prior confirmation.
+- **Action** — Choose **Clear all**
+  - **Expected browser behaviour** — Restore all four records and focus the empty search field.
 
 ## 4. Verify speed and access
 
@@ -107,7 +113,7 @@ Start with **All** for each independent case. Use the four records shipped in th
 For a candidate build, record compressed script bytes and the median time from input to painted results over ten identical searches. Use the same browser, device, catalogue
 and cache state for both builds. Target no increase over the measured baseline. Investigate regressions before acceptance.
 
-Repeat the table by keyboard and with a screen reader. Check the announced count, selected filter and focus after clearing.
+Repeat each check by keyboard and with a screen reader. Check the announced count, selected filter and focus after clearing.
 Inspect network requests and browser history for the synthetic query. Neither should contain it.
 
 ## 5. Change and troubleshoot

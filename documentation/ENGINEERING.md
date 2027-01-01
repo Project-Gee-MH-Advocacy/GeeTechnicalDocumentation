@@ -4,14 +4,18 @@
 
 The same hearing question lets us test three things independently. Can the reader find the form? Does each sentence have evidence? If a reply arrives late, does it still belong on this screen?
 
-| Follow | What it describes |
-| --- | --- |
-| [Hearing example](#run-the-example) | A public, pinned browser simulation with a deliberately simplified reply |
-| [Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) | Generation, evidence and the limits of a second model call |
-| [Website and API](#website-and-api) | Codes, routes, source search and the difference between a successful check and a useful answer |
-| [Two Java builds](#java-integration-design) | The website answer gateway, the simulated development agent and a proposed integration |
-| [Outcomes](#outcomes-and-failure-paths) | Why a server success and a cleared conversation can both be correct |
-| [Release checks](#release-checks) | Test scope, version boundaries and rollback |
+- **Follow** — [Hearing example](#run-the-example)
+  - **What it describes** — A public, pinned browser simulation with a deliberately simplified reply
+- **Follow** — [Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker)
+  - **What it describes** — Generation, evidence and the limits of a second model call
+- **Follow** — [Website and API](#website-and-api)
+  - **What it describes** — Codes, routes, source search and the difference between a successful check and a useful answer
+- **Follow** — [Two Java builds](#java-integration-design)
+  - **What it describes** — The website answer gateway, the simulated development agent and a proposed integration
+- **Follow** — [Outcomes](#outcomes-and-failure-paths)
+  - **What it describes** — Why a server success and a cleared conversation can both be correct
+- **Follow** — [Release checks](#release-checks)
+  - **What it describes** — Test scope, version boundaries and rollback
 
 ## Run the example
 
@@ -25,13 +29,16 @@ Gee never submits it.
 The example turns on topic review. On the website, open **How Gee answers** and select
 **Customize topics and answer style before sending** to review the selection first.
 
-| Action | Expected result |
-| --- | --- |
-| [Open the guide with AI offline](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L42-L54) | The prepared reply still has the Form 7 link. |
-| [Review the selection](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L122) | Only `status` has been sent. It carries no question. |
-| [Confirm the topic](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L123-L129) | The browser sends `ask/7/18/next/0`. The reply cites `A25` and links to section 25. |
-| [Remove the proof or repeat a citation](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L175-L192) | The draft stays hidden. Form 7 and **Find an advocate** remain available. |
-| [Let the request time out or clear the chat](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L222-L253) | The browser ignores a late reply. It never resends the question automatically. |
+- **Action** — [Open the guide with AI offline](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L42-L54)
+  - **Expected result** — The prepared reply still has the Form 7 link.
+- **Action** — [Review the selection](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L115-L122)
+  - **Expected result** — Only `status` has been sent. It carries no question.
+- **Action** — [Confirm the topic](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L123-L129)
+  - **Expected result** — The browser sends `ask/7/18/next/0`. The reply cites `A25` and links to section 25.
+- **Action** — [Remove the proof or repeat a citation](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L175-L192)
+  - **Expected result** — The draft stays hidden. Form 7 and **Find an advocate** remain available.
+- **Action** — [Let the request time out or clear the chat](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L222-L253)
+  - **Expected result** — The browser ignores a late reply. It never resends the question automatically.
 
 ### Replay a failed answer
 
@@ -50,13 +57,21 @@ Clear before reply    cleared
 
 Both calls use `POST /gee-answer`. The first body is `status`, which carries no question. After confirmation the fixture sends `ask/7/18/next/0`.
 
-| Field | Value | Meaning in the fixture |
-| --- | --- | --- |
-| Operation | `ask` | Request an answer after review |
-| Intent | `7` | “How can someone ask for” |
-| Topic | `18` | “review hearings” |
-| Style | `next` | Explain the answer and a practical next step |
-| Optional tally | `0` | Off |
+- **Field** — Operation
+  - **Value** — `ask`
+  - **Meaning in the fixture** — Request an answer after review
+- **Field** — Intent
+  - **Value** — `7`
+  - **Meaning in the fixture** — “How can someone ask for”
+- **Field** — Topic
+  - **Value** — `18`
+  - **Meaning in the fixture** — “review hearings”
+- **Field** — Style
+  - **Value** — `next`
+  - **Meaning in the fixture** — Explain the answer and a practical next step
+- **Field** — Optional tally
+  - **Value** — `0`
+  - **Meaning in the fixture** — Off
 
 The selection reconstructs “How can someone ask for review hearings in B.C.?” A developer can reproduce
 the input using those codes without recording the reader’s message. Check the catalogue revision before
@@ -96,13 +111,21 @@ Readers can [open the citations](https://projectgee.com/rights/how-it-works#chec
 
 ### From a topic code to a checked answer
 
-| Step | What happens on the website | What can stop the reply |
-| --- | --- | --- |
-| **1 · Check availability** | The browser sends `status`. The service checks readiness for the model and edition. | No ready profile. The prepared guide still works. |
-| **2 · Select sources** | The answer service validates the codes and builds a general question from approved labels. It keeps the tally choice out of the prompt. | Invalid selection, outdated catalogue or insufficient budget. |
-| **3 · Draft** | The active Bedrock model drafts from the selected passages. See [model profiles](#source-selection-prompts-and-model-profiles). | Missing evidence or invalid source references. |
-| **4 · Audit** | A second call checks each claim against the original evidence and reviews the follow-up, relevance and safety. | Unsupported wording, changed numbers or lost conditions. |
-| **5 · Display** | The browser checks the active selection, citations, excerpts and grade. | A stale reply, mismatched evidence or an inconsistent grade. |
+- **Step** — **1 · Check availability**
+  - **What happens on the website** — The browser sends `status`. The service checks readiness for the model and edition.
+  - **What can stop the reply** — No ready profile. The prepared guide still works.
+- **Step** — **2 · Select sources**
+  - **What happens on the website** — The answer service validates the codes and builds a general question from approved labels. It keeps the tally choice out of the prompt.
+  - **What can stop the reply** — Invalid selection, outdated catalogue or insufficient budget.
+- **Step** — **3 · Draft**
+  - **What happens on the website** — The active Bedrock model drafts from the selected passages. See [model profiles](#source-selection-prompts-and-model-profiles).
+  - **What can stop the reply** — Missing evidence or invalid source references.
+- **Step** — **4 · Audit**
+  - **What happens on the website** — A second call checks each claim against the original evidence and reviews the follow-up, relevance and safety.
+  - **What can stop the reply** — Unsupported wording, changed numbers or lost conditions.
+- **Step** — **5 · Display**
+  - **What happens on the website** — The browser checks the active selection, citations, excerpts and grade.
+  - **What can stop the reply** — A stale reply, mismatched evidence or an inconsistent grade.
 
 The [answer service](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock) handles two kinds of selection.
 
@@ -124,12 +147,18 @@ also reject a reply for a different sequence.
 Suppose the source says **“The room opens at 10:00 by appointment only.”** The **Source support** label in chat
 shows the Fact Checker confidence grade. A supported paraphrase can earn High.
 
-| Reader sees | Example | Why |
-| --- | --- | --- |
-| **High** | “The room opens at 10:00. You need an appointment.” | The evidence covers both sentences, including the appointment condition. |
-| **Moderate** | “The room opens at 10:00 by appointment only. Ask staff for help.” | The fact has support. The extra sentence is an allowed suggestion without its own passage. |
-| **Not scored** | A reply with no factual claim, or a valid older response without a grade | There is no grade to show. |
-| **Draft withheld** | “Walk in at 10:00.” | The claim drops the appointment requirement. The reader keeps access to the guide. |
+- **Reader sees** — **High**
+  - **Example** — “The room opens at 10:00. You need an appointment.”
+  - **Why** — The evidence covers both sentences, including the appointment condition.
+- **Reader sees** — **Moderate**
+  - **Example** — “The room opens at 10:00 by appointment only. Ask staff for help.”
+  - **Why** — The fact has support. The extra sentence is an allowed suggestion without its own passage.
+- **Reader sees** — **Not scored**
+  - **Example** — A reply with no factual claim, or a valid older response without a grade
+  - **Why** — There is no grade to show.
+- **Reader sees** — **Draft withheld**
+  - **Example** — “Walk in at 10:00.”
+  - **Why** — The claim drops the appointment requirement. The reader keeps access to the guide.
 
 If a factual claim lacks support, the draft stays hidden. The browser also rejects an inconsistent grade.
 Fully supported prepared wording can also earn High. The separate **Answer checks** count covers
@@ -147,11 +176,15 @@ describe three intermediate model outputs. The focused example uses a reviewed f
 The [website’s guided path](#from-a-topic-code-to-a-checked-answer) has a separate contract. The browser
 receives the checked answer and its evidence.
 
-| Selected topics | Expected model fields | Check before review |
-| --- | --- | --- |
-| Single topic | `answer`, `source`, `ask` | A source of `-` signals insufficient support. |
-| Focused topic | `answer`, `source` | Resolve the specified passage and use the reviewed follow-up from the focus entry. |
-| Several topics | `answer`, `ask`, `cite` | An empty list signals insufficient support. Check each selected citation against the evidence. |
+- **Selected topics** — Single topic
+  - **Expected model fields** — `answer`, `source`, `ask`
+  - **Check before review** — A source of `-` signals insufficient support.
+- **Selected topics** — Focused topic
+  - **Expected model fields** — `answer`, `source`
+  - **Check before review** — Resolve the specified passage and use the reviewed follow-up from the focus entry.
+- **Selected topics** — Several topics
+  - **Expected model fields** — `answer`, `ask`, `cite`
+  - **Check before review** — An empty list signals insufficient support. Check each selected citation against the evidence.
 
 For the audit, keep the sentence order intact. Each row identifies the segment (`i`), decision (`d`)
 and passage (`k`). A supported claim (`S`) requires the exact passage. A contradiction (`C`), unsupported
@@ -174,15 +207,21 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 
 ## Website and API
 
-**Inspect the request before interpreting a test.** The hearing example covers the first row below.
+**Inspect the request before interpreting a test.** The hearing example covers the first item below.
 A single endpoint accepts several request types. [Compare their fields and limits](architecture/service-contract.md#website-requests).
 
-| Mode | Decision in the browser | What crosses the boundary |
-| --- | --- | --- |
-| Reviewed rights question | Enable **Customize topics and answer style before sending**, review and confirm | Intent, topics, style, count choice and up to ten [follow-up codes](architecture/data-boundaries.md#coded-follow-ups) |
-| Default rights question | With AI ready, **Send** or an eligible suggestion in an empty composer can submit immediately | Same codes. No wording or transcript. [Check the suggestion rule](architecture/verification.md#suggestions-and-consent). |
-| Open-ended chat | Allow chat or approve a single message. Decline to keep it local. | Screened text and up to three recent successful pairs. Bedrock may process them in Canada or the United States. |
-| Search, basic greeting, safety or privacy block | Handle locally | No model request for that input |
+- **Mode** — Reviewed rights question
+  - **Decision in the browser** — Enable **Customize topics and answer style before sending**, review and confirm
+  - **What crosses the boundary** — Intent, topics, style, count choice and up to ten [follow-up codes](architecture/data-boundaries.md#coded-follow-ups)
+- **Mode** — Default rights question
+  - **Decision in the browser** — With AI ready, **Send** or an eligible suggestion in an empty composer can submit immediately
+  - **What crosses the boundary** — Same codes. No wording or transcript. [Check the suggestion rule](architecture/verification.md#suggestions-and-consent).
+- **Mode** — Open-ended chat
+  - **Decision in the browser** — Allow chat or approve a single message. Decline to keep it local.
+  - **What crosses the boundary** — Screened text and up to three recent successful pairs. Bedrock may process them in Canada or the United States.
+- **Mode** — Search, basic greeting, safety or privacy block
+  - **Decision in the browser** — Handle locally
+  - **What crosses the boundary** — No model request for that input
 
 The [chat handler](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Answer.java) checks the message and context, calls the draft worker
 with `chat_reply` and screens the result. It never uses the rights evidence grade for conversation.
@@ -196,12 +235,14 @@ with the tally off. Failed evidence checks do not offer that retry.
 
 ### Page delivery and API routes
 
-| Route | Reference behaviour |
-| --- | --- |
-| `GET /rights` | Amazon API Gateway forwards the request. The renderer selects the page by host and path and verifies the Amazon S3 bundle on load. An unknown route returns 404 and an unusable bundle returns 503. |
-| `POST /gee-answer` | The router matches the page revision. `status` checks readiness. `ask/` carries codes. `chat/` requires consent and a chat-enabled revision. |
-| `POST /answer-metrics` | Numeric reports contribute to operational totals in CloudWatch. Page loads, optional question-type counts and style totals stay separate. |
-| `GET /statistics/summary` | A separate handler returns public aggregates. Check freshness independently of page delivery and report submission. |
+- **Route** — `GET /rights`
+  - **Reference behaviour** — Amazon API Gateway forwards the request. The renderer selects the page by host and path and verifies the Amazon S3 bundle on load. An unknown route returns 404 and an unusable bundle returns 503.
+- **Route** — `POST /gee-answer`
+  - **Reference behaviour** — The router matches the page revision. `status` checks readiness. `ask/` carries codes. `chat/` requires consent and a chat-enabled revision.
+- **Route** — `POST /answer-metrics`
+  - **Reference behaviour** — Numeric reports contribute to operational totals in CloudWatch. Page loads, optional question-type counts and style totals stay separate.
+- **Route** — `GET /statistics/summary`
+  - **Reference behaviour** — A separate handler returns public aggregates. Check freshness independently of page delivery and report submission.
 
 The [last AWS inspection](architecture/aws.md#public-website) found a disabled 30-minute model rule.
 The presence of a schedule in source cannot establish readiness.
@@ -212,12 +253,18 @@ view with a per-response content security policy. Within an open document the br
 through in-memory history. Test a fresh tab, reload and Back independently. A route can work through the menu
 and still fail on reload.
 
-| What failed? | Expected behaviour | First place to look |
-| --- | --- | --- |
-| Unknown destination | HTTP 404 for the requested page | Host and route mapping |
-| Missing or invalid bundle | HTTP 503 with recovery options | Approved artifact, pinned version and renderer cache |
-| No ready model profile | The guide and prepared replies remain available | Synthetic check result for the selected profile and catalogue edition |
-| Numeric report rejected | The answer stays on screen | Report shape and the metrics handler, independently of the answer handler |
+- **What failed?** — Unknown destination
+  - **Expected behaviour** — HTTP 404 for the requested page
+  - **First place to look** — Host and route mapping
+- **What failed?** — Missing or invalid bundle
+  - **Expected behaviour** — HTTP 503 with recovery options
+  - **First place to look** — Approved artifact, pinned version and renderer cache
+- **What failed?** — No ready model profile
+  - **Expected behaviour** — The guide and prepared replies remain available
+  - **First place to look** — Synthetic check result for the selected profile and catalogue edition
+- **What failed?** — Numeric report rejected
+  - **Expected behaviour** — The answer stays on screen
+  - **First place to look** — Report shape and the metrics handler, independently of the answer handler
 
 The [former companion site](architecture/web-experience.md#12-companion-site) had its own sign-in and access checks.
 Its old hostnames now map to the retirement handler. ProjectGee.com serves advocacy options at `/get-help`.
@@ -244,12 +291,18 @@ It links to 17 source guides. Test it in the base page before packaging the opti
 The browser searches titles, public references and curated keywords locally. Try these inputs against the
 [eight-record search fixture](architecture/sources-and-search.md#31-reproduce-the-hearing-search).
 
-| Input | Expected keys in order | What this catches |
-| --- | --- | --- |
-| Direct link ending in `#form7` | `form7` | A precise link opening a whole topic |
-| Topic link ending in `#hearing` | `form7`, `review`, `clas` | Missing related records or unstable order |
-| `Form 7 and section 25` | `form7`, `review` | Losing the qualifier attached to each number |
-| `Form 25` | No matches | Treating section 25 as a form number |
+- **Input** — Direct link ending in `#form7`
+  - **Expected keys in order** — `form7`
+  - **What this catches** — A precise link opening a whole topic
+- **Input** — Topic link ending in `#hearing`
+  - **Expected keys in order** — `form7`, `review`, `clas`
+  - **What this catches** — Missing related records or unstable order
+- **Input** — `Form 7 and section 25`
+  - **Expected keys in order** — `form7`, `review`
+  - **What this catches** — Losing the qualifier attached to each number
+- **Input** — `Form 25`
+  - **Expected keys in order** — No matches
+  - **What this catches** — Treating section 25 as a form number
 
 In the [expanded catalogue](architecture/sources-and-search.md#4-predict-filter-counts), selected topics combine
 with **OR**, as do selected source types. The two groups combine with **AND**. Counts for one group respect
@@ -264,12 +317,18 @@ and the browser module from [GeePrivacySafeguards](examples/GeePrivacySafeguards
 [Our Stats](https://projectgee.com/rights/how-it-works?view=stats) uses the existing **How Gee works**
 page. Its controlled tests and its entry-page counter measure different things.
 
-| Question | Measure | How to interpret it |
-| --- | --- | --- |
-| Did the reply answer the question? | [Answer review](quality/acceptance-cases.md#answer-review) | Compare builds within one question set. Unanswered questions stay in the denominator. |
-| How fast did the service respond? | [One-minute runs](quality/acceptance-cases.md#one-minute-on-aws) | Six simulated sessions exercise delivery. A quick reply can still miss the question. |
-| Did the feedback buttons work? | Test ratings and reports | These are deliberate test submissions. They cannot measure reader satisfaction. |
-| How often did an entry page load? | Shared page counter | Reloads can count again. An unavailable counter has no value to display. |
+- **Question** — Did the reply answer the question?
+  - **Measure** — [Answer review](quality/acceptance-cases.md#answer-review)
+  - **How to interpret it** — Compare builds within one question set. Unanswered questions stay in the denominator.
+- **Question** — How fast did the service respond?
+  - **Measure** — [One-minute runs](quality/acceptance-cases.md#one-minute-on-aws)
+  - **How to interpret it** — Six simulated sessions exercise delivery. A quick reply can still miss the question.
+- **Question** — Did the feedback buttons work?
+  - **Measure** — Test ratings and reports
+  - **How to interpret it** — These are deliberate test submissions. They cannot measure reader satisfaction.
+- **Question** — How often did an entry page load?
+  - **Measure** — Shared page counter
+  - **How to interpret it** — Reloads can count again. An unavailable counter has no value to display.
 
 The five-minute health check reads the homepage, rights guide, answer readiness and the visitor counter
 on both ProjectGee.com hostnames. It skips model generation and does not increment the count. A passing
@@ -323,14 +382,24 @@ catalogue edition. It keeps the tally preference out of the model input. An avai
 question. A scheduled EventBridge probe records readiness in DynamoDB, and the service checks the budget
 again when the reader sends.
 
-| Component | Input and result | When processing stops |
-| --- | --- | --- |
-| [GeeRpcFormat](#java-dev-packages) | Checks the internal messages passed between components. The public website keeps its own [wire format](architecture/service-contract.md). | An unknown version or unexpected field stops the handoff. |
-| [GeeAgentBusinessLogicImpl](#java-dev-packages) | Connects the selected evidence and pinned prompts to the draft and review operations. | Without matching evidence, return the outcome alone. |
-| [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) | Takes the selection, deadline and cancellation signal. The time budget includes queueing, retrieval, generation and verification. | A cancelled or expired request returns no draft. |
-| [GeeAgentMCP](#source-selection-prompts-and-model-profiles) and the catalogue | Resolve an approved source ID to its title, URL and edition. The catalogue supplies up to 128 passages from at most seven sources. | A title alone cannot support a claim. A changed edition needs a fresh review. |
-| [Generation and audit prompts](#generation-and-audit-contracts) | Bedrock receives a general question and reviewed passages. A second call audits the ordered draft against those passages. | Missing or unknown citations block the draft before the audit. |
-| [GeeAgentFactChecker](examples/GeeAgentFactChecker.md) | Compares each factual claim, the audit and the original evidence. Returns a verdict with supporting passage IDs. | A missing condition or unsupported number withholds the entire reply. |
+- **Component** — [GeeRpcFormat](#java-dev-packages)
+  - **Input and result** — Checks the internal messages passed between components. The public website keeps its own [wire format](architecture/service-contract.md).
+  - **When processing stops** — An unknown version or unexpected field stops the handoff.
+- **Component** — [GeeAgentBusinessLogicImpl](#java-dev-packages)
+  - **Input and result** — Connects the selected evidence and pinned prompts to the draft and review operations.
+  - **When processing stops** — Without matching evidence, return the outcome alone.
+- **Component** — [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md)
+  - **Input and result** — Takes the selection, deadline and cancellation signal. The time budget includes queueing, retrieval, generation and verification.
+  - **When processing stops** — A cancelled or expired request returns no draft.
+- **Component** — [GeeAgentMCP](#source-selection-prompts-and-model-profiles) and the catalogue
+  - **Input and result** — Resolve an approved source ID to its title, URL and edition. The catalogue supplies up to 128 passages from at most seven sources.
+  - **When processing stops** — A title alone cannot support a claim. A changed edition needs a fresh review.
+- **Component** — [Generation and audit prompts](#generation-and-audit-contracts)
+  - **Input and result** — Bedrock receives a general question and reviewed passages. A second call audits the ordered draft against those passages.
+  - **When processing stops** — Missing or unknown citations block the draft before the audit.
+- **Component** — [GeeAgentFactChecker](examples/GeeAgentFactChecker.md)
+  - **Input and result** — Compares each factual claim, the audit and the original evidence. Returns a verdict with supporting passage IDs.
+  - **When processing stops** — A missing condition or unsupported number withholds the entire reply.
 
 **3. From a verdict back to the reader**
 
@@ -397,13 +466,21 @@ validation fails. The [two internal packages](#java-dev-packages) build separate
 In the `map` case the reader gets a cited answer. In `unsupported` the agent withholds the draft.
 In `cancel` it stops before returning an answer.
 
-| What to verify | Where it runs | Expected result |
-| --- | --- | --- |
-| [Java consumer contract](LOCAL_DEVELOPMENT.md#test-a-package) | Local adapter | 17 requests, including recovery after failures |
-| Versioned RPC | Private DEV build | 538 checks across 20 schemas, then 24 versioned handler cases |
-| Asset fixtures | Private DEV build | Seven fictional processor outputs and eleven evidence records satisfy their contracts |
-| [CDK operator tests](examples/GeeAwsInfrastructureCDK.md#1-review-a-change) | Simulated AWS commands | Nine invocations without cloud access |
-| [DEV smoke check](examples/GeeAwsInfrastructureCDK.md) | After a private DEV deployment | Check that the runtime is `java21`, the digest matches and only `map` returns text across the same nine cases |
+- **What to verify** — [Java consumer contract](LOCAL_DEVELOPMENT.md#test-a-package)
+  - **Where it runs** — Local adapter
+  - **Expected result** — 17 requests, including recovery after failures
+- **What to verify** — Versioned RPC
+  - **Where it runs** — Private DEV build
+  - **Expected result** — 538 checks across 20 schemas, then 24 versioned handler cases
+- **What to verify** — Asset fixtures
+  - **Where it runs** — Private DEV build
+  - **Expected result** — Seven fictional processor outputs and eleven evidence records satisfy their contracts
+- **What to verify** — [CDK operator tests](examples/GeeAwsInfrastructureCDK.md#1-review-a-change)
+  - **Where it runs** — Simulated AWS commands
+  - **Expected result** — Nine invocations without cloud access
+- **What to verify** — [DEV smoke check](examples/GeeAwsInfrastructureCDK.md)
+  - **Where it runs** — After a private DEV deployment
+  - **Expected result** — Check that the runtime is `java21`, the digest matches and only `map` returns text across the same nine cases
 
 <a name="private-java-packages"></a>
 
@@ -412,10 +489,12 @@ In `cancel` it stops before returning an answer.
 Both packages are public under `agent/` in **GeeBackendService**. The RPC build works offline. The business logic build also uses **GeeLargeLanguageModelPrompts**.
 Anyone can run the [public adapter tests](LOCAL_DEVELOPMENT.md#test-a-package) with Bash and JDK 21.
 
-| Package | Contract | Run from the backend root |
-| --- | --- | --- |
-| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) | Loads the reviewed prompt pair, coordinates drafting and verification, and withholds unsupported answers. | `bash agent/build.sh --logic-only` |
-| [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) | Version 1.0.0 bundles JSON Schema and Java checks for messages, typed assets, evidence and totals. | `bash agent/build.sh --rpc-only` |
+- **Package** — [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md)
+  - **Contract** — Loads the reviewed prompt pair, coordinates drafting and verification, and withholds unsupported answers.
+  - **Run from the backend root** — `bash agent/build.sh --logic-only`
+- **Package** — [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md)
+  - **Contract** — Version 1.0.0 bundles JSON Schema and Java checks for messages, typed assets, evidence and totals.
+  - **Run from the backend root** — `bash agent/build.sh --rpc-only`
 
 **Try a version boundary.** A DEV caller sends `{"version":1,"scenario":"map"}`. The handler checks the
 selection, loads the fictional passages and verifies the draft. Only a supported result carries answer text.
@@ -438,12 +517,18 @@ The caller keeps the original message out of the request and handles tally prefe
 [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java#L130-L192)
 uses one monotonic time budget. Time spent waiting for a worker reduces the time available to every later stage.
 
-| Stage | Contract | Stop condition |
-| --- | --- | --- |
-| `Catalogue.lookup` | Select up to 128 passages from at most seven sources in the requested edition. | Reject the wrong edition. Only a transient catalogue failure permits one retry, with a 5–15 ms delay if time remains. |
-| `Generator.generate` | Draft once using the selected evidence. Cite one to three distinct source keys. | A missing or unknown citation prevents verification. |
-| `Checker.verify` | Compare the ordered draft, audit and original evidence. | Reject an unsupported claim, unknown proof ID or a mismatch between the cited sources and the sources behind the proof IDs. |
-| Return | Recheck cancellation and remaining time. | Only `READY` carries the draft and verdict. Other outcomes expose no partial answer. |
+- **Stage** — `Catalogue.lookup`
+  - **Contract** — Select up to 128 passages from at most seven sources in the requested edition.
+  - **Stop condition** — Reject the wrong edition. Only a transient catalogue failure permits one retry, with a 5–15 ms delay if time remains.
+- **Stage** — `Generator.generate`
+  - **Contract** — Draft once using the selected evidence. Cite one to three distinct source keys.
+  - **Stop condition** — A missing or unknown citation prevents verification.
+- **Stage** — `Checker.verify`
+  - **Contract** — Compare the ordered draft, audit and original evidence.
+  - **Stop condition** — Reject an unsupported claim, unknown proof ID or a mismatch between the cited sources and the sources behind the proof IDs.
+- **Stage** — Return
+  - **Contract** — Recheck cancellation and remaining time.
+  - **Stop condition** — Only `READY` carries the draft and verdict. Other outcomes expose no partial answer.
 
 ### Reproduce a Fact Checker decision
 
@@ -456,13 +541,21 @@ The first sentence matches passage `hours:1` and the second matches `guide:2`. T
 these passages and an audit of the same draft. Each row identifies a sentence, a decision and a passage. Here `S` means supported, `U` means unsupported
 and `X` denotes a neutral request. Change one input at a time.
 
-| Test input | Result | Why |
-| --- | --- | --- |
-| `Claim(1, "S", "hours:1")` and `Claim(2, "S", "guide:2")` | `VERIFIED` · 2/2 | Both cited sources resolve to supporting passages. |
-| Change the second row to `Claim(2, "U", "-")` | `UNSUPPORTED` · 1/2 | The first sentence still has proof. The entire draft is withheld. |
-| Omit the second row while keeping both sentences | `INCOMPLETE` | The checker cannot account for the second sentence. |
-| Replace sentence two with “Ask staff for help.”, use `X` and cite only `hours` | 1/1 factual claim | A neutral request adds no factual claim to the denominator. |
-| Use “The room opens at 10:00.” for the hours claim | `MISSING_QUALIFICATION` | The time matches, but “by appointment only” was dropped. |
+- **Test input** — `Claim(1, "S", "hours:1")` and `Claim(2, "S", "guide:2")`
+  - **Result** — `VERIFIED` · 2/2
+  - **Why** — Both cited sources resolve to supporting passages.
+- **Test input** — Change the second row to `Claim(2, "U", "-")`
+  - **Result** — `UNSUPPORTED` · 1/2
+  - **Why** — The first sentence still has proof. The entire draft is withheld.
+- **Test input** — Omit the second row while keeping both sentences
+  - **Result** — `INCOMPLETE`
+  - **Why** — The checker cannot account for the second sentence.
+- **Test input** — Replace sentence two with “Ask staff for help.”, use `X` and cite only `hours`
+  - **Result** — 1/1 factual claim
+  - **Why** — A neutral request adds no factual claim to the denominator.
+- **Test input** — Use “The room opens at 10:00.” for the hours claim
+  - **Result** — `MISSING_QUALIFICATION`
+  - **Why** — The time matches, but “by appointment only” was dropped.
 
 Use [`accepted()`](examples/GeeAgentFactChecker.md#21-expected-decisions) to decide whether the answer can proceed.
 A safety failure can block even a fully supported draft. With zero factual claims there is no coverage to report.
@@ -476,14 +569,24 @@ active view accepts a result. A late reply can succeed at the service and never 
 In the **telemetry design**, one question can start two attempts. If Form 7 appears and the optional
 request times out, the browser counts two starts, one `ready` and one `timed_out`. A late reply changes neither.
 
-| Outcome | First check | What the reader sees |
-| --- | --- | --- |
-| `ready` | Does the reply belong to the active selection? | Prepared help, a clarification or a checked answer with sources. |
-| `unavailable` | Check readiness, catalogue edition, proof and citations. | Prepared guidance and **Find an advocate**. |
-| `timed_out` | Check the shared deadline. | Local help remains. The browser never replays the question automatically. |
-| `cancelled` | Check whether the chat was cleared. | The cleared view stays empty. |
-| `interrupted` | Check connection loss or expiry. | The old request stops. |
-| Unknown | Check for an abrupt exit or lost batch. | The last observed event may be a start alone. |
+- **Outcome** — `ready`
+  - **First check** — Does the reply belong to the active selection?
+  - **What the reader sees** — Prepared help, a clarification or a checked answer with sources.
+- **Outcome** — `unavailable`
+  - **First check** — Check readiness, catalogue edition, proof and citations.
+  - **What the reader sees** — Prepared guidance and **Find an advocate**.
+- **Outcome** — `timed_out`
+  - **First check** — Check the shared deadline.
+  - **What the reader sees** — Local help remains. The browser never replays the question automatically.
+- **Outcome** — `cancelled`
+  - **First check** — Check whether the chat was cleared.
+  - **What the reader sees** — The cleared view stays empty.
+- **Outcome** — `interrupted`
+  - **First check** — Check connection loss or expiry.
+  - **What the reader sees** — The old request stops.
+- **Outcome** — Unknown
+  - **First check** — Check for an abrupt exit or lost batch.
+  - **What the reader sees** — The last observed event may be a start alone.
 
 The [telemetry collector](examples/GeeAgentTelemetry.md) separates `CLIENT` and `SERVICE` observations.
 A service success cannot prove the reader saw the result. Count the first observed outcome only.
@@ -496,11 +599,15 @@ The displayed clarification completes one attempt as `ready`. Closing the choice
 In a [closed synthetic run](examples/GeeAgentTelemetry.md#3-interpret-the-numbers), 12 client starts yield
 seven ready, one unavailable, one cancelled, one timed out and one interrupted. That accounts for 11 endings.
 
-| Measure | Calculation | Interpretation |
-| --- | --- | --- |
-| Observed completion | 11 ÷ 12 = 91.7% | The client observed an outcome for 11 attempts, including failed ones. |
-| Ready per start | 7 ÷ 12 = 58.3% | Seven attempts produced a result the active view accepted. |
-| Unexplained gap | 12 − 11 = 1 | One ending is unknown. The data cannot tell us whether the tab closed or a report was lost. |
+- **Measure** — Observed completion
+  - **Calculation** — 11 ÷ 12 = 91.7%
+  - **Interpretation** — The client observed an outcome for 11 attempts, including failed ones.
+- **Measure** — Ready per start
+  - **Calculation** — 7 ÷ 12 = 58.3%
+  - **Interpretation** — Seven attempts produced a result the active view accepted.
+- **Measure** — Unexplained gap
+  - **Calculation** — 12 − 11 = 1
+  - **Interpretation** — One ending is unknown. The data cannot tell us whether the tab closed or a report was lost.
 
 Compare the same population and time window. A local answer followed by a confirmed request can yield
 two client starts and one service start. Adding them would double-count the confirmed request.
@@ -552,11 +659,12 @@ and an authenticated GitHub CLI. It checks every public repository in the [repos
 It checks visibility, the default branch and the expected workflow states. Missing access, an unexpected
 workflow or a change to the backend’s action allowlist or pinning policy fails the check. It never changes permissions.
 
-| Website stage | What it checks |
-| --- | --- |
-| **Alpha** | Unit, Fact Checker, route and browser integration tests on the verified package. |
-| **Gamma** | The browser harness and paced storage reads on the same package. |
-| **Production** | A separate manual approval, matching package and public verification. |
+- **Website stage** — **Alpha**
+  - **What it checks** — Unit, Fact Checker, route and browser integration tests on the verified package.
+- **Website stage** — **Gamma**
+  - **What it checks** — The browser harness and paced storage reads on the same package.
+- **Website stage** — **Production**
+  - **What it checks** — A separate manual approval, matching package and public verification.
 
 For a change to answers and the catalogue, record the application revision, catalogue edition
 and package digest together. Exercise a direct link, a prepared answer with AI offline, a verified reply

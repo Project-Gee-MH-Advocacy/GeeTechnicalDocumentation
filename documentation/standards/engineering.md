@@ -44,16 +44,30 @@ Keep similar-looking rules separate if they have different owners or can change 
 **ENG-04 · Follow the language.** Use the checked-in formatter and linter. Where no configuration exists, use these
 defaults for new files. Avoid reformatting untouched source.
 
-| Surface                | Convention                                                       | Example                      |
-| ---------------------- | ---------------------------------------------------------------- | ---------------------------- |
-| JavaScript             | Two spaces, single quotes, `const` first, `let` for reassignment | `selectedTopic`              |
-| Functions and booleans | Use an action for work and a predicate for a condition           | `filterSources`, `isVisible` |
-| Classes and types      | PascalCase, singular domain nouns                                | `SourceIndex`                |
-| Java                   | Four spaces, UpperCamelCase types, lowerCamelCase methods        | `SourceCatalogue`            |
-| TypeScript CDK         | Strict types, descriptive construct IDs, typed properties        | `PublicSiteStack`            |
-| Bash                   | Two spaces, quoted expansions, descriptive functions             | `check_source_links`         |
-| HTML and CSS           | Semantic elements, kebab-case classes, custom properties         | `.source-count`              |
-| Constants and units    | Name stable policies and make scale explicit                     | `REQUEST_TIMEOUT_MS`         |
+- **Surface** — JavaScript
+  - **Convention** — Two spaces, single quotes, `const` first, `let` for reassignment
+  - **Example** — `selectedTopic`
+- **Surface** — Functions and booleans
+  - **Convention** — Use an action for work and a predicate for a condition
+  - **Example** — `filterSources`, `isVisible`
+- **Surface** — Classes and types
+  - **Convention** — PascalCase, singular domain nouns
+  - **Example** — `SourceIndex`
+- **Surface** — Java
+  - **Convention** — Four spaces, UpperCamelCase types, lowerCamelCase methods
+  - **Example** — `SourceCatalogue`
+- **Surface** — TypeScript CDK
+  - **Convention** — Strict types, descriptive construct IDs, typed properties
+  - **Example** — `PublicSiteStack`
+- **Surface** — Bash
+  - **Convention** — Two spaces, quoted expansions, descriptive functions
+  - **Example** — `check_source_links`
+- **Surface** — HTML and CSS
+  - **Convention** — Semantic elements, kebab-case classes, custom properties
+  - **Example** — `.source-count`
+- **Surface** — Constants and units
+  - **Convention** — Name stable policies and make scale explicit
+  - **Example** — `REQUEST_TIMEOUT_MS`
 
 Prefer an explicit return over deeply nested conditions. Keep a function focused on one decision or effect.
 Pass dependencies such as clocks, random generators and clients at an appropriate boundary.

@@ -15,16 +15,24 @@
 
 ### Website requests
 
-The following table describes the [browser bridge](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/bridge.js), [revision router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Router.java)
+The following list describes the [browser bridge](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/bridge.js), [revision router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Router.java)
 and [gateway](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Answer.java) in the reviewed website source. Deployment requires a separate check.
 
-| Operation | Request | Failure to test |
-| --- | --- | --- |
-| Check readiness | `POST /gee-answer` with `status` and no question | An offline response leaves the guide readable. No draft or audit runs. |
-| Ask about rights | Same route with `ask/`, intent, one to eight topic codes, style, count flag and optional follow-up codes | Reject unsupported codes. Withhold failed evidence. Never send free text. |
-| Chat after permission | Same route with `chat/` followed by JSON containing exactly `consent: true`, `message` and `history` | Decline locally. Reject malformed input or a disabled chat revision. Withhold unsafe text. |
-| Submit a report | `POST /answer-metrics` with numeric fields | A failed report cannot cause another answer request. |
-| Read public statistics | `GET /statistics/summary` | Distinguish an unavailable summary from a zero count. |
+- **Operation** — Check readiness
+  - **Request** — `POST /gee-answer` with `status` and no question
+  - **Failure to test** — An offline response leaves the guide readable. No draft or audit runs.
+- **Operation** — Ask about rights
+  - **Request** — Same route with `ask/`, intent, one to eight topic codes, style, count flag and optional follow-up codes
+  - **Failure to test** — Reject unsupported codes. Withhold failed evidence. Never send free text.
+- **Operation** — Chat after permission
+  - **Request** — Same route with `chat/` followed by JSON containing exactly `consent: true`, `message` and `history`
+  - **Failure to test** — Decline locally. Reject malformed input or a disabled chat revision. Withhold unsafe text.
+- **Operation** — Submit a report
+  - **Request** — `POST /answer-metrics` with numeric fields
+  - **Failure to test** — A failed report cannot cause another answer request.
+- **Operation** — Read public statistics
+  - **Request** — `GET /statistics/summary`
+  - **Failure to test** — Distinguish an unavailable summary from a zero count.
 
 **Version selection.** The router validates the origin and matches `X-Gee-Answer` to a configured revision.
 It forwards a valid request once. An old tab must never cause an automatic replay against the other revision.
@@ -41,14 +49,24 @@ selections and aggregate batches. Its in-process library types and counters desc
 
 ## 1. Separate the operations
 
-| Operation | Caller supplies | Permitted result |
-| --- | --- | --- |
-| Open a guide page, e.g. `GET /rights` | Public destination | Approved page, missing route (404) or temporary error (503) |
-| Check availability via `POST /gee-answer` | No question or conversation | Available or unavailable, with no answer attempt |
-| Request an answer via `POST /gee-answer` | Confirmed public selection and preferences | Checked answer with citations or no answer |
-| Export totals via `POST /answer-metrics` | Approved aggregate counts | Record totals or a delivery gap without repeating the question |
-| Report a problem | One deliberately selected category | Acknowledgement or clear delivery failure |
-| Use a protected feature | Separate authenticated and authorized flow | Only the authorized result or a denial |
+- **Operation** — Open a guide page, e.g. `GET /rights`
+  - **Caller supplies** — Public destination
+  - **Permitted result** — Approved page, missing route (404) or temporary error (503)
+- **Operation** — Check availability via `POST /gee-answer`
+  - **Caller supplies** — No question or conversation
+  - **Permitted result** — Available or unavailable, with no answer attempt
+- **Operation** — Request an answer via `POST /gee-answer`
+  - **Caller supplies** — Confirmed public selection and preferences
+  - **Permitted result** — Checked answer with citations or no answer
+- **Operation** — Export totals via `POST /answer-metrics`
+  - **Caller supplies** — Approved aggregate counts
+  - **Permitted result** — Record totals or a delivery gap without repeating the question
+- **Operation** — Report a problem
+  - **Caller supplies** — One deliberately selected category
+  - **Permitted result** — Acknowledgement or clear delivery failure
+- **Operation** — Use a protected feature
+  - **Caller supplies** — Separate authenticated and authorized flow
+  - **Permitted result** — Only the authorized result or a denial
 
 Public requests must never provide a route to another person's material. A local check improves the user experience.
 It cannot establish permission. Keep the protected flow separate and deny it when current access cannot be confirmed.

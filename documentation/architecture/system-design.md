@@ -68,13 +68,21 @@ See the [route inventory](web-experience.md) for the separate site contracts.
 The [architecture diagram](../ENGINEERING.md#java-integration-design) and [hearing request](../ENGINEERING.md#request-flow)
 show the proposed Java integration for the website. The older companion design had separate entry and protected operations.
 
-| Boundary          | Website reference                                                                                   | Proposed integration                                                                                                     |
-| ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
-| Rights handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
-| Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The Fact Checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
-| Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
-| Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. A small shell launcher starts the Java 21 operator. The testing platform exercises failure and rollback.       |
+- **Boundary** — Web delivery
+  - **Website reference** — A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.
+  - **Proposed integration** — Keep the public routes and page checks behind API Gateway. Use Java for the functions.
+- **Boundary** — Rights handling
+  - **Website reference** — The answer function builds a general question from public concepts and bundled sources.
+  - **Proposed integration** — The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline.
+- **Boundary** — Verification
+  - **Website reference** — The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.
+  - **Proposed integration** — The Fact Checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages.
+- **Boundary** — Metrics
+  - **Website reference** — Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate.
+  - **Proposed integration** — Start every attempt before routing or validation. Batch counts separately from answer requests.
+- **Boundary** — Delivery tools
+  - **Website reference** — The reference deployment uses AWS stack definitions and a versioned bundle.
+  - **Proposed integration** — The current CDK package covers a private DEV Lambda. A small shell launcher starts the Java 21 operator. The testing platform exercises failure and rollback.
 
 The reference evidence includes the patient site and regional stack definitions, the answer handler and browser
 bridge, and the patient release candidate. Do not infer which version is live from a diagram, version string or
@@ -121,19 +129,39 @@ separately from Java evidence coverage. None of these checks establishes which b
 Public repositories expose source code. Access to deployed services is controlled separately.
 Keep calls in process where a separate network hop would add cost or latency without improving isolation.
 
-| Package                       | Owns                                                        | Does not own                                     |
-| ----------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
-| GeeAgentFactChecker           | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
-| GeeAgentMCP                   | Bounded lookup of an approved public source by ID           | Arbitrary browsing or access to a private record |
-| GeeAgentOrchestrator          | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
-| GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
-| GeeAwsInfrastructureCDK       | CDK definition for a private DEV Java function      | Application decisions or prompts                 |
-| GeeBackendService             | Protected operations, independent validation and API access | Access to deployment credentials or data        |
-| GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
-| GeeLargeLanguageModelPrompts | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
-| GeePrivacySafeguards | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
-| GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
-| GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
+- **Package** — GeeAgentFactChecker
+  - **Owns** — Claim support, qualifications and uncertainty
+  - **Does not own** — Individualized clinical or legal decisions
+- **Package** — GeeAgentMCP
+  - **Owns** — Bounded lookup of an approved public source by ID
+  - **Does not own** — Arbitrary browsing or access to a private record
+- **Package** — GeeAgentOrchestrator
+  - **Owns** — Request lifetime, ordering, cancellation and fallback
+  - **Does not own** — Authoritative publication of a source
+- **Package** — GeeAgentTelemetry
+  - **Owns** — Approved aggregates and comparable definitions
+  - **Does not own** — A transcript or proof that an answer is correct
+- **Package** — GeeAwsInfrastructureCDK
+  - **Owns** — CDK definition for a private DEV Java function
+  - **Does not own** — Application decisions or prompts
+- **Package** — GeeBackendService
+  - **Owns** — Protected operations, independent validation and API access
+  - **Does not own** — Access to deployment credentials or data
+- **Package** — GeeFrontendWebApplication
+  - **Owns** — Rendering, keyboard focus, transient state and local search
+  - **Does not own** — Permission decisions for protected resources
+- **Package** — GeeLargeLanguageModelPrompts
+  - **Owns** — Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts
+  - **Does not own** — Sending requests, approving answers or deploying changes
+- **Package** — GeePrivacySafeguards
+  - **Owns** — Allowed data, consent rules, clearing and negative tests
+  - **Does not own** — A guarantee that every recipient stores nothing
+- **Package** — GeeTechnicalDocumentation
+  - **Owns** — Architecture, contracts, standards and examples
+  - **Does not own** — Application deployment or live service status
+- **Package** — GeeTestingPlatform
+  - **Owns** — Isolated fixtures and reproducible verification
+  - **Does not own** — Authority to release
 
 The table covers the repositories in the 31 December build. The [repository index](../../README.md#repository-index) also lists the new repositories for business logic and RPC contracts. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
@@ -229,18 +257,28 @@ availability checks are separate operations. Neither increments the Ask Gee atte
    alongside the claim. Keep the selected sentence separate from the rest of the screen.
 7. **Close the attempt.** Record the first observed result, including cancellation, timeout or interruption.
    A sudden exit can leave only the start. Ignore late replies and never repeat a request to repair a counter.
-   See [GeeAgentTelemetry](../examples/GeeAgentTelemetry.md) for the complete outcome table.
+   See [GeeAgentTelemetry](../examples/GeeAgentTelemetry.md) for the complete list of outcomes.
 
 ## 4. Design for a dependency failure
 
-| Failure                         | What the visitor should see                 | How to prove the boundary held                       |
-| ------------------------------- | ------------------------------------------- | ---------------------------------------------------- |
-| Search index unavailable        | A recovery action and advocacy link         | No false zero-result message                         |
-| Answer service unavailable      | Prepared help when available                | No background resubmission of the question           |
-| Mismatched source edition       | No unsupported answer                       | Verify a stale fixture never appears in the result   |
-| Counter write fails             | The original answer remains usable          | No duplicate request or blocking error               |
-| Protected permission is removed | Denial of the protected operation           | No protected content arrives after access is revoked |
-| Page artifact is incompatible   | Known-good page or explicit temporary error | Exercise the prior page with the current service     |
+- **Failure** — Search index unavailable
+  - **What the visitor should see** — A recovery action and advocacy link
+  - **How to prove the boundary held** — No false zero-result message
+- **Failure** — Answer service unavailable
+  - **What the visitor should see** — Prepared help when available
+  - **How to prove the boundary held** — No background resubmission of the question
+- **Failure** — Mismatched source edition
+  - **What the visitor should see** — No unsupported answer
+  - **How to prove the boundary held** — Verify a stale fixture never appears in the result
+- **Failure** — Counter write fails
+  - **What the visitor should see** — The original answer remains usable
+  - **How to prove the boundary held** — No duplicate request or blocking error
+- **Failure** — Protected permission is removed
+  - **What the visitor should see** — Denial of the protected operation
+  - **How to prove the boundary held** — No protected content arrives after access is revoked
+- **Failure** — Page artifact is incompatible
+  - **What the visitor should see** — Known-good page or explicit temporary error
+  - **How to prove the boundary held** — Exercise the prior page with the current service
 
 Failures involving private data need private incident handling. File a public regression only with a synthetic
 reproduction. A degraded mode must preserve privacy and leave an independent support path.

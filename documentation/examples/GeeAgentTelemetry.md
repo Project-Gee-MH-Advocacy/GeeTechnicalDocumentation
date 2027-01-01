@@ -52,23 +52,35 @@ Call `start()` once before validation. Share the handle across callbacks. After 
 
 [Observation.parse](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/6288f6f0106fd8d54dc7dabb25b3bce8b5fdf4cc/src/main/java/com/projectgee/telemetry/Observation.java) checks
 the label without incrementing a counter. Require exactly three fields, integer version `1` and a
-case-sensitive pair from the table.
+case-sensitive pair from the list.
 
 ```json
 {"version": 1, "kind": "operational", "outcome": "started"}
 ```
 
-| Kind          | Outcome       | When to increment                                                          |
-| ------------- | ------------- | -------------------------------------------------------------------------- |
-| `operational` | `started`     | Immediately on submission, before validation or asynchronous work          |
-| `operational` | `ready`       | The active view accepts a prepared answer, clarification or checked answer |
-| `operational` | `unavailable` | Validation fails, evidence is insufficient or the service returns an error |
-| `operational` | `cancelled`   | The reader cancels, clears or replaces pending work                        |
-| `operational` | `timed_out`   | The answer deadline expires                                                |
-| `operational` | `interrupted` | A connection loss or session expiry stops pending work                     |
-| `optional`    | `rephrased`   | The reader opts in and deliberately switches wording                       |
+- **Kind** — `operational`
+  - **Outcome** — `started`
+  - **When to increment** — Immediately on submission, before validation or asynchronous work
+- **Kind** — `operational`
+  - **Outcome** — `ready`
+  - **When to increment** — The active view accepts a prepared answer, clarification or checked answer
+- **Kind** — `operational`
+  - **Outcome** — `unavailable`
+  - **When to increment** — Validation fails, evidence is insufficient or the service returns an error
+- **Kind** — `operational`
+  - **Outcome** — `cancelled`
+  - **When to increment** — The reader cancels, clears or replaces pending work
+- **Kind** — `operational`
+  - **Outcome** — `timed_out`
+  - **When to increment** — The answer deadline expires
+- **Kind** — `operational`
+  - **Outcome** — `interrupted`
+  - **When to increment** — A connection loss or session expiry stops pending work
+- **Kind** — `optional`
+  - **Outcome** — `rephrased`
+  - **When to increment** — The reader opts in and deliberately switches wording
 
-Only the five rows from `ready` through `interrupted` are terminal. Showing prepared help after a failed
+Only the five entries from `ready` through `interrupted` are terminal. Showing prepared help after a failed
 optional request leaves its failure intact. An unexpected process exit can prevent a terminal metric.
 Never guess why an observation is missing.
 
