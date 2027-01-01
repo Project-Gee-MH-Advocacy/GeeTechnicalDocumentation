@@ -3,10 +3,10 @@
 set -euo pipefail
 owner=Project-Gee-MH-Advocacy
 repos=(
-  GeeAgentFactChecker GeeAgentMCP GeeAgentOrchestrator
+  GeeAgentBusinessLogicImpl GeeAgentFactChecker GeeAgentMCP GeeAgentOrchestrator
   GeeAgentTelemetry GeeAwsInfrastructureCDK GeeBackendService
   GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards
-  GeeTechnicalDocumentation GeeTestingPlatform
+  GeeRemoteProcedureCallContracts GeeTechnicalDocumentation GeeTestingPlatform
 )
 issues=0
 for repo in "${repos[@]}"; do
@@ -36,10 +36,11 @@ for repo in "${repos[@]}"; do
   active=$(awk '$1=="active" {print $2}' <<< "$states" | LC_ALL=C sort)
   paused=$(awk '$1=="disabled_manually" {n++} END {print n+0}' <<< "$states")
   printf '%s  enabled=%s  manually disabled=%s\n' "$repo" "${enabled%%$'\t'*}" "$paused"
-  # The Fact Checker ships without workflows. A successful empty list is valid only when Actions is off.
-  if [[ "$repo" == GeeAgentFactChecker && -z "$states" && "${enabled%%$'\t'*}" == false ]]; then
-    continue
-  fi
+  # Only packages known to have no workflows may return an empty list with Actions off.
+  case "$repo" in
+    GeeAgentBusinessLogicImpl|GeeAgentFactChecker|GeeRemoteProcedureCallContracts)
+      if [[ -z "$states" && "${enabled%%$'\t'*}" == false ]]; then continue; fi ;;
+  esac
   if [[ "${enabled%%$'\t'*}" != "$expected" || "$active" != "$wanted" || -z "$states" ]] ||
      grep -Evq '^(disabled_manually|active)[[:space:]]' <<< "$states"; then
     echo "Unexpected permissions or workflow states for $repo" >&2

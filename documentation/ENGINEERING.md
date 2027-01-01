@@ -548,7 +548,7 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers can run [the read-only audit](scripts/check-actions-pause.sh) with `bash documentation/scripts/check-actions-pause.sh`
-and an authenticated GitHub CLI. It checks the 11 active repositories listed in the [repository index](../README.md#repository-index).
+and an authenticated GitHub CLI. It checks every public repository in the [repository index](../README.md#repository-index).
 It checks visibility, the default branch and the expected workflow states. Missing access, an unexpected
 workflow or a change to the backend’s action allowlist or pinning policy fails the check. It never changes permissions.
 

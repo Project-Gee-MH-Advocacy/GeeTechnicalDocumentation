@@ -13,7 +13,9 @@ public final class ScriptsCheckActionsPauseShTest {
             builder.environment().put("PATH", bin + ":/usr/bin:/bin");
             var child = builder.start();
             var lines = child.inputReader().lines().toList();
-            if (child.waitFor() != 1 || lines.size() != 11
+            if (child.waitFor() != 1 || lines.size() != 13
+                    || !lines.contains("GeeAgentBusinessLogicImpl could not be verified")
+                    || !lines.contains("GeeRemoteProcedureCallContracts could not be verified")
                     || !lines.contains("GeeBackendService could not be verified")
                     || !lines.contains("GeeTestingPlatform could not be verified")) throw new AssertionError(lines);
         } finally {

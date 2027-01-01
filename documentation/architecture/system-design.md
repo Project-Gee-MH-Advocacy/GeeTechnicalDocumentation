@@ -135,7 +135,7 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
-The [repository index](../../README.md#repository-index) lists all 11 public repositories. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
+The table covers the repositories in the 31 December build. The [repository index](../../README.md#repository-index) also lists the new repositories for business logic and RPC contracts. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### Private DEV package boundaries
