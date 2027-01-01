@@ -11,11 +11,10 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-Opening the guide, asking a local question and requesting an AI answer are different actions.
-The [website](https://projectgee.com/rights/how-it-works) can send public codes immediately when a reader
-presses **Send** or taps a suggested question for a supported topic while AI is ready. **Customize topics and answer style before sending**
-adds a review step. The [offline example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) and [design](service-contract.md)
-use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) describes the checks.
+Start with the action, then inspect the request. **Rights questions use codes. Everyday chat can send text.**
+Both paths share `POST /gee-answer` and a question-free readiness check. [Contract §9.2](../contract/Gee-Operating-Contract.md#92-what-may-leave-the-device)
+defines the permitted content. The [source review](verification.md) identifies the tested build.
+The [offline hearing example](../ENGINEERING.md#run-the-example) exercises reviewed rights requests only.
 
 ## 1. What leaves the browser
 
@@ -26,8 +25,11 @@ use the review step. The [privacy guide](../examples/GeePrivacySafeguards.md) de
 | Start Ask Gee on an eligible host | A question-free availability check           | Draft, prior conversation and topic choices    |
 | Get a prepared reply with AI offline | No request for an AI answer                       | Original wording and draft                     |
 | Review topics with **Customize** | No answer request until explicit confirmation     | Rejected topics and original wording           |
-| Press Send or tap an eligible suggestion, with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
-| Continue a supported topic | The same fields plus up to ten codes for follow-up choices | Earlier questions, replies and free text |
+| Ask a rights question, with or without review | Intent, selected topic codes, style, count choice | Original question, draft, transcript and files |
+| Continue a supported rights topic | Same fields plus up to ten follow-up codes | Earlier questions, replies and free text |
+| Decline chat or use a prepared greeting | No chat request | Message and prior exchanges |
+| Approve everyday chat | Consent, screened message and up to three recent successful chat pairs | Drafts, blocked turns, rights questions and local replies |
+| Trigger a safety or privacy block | Local response, no model input | Entire submission, including any valid topic mixed in |
 | Report a problem           | A category selected by the visitor                | Message contents and a transcript              |
 | Open an external source    | A new request to the chosen destination           | No automatic transfer of the draft             |
 
@@ -37,24 +39,36 @@ without a Send control. No availability check counts as an attempt.
 
 The table describes feature payloads. Ordinary network requests can reveal a destination and connection metadata.
 A public topic may reveal a sensitive interest. A topic code is therefore not an anonymity guarantee.
-The reference notice explains that Amazon Bedrock may process the general question and public material in Canada
-or the United States. Verify the actual destinations against the current service configuration before any release.
+The consent notice names Canada and the United States. A service region alone cannot establish where a model ran.
+Check destinations, permissions and logging settings independently before release.
+
+### Everyday chat
+
+The [conversation code](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/conversation.js)
+offers **Allow for this chat** or **No thanks**. With **Customize** selected, **Send this message** approves one
+message plus the disclosed context. A later eligible message needs a fresh decision. Refusal clears the choice and history.
+Changing the topic can empty history without ending session permission. Clear or close cancels pending work and forgets both.
+
+Only a successful, screened exchange can enter the next request. The browser keeps at most three pairs.
+Switching to rights or safety drops that context. The service screens the new text and every pair independently.
+Never log the payload. Keep a failed reply out of future context and never retry the text automatically.
+See [wire limits and failures](service-contract.md#website-requests).
 
 ### Reading the public notice
 
 The [Privacy page](https://projectgee.com/rights/privacy) describes the public website.
-The [answer check](https://projectgee.com/rights/how-it-works#checks) uses a second call to the same model.
-The reader can open the guide without asking AI. Choosing a topic shows suggestions without submitting a question.
-With an empty composer, tapping a suggestion submits it. With a draft present, the draft stays in place and nothing is sent.
-Select **Customize topics and answer style before sending** to review the general question first.
+For rights answers, a second call to the same model checks the draft. Choosing a topic reveals suggestions.
+In the reviewed website build, tapping a suggestion with an empty composer submits it. A draft blocks the tap.
+With **Customize topics and answer style before sending**, an eligible selection waits for **Send this question to AI**.
+[Compare the contract and browser behaviour](verification.md#suggestions-and-consent) before treating that default as approved.
 
 | Data | Scope and lifetime described to readers |
 | --- | --- |
-| Conversation and draft | In the tab. Clear chat, closing chat or the 15-minute inactivity limit removes them from the page. |
+| Conversation and draft | Held in the tab until reset, close or 15 minutes of inactivity. Approved chat text can already have left the device. |
 | Automatic reply counts | The owner sees ten-second totals. Older figures are grouped and expire within 15 months. |
 | Optional reports and counts | Ratings and bug categories are deliberate actions. Optional question-type and style totals have no dates or individual records. |
 | Visits | Both sites share the entry-page total. Daily counts expire after 30 days. The combined total remains. |
-| Technical logs | Request references, times, routes and outcomes are kept for 30 days. |
+| Technical logs | The notice describes 30 days. The [December inspection](aws.md#what-runs-on-a-timer) found different retention periods for HTTP, answer and health logs. |
 
 When optional counting is on, the service adds separate totals for question type and answer style
 after accepting an answer. It does not count a pair of choices or keep a list of topic IDs in those totals.
@@ -141,10 +155,10 @@ Validate the current permission for each resource on each protected operation. D
 
 ## 5. Verify the boundary
 
-Create a unique fictional marker. Type it into search and chat. Exercise Back, Forward, cancel, expiry and optional
-submission in a controlled fixture. Inspect request bodies, headers, storage, diagnostic output and error paths
-for the marker. Compare the complete outbound field set to the approved schema. Check that no duplicate request
-follows a double click. Keep only the verdict and synthetic case reference in public evidence.
+Use a fictional marker and a simulated transport. Confirm it stays out of search traffic and coded rights requests.
+For eligible chat, decline once, then approve in a fresh session. Only the approved message and allowed context may travel.
+Exercise Back, Forward, duplicate taps, expiry and cancellation. Check headers, storage, diagnostics and errors for leaks.
+Keep only the verdict and case reference in public evidence. [Run the boundary cases](../quality/acceptance-cases.md#4-privacy-before-sending).
 
 If a check fails, stop promotion, isolate the relevant data path and investigate privately.
 Retest the same case after correction, including the delayed completion of an earlier request.

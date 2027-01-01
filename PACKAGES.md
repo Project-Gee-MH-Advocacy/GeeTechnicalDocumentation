@@ -17,6 +17,11 @@ Use invented examples and public sources. Keep patient histories, screenshots of
 
 ## Build dependencies
 
+**Which search changed?** The [classic rights guide and Knowledge Base](architecture/sources-and-search.md#find-a-question)
+live in GeeBackendService. Its optional V22 reader is a separate assembly step. GeeFrontendWebApplication owns the
+four-link source finder. GeeTestingPlatform owns the simulated browser. Use the [verification report](architecture/verification.md)
+to match each example to a checkout.
+
 A checkout of the latest code can differ from the version a build selects. Start with the file that chooses the revision.
 
 | Build or check | Where the build reads its inputs | What to verify |
@@ -49,7 +54,7 @@ Anyone can run the [source finder search tests](LOCAL_DEVELOPMENT.md#preview-the
 
 | Component | Responsibility |
 | --- | --- |
-| [GeeBackendService](architecture/aws.md#public-website) **Public** | Owns website delivery, the Java answer gateway and separate DEV entry points. |
+| [GeeBackendService](architecture/aws.md#public-website) **Public** | Owns both rights readers, search, chat, revision routing, the Java answer gateway and separate DEV entry points. |
 | [GeeAgentBusinessLogicImpl](ENGINEERING.md#java-dev-packages) **Internal** | Binds the DEV model callbacks to the reviewed catalogue and checks evidence before returning a reply. |
 | [GeeRpcFormat](architecture/service-contract.md) **Internal** | Validates request and reply envelopes and versioned asset formats. |
 
@@ -61,7 +66,7 @@ The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [
 | --- | --- |
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6dc7b6e6d72df95ed63e9644db5e58695d002d25/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java) | Shares one deadline across queueing, lookup, generation and review. Only a transient catalogue read gets a retry. Only `READY` carries a draft. |
 | [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/src/main/java/com/projectgee/factchecker/EvidenceRules.java) | Checks wording, numbers and required qualifications against the selected edition. [Audit review](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/src/main/java/com/projectgee/factchecker/AuditReview.java) checks every segment and tracks conflicts. DEV evidence coverage and website confidence use different calculations. |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/67747dd7a217c8dc8bb35d973b2542f0cf0a750d/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) | Counts starts and the first observed ending. A service success and a client cancellation belong to separate counts, even for the same request. |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/67747dd7a217c8dc8bb35d973b2542f0cf0a750d/src/main/java/com/projectgee/telemetry/AttemptMetrics.java) | [DEV service measurements](examples/GeeAgentTelemetry.md#dev-service-export) complement the browser contract. Counts starts and the first observed ending. A service success and a client cancellation belong to separate counts, even for the same request. |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/8903e56f41d3edf13bd43638ae788321819abd27/src/main/java/com/projectgee/mcp/SourceLookupClient.java) | This independent local Model Context Protocol tool looks up approved source metadata by ID. The client rechecks the title, edition and URL. The verifier needs the actual passage from its caller. |
 
 ### Testing, infrastructure and documentation

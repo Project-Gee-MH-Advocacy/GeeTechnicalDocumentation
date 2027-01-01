@@ -26,6 +26,8 @@ Choose the smallest check that exercises your change. Run these commands from th
 | Beta alarms | `bash beta/monitoring.sh` | Validate the offline alarm and notification fixtures |
 | Suite inventory | `node run.cjs --matrix` | One entry per contributor suite |
 | All contributor tests | `npm test` | Every selected suite passes after setup |
+| Shell entry points | `java test/ScriptTests.java ../GeeTechnicalDocumentation` | Run each script's paired Java test in the named checkout |
+| Java coverage | `java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform` | Measure application and tool classes for one repository |
 
 The [README example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) pins just the offline web checks. Those require only
 Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/agent/README.md) runs 17 synthetic requests against
@@ -53,6 +55,8 @@ and dashboard reports. The beta suite also starts a temporary local HTTPS respon
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
 The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/run.cjs) lists 13 suites. Use its matrix for the current count.
+Run [shell pairing and coverage](../LOCAL_DEVELOPMENT.md#verify-shell-scripts-and-java-coverage) separately.
+The [integration suite](../LOCAL_DEVELOPMENT.md#check-several-repositories-together) also has separate inputs.
 The evidence format and Bash example below illustrate the broader
 [acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 

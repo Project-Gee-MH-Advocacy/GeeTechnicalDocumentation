@@ -9,33 +9,42 @@ const repos = entries.filter(item => !item.owner)
 const nested = entries.filter(item => item.owner)
 
 const sections = [
-  ['site', '01', 'ProjectGee.com', 'DEPLOYED   /   CANADA CENTRAL', '#08675e', [
-    ['A reader opens the guide', true,
-      ['tab', 'Browser', 'Match wording in the tab'],
-      ['APIGateway', 'Amazon API Gateway', 'Apex and www domains'],
-      ['Lambda', 'Page Lambda', 'Default route · GET /rights']],
-    ['The page reads a verified bundle and shared counters', false,
-      ['CertificateManager', 'Certificate Manager', 'HTTPS for custom domains'],
+  // One set of route and consent labels for desktop, compact and phone.
+  ['site', '01', 'ProjectGee.com', 'ROUTES   /   31 DEC 2026   +   SOURCE   /   1 JAN 2027', '#08675e', [
+    ['GET /rights   ·   Open the public guide', true,
+      ['tab', 'Browser', 'Search locally after load'],
+      ['APIGateway', 'Amazon API Gateway', 'Default route'],
+      ['Lambda', 'Page Lambda', 'Verify the page bundle']],
+    ['Page delivery and readiness', false,
+      ['CertificateManager', 'Certificate Manager', 'HTTPS for both domains'],
       ['S3', 'Amazon S3', 'Versioned website bundle'],
-      ['DynamoDB', 'Amazon DynamoDB', 'Visits and page totals']],
-    ['POST /gee-answer   ·   A topic selection, then two model calls', true,
-      ['APIGateway', 'API Gateway', 'Selected topic codes'],
-      ['Lambda', 'Java 21 gateway', 'Check edition and sources'],
-      ['DynamoDB', 'DynamoDB', 'Check model readiness']],
-    ['Java 21 on AWS Lambda   ·   Two workers call Amazon Bedrock', false,
-      ['Lambda', 'gee-find-answer', 'Draft from the passages'],
-      ['Lambda', 'gee-fact-check', 'Review claim by claim'],
-      ['Bedrock', 'Amazon Bedrock', 'Same model, two calls']],
-    ['What can stop an answer', false,
-      ['DynamoDB', 'DynamoDB', 'Optional answer counts'],
-      ['check', 'Fact Checker', 'Claims, citations and limits'],
-      ['tab', 'Browser', 'Check proof and selection']],
-    ['POST /answer-metrics   ·   Counts travel separately', true,
+      ['DynamoDB', 'Amazon DynamoDB', 'Readiness and counters']],
+    ['POST /gee-answer   ·   One matching revision', true,
+      ['APIGateway', 'API Gateway', 'Page revision and origin'],
+      ['Lambda', 'Revision router', 'Forward once to one slot'],
+      ['Lambda', 'Java 21 gateway', 'Check type and readiness']],
+    ['Rights codes   ·   Java 21 on AWS Lambda', true,
+      ['doc', 'Selected passages', 'Match public topic codes'],
+      ['Lambda', 'gee-find-answer', 'Draft with Amazon Bedrock'],
+      ['Lambda', 'gee-fact-check', 'Audit with the same model']],
+    ['Rights reply   ·   Withhold a failed draft', true,
+      ['check', 'Gateway', 'Check the worker replies'],
+      ['tab', 'Browser', 'Verify proof and selection'],
+      ['doc', 'Reader', 'Checked reply or guide']],
+    ['Everyday chat   ·   Only after consent', true,
+      ['tab', 'Screened message', 'Up to three earlier pairs'],
+      ['Bedrock', 'Amazon Bedrock', 'Via gee-find-answer'],
+      ['check', 'Screen the reply', 'No rights grade or replay']],
+    ['POST /answer-metrics   ·   Send counts separately', true,
       ['APIGateway', 'API Gateway', 'Numeric reports'],
-      ['Lambda', 'Metrics Lambda', 'Regional handler'],
+      ['Lambda', 'Metrics Lambda', 'Validate fixed fields'],
       ['CloudWatch', 'Amazon CloudWatch', 'Aggregate measurements']],
-    ['Every five minutes   ·   No model generation', true,
-      ['EventBridgeScheduler', 'EventBridge Scheduler', 'Enabled health schedule'],
+    ['GET /statistics/summary   ·   Read public totals', true,
+      ['APIGateway', 'API Gateway', 'Separate read route'],
+      ['Lambda', 'Summary Lambda', 'Java 21 handler'],
+      ['tab', 'Our Stats', 'Check the reporting period']],
+    ['Health check   ·   Five-minute schedule at inspection', true,
+      ['EventBridgeScheduler', 'EventBridge Scheduler', 'No model generation'],
       ['Lambda', 'Health Lambda', 'Pages, status and visits'],
       ['CloudWatch', 'CloudWatch', 'Health alarm']]
   ]],
@@ -119,66 +128,7 @@ const custom = {
   check:'M16 2L28 7V15Q28 25 16 30Q4 25 4 15V7ZM10 16L14 20L22 12',
   doc:'M7 3H19L26 10V29H7ZM19 3V10H26M12 16H21M12 22H21'
 }
-// The large view follows the shared HTTPS entry point to its three integrations.
-// Narrow screens use the same requests in reading order instead of shrinking a graph.
-function websiteGraph(y,rect,text,svg) {
-  const teal='#08675e'
-  const line=(d,colour=teal)=>svg.push(`<path d="${d}" fill="none" stroke="${colour}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`)
-  const edge=(a,b)=>line(`M${a} ${y+b}v28m-5-6 5 6 5-6`)
-  const box=(x,b,key,name,note)=>{
-    rect(x,y+b,304,84,12,'#fff','#c5d8e4')
-    if (key in custom) {
-      rect(x+14,y+b+19,46,46,8,'#e1f1f4')
-      svg.push(`<path transform="translate(${x+21} ${y+b+26})" d="${custom[key]}" fill="none" stroke="#0f5868" stroke-width="2" stroke-linejoin="round"/>`)
-    } else svg.push(icon(key,x+14,y+b+19,46))
-    text(x+73,y+b+38,name,18.5,ink,700,222)
-    text(x+73,y+b+62,note,16.5,'#3d536d',400,222)
-  }
-  const right=(x,b)=>line(`M${x} ${y+b}h21m-6-5 6 5-6 5`)
-  text(24,y+28,'One public API, three destinations',21,teal,700)
-  box(24,48,'tab','Browser','Match wording in the tab')
-  right(332,90)
-  box(358,48,'APIGateway','Amazon API Gateway','projectgee.com and www')
-  line(`M688 ${y+90}h-21m6-5-6 5 6 5`)
-  box(692,48,'CertificateManager','Certificate Manager','HTTPS for both domains')
-  line(`M510 ${y+132}v24M176 ${y+156}h668`)
-  for (const [i,label] of ['GET /rights','POST /gee-answer','POST /answer-metrics'].entries()) {
-    const x=24+i*334
-    edge(x+152,156)
-    svg.push(`<text x="${x+152}" y="${y+211}" font-weight="700" font-size="18.5" text-anchor="middle" fill="${teal}">${label}</text>`)
-    edge(x+152,315)
-  }
-  box(24,226,'Lambda','Page Lambda','Render the current view')
-  box(358,226,'Lambda','Java 21 gateway','Select bundled passages')
-  box(692,226,'Lambda','Metrics Lambda','Validate numeric reports')
-  box(24,348,'S3','Amazon S3','Verified page bundle')
-  box(358,348,'DynamoDB','Amazon DynamoDB','Check model readiness')
-  box(692,348,'CloudWatch','Amazon CloudWatch','Aggregate measurements')
-  text(24,y+474,'Java 21 on AWS Lambda   ·   The gateway calls two private workers in order',20,teal,700)
-  box(24,493,'Lambda','1. gee-find-answer','Draft from the passages')
-  right(332,535)
-  box(358,493,'Bedrock','Amazon Bedrock','Same model, two calls')
-  line(`M688 ${y+535}h-21m6-5-6 5 6 5`)
-  box(692,493,'Lambda','2. gee-fact-check','Review claim by claim')
-  y+=146
-  rect(24,y+452,972,86,12,'#dff3ee')
-  svg.push(icon('DynamoDB',38,y+472,46))
-  text(101,y+486,'Amazon DynamoDB',19,ink,700)
-  text(101,y+512,'Page loads and visits use separate counters from model readiness and optional answer tallies.',17)
-  text(24,y+578,'Before a reply appears',20,teal,700)
-  box(24,596,'check','Fact Checker','Check each claim')
-  right(332,638)
-  box(358,596,'tab','Browser','Check proof and selection')
-  right(666,638)
-  box(692,596,'doc','Reader sees','Checked reply or guide')
-  text(24,y+721,'Every five minutes   ·   Checks availability without generating a reply',20,teal,700)
-  box(24,739,'EventBridgeScheduler','EventBridge Scheduler','Enabled health schedule')
-  right(332,781)
-  box(358,739,'Lambda','Health Lambda','Pages, status and visits')
-  right(666,781)
-  box(692,739,'CloudWatch','CloudWatch','Health alarm')
-  return y+832
-}
+// Use the same flow renderer for every size so a route cannot disappear on desktop.
 
 export const views = sections.map(x => x[0])
 export const sizes = ['architecture', 'compact', 'mobile']
@@ -247,8 +197,7 @@ export function renderArchitecture(layout, part = 'system') {
     text(pad,y+(narrow?25:31),n+'    /    '+tag,phone?11.5:15,'#99edda',700)
     text(pad,y+(narrow?58:73),title,phone?24:33,'white',700)
     y += narrow ? 82 : 104
-    if(id==='site' && !narrow) y=websiteGraph(y,rect,text,svg)
-    else if (id==='packages') y=packageMap(y)
+    if (id==='packages') y=packageMap(y)
     else for (const [label,flow,...nodes] of rows) {
       const terms = label.split('   ·   ')
       if (phone && terms.length>1) {
@@ -283,9 +232,12 @@ export function renderArchitecture(layout, part = 'system') {
   if(!y) throw Error('Unknown architecture section ' + part)
   y-=18
   const title = part==='system'?'Project Gee system architecture':sections.find(row=>row[0]===part)[2]
+  const description = part === 'site' || part === 'system'
+    ? 'Routes inspected on 31 December 2026 and source reviewed on 1 January 2027. Four API paths cover pages, answers, numeric reports and public statistics. Rights use codes. Consented chat can send text and up to three recent pairs. See architecture/aws.md for the evidence limits.'
+    : 'Project Gee, 31 December 2026. Follow arrows within a row. Cards without arrows describe related components. The deployed website, AWS operations, development workloads and package designs have separate boundaries. See architecture/aws.md and PACKAGES.md for the text equivalent.'
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y}" viewBox="0 0 ${width} ${y}" role="img" aria-labelledby="title desc">
 <title id="title">${title}</title>
-<desc id="desc">Project Gee, 31 December 2026. Follow arrows within a row. Cards without arrows describe related components. The deployed website, AWS operations, development workloads and package designs have separate boundaries. See architecture/aws.md and PACKAGES.md for the text equivalent.</desc>
+<desc id="desc">${description}</desc>
 <g font-family="Arial,Helvetica,sans-serif">
 ${svg.join('\n')}
 </g>
