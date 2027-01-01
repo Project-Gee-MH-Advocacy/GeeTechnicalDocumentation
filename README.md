@@ -86,7 +86,7 @@ A failed report leaves the answer visible. A failed model call leaves the prepar
 
 The [31 December 2026 inventory](documentation/architecture/aws.md) counted **19 CloudFormation stacks and 254 stack resources**
 across production, previews, development and retired services. The website diagram combines the later route inspection
-with the [request paths in source](documentation/architecture/verification.md). The [repository index](#repository-index) covers **11 active repositories**.
+with the [request paths in source](documentation/architecture/verification.md). See the [repository index](#repository-index) for the current package list.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -115,7 +115,7 @@ with the [request paths in source](documentation/architecture/verification.md). 
 </details>
 
 <details>
-<summary><strong>Package map · 11 public repositories and 2 internal Java packages</strong></summary>
+<summary><strong>Package map · 31 December 2026 · 11 repositories and 2 internal Java packages</strong></summary>
 
 <picture>
   <source media="(max-width: 499px)" srcset="documentation/assets/packages-mobile.svg?v=617164e9344f">
@@ -170,31 +170,33 @@ The chat heading **Source support** shows the **Fact Checker confidence** grade 
 
 ## Packages
 
-**All 11 public repositories** are listed below. The two internal Java packages are part of GeeBackendService. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](documentation/PACKAGES.md#build-dependencies) show which other packages need to pick it up.
+The [repository index](#repository-index) lists **13 public repositories** and what each one does. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. Check the [build dependencies](documentation/PACKAGES.md#build-dependencies) to see which packages use it.
 
 Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full source finder build uses two public repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
 ### Repository index
 
-| Repository | Access | What it owns |
+| Repository | Type | What it owns |
 | --- | --- | --- |
-| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Public | [Claims, evidence and verdicts](documentation/examples/GeeAgentFactChecker.md) |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Public | [Metadata for one public ID](documentation/examples/GeeAgentMCP.md) |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Public | [Shared deadline and cancellation](documentation/examples/GeeAgentOrchestrator.md) |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Public | [Client and service counts](documentation/examples/GeeAgentTelemetry.md) |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Public | [TypeScript CDK for the private Java DEV function](documentation/examples/GeeAwsInfrastructureCDK.md) |
-| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Public | [Website API](documentation/architecture/aws.md#public-website) and [Java DEV packages](documentation/ENGINEERING.md#java-dev-packages) |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Public | [Four-record source finder](documentation/examples/GeeFrontendWebApplication.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Public | [Browser routing](documentation/examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](documentation/ENGINEERING.md#generation-and-audit-contracts) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Public | [Review tickets and counters](documentation/examples/GeePrivacySafeguards.md) |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Public | [Architecture and standards](documentation/architecture/system-design.md) |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Public | [13 contributor suites and source finder integration](documentation/examples/GeeTestingPlatform.md) |
+| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) | Java library | Answer drafting and evidence checks. See the [backend implementation](#inside-geebackendservice). |
+| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Java library | [Claims, evidence and verdicts](documentation/examples/GeeAgentFactChecker.md) |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | MCP tool | [Metadata for one public ID](documentation/examples/GeeAgentMCP.md) |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java library | [Shared deadline and cancellation](documentation/examples/GeeAgentOrchestrator.md) |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java library | [Client and service counts](documentation/examples/GeeAgentTelemetry.md) |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Infrastructure | [TypeScript CDK for the private Java DEV function](documentation/examples/GeeAwsInfrastructureCDK.md) |
+| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Backend service | [Website API](documentation/architecture/aws.md#public-website) and [Java DEV packages](documentation/ENGINEERING.md#java-dev-packages) |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Web app | [Four-record source finder](documentation/examples/GeeFrontendWebApplication.md) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Prompts | [Browser routing](documentation/examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](documentation/ENGINEERING.md#generation-and-audit-contracts) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Browser module | [Review tickets and counters](documentation/examples/GeePrivacySafeguards.md) |
+| [GeeRemoteProcedureCallContracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) | RPC contracts | Reserved for request and reply formats. See [GeeRpcFormat](#inside-geebackendservice). |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Documentation | [Architecture and standards](documentation/architecture/system-design.md) |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suite | [13 contributor suites and source finder integration](documentation/examples/GeeTestingPlatform.md) |
 
 <a name="inside-the-private-backend"></a>
 
 ### Inside GeeBackendService
 
-Both Java 21 packages are public under `GeeBackendService/agent/`. Access to deployed DEV services requires separate AWS permissions.
+The DEV build still reads both Java 21 packages from `GeeBackendService/agent/`. Check the [dependency lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock) before changing a build. Access to deployed DEV services requires separate AWS permissions.
 
 - [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, model callbacks and evidence checks.
 - [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and asset schemas.

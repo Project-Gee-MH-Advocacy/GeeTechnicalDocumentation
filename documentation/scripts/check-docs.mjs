@@ -148,31 +148,39 @@ const layouts = [
   ...['system', ...views].flatMap(part => sizes.map(size => part + '-' + size)),
   'request-flow', 'request-compact', 'request-mobile'
 ]
-// Keep the package directory, audit inventory and three diagram sizes in sync.
+// The diagrams describe the reviewed build. The live index and audit also cover newer repositories.
 const catalogue = JSON.parse(read('documentation/architecture/packages.json'))
 const items = catalogue.groups.flatMap(group => group.items)
 const active = items.filter(item => !item.owner)
 const internal = items.filter(item => item.owner)
 const components = active.map(item => item.name).sort()
+const repositories = [...active, ...catalogue.additionalRepositories]
+const expectedIndex = repositories.map(item => item.name).sort()
 const internalPackages = internal.map(item => item.name).sort()
 const componentIndex = readme.split('### Repository index')[1]?.split(/^##+ /m)[0] ?? ''
-const listed = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
+const rows = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \| ([^|]+) \| [^|]+ \|$/gm)]
+const listed = rows.map(match => match[1])
 const audit = read('documentation/scripts/check-actions-pause.sh')
 const inventory = audit.match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
 const names = [...items,...catalogue.history].map(item => item.name)
 if (new Set(names).size !== names.length || names.some(n => !/^Gee\w+$/.test(n))) {
   errors.push('documentation/architecture/packages.json → invalid or repeated package')
 }
-if (listed.join('|') !== components.join('|') || inventory.sort().join('|') !== components.join('|')) {
-  errors.push('README.md → list each active repository exactly once in alphabetical order')
+if (new Set(expectedIndex).size !== repositories.length || listed.join('|') !== expectedIndex.join('|') ||
+    inventory.sort().join('|') !== expectedIndex.join('|')) {
+  errors.push('README.md → list and audit each public repository once in alphabetical order')
 }
 const org = 'https://github.com/Project-Gee-MH-Advocacy/'
-for (const {name, visibility} of active) {
+requireLabels('README.md', componentIndex, ['| Repository | Type | What it owns |'])
+for (const {name, visibility} of repositories) {
   if (visibility !== 'public') errors.push(name + ' → expected a public repository')
-  requireLabels('README.md', componentIndex, ['| ['+name+']('+org+name+') | Public |'])
 }
-requireLabels('README.md', readme, [components.length + ' active repositories',
-  components.length + ' public repositories'])
+for (const [, name, url, type] of rows) {
+  if (url !== org + name) errors.push(name + ' → check the repository link')
+  if (!type.trim() || /^(public|private)$/i.test(type.replaceAll('*', '').trim())) errors.push(name + ' → specify a package type')
+}
+requireLabels('README.md', readme, [components.length + ' repositories and ' + internal.length + ' internal Java packages',
+  repositories.length + ' public repositories'])
 for (const {name,owner} of internal) {
   if (!components.includes(owner)) errors.push(name + ' → unknown host repository')
   requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])

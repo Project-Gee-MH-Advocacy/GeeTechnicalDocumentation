@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve, sep } from 'node:path'
 import { headings, prose } from './markdown.mjs'
+import inventory from '../architecture/packages.json' with { type: 'json' }
 
 const guide = 'GeeTechnicalDocumentation'
 const org = 'https://github.com/Project-Gee-MH-Advocacy/'
@@ -27,12 +28,19 @@ function page(file) {
 const overview = page(join(here, 'README.md')).body
 const index = overview.split('### Repository index')[1]?.split(/^##+ /m)[0] || ''
 const roots = new Map([[guide, here]])
+const mapped = inventory.groups.flatMap(group => group.items).filter(item => !item.owner)
+const repositories = new Map([...mapped, ...inventory.additionalRepositories].map(item => [item.name, item]))
 const restricted = new Set()
-for (const [, name, href, access] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \| (Public|\*\*Private\*\*) \|/gm)) {
+for (const [, name, href] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \|/gm)) {
   if (href !== org + name) errors.add('Check the repository link for ' + name)
-  const privateLabel = access === '**Private**'
+  const item = repositories.get(name)
+  if (!item) {
+    errors.add('Unknown package ' + name)
+    continue
+  }
+  const privateLabel = item.visibility === 'private'
   if (privateLabel) restricted.add(name)
-  if (name !== guide && (!privateLabel || process.argv.includes('--include-private'))) {
+  if (name !== guide && item.readme !== 'none' && (!privateLabel || process.argv.includes('--include-private'))) {
     roots.set(name, resolve(here, '..', name))
   }
 }
@@ -45,6 +53,8 @@ for (const [name, root] of roots) {
   const { body } = page(file)
   if (!body || name === guide) continue
   if (!body.startsWith('# ' + name + '\n')) errors.add(name + ' needs its package title')
+  // A starter README has a title and description. Check its links below too.
+  if (repositories.get(name)?.readme === 'starter' && body.trim().split('\n').length === 2) continue
   if (!body.includes(nav)) errors.add(name + ' needs the shared navigation')
   if (!body.includes('> **Local verification**')) errors.add(name + ' needs a local check')
   if (name === 'GeeBackendService') {
@@ -66,6 +76,7 @@ for (const file of queue) {
     if (path.startsWith(org)) {
       const match = path.slice(org.length).match(/^(Gee\w+)(?:\/blob\/main\/(.+\.md))?\/?$/)
       if (!match) continue
+      if (repositories.get(match[1])?.readme === 'none' && path === org + match[1] && !fragment) continue
       if (!roots.has(match[1])) {
         if (!restricted.has(match[1])) errors.add(file + ' → unknown repository ' + href)
         continue

@@ -52,6 +52,8 @@ Anyone can run the [source finder search tests](LOCAL_DEVELOPMENT.md#preview-the
 
 ### Public backend source
 
+The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) and [RPC contracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) repositories are new. The [DEV build](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/build.sh) determines which implementation and message formats it uses.
+
 | Component | Responsibility |
 | --- | --- |
 | [GeeBackendService](architecture/aws.md#public-website) **Public** | Owns both rights readers, search, chat, revision routing, the Java answer gateway and separate DEV entry points. |
