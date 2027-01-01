@@ -23,12 +23,16 @@ function scan(dir) {
   }
 }
 
+// The contract uses the same GitHub links in the backend and the public guide.
+const guideUrl = 'https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/'
 function checkLink(from, href) {
+  const inGuide = href.startsWith(guideUrl)
+  if (inGuide) href = href.slice(guideUrl.length)
   if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(href)) return
   links++
   const [path, fragment] = href.split('#')
   const file = decodeURIComponent(path.split('?')[0])
-  const target = file ? join(dirname(from), file) : from
+  const target = file ? join(inGuide ? '' : dirname(from), file) : from
   if (!files.has(target)) errors.push(`${from} → missing file ${href}`)
   else if (fragment && pages.has(target) && !pages.get(target).ids.has(decodeURIComponent(fragment))) {
     errors.push(`${from} → unknown heading ${href}`)
@@ -118,7 +122,9 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'documentation/LOCAL_DEVELOPMENT.md', '.github/CONTRIBUTING.md', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/ENGINEERING.md'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'GEE-OPERATING-CONTRACT.md', 'documentation/LOCAL_DEVELOPMENT.md', '.github/CONTRIBUTING.md', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/architecture/verification.md', 'GET /statistics/summary', 'documentation/ENGINEERING.md'])
+requireLabels('documentation/architecture/service-contract.md', read('documentation/architecture/service-contract.md'),
+  [...routes, 'GET /statistics/summary', 'X-Gee-Answer', 'status', 'ask/', 'chat/', 'consent', 'history'])
 requireLabels('documentation/LOCAL_DEVELOPMENT.md', read('documentation/LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'documentation/scripts/trace-answer.mjs'])
 requireLabels('documentation/standards/technology.md', read('documentation/standards/technology.md'), ['JDK 21', 'Java 21'])
 for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeAgentFactChecker', 'GeeTestingPlatform']) {
@@ -242,7 +248,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'DEPLOYED', 'Fact Checker confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...internalPackages, ...answerComponents
+      branding, 'ProjectGee.com', 'RIGHTS', 'Revision router', 'Source support', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...internalPackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node documentation/scripts/answer-paths.mjs`)
@@ -250,6 +256,10 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   if (family === 'system' || views.includes(family)) {
+    if (family === 'site' || family === 'system') {
+      requireLabels(file, visible, ['GET /rights', ...routes, 'GET /statistics/summary', 'Revision router',
+        'Rights codes', 'Everyday chat', 'Only after consent', 'Up to three earlier pairs'])
+    }
     if (family === 'system' || family === 'packages') {
       requireLabels(file, visible, [...components, ...internalPackages, components.length + ' ACTIVE REPOSITORIES'])
       const cards = [...svg.matchAll(/<g data-package="(\w+)">/g)].map(m => m[1]).sort()

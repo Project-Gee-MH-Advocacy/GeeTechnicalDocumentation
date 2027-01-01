@@ -82,6 +82,14 @@ A failed delivery returns `DROPPED`. New increments remain pending for the next 
 no persistent history. The browser route `POST /answer-metrics` and CloudWatch delivery in the
 [site design](../ENGINEERING.md#java-integration-design) are separate integration work.
 
+### DEV service export
+
+The [DEV worker](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/agent/README.md) writes a second log record identified by
+`metricSet=GeeAgentDevServiceV1`. It can contain up to 30 fixed numeric service measurements.
+This is separate from website reports and public statistics. The worker creates no custom CloudWatch metrics.
+Check `SCHEDULE_REJECTED` for queue pressure and `DROPPED_OBSERVATIONS` for uncertain delivery.
+Hold the export queue or fail its sink in a synthetic test. The reply must still finish once.
+
 ## 3. Interpret the numbers
 
 In a closed synthetic run, 12 starts yield seven ready, one unavailable, one cancelled, one timed out and

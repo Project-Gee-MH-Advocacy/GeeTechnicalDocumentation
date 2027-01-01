@@ -49,7 +49,7 @@ sequenceDiagram
     end
 ```
 
-The [deployed renderer](aws.md#lambda-runtime-inventory) runs on Python 3.13. The repository includes a Java 21 replacement. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
+At the December inspection the [renderer](aws.md#lambda-runtime-inventory) ran on Python 3.13. The repository includes a Java 21 replacement. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
 aggregate counters. The template may already be cached. A page response includes a per-response content security
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
@@ -71,7 +71,7 @@ show the proposed Java integration for the website. The older companion design h
 | Boundary          | Website reference                                                                                   | Proposed integration                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
-| Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
+| Rights handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
 | Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The Fact Checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
 | Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
 | Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. A small shell launcher starts the Java 21 operator. The testing platform exercises failure and rollback.       |
@@ -88,12 +88,16 @@ packages the reviewed catalogue with its own Lambda handler. It sends drafting a
 Each worker can call Bedrock with an approved model profile. Neither worker can invoke the other. The DEV agent uses a simulated model.
 A separate router selects the gateway revision. See the [deployment inventory](aws.md#lambda-runtime-inventory) for the router and renderer runtimes.
 
-1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
+**Everyday chat** requires [permission to send text](data-boundaries.md#everyday-chat). The gateway screens the
+message and recent pairs, asks the draft worker for a conversational reply and checks the output. This path
+has no source grade. **Rights answers** follow the evidence path below.
+
+1. The browser resolves an eligible rights question to public codes. By default **Send** can use AI immediately.
    **Customize** lets the reader inspect or change those codes first. A status check carries no question.
 2. The service validates the selection and checks the readiness record for the current model and edition.
-   The [30-minute EventBridge probe](aws.md#what-runs-on-a-timer) is defined but disabled in AWS. The service checks model availability,
+   The [30-minute EventBridge probe](aws.md#what-runs-on-a-timer) was disabled at inspection. The service checks model availability,
    permitted destinations and logging settings. When no profile is ready, the prepared guide remains usable.
-3. Nova 2 Lite drafts the answer using the selected passages. A general request draws from up to seven sources
+3. The selected model drafts the answer using the selected passages. A general request draws from up to seven sources
    and cites one to three. A guided request selects one goal and assigns specific passages to each sentence.
    The model writes the sentences and a neutral follow-up. The service checks structure and references before review.
 4. A separate call to the same model checks claims against the original evidence and evaluates safety and relevance.
@@ -160,10 +164,12 @@ flowchart TD
 
 A valid message can still carry an unsupported claim. The format library checks fields and consistency.
 The business package supplies the prompt pair, the orchestrator enforces one deadline and the Fact Checker compares
-the review with the original passages. If the export fails, retry only the outstanding counts.
+the review with the original passages. Record an export failure without replaying a reply or a report.
 Keep model calls and private records outside the synthetic handler.
 
-### 2.1 Follow the three public routes
+<a name="21-follow-the-three-public-routes"></a>
+
+### 2.1 Follow the four public integrations
 
 **Page delivery.** Both public hostnames reach the same HTTP API. A page request such as `GET /rights` selects the
 page function. It validates the route, reads a cached or pinned bundle, verifies the digest on load, selects a
@@ -171,12 +177,15 @@ view and returns a response with a fresh content security policy nonce. A missin
 A bundle the function cannot verify returns 503 with a recovery action. Keep visitor totals separate from
 question attempts. Never allow the guide to depend on a successful counter write.
 
-**Answers.** A status check and a confirmed question use `POST /gee-answer` for different purposes.
-Checking availability sends no question and consumes no visitor attempt. A scheduled synthetic check through
-EventBridge establishes whether the model configuration can support the current edition. The service consults
-DynamoDB for readiness and available budget. If a check fails, the browser retains the local path.
+**Answers.** The [router](service-contract.md#website-requests) selects one gateway from the browser revision.
+`POST /gee-answer` accepts a readiness check, a rights selection or approved chat. A status check carries no
+question. DynamoDB holds model readiness. The scheduled probe and the separate health check have
+[different purposes](aws.md#what-runs-on-a-timer).
 
-On Send, the private caller checks consent, access, intent, one to eight distinct public topics, style and
+**Public summary.** `GET /statistics/summary` serves aggregates separately from the metrics receiver.
+Check the reporting window before comparing these totals with offline examples.
+
+**Proposed rights integration.** On Send, the private caller checks consent, access, intent, one to eight distinct public topics, style and
 tally choice. It confirms the catalogue mapping and rechecks readiness and budget before calling the
 orchestrator. The caller keeps the tally choice. The [service contract](service-contract.md#1-separate-the-operations)
 defines the handoff.

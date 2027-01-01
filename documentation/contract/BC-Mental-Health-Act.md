@@ -1,6 +1,6 @@
 # B.C. Mental Health Act
 
-[Gee operating contract](Gee-Operating-Contract.md) · [Full Act on BC Laws](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96288_01)
+[Gee operating contract](../../GEE-OPERATING-CONTRACT.md) · [Full Act on BC Laws](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96288_01)
 
 The entry numbers match the references in section 7 of the contract.
 

@@ -1,6 +1,6 @@
 # Case law
 
-[Gee operating contract](Gee-Operating-Contract.md)
+[Gee operating contract](../../GEE-OPERATING-CONTRACT.md)
 
 ## Entry 2
 

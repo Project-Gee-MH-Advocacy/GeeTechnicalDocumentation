@@ -43,6 +43,9 @@ These examples pair the reference behaviour with a regression to catch.
 | A form has been filled out          | Show the step about sending it         | Assume submission               |
 | A person says they sent the form    | Show post-submission information       | Imply Gee verified receipt      |
 | Short follow-up after urgent help   | Keep urgent support visible            | Resume an unrelated subject     |
+| Immediate danger plus a fictional identifier | Show local urgent help without echoing the identifier | Suppress help or send the disclosure |
+| Privacy block between a safety concern and “What now?” | Preserve the unresolved safety state | Treat the block as resolution |
+| Everyday chat followed by a rights question | Clear chat context and use the rights path | Let the general model answer a rights question |
 
 The [hearing example](../ENGINEERING.md#request-flow) starts with “How do I request an MHRB hearing?”
 The browser recognises the public acronym for the Mental Health Review Board. In the
@@ -66,10 +69,11 @@ find an advocate. The next diagram follows the editable selection in the referen
 
 ## 3. What crosses the browser boundary
 
-The [website](https://projectgee.com/rights/how-it-works) can use AI immediately when the reader chooses
-**Send** or taps a supported suggestion with an empty composer. Turn on **Customize topics and answer style before sending** to review a
-general question first. The diagram follows that [review step](data-boundaries.md#2-one-decision-to-send),
-which the offline example also uses.
+For an eligible **rights question**, the [website build](verification.md) can request AI when the reader presses
+**Send** or taps a supported suggestion with an empty composer. A draft blocks the tap.
+Turn on **Customize topics and answer style before sending** to review the general question first.
+The diagram follows that review step. [Everyday chat](data-boundaries.md#everyday-chat) has its own opt-in
+and can carry screened text. Approval for chat cannot authorize sharing rights wording.
 
 ```mermaid
 sequenceDiagram

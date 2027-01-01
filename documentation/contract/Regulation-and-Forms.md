@@ -1,6 +1,6 @@
 # B.C. Mental Health Regulation and forms
 
-[Gee operating contract](Gee-Operating-Contract.md) · [Mental Health Regulation on BC Laws](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/233_99)
+[Gee operating contract](../../GEE-OPERATING-CONTRACT.md) · [Mental Health Regulation on BC Laws](https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/233_99)
 
 ## Entry 23
 

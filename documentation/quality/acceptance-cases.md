@@ -108,6 +108,22 @@ Fail if both receive the same answer or either opens a document automatically.
 
 ## 4. Privacy before sending
 
+**Everyday chat.** Use a simulated endpoint. Test these branches separately from the hearing fixture.
+Inspect the body and the number of requests. Record only case IDs and verdicts.
+
+| Trigger | Expected result |
+| --- | --- |
+| General chat → **No thanks** | No chat body. The next eligible message needs a new choice. |
+| **Allow for this chat** → five successful turns | The fifth sends the new message plus pairs two through four. No local greeting, blocked turn or draft. |
+| **Customize** → **Send this message** twice | Each turn waits for approval. A declined turn stays out of history. |
+| Switch from chat to rights, then return | No chat history in the rights request or stale pairs in the next chat request. |
+| Close during a pending reply, then reopen | Draft, history and permission are gone. Ignore the late reply. |
+| Add a fourth pair, remove consent or target a revision without chat | Reject before model use. No second attempt on another revision. |
+| Combine an immediate safety concern with a fictional identifier | Local safety help, no echoed detail or model call. A later privacy block must preserve unresolved danger. |
+
+**Rights suggestions.** Record the [contract discrepancy](../architecture/verification.md#suggestions-and-consent)
+when testing the implementation below. An observed automatic submission does not resolve the policy question.
+
 **Website default.** Use a simulated service. With **Customize** off and AI ready, send an eligible
 hearing question. Expect one coded answer request without an extra confirmation. Check that original wording
 and conversation history stay out of the request. Repeat with AI offline and expect no answer request.
@@ -167,7 +183,10 @@ Require a measured justification for each new runtime library where a native bro
 
 ## 7. History and clearing
 
-Type “Practice draft” without sending. Open advocacy support, follow a source and return.
+**Website.** For the [phone chat build](../architecture/web-experience.md#2-deep-links-history-and-drafts),
+verify **Latest**, the close warning and clearing on reopen.
+
+**Earlier fixture.** Type “Practice draft” without sending. Open advocacy support, follow a source and return.
 Expect one intact draft. Choose **Clear chat and search**, press Back and Forward, then reopen Ask Gee.
 The draft must stay cleared even if a previously visited page returns.
 
@@ -249,7 +268,7 @@ Never replay that batch or repeat the question.
 
 ## 15. Fact Checker confidence and evidence coverage
 
-Use separate fixtures for the [website meter and Java library](../ENGINEERING.md#what-confidence-means).
+Use separate fixtures for the [website meter and Java library](../ENGINEERING.md#what-confidence-means). In the January chat build, look for **Source support**.
 The disabled documentation workflow specifies the earlier web fixture. Run the meter and Java tests separately.
 
 | Fixture | Input | Expected result |

@@ -45,6 +45,12 @@ For a fix, reproduce the failure on the baseline when possible. Keep the failing
 Assert the user-visible outcome and forbidden side effects. Prefer controlled clocks and fake dependencies for
 deterministic failure tests. Add integration checks for the boundaries those doubles cannot prove.
 
+**Java coverage.** Each repository must cover 100% of branches and at least 90% of executable lines.
+Compare exact counts before rounding. Never average repositories together. Record test-only repositories as
+`N/A` when there is no production Java to measure. Keep [shell tests and Java coverage](../LOCAL_DEVELOPMENT.md#verify-shell-scripts-and-java-coverage)
+separate from the 13 contributor suites. The [coverage runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/4ea383acd238441d0759637bb0483b59f10e2d36/test/JavaCoverage.java)
+includes unexecuted application classes. It excludes tests, helpers and code owned by other repositories.
+
 | Change              | Minimum meaningful check                                                         |
 | ------------------- | -------------------------------------------------------------------------------- |
 | Local interaction   | Keyboard path, empty state, focus recovery, repeated input and mobile layout     |

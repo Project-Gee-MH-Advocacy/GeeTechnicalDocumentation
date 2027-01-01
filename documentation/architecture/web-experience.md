@@ -66,9 +66,15 @@ source records. Opening a guide page should never initiate a model answer.
 | `/rights/how-it-works?view=stats` | Our Stats · [Answer review](../quality/acceptance-cases.md#answer-review), timing, feedback tests and page counts |
 | `/my-story`                | Standalone essay with chapter navigation and text-size controls                   |
 
-**Chat with Gee AI** opens from Home. In the website source at `3204c6e`, picking a topic reveals suggestions.
-Tap a suggested question to submit it immediately, or type a question and press **Send**. If the composer
-already contains a draft, tapping a suggestion preserves the draft and sends nothing.
+**Know your rights.** In the [base page](sources-and-search.md#find-a-question), **Find a question** searches
+24 questions locally. Press Enter on “interpreter” to open the related answer and focus its summary.
+When the optional [V22 reader](../LOCAL_DEVELOPMENT.md#test-both-rights-readers) is packaged, a plain
+`/rights` visit can open that reader instead. Use `/rights?view=classic`, a topic link or a fragment to test the classic view.
+
+**Chat with Gee AI** opens from Home. Picking a topic reveals suggestions. With an empty composer, a tap can
+submit a rights question immediately. An existing draft stays in place and blocks submission.
+[Contract §4.1 and the browser differ](verification.md#suggestions-and-consent). The separate
+[chat consent prompt](data-boundaries.md#everyday-chat) covers the current general message and limited history.
 
 **On a phone**, a direct tap to open chat can request full screen on supported touch browsers up to
 1,024 CSS pixels wide (`a49eb9d`). If the browser declines, chat fits the visible viewport and respects safe areas.
@@ -107,8 +113,15 @@ acceptance checkbox unchecked. Keep this sign-in flow separate from the patient 
 
 ## 2. Deep links, history and drafts
 
-**Public site.** Choose **Chat options → Clear chat** or close chat to remove the conversation and unsent draft. The chat closes after
-15 minutes of inactivity. Keep these controls distinct from the reference build’s combined clearing action.
+**Website build.** The header warns **Closing clears chat and draft.** Closing erases both without a second
+confirmation. **Chat options → Clear chat** also resets the session. Reopening must not restore the draft.
+The 15-minute inactivity limit is independent of the close action.
+
+**Reading on a phone.** After several replies, scroll up and type a new draft. **Latest** returns focus to the
+newest reply. It must preserve the draft. At 360 characters the counter shows 40 remaining, down to a 400-character
+limit. This composer limit differs from the [gateway limit](service-contract.md#website-requests).
+Check that the question, time and start of the reply fit together when space permits. Repeat with the keyboard
+open and text enlarged. [Browser cases](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/check.cjs) use synthetic content.
 
 **Source links in the reviewed website.** Open `/rights/data-sources#form7` and check that the search
 is filled in. Compare the [catalogue filters](sources-and-search.md#3-match-numbers-and-preserve-links)
