@@ -18,11 +18,15 @@ If the question combines both, Gee should offer a choice. The [source finder](Ge
 uses only the browser module from this repository. A confirmed hearing choice filters local records to Form 7
 and Section 25. No question leaves the tab.
 
-| Part of the package | What it does | Maintainer check |
-| --- | --- | --- |
-| [Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/ROUTING.md) | Classifies a question locally and keeps follow-ups tied to the chosen topic and setting. | Run `bash scripts/test.sh` with Node.js 24 for 18 routing checks. |
-| Ask Gee prompts | Pair generation instructions with an audit of each claim. | Run `bash scripts/verify.sh` with jq and a SHA-256 utility to verify 11 rendered instructions. |
-| Engineering prompts | Help contributors draft or review changes. Keep them out of patient requests. | Use the evaluation cases in `evaluations/package-prompts.md` with fictional inputs. |
+- **Part of the package** — [Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/ROUTING.md)
+  - **What it does** — Classifies a question locally and keeps follow-ups tied to the chosen topic and setting.
+  - **Maintainer check** — Run `bash scripts/test.sh` with Node.js 24 for 18 routing checks.
+- **Part of the package** — Ask Gee prompts
+  - **What it does** — Pair generation instructions with an audit of each claim.
+  - **Maintainer check** — Run `bash scripts/verify.sh` with jq and a SHA-256 utility to verify 11 rendered instructions.
+- **Part of the package** — Engineering prompts
+  - **What it does** — Help contributors draft or review changes. Keep them out of patient requests.
+  - **Maintainer check** — Use the evaluation cases in `evaluations/package-prompts.md` with fictional inputs.
 
 The [reference browser test](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/routing.cjs#L121-L130)
 shows this choice in Ask Gee. A comparison of Form 7 and Form 11 offers **Review hearing** and
@@ -61,11 +65,12 @@ A short choice resolves the ambiguity without collecting a name, date or reserva
 `route(text, context)` returns `urgent`, `privacy`, `prepared`, `clarify` or `fallback`. The caller renders
 the result. A topic alone gives no permission to send data.
 
-| Component | Result of confirmation |
-| --- | --- |
-| Routing module’s optional `createReviewGuard` | One cancellation signal for the exact reviewed object, or `null`. |
-| Privacy module’s [`createReviewGate`](GeePrivacySafeguards.md) | A frozen copy of approved fields for a valid ticket, or `null`. |
-| Source finder | **Show sources** uses the privacy gate to set a local filter. It never sends an answer request. |
+- **Component** — Routing module’s optional `createReviewGuard`
+  - **Result of confirmation** — One cancellation signal for the exact reviewed object, or `null`.
+- **Component** — Privacy module’s [`createReviewGate`](GeePrivacySafeguards.md)
+  - **Result of confirmation** — A frozen copy of approved fields for a valid ticket, or `null`.
+- **Component** — Source finder
+  - **Result of confirmation** — **Show sources** uses the privacy gate to set a local filter. It never sends an answer request.
 
 On the [website](../architecture/data-boundaries.md), **Customize** enables review before sending.
 The [Java integration design](../ENGINEERING.md#java-integration-design) requires review on every AI request.

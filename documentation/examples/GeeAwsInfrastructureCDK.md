@@ -80,11 +80,15 @@ before changing either side.
 For the website design, group resources by how they change and recover. These illustrative stacks are
 outside the DEV implementation.
 
-| Stack           | Owns                                      | Change to review carefully                 |
-| --------------- | ----------------------------------------- | ------------------------------------------ |
-| GeeStorage      | Durable storage and retention policies    | Replacement, removal or loss of access     |
-| GeeServices     | Runtime configuration and service access  | New permissions or incompatible interfaces |
-| GeeSiteDelivery | Website delivery and public route mapping | A route exposing an unintended destination |
+- **Stack** — GeeStorage
+  - **Owns** — Durable storage and retention policies
+  - **Change to review carefully** — Replacement, removal or loss of access
+- **Stack** — GeeServices
+  - **Owns** — Runtime configuration and service access
+  - **Change to review carefully** — New permissions or incompatible interfaces
+- **Stack** — GeeSiteDelivery
+  - **Owns** — Website delivery and public route mapping
+  - **Change to review carefully** — A route exposing an unintended destination
 
 The service stack consumes storage references. The delivery stack consumes an approved site artifact and the public
 service interface. Keep dependencies one-way so a routine website update can leave durable storage unchanged.

@@ -31,12 +31,18 @@ stack count or deployed code digest was verified. Confirm those directly before 
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
 
-| API Gateway route | Integration at inspection | What to check first |
-| --- | --- | --- |
-| `$default` | Page Lambda, 10-second timeout | Domain mapping, route, bundle version, cache and response headers |
-| `POST /gee-answer` | Python 3.13 router, 28-second timeout, then a Java 21 gateway with a 25-second timeout with separate draft and review workers | Page and catalogue revision, availability, consent, request type and active selection |
-| `POST /answer-metrics` | Regional metrics Lambda, Python 3.13, 6-second timeout | Allowed numeric measurements and delivery to CloudWatch |
-| `GET /statistics/summary` | Java 21 public summary, 12-second timeout | Published aggregate values and freshness |
+- **API Gateway route** — `$default`
+  - **Integration at inspection** — Page Lambda, 10-second timeout
+  - **What to check first** — Domain mapping, route, bundle version, cache and response headers
+- **API Gateway route** — `POST /gee-answer`
+  - **Integration at inspection** — Python 3.13 router, 28-second timeout, then a Java 21 gateway with a 25-second timeout with separate draft and review workers
+  - **What to check first** — Page and catalogue revision, availability, consent, request type and active selection
+- **API Gateway route** — `POST /answer-metrics`
+  - **Integration at inspection** — Regional metrics Lambda, Python 3.13, 6-second timeout
+  - **What to check first** — Allowed numeric measurements and delivery to CloudWatch
+- **API Gateway route** — `GET /statistics/summary`
+  - **Integration at inspection** — Java 21 public summary, 12-second timeout
+  - **What to check first** — Published aggregate values and freshness
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
 
@@ -57,14 +63,20 @@ The DynamoDB table in the answer stack supports readiness and counting. Page and
 
 ### Lambda runtime inventory
 
-On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route table above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) predates the second answer revision, router and statistics endpoint.
+On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route list above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) predates the second answer revision, router and statistics endpoint.
 
-| Runtime | Functions | Responsibilities |
-| --- | ---: | --- |
-| Java 21 | 11 | Two answer gateways, four drafting and review workers, four media and text processors, one statistics summary |
-| Python 3.13 | 11 | Page renderer, answer router, regional page, totals, metrics, two login functions, two previews, page switch and retired site notice |
-| Python 3.12 | 2 | Synthetic chat and model watcher |
-| Node.js 24 | 2 | DEV web application and site health check |
+- **Runtime** — Java 21
+  - **Functions** — 11
+  - **Responsibilities** — Two answer gateways, four drafting and review workers, four media and text processors, one statistics summary
+- **Runtime** — Python 3.13
+  - **Functions** — 11
+  - **Responsibilities** — Page renderer, answer router, regional page, totals, metrics, two login functions, two previews, page switch and retired site notice
+- **Runtime** — Python 3.12
+  - **Functions** — 2
+  - **Responsibilities** — Synthetic chat and model watcher
+- **Runtime** — Node.js 24
+  - **Functions** — 2
+  - **Responsibilities** — DEV web application and site health check
 
 The counts describe configured functions, including previews and retired endpoints. They do not measure traffic. Count each function once, regardless of its published versions. To repeat the check, list functions in each enabled region, inspect runtime and handler, then match the website’s API Gateway integrations to the functions that receive requests.
 
@@ -86,13 +98,21 @@ The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackend
 
 ### What runs on a timer
 
-| Check | Observed state | What it establishes |
-| --- | --- | --- |
-| Website health | EventBridge Scheduler enabled, every five minutes starting at minute 01 UTC | A Node.js 24 Lambda checks the home page, rights guide, revision-aware `status` response and visitor total on both public hostnames. It generates no answer and adds no visit. |
-| Answer model probe | EventBridge rule disabled, configured for 30 minutes | The release used a one-time fictional question. The five-minute schedule checks readiness without generating an answer. |
-| Gateway test | EventBridge rule disabled, configured for six hours | The scheduled CodeBuild test is separate from the website health function. |
-| DEV Sonnet check | EventBridge rule enabled, every 30 minutes | A development watcher checks model availability. This result says nothing about a public answer. |
-| Synthetic source change | EventBridge rule disabled, event-driven | A source change alone does not start this delivery pipeline through that rule. |
+- **Check** — Website health
+  - **Observed state** — EventBridge Scheduler enabled, every five minutes starting at minute 01 UTC
+  - **What it establishes** — A Node.js 24 Lambda checks the home page, rights guide, revision-aware `status` response and visitor total on both public hostnames. It generates no answer and adds no visit.
+- **Check** — Answer model probe
+  - **Observed state** — EventBridge rule disabled, configured for 30 minutes
+  - **What it establishes** — The release used a one-time fictional question. The five-minute schedule checks readiness without generating an answer.
+- **Check** — Gateway test
+  - **Observed state** — EventBridge rule disabled, configured for six hours
+  - **What it establishes** — The scheduled CodeBuild test is separate from the website health function.
+- **Check** — DEV Sonnet check
+  - **Observed state** — EventBridge rule enabled, every 30 minutes
+  - **What it establishes** — A development watcher checks model availability. This result says nothing about a public answer.
+- **Check** — Synthetic source change
+  - **Observed state** — EventBridge rule disabled, event-driven
+  - **What it establishes** — A source change alone does not start this delivery pipeline through that rule.
 
 The health check is a Lambda scheduled by EventBridge. No CloudWatch Synthetics canary was listed. The health alarm was `OK` at inspection with no configured alarm action. That single observation does not establish delivery of an operator notification or a history of successful checks.
 
@@ -164,11 +184,12 @@ backend README under **Manual AWS DEV verification**.
 matching completion rule on the default event bus or artifact bucket notification. The reviewed buildspec
 contained no deployment step. GitHub Actions stayed paused.
 
-| Component | How it reached DEV on 30 December 2026 UTC |
-| --- | --- |
-| Web application | CloudFormation created the stack at 22:12 with inline Node.js code for a Lambda behind an IAM-protected function URL. The stack still showed its original creation. |
-| Synthetic workers | At 23:27 a separate CloudFormation update pointed four Python functions at a ZIP in S3. Their code hashes matched the digest in the object key. A later update changed permissions only. |
-| Delivery pipeline | AWS created the pipeline at 23:43, after both deployments. It verifies a source revision and stores its output. |
+- **Component** — Web application
+  - **How it reached DEV on 30 December 2026 UTC** — CloudFormation created the stack at 22:12 with inline Node.js code for a Lambda behind an IAM-protected function URL. The stack still showed its original creation.
+- **Component** — Synthetic workers
+  - **How it reached DEV on 30 December 2026 UTC** — At 23:27 a separate CloudFormation update pointed four Python functions at a ZIP in S3. Their code hashes matched the digest in the object key. A later update changed permissions only.
+- **Component** — Delivery pipeline
+  - **How it reached DEV on 30 December 2026 UTC** — AWS created the pipeline at 23:43, after both deployments. It verifies a source revision and stores its output.
 
 For a later deployment, match the reviewed application or worker package to the target stack and running
 function code. Check application behaviour separately. A green build alone leaves deployment unconfirmed.
@@ -201,30 +222,68 @@ The [package map](../../README.md#repository-index) separates repository access 
 
 ## Stack inventory
 
-The rows below count CloudFormation resource records by function. Names are descriptive aliases. Each route, permission, policy, mapping and log group counts separately. The [machine-readable inventory](stack-counts.json) includes every resource type and count per stack, with the status observed for each stack.
+The entries below count CloudFormation resource records by function. Names are descriptive aliases. Each route, permission, policy, mapping and log group counts separately. The [machine-readable inventory](stack-counts.json) includes every resource type and count per stack, with the status observed for each stack.
 
-| Stack role | Scope | Resources |
-| --- | --- | ---: |
-| Public domains | Public website | 2 |
-| Web delivery | Public website | 14 |
-| Answer service | Public website | 13 |
-| Health check | Public website | 8 |
-| Regional site and shared metrics | Shared and former services | 42 |
-| Former site notice | Shared and former services | 8 |
-| Production identity | Shared and former services | 8 |
-| Alpha preview | Website delivery | 12 |
-| Gamma preview | Website delivery | 12 |
-| Alpha release storage | Website delivery | 4 |
-| Gamma release storage | Website delivery | 3 |
-| Production switch | Website delivery | 5 |
-| Gateway monitor | Website delivery | 5 |
-| Development app | Development | 11 |
-| Development identity | Development | 9 |
-| Synthetic delivery | Development | 13 |
-| Synthetic processing | Development | 49 |
-| Operations and backup | Development | 25 |
-| Model watch | Development | 11 |
-| **All 19 stacks** | **Canada Central** | **254** |
+- **Stack role** — Public domains
+  - **Scope** — Public website
+  - **Resources** — 2
+- **Stack role** — Web delivery
+  - **Scope** — Public website
+  - **Resources** — 14
+- **Stack role** — Answer service
+  - **Scope** — Public website
+  - **Resources** — 13
+- **Stack role** — Health check
+  - **Scope** — Public website
+  - **Resources** — 8
+- **Stack role** — Regional site and shared metrics
+  - **Scope** — Shared and former services
+  - **Resources** — 42
+- **Stack role** — Former site notice
+  - **Scope** — Shared and former services
+  - **Resources** — 8
+- **Stack role** — Production identity
+  - **Scope** — Shared and former services
+  - **Resources** — 8
+- **Stack role** — Alpha preview
+  - **Scope** — Website delivery
+  - **Resources** — 12
+- **Stack role** — Gamma preview
+  - **Scope** — Website delivery
+  - **Resources** — 12
+- **Stack role** — Alpha release storage
+  - **Scope** — Website delivery
+  - **Resources** — 4
+- **Stack role** — Gamma release storage
+  - **Scope** — Website delivery
+  - **Resources** — 3
+- **Stack role** — Production switch
+  - **Scope** — Website delivery
+  - **Resources** — 5
+- **Stack role** — Gateway monitor
+  - **Scope** — Website delivery
+  - **Resources** — 5
+- **Stack role** — Development app
+  - **Scope** — Development
+  - **Resources** — 11
+- **Stack role** — Development identity
+  - **Scope** — Development
+  - **Resources** — 9
+- **Stack role** — Synthetic delivery
+  - **Scope** — Development
+  - **Resources** — 13
+- **Stack role** — Synthetic processing
+  - **Scope** — Development
+  - **Resources** — 49
+- **Stack role** — Operations and backup
+  - **Scope** — Development
+  - **Resources** — 25
+- **Stack role** — Model watch
+  - **Scope** — Development
+  - **Resources** — 11
+- **Stack role** — **All 19 stacks**
+  - **Scope** — **Canada Central**
+  - **Resources** — **254**
 
 **How to read the total.** The original 254 records include 21 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 32 IAM roles, 23 log groups and 17 alarms. The website accounted for three of the 21 route records. The regional API accounted for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
 
@@ -238,15 +297,20 @@ The rows below count CloudFormation resource records by function. Names are desc
 
 Service listings also found shared or independently created resources. Counts below overlap the stacks. Do not add them to 254.
 
-| Account-level observation | How it relates to the platform |
-| --- | --- |
-| 11 standard S3 buckets, nine with versioning enabled | Eight stack buckets plus storage associated with audit logs, templates and the development collection. S3 Vectors has a separate API. |
-| 19 KMS keys | 16 customer-managed and three AWS-managed. The stacks declare 11 keys. |
-| Three issued ACM certificates in use | HTTPS for custom domains. Both current public hostnames route directly to API Gateway. The account returned zero CloudFront distributions and zero Route 53 hosted zones. External DNS ownership was outside this audit. |
-| Five CloudWatch dashboards, two defined by these stacks | Public activity, gateway, answer and development views. The dashboard count differs from the alarm count. |
-| One logging multi-region CloudTrail trail and one Resource Explorer index with a view | Account audit and discovery. The search index has a different set of supported types from CloudFormation. |
-| Default VPC, resolver rule, Athena primary workgroup, default X-Ray group and sampling rule, MemoryDB defaults with zero clusters | Inventory context only. None establishes an application dependency. |
-| No regional WAF web ACL, SNS topic, Bedrock agent or Bedrock guardrail returned by the checks | The Fact Checker runs in the application. The infrastructure inventory alone cannot establish application safeguards. |
+- **Account-level observation** — 11 standard S3 buckets, nine with versioning enabled
+  - **How it relates to the platform** — Eight stack buckets plus storage associated with audit logs, templates and the development collection. S3 Vectors has a separate API.
+- **Account-level observation** — 19 KMS keys
+  - **How it relates to the platform** — 16 customer-managed and three AWS-managed. The stacks declare 11 keys.
+- **Account-level observation** — Three issued ACM certificates in use
+  - **How it relates to the platform** — HTTPS for custom domains. Both current public hostnames route directly to API Gateway. The account returned zero CloudFront distributions and zero Route 53 hosted zones. External DNS ownership was outside this audit.
+- **Account-level observation** — Five CloudWatch dashboards, two defined by these stacks
+  - **How it relates to the platform** — Public activity, gateway, answer and development views. The dashboard count differs from the alarm count.
+- **Account-level observation** — One logging multi-region CloudTrail trail and one Resource Explorer index with a view
+  - **How it relates to the platform** — Account audit and discovery. The search index has a different set of supported types from CloudFormation.
+- **Account-level observation** — Default VPC, resolver rule, Athena primary workgroup, default X-Ray group and sampling rule, MemoryDB defaults with zero clusters
+  - **How it relates to the platform** — Inventory context only. None establishes an application dependency.
+- **Account-level observation** — No regional WAF web ACL, SNS topic, Bedrock agent or Bedrock guardrail returned by the checks
+  - **How it relates to the platform** — The Fact Checker runs in the application. The infrastructure inventory alone cannot establish application safeguards.
 
 ## How to repeat the audit
 

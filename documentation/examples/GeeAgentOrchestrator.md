@@ -75,13 +75,16 @@ Generation and checking each run at most once. Another paid request requires fre
 If a worker fails while the caller is waiting, the caller rechecks interruption, cancellation and expiry in
 that order before reporting an ordinary adapter failure. The tests change each signal during the same poll.
 
-| Service result | Caller action |
-| --- | --- |
-| `READY` | Check that the browser request is still current before displaying the answer and proof. |
-| `UNAVAILABLE` | Keep prepared guidance. Check capacity, catalogue edition and evidence. |
-| `TIMED_OUT` | Discard late results. |
-| `CANCELLED` | Leave the cleared request closed. |
-| `INTERRUPTED` | Stop work and preserve caller interruption. |
+- **Service result** — `READY`
+  - **Caller action** — Check that the browser request is still current before displaying the answer and proof.
+- **Service result** — `UNAVAILABLE`
+  - **Caller action** — Keep prepared guidance. Check capacity, catalogue edition and evidence.
+- **Service result** — `TIMED_OUT`
+  - **Caller action** — Discard late results.
+- **Service result** — `CANCELLED`
+  - **Caller action** — Leave the cleared request closed.
+- **Service result** — `INTERRUPTED`
+  - **Caller action** — Stop work and preserve caller interruption.
 
 The coordinator emits `STARTED` before validation and one terminal event for a returned result.
 Keep service counts separate from [browser attempts](GeeAgentTelemetry.md). A service can succeed

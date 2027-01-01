@@ -70,13 +70,16 @@ Start with the two schedules. Resolve the applicable edition before calling the 
 add the bulletin and declare the conflict in the catalogue. These are human review examples. An automated
 fixture must also register any accepted paraphrase and its required qualifiers.
 
-| Sample May claim                        | Decision and reason                               |
-| ----------------------------------------- | ------------------------------------------------- |
-| Saturday opening is 10:00 by appointment. | Supported by edition 2, Saturday row.             |
-| Anyone can walk in at 10:00 on Saturdays. | Withhold. Edition 2 requires an appointment.      |
-| Saturday opening is 09:00.                | Withhold. Edition 1 no longer governs May.        |
-| The room closes at noon.                  | Withhold. Neither schedule states a closing time. |
-| Saturday opening is 10:00 by appointment. | Withhold. The bulletin disagrees about the hour.  |
+- **Sample May claim** — Saturday opening is 10:00 by appointment.
+  - **Decision and reason** — Supported by edition 2, Saturday row.
+- **Sample May claim** — Anyone can walk in at 10:00 on Saturdays.
+  - **Decision and reason** — Withhold. Edition 2 requires an appointment.
+- **Sample May claim** — Saturday opening is 09:00.
+  - **Decision and reason** — Withhold. Edition 1 no longer governs May.
+- **Sample May claim** — The room closes at noon.
+  - **Decision and reason** — Withhold. Neither schedule states a closing time.
+- **Sample May claim** — Saturday opening is 10:00 by appointment.
+  - **Decision and reason** — Withhold. The bulletin disagrees about the hour.
 
 The later publication date alone cannot settle the disagreement. Both current passages still support the appointment
 condition. If that fact is useful independently, check it as a separate claim and omit the unresolved hour.

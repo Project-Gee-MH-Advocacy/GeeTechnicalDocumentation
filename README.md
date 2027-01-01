@@ -30,12 +30,14 @@ public pages and last AWS inventory. Start here before making a claim about prod
 
 The [offline simulation](documentation/scripts/trace-answer.mjs) asks **“How do I request an MHRB hearing?”** The prepared guide can show Form 7 while the answer service works. Run the same question four times, changing just the reply or when it arrives.
 
-| What changes | What the reader sees |
-| --- | --- |
-| The answer cites a matching passage | The explanation and a link to the source |
-| Remove the supporting passage | The prepared guide, Form 7 and **Find an advocate** |
-| Repeat a citation | The same guide and links, with the draft withheld |
-| Clear the chat before a valid reply arrives | An empty conversation |
+- **What changes** — The answer cites a matching passage
+  - **What the reader sees** — The explanation and a link to the source
+- **What changes** — Remove the supporting passage
+  - **What the reader sees** — The prepared guide, Form 7 and **Find an advocate**
+- **What changes** — Repeat a citation
+  - **What the reader sees** — The same guide and links, with the draft withheld
+- **What changes** — Clear the chat before a valid reply arrives
+  - **What the reader sees** — An empty conversation
 
 The prepared guide has its own evidence checks. If those fail, Gee withholds the affected guidance too. [Replay the four cases with Node.js](documentation/LOCAL_DEVELOPMENT.md#replay-the-evidence-example) or [inspect the request and reply](documentation/ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
 
@@ -49,12 +51,14 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 
 **What would someone say instead?** A fictional question and the result you expected are enough to get started. Keep personal stories and patient records out of public issues and pull requests.
 
-| If you work on… | Try this first |
-| --- | --- |
-| Plain language or advocacy | [Suggest a question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Point out any wording that gets in the way. |
-| Design and accessibility | Try the [public source catalogue](https://projectgee.com/rights/data-sources) with a keyboard. Can you reach each source and return to the list? |
-| Search and testing | [Add a search case](documentation/LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
-| AI and verification | [Give the Fact Checker a misleading draft](documentation/PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
+- **If you work on…** — Plain language or advocacy
+  - **Try this first** — [Suggest a question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Point out any wording that gets in the way.
+- **If you work on…** — Design and accessibility
+  - **Try this first** — Try the [public source catalogue](https://projectgee.com/rights/data-sources) with a keyboard. Can you reach each source and return to the list?
+- **If you work on…** — Search and testing
+  - **Try this first** — [Add a search case](documentation/LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24.
+- **If you work on…** — AI and verification
+  - **Try this first** — [Give the Fact Checker a misleading draft](documentation/PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it.
 
 All four tasks use public material. You can start without AWS credentials. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
@@ -65,12 +69,14 @@ All four tasks use public material. You can start without AWS credentials. [Find
 
 **What leaves the browser depends on the question.** [Compare the requests](documentation/architecture/data-boundaries.md) before changing a prompt or a test.
 
-| Reader action | What the website build can send |
-| --- | --- |
-| Search the loaded guide or Knowledge Base | The browser filters locally. Opening a result can request a public page. |
-| Ask about rights | Codes for the question, topics, style, counting and any follow-up. The reader’s wording stays local. Even a code can be sensitive. |
-| Allow everyday chat | The screened message and up to three recent chat exchanges can go to Amazon Bedrock. Declining keeps the message local. |
-| Enter private details or raise an immediate safety concern | Local help. The browser excludes the message from model requests. |
+- **Reader action** — Search the loaded guide or Knowledge Base
+  - **What the website build can send** — The browser filters locally. Opening a result can request a public page.
+- **Reader action** — Ask about rights
+  - **What the website build can send** — Codes for the question, topics, style, counting and any follow-up. The reader’s wording stays local. Even a code can be sensitive.
+- **Reader action** — Allow everyday chat
+  - **What the website build can send** — The screened message and up to three recent chat exchanges can go to Amazon Bedrock. Declining keeps the message local.
+- **Reader action** — Enter private details or raise an immediate safety concern
+  - **What the website build can send** — Local help. The browser excludes the message from model requests.
 
 **Hosted on AWS.** The [last route inspection](documentation/architecture/aws.md#public-website) found four API integrations.
 The answer router selects the revision that matches the page. Numeric reports and public statistics have separate routes.
@@ -176,29 +182,53 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 
 ### Repository index
 
-| Repository | Type | What it owns |
-| --- | --- | --- |
-| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) | Java library | Answer drafting and evidence checks |
-| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Java library | Claims, evidence and verdicts |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | MCP tool | Metadata for one public ID |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java library | Shared deadline and cancellation |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java library | Client and service counts |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Infrastructure | TypeScript CDK for the private Java DEV function |
-| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Backend service | Website API and Java DEV packages |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Web app | Four-record source finder |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Prompts | Browser routing, generation prompts and audit prompts |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Browser module | Review tickets and counters |
-| [GeeRemoteProcedureCallContracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) | RPC contracts | Reserved for request and reply formats |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Documentation | Architecture and standards |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suite | 13 contributor suites and source finder integration |
+- **Repository** — [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl)
+  - **Type** — Java library
+  - **What it owns** — Answer drafting and evidence checks
+- **Repository** — [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker)
+  - **Type** — Java library
+  - **What it owns** — Claims, evidence and verdicts
+- **Repository** — [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)
+  - **Type** — MCP tool
+  - **What it owns** — Metadata for one public ID
+- **Repository** — [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)
+  - **Type** — Java library
+  - **What it owns** — Shared deadline and cancellation
+- **Repository** — [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)
+  - **Type** — Java library
+  - **What it owns** — Client and service counts
+- **Repository** — [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK)
+  - **Type** — Infrastructure
+  - **What it owns** — TypeScript CDK for the private Java DEV function
+- **Repository** — [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService)
+  - **Type** — Backend service
+  - **What it owns** — Website API and Java DEV packages
+- **Repository** — [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)
+  - **Type** — Web app
+  - **What it owns** — Four-record source finder
+- **Repository** — [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)
+  - **Type** — Prompts
+  - **What it owns** — Browser routing, generation prompts and audit prompts
+- **Repository** — [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards)
+  - **Type** — Browser module
+  - **What it owns** — Review tickets and counters
+- **Repository** — [GeeRemoteProcedureCallContracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts)
+  - **Type** — RPC contracts
+  - **What it owns** — Reserved for request and reply formats
+- **Repository** — [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation)
+  - **Type** — Documentation
+  - **What it owns** — Architecture and standards
+- **Repository** — [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)
+  - **Type** — Test suite
+  - **What it owns** — 13 contributor suites and source finder integration
 
 <a name="inside-the-private-backend"></a>
 
 ### Inside GeeBackendService
 
-The DEV build still reads both Java 21 packages from `GeeBackendService/agent/`. Check the [dependency lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock) before changing a build. Access to deployed DEV services requires separate AWS permissions.
+The DEV build reads the RPC package from `GeeBackendService/agent/`. The [dependency lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock) selects the business logic revision. Access to deployed DEV services requires separate AWS permissions.
 
-- [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, model callbacks and evidence checks.
+- [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) connects prompts, model callbacks and evidence checks.
 - [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and asset schemas.
 
 The [public contracts](documentation/architecture/service-contract.md) describe the interfaces. Maintainers can [move an existing backend checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#move-an-existing-checkout). For older builds, see [repository history](documentation/PACKAGES.md#repository-history).
@@ -217,12 +247,18 @@ The [public contracts](documentation/architecture/service-contract.md) describe 
 
 **31 December 2026 snapshot.** The [Lambda inventory](documentation/architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
 
-| Component | Last inspection or local test | Where to check the Java code |
-| --- | --- | --- |
-| Answer routing | A Python router selects a revision. Its Java 21 gateway calls separate Java workers for drafting and fact checking. | [Java router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/outputs/AWS/gee-com/ai/Router.java) and [release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) |
-| Website and metrics | Python functions serve the page and accept numeric reports. Java 21 serves the public statistics summary. | [Page, metrics and summary handlers](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/prod/java) |
-| DEV infrastructure | A Java 21 operator verifies the package and checks nine synthetic requests. TypeScript defines the stack. | [Run the operator tests](documentation/examples/GeeAwsInfrastructureCDK.md) |
-| Offline checks | JDK 21 runs 36 service contracts and five simulated exercises. The Java deployment tests cover routing, release and rollback. | [Run the Java checks](documentation/LOCAL_DEVELOPMENT.md#test-a-package) |
+- **Component** — Answer routing
+  - **Last inspection or local test** — A Python router selects a revision. Its Java 21 gateway calls separate Java workers for drafting and fact checking.
+  - **Where to check the Java code** — [Java router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/outputs/AWS/gee-com/ai/Router.java) and [release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy)
+- **Component** — Website and metrics
+  - **Last inspection or local test** — Python functions serve the page and accept numeric reports. Java 21 serves the public statistics summary.
+  - **Where to check the Java code** — [Page, metrics and summary handlers](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/prod/java)
+- **Component** — DEV infrastructure
+  - **Last inspection or local test** — A Java 21 operator verifies the package and checks nine synthetic requests. TypeScript defines the stack.
+  - **Where to check the Java code** — [Run the operator tests](documentation/examples/GeeAwsInfrastructureCDK.md)
+- **Component** — Offline checks
+  - **Last inspection or local test** — JDK 21 runs 36 service contracts and five simulated exercises. The Java deployment tests cover routing, release and rollback.
+  - **Where to check the Java code** — [Run the Java checks](documentation/LOCAL_DEVELOPMENT.md#test-a-package)
 
 [Compare the two Java builds](documentation/ENGINEERING.md#java-integration-design) · [Trace the proposed nine-step request](documentation/ENGINEERING.md#request-flow) · [Review the deployed routes](documentation/architecture/aws.md#public-website)
 
@@ -240,11 +276,13 @@ To try a failure yourself, change the [request and reply](documentation/ENGINEER
 
 The [testing platform](documentation/PACKAGES.md#testing-infrastructure-and-documentation) checks **420 fictional conversations with 1,140 replies** and another **132 contract cases**. These fixtures let contributors repeat a failure locally. A production release needs separate verification.
 
-| Question | Start here |
-| --- | --- |
-| Which words leave the tab? | [Routing](documentation/architecture/routing-logic.md) · [Privacy](documentation/architecture/data-boundaries.md) · [Website and API](documentation/ENGINEERING.md#website-and-api) |
-| When can Gee show an answer? | [Request and reply](documentation/ENGINEERING.md#decode-the-request-and-inspect-the-evidence) · [Prompts and audit rows](documentation/ENGINEERING.md#generation-and-audit-contracts) · [Source selection](documentation/architecture/sources-and-search.md) |
-| Can the server finish after a reader cancels? | [Shared deadline](documentation/ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](documentation/ENGINEERING.md#outcomes-and-failure-paths) |
-| What’s deployed, and how do I check a change? | [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Acceptance cases](documentation/quality/acceptance-cases.md) · [Engineering standards](documentation/standards/engineering.md) · [Release checks](documentation/ENGINEERING.md#release-checks) |
+- **Question** — Which words leave the tab?
+  - **Start here** — [Routing](documentation/architecture/routing-logic.md) · [Privacy](documentation/architecture/data-boundaries.md) · [Website and API](documentation/ENGINEERING.md#website-and-api)
+- **Question** — When can Gee show an answer?
+  - **Start here** — [Request and reply](documentation/ENGINEERING.md#decode-the-request-and-inspect-the-evidence) · [Prompts and audit rows](documentation/ENGINEERING.md#generation-and-audit-contracts) · [Source selection](documentation/architecture/sources-and-search.md)
+- **Question** — Can the server finish after a reader cancels?
+  - **Start here** — [Shared deadline](documentation/ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](documentation/ENGINEERING.md#outcomes-and-failure-paths)
+- **Question** — What’s deployed, and how do I check a change?
+  - **Start here** — [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Acceptance cases](documentation/quality/acceptance-cases.md) · [Engineering standards](documentation/standards/engineering.md) · [Release checks](documentation/ENGINEERING.md#release-checks)
 
 GitHub Actions is paused in this documentation repository. The [DEV web](documentation/architecture/aws.md#github-actions-for-dev-web) and [DEV worker](documentation/architecture/aws.md#github-actions-for-dev-workers) jobs skip builds and deployments while GeeBackendService is public. Run documentation checks locally. Include the revision, commands and local results with your change. [Check the documentation](documentation/LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)

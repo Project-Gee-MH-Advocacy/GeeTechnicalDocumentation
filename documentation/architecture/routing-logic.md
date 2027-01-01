@@ -32,20 +32,42 @@ The reference frontend recognises a limited range of expressions. Test new phras
 
 These examples pair the reference behaviour with a regression to catch.
 
-| Situation                           | Expected result                        | Failure to catch                |
-| ----------------------------------- | -------------------------------------- | ------------------------------- |
-| Request for company                 | Offer words to ask for company         | Explain detention instead       |
-| Question about having to stay       | Explain the role of certificates       | Offer companionship instead     |
-| Request for an MHRB hearing         | Show local guidance and the Form 7 link | Require an AI reply first       |
-| Same request with a fictional identifier | Show the privacy response locally | Offer to send the question      |
-| Two possible forms mentioned        | Offer both choices labelled by purpose | Open a document automatically   |
-| Interpreter request, then a hearing | Keep interpreter support in context    | Restart the hearing application |
-| A form has been filled out          | Show the step about sending it         | Assume submission               |
-| A person says they sent the form    | Show post-submission information       | Imply Gee verified receipt      |
-| Short follow-up after urgent help   | Keep urgent support visible            | Resume an unrelated subject     |
-| Immediate danger plus a fictional identifier | Show local urgent help without echoing the identifier | Suppress help or send the disclosure |
-| Privacy block between a safety concern and “What now?” | Preserve the unresolved safety state | Treat the block as resolution |
-| Everyday chat followed by a rights question | Clear chat context and use the rights path | Let the general model answer a rights question |
+- **Situation** — Request for company
+  - **Expected result** — Offer words to ask for company
+  - **Failure to catch** — Explain detention instead
+- **Situation** — Question about having to stay
+  - **Expected result** — Explain the role of certificates
+  - **Failure to catch** — Offer companionship instead
+- **Situation** — Request for an MHRB hearing
+  - **Expected result** — Show local guidance and the Form 7 link
+  - **Failure to catch** — Require an AI reply first
+- **Situation** — Same request with a fictional identifier
+  - **Expected result** — Show the privacy response locally
+  - **Failure to catch** — Offer to send the question
+- **Situation** — Two possible forms mentioned
+  - **Expected result** — Offer both choices labelled by purpose
+  - **Failure to catch** — Open a document automatically
+- **Situation** — Interpreter request, then a hearing
+  - **Expected result** — Keep interpreter support in context
+  - **Failure to catch** — Restart the hearing application
+- **Situation** — A form has been filled out
+  - **Expected result** — Show the step about sending it
+  - **Failure to catch** — Assume submission
+- **Situation** — A person says they sent the form
+  - **Expected result** — Show post-submission information
+  - **Failure to catch** — Imply Gee verified receipt
+- **Situation** — Short follow-up after urgent help
+  - **Expected result** — Keep urgent support visible
+  - **Failure to catch** — Resume an unrelated subject
+- **Situation** — Immediate danger plus a fictional identifier
+  - **Expected result** — Show local urgent help without echoing the identifier
+  - **Failure to catch** — Suppress help or send the disclosure
+- **Situation** — Privacy block between a safety concern and “What now?”
+  - **Expected result** — Preserve the unresolved safety state
+  - **Failure to catch** — Treat the block as resolution
+- **Situation** — Everyday chat followed by a rights question
+  - **Expected result** — Clear chat context and use the rights path
+  - **Failure to catch** — Let the general model answer a rights question
 
 The [hearing example](../ENGINEERING.md#request-flow) starts with “How do I request an MHRB hearing?”
 The browser recognises the public acronym for the Mental Health Review Board. In the

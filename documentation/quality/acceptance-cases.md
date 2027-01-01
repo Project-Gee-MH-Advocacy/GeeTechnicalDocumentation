@@ -48,13 +48,21 @@ Use the **31 December 2026** [original sample](https://projectgee.com/rights/how
 fictional questions for every build. Count an answer only when it addresses the question fully and stays
 within the evidence. Keep missing answers in the denominator.
 
-| Run | Fully answered and supported | What the comparison shows |
-| --- | ---: | --- |
-| Baseline | 84 / 100 | Source checks passed for all 100 replies. Fifteen were partial and one missed the question. |
-| Build 289 | 98 / 100 | A partial reply and a missing answer both count against the result. |
-| Build 305 | 99 / 100 | One missing answer still counts against the result. |
-| Build 311 | 98 / 100 | All 100 addressed the question. Two fell short on source support. |
-| Build 316 | 100 / 100 | Every question in this fixed set met both criteria. |
+- **Run** — Baseline
+  - **Fully answered and supported** — 84 / 100
+  - **What the comparison shows** — Source checks passed for all 100 replies. Fifteen were partial and one missed the question.
+- **Run** — Build 289
+  - **Fully answered and supported** — 98 / 100
+  - **What the comparison shows** — A partial reply and a missing answer both count against the result.
+- **Run** — Build 305
+  - **Fully answered and supported** — 99 / 100
+  - **What the comparison shows** — One missing answer still counts against the result.
+- **Run** — Build 311
+  - **Fully answered and supported** — 98 / 100
+  - **What the comparison shows** — All 100 addressed the question. Two fell short on source support.
+- **Run** — Build 316
+  - **Fully answered and supported** — 100 / 100
+  - **What the comparison shows** — Every question in this fixed set met both criteria.
 
 Use the paired review for each question. Separate totals for directness and support cannot tell you which
 answers met both criteria. The baseline grouped claims and later versions checked sentences. Raw check
@@ -65,10 +73,12 @@ counts are therefore unsuitable for comparing builds. These results describe the
 Use the [second set of 100 fictional scenarios](https://projectgee.com/rights/how-it-works?view=stats#answers)
 separately. A second AI review checks whether the whole question was answered within the cited material.
 
-| Run on 31 December 2026 | Passed | Regression to check |
-| --- | ---: | --- |
-| 16:50 UTC | 98 / 100 | Case 60 was incorrect. Case 76 was withheld. The topic chart reports this run. |
-| 17:01 UTC | 100 / 100 | Both cases passed on retest. Keep the earlier chart labelled with its own run time. |
+- **Run on 31 December 2026** — 16:50 UTC
+  - **Passed** — 98 / 100
+  - **Regression to check** — Case 60 was incorrect. Case 76 was withheld. The topic chart reports this run.
+- **Run on 31 December 2026** — 17:01 UTC
+  - **Passed** — 100 / 100
+  - **Regression to check** — Both cases passed on retest. Keep the earlier chart labelled with its own run time.
 
 An unanswered question still counts in the denominator. Never combine these scores with the original
 five runs or use them as a prediction of live accuracy.
@@ -79,11 +89,24 @@ On **31 December 2026 at 14:32:44 UTC**, Canada Central CodeBuild run **296** ex
 `badefd54502834ec`. Six sessions repeated ten synthetic questions across the two Project Gee hostnames.
 The runner excluded the eight-second warm-up and measured one minute without automatic retries.
 
-| Runner | Chat version | Responses in one minute | With citations | Median | 95th percentile |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Mac | `c6b2fd7ca7c937ac` | 242 | 240 | 1.42 s | 1.82 s |
-| Mac | `134dc126dd4694c6` | 176 | 176 | 1.71 s | 2.90 s |
-| AWS | `badefd54502834ec` | 210 | 210 | 1.65 s | 2.23 s |
+- **Runner** — Mac
+  - **Chat version** — `c6b2fd7ca7c937ac`
+  - **Responses in one minute** — 242
+  - **With citations** — 240
+  - **Median** — 1.42 s
+  - **95th percentile** — 1.82 s
+- **Runner** — Mac
+  - **Chat version** — `134dc126dd4694c6`
+  - **Responses in one minute** — 176
+  - **With citations** — 176
+  - **Median** — 1.71 s
+  - **95th percentile** — 2.90 s
+- **Runner** — AWS
+  - **Chat version** — `badefd54502834ec`
+  - **Responses in one minute** — 210
+  - **With citations** — 210
+  - **Median** — 1.65 s
+  - **95th percentile** — 2.23 s
 
 Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1.39 s to
 1.68 s between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
@@ -111,15 +134,20 @@ Fail if both receive the same answer or either opens a document automatically.
 **Everyday chat.** Use a simulated endpoint. Test these branches separately from the hearing fixture.
 Inspect the body and the number of requests. Record only case IDs and verdicts.
 
-| Trigger | Expected result |
-| --- | --- |
-| General chat → **No thanks** | No chat body. The next eligible message needs a new choice. |
-| **Allow for this chat** → five successful turns | The fifth sends the new message plus pairs two through four. No local greeting, blocked turn or draft. |
-| **Customize** → **Send this message** twice | Each turn waits for approval. A declined turn stays out of history. |
-| Switch from chat to rights, then return | No chat history in the rights request or stale pairs in the next chat request. |
-| Close during a pending reply, then reopen | Draft, history and permission are gone. Ignore the late reply. |
-| Add a fourth pair, remove consent or target a revision without chat | Reject before model use. No second attempt on another revision. |
-| Combine an immediate safety concern with a fictional identifier | Local safety help, no echoed detail or model call. A later privacy block must preserve unresolved danger. |
+- **Trigger** — General chat → **No thanks**
+  - **Expected result** — No chat body. The next eligible message needs a new choice.
+- **Trigger** — **Allow for this chat** → five successful turns
+  - **Expected result** — The fifth sends the new message plus pairs two through four. No local greeting, blocked turn or draft.
+- **Trigger** — **Customize** → **Send this message** twice
+  - **Expected result** — Each turn waits for approval. A declined turn stays out of history.
+- **Trigger** — Switch from chat to rights, then return
+  - **Expected result** — No chat history in the rights request or stale pairs in the next chat request.
+- **Trigger** — Close during a pending reply, then reopen
+  - **Expected result** — Draft, history and permission are gone. Ignore the late reply.
+- **Trigger** — Add a fourth pair, remove consent or target a revision without chat
+  - **Expected result** — Reject before model use. No second attempt on another revision.
+- **Trigger** — Combine an immediate safety concern with a fictional identifier
+  - **Expected result** — Local safety help, no echoed detail or model call. A later privacy block must preserve unresolved danger.
 
 **Rights suggestions.** Record the [contract discrepancy](../architecture/verification.md#suggestions-and-consent)
 when testing the implementation below. An observed automatic submission does not resolve the policy question.
@@ -237,16 +265,26 @@ Recovery must stop before overwriting newer work. Neither rehearsal may alter a 
 ## 14. Metrics for unfinished attempts
 
 Use a fake in-memory counter and controlled clock. Inspect [telemetry](../examples/GeeAgentTelemetry.md)
-at emission, independently of batch delivery. Submit one question or confirm one prepared Send per row.
+at emission, independently of batch delivery. Submit one question or confirm one prepared Send per case.
 
-| Scenario                                             | Starts | Terminal metric |
-| ---------------------------------------------------- | ------ | --------------- |
-| Prepared answer or clarification appears             | 1      | `ready`         |
-| Selection fails validation                           | 1      | `unavailable`   |
-| Clear or replace pending work, then deliver the answer | 1    | `cancelled`     |
-| Deadline expires before a valid reply                | 1      | `timed_out`     |
-| Connection loss stops an active request              | 1      | `interrupted`   |
-| Simulate an abrupt exit immediately after submission | 1      | None observed   |
+- **Scenario** — Prepared answer or clarification appears
+  - **Starts** — 1
+  - **Terminal metric** — `ready`
+- **Scenario** — Selection fails validation
+  - **Starts** — 1
+  - **Terminal metric** — `unavailable`
+- **Scenario** — Clear or replace pending work, then deliver the answer
+  - **Starts** — 1
+  - **Terminal metric** — `cancelled`
+- **Scenario** — Deadline expires before a valid reply
+  - **Starts** — 1
+  - **Terminal metric** — `timed_out`
+- **Scenario** — Connection loss stops an active request
+  - **Starts** — 1
+  - **Terminal metric** — `interrupted`
+- **Scenario** — Simulate an abrupt exit immediately after submission
+  - **Starts** — 1
+  - **Terminal metric** — None observed
 
 The start must precede validation and any network operation. Duplicate clicks, internal retries and stale replies
 add no counts. Repeat with a failed counter and verify the same visible behaviour. Inspect an exported batch for
@@ -271,17 +309,33 @@ Never replay that batch or repeat the question.
 Use separate fixtures for the [website meter and Java library](../ENGINEERING.md#what-confidence-means). In the January chat build, look for **Source support**.
 The disabled documentation workflow specifies the earlier web fixture. Run the meter and Java tests separately.
 
-| Fixture | Input | Expected result |
-| --- | --- | --- |
-| Website meter | Prepared wording and all claims supported | High |
-| Website meter | Every sentence has supporting proof, including a valid paraphrase | High |
-| Website meter | All facts have support and the answer adds “Ask staff for help.” as an allowed uncited suggestion | Moderate |
-| Website meter | No factual claims, or a valid earlier reply without a grade | Not scored |
-| Website meter | Grade disagrees with coverage, a factual claim has no proof or a citation repeats | Suppress the generated answer and retain local help |
-| Guided answer | Remove the binding, change only the follow-up or reorder the assigned evidence | Reject the draft even if the text looks correct |
-| Java Fact Checker | One supported and one unsupported factual row | 50% coverage and a withheld draft |
-| Java Fact Checker | Only neutral requests | No factual coverage and no accepted answer |
-| Java Fact Checker | Full support but a separate safety check fails | Withhold the draft |
+- **Fixture** — Website meter
+  - **Input** — Prepared wording and all claims supported
+  - **Expected result** — High
+- **Fixture** — Website meter
+  - **Input** — Every sentence has supporting proof, including a valid paraphrase
+  - **Expected result** — High
+- **Fixture** — Website meter
+  - **Input** — All facts have support and the answer adds “Ask staff for help.” as an allowed uncited suggestion
+  - **Expected result** — Moderate
+- **Fixture** — Website meter
+  - **Input** — No factual claims, or a valid earlier reply without a grade
+  - **Expected result** — Not scored
+- **Fixture** — Website meter
+  - **Input** — Grade disagrees with coverage, a factual claim has no proof or a citation repeats
+  - **Expected result** — Suppress the generated answer and retain local help
+- **Fixture** — Guided answer
+  - **Input** — Remove the binding, change only the follow-up or reorder the assigned evidence
+  - **Expected result** — Reject the draft even if the text looks correct
+- **Fixture** — Java Fact Checker
+  - **Input** — One supported and one unsupported factual row
+  - **Expected result** — 50% coverage and a withheld draft
+- **Fixture** — Java Fact Checker
+  - **Input** — Only neutral requests
+  - **Expected result** — No factual coverage and no accepted answer
+- **Fixture** — Java Fact Checker
+  - **Input** — Full support but a separate safety check fails
+  - **Expected result** — Withhold the draft
 
 Use a generated reply with one supported paraphrase. Add only the allowed suggestion, leaving the evidence
 for sentence one alone. Expect High to become Moderate. Label that second reply High and expect rejection.
