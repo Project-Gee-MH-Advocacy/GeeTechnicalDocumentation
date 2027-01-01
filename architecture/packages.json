@@ -1,0 +1,106 @@
+{
+  "groups": [
+    {
+      "title": "Source finder",
+      "subtitle": "The build imports two browser modules",
+      "items": [
+        {
+          "name": "GeeFrontendWebApplication",
+          "visibility": "public",
+          "role": "Local search and filters"
+        },
+        {
+          "name": "GeeLargeLanguageModelPrompts",
+          "visibility": "private",
+          "role": "Routing, drafts and audits"
+        },
+        {
+          "name": "GeePrivacySafeguards",
+          "visibility": "public",
+          "role": "One-use confirmation"
+        }
+      ]
+    },
+    {
+      "title": "Backend",
+      "subtitle": "Two Java packages live inside the host",
+      "items": [
+        {
+          "name": "GeeBackendService",
+          "visibility": "private",
+          "role": "Website, API and DEV agent"
+        },
+        {
+          "name": "GeeRpcFormat",
+          "owner": "GeeBackendService",
+          "role": "Message and asset schemas"
+        },
+        {
+          "name": "GeeAgentBusinessLogicImpl",
+          "owner": "GeeBackendService",
+          "role": "Draft and review callbacks"
+        }
+      ]
+    },
+    {
+      "title": "Java agent libraries",
+      "subtitle": "The DEV agent pins all three",
+      "items": [
+        {
+          "name": "GeeAgentOrchestrator",
+          "visibility": "public",
+          "role": "Deadlines and cancellation"
+        },
+        {
+          "name": "GeeAgentFactChecker",
+          "visibility": "public",
+          "role": "Claim and evidence checks"
+        },
+        {
+          "name": "GeeAgentTelemetry",
+          "visibility": "public",
+          "role": "Attempts and outcomes"
+        }
+      ]
+    },
+    {
+      "title": "Independent tools",
+      "subtitle": "Source lookup and DEV infrastructure",
+      "items": [
+        {
+          "name": "GeeAgentMCP",
+          "visibility": "public",
+          "role": "Look up one source by ID"
+        },
+        {
+          "name": "GeeAwsInfrastructureCDK",
+          "visibility": "public",
+          "role": "Define a private DEV Lambda"
+        }
+      ]
+    },
+    {
+      "title": "Tests and documentation",
+      "subtitle": "Shared checks and guides",
+      "items": [
+        {
+          "name": "GeeTestingPlatform",
+          "visibility": "public",
+          "role": "13 suites and integration checks"
+        },
+        {
+          "name": "GeeTechnicalDocumentation",
+          "visibility": "public",
+          "role": "Contracts, diagrams and examples"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "name": "GeeAgentFactCheckerArchive",
+      "visibility": "public",
+      "successor": "GeeAgentFactChecker"
+    }
+  ]
+}

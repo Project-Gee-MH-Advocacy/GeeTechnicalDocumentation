@@ -15,6 +15,20 @@
 
 Use invented examples and public sources. Keep patient histories, screenshots of real conversations and identifying details out of issues and pull requests. [The test contribution guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/CONTRIBUTING.md) explains how to report the result and any checks you skipped.
 
+## Build dependencies
+
+A checkout of the latest code can differ from the version a build selects. Start with the file that chooses the revision.
+
+| Build or check | Where the build reads its inputs | What to verify |
+| --- | --- | --- |
+| Source finder | [Frontend module lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock) | The build checks the SHA-256 digests of the private routing module and the public privacy module. It copies just those two files from the dependencies. |
+| Assembled page tests | [Integration setup](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) | Match the frontend, prompts, privacy and telemetry checkouts to the reviewed test revision. Run `bash modules/check.sh` from the testing platform. |
+| Java DEV agent | [Agent dependency lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock) **Private** | The build pins the orchestrator, Fact Checker, telemetry, prompts and testing platform. The prompts pin selects model instructions independently of the frontend router. The test adapter runs during verification. |
+| Website release | [Backend release checks](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#release-verification) **Private** | Check the tested website package and the release’s own test revision. A passing DEV agent test covers a simulated model. |
+| Documentation | [Evidence walkthrough](LOCAL_DEVELOPMENT.md#replay-the-evidence-example) | Replay the pinned browser fixture. Its revision can differ from the release tests. |
+
+[GeeAgentMCP](examples/GeeAgentMCP.md) looks up public source metadata independently. The [CDK package](examples/GeeAwsInfrastructureCDK.md) defines the private DEV function. The [deployed website](architecture/aws.md#public-website) has its own gateway and workers.
+
 ## Follow the code
 
 Links with commit IDs show the code reviewed on 31 December 2026. Start a contribution from the repository’s current default branch. See the [overview](README.md) for deployment status.
@@ -29,9 +43,17 @@ Anyone can run the [source finder search tests](LOCAL_DEVELOPMENT.md#preview-the
 | [GeeLargeLanguageModelPrompts](examples/GeeLargeLanguageModelPrompts.md) **Private** | The browser module selects a topic or asks for clarification. Separate [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) pair each draft with a claim-by-claim check. Only the browser module enters the source finder build. |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/8e9980f2d4a4657ac3d79203dd5b253e08f28ff5/src/privacy.mjs) | Checks intent, topic codes, style and counting preference. A confirmation ticket works once. The host clears pending approval when the reader edits the selection. |
 
+### Private backend
+
+| Component | Responsibility |
+| --- | --- |
+| [GeeBackendService](architecture/aws.md#public-website) **Private** | Owns website delivery, the Java answer gateway and separate DEV entry points. |
+| [GeeAgentBusinessLogicImpl](ENGINEERING.md#private-java-packages) **Internal** | Binds the DEV model callbacks to the reviewed catalogue and checks evidence before returning a reply. |
+| [GeeRpcFormat](architecture/service-contract.md) **Internal** | Validates request and reply envelopes and versioned asset formats. |
+
 ### Drafting and verification
 
-The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [private Lambda workers](architecture/aws.md#public-website). `gee-find-answer` drafts a reply and `gee-fact-check` reviews it. The separate Java 21 development build uses fictional inputs and a simulated model. Its private host, **GeeBackendService**, combines **GeeRpcFormat** (versioned messages and asset schemas) with **GeeAgentBusinessLogicImpl** (drafting and verification). You can test the following public packages independently.
+The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [private Lambda workers](architecture/aws.md#public-website). `gee-find-answer` drafts a reply and `gee-fact-check` reviews it. The separate Java 21 development build uses fictional inputs and a simulated model. The [two internal Java packages](README.md#inside-the-private-backend) share a checkout with their host. You can test the following public packages independently.
 
 | Package | Where the behaviour lives |
 | --- | --- |
@@ -51,3 +73,9 @@ The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [
 ### When a change crosses repositories
 
 A routing fix can pass its own tests while the source finder still uses the earlier version. After the module change lands, update the finder’s lock file and run the [assembled page tests](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/source-finder.test.mjs). For a counter change, also check the [browser and Java vocabulary](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry/blob/67747dd7a217c8dc8bb35d973b2542f0cf0a750d/scripts/check-contract.mjs). For a prompt change, include both the draft and the audit in review. The website has its own release process.
+
+## Repository history
+
+[GeeAgentFactCheckerArchive](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactCheckerArchive) is a public historical copy for reproducing earlier builds. Use [GeeAgentFactChecker](examples/GeeAgentFactChecker.md) for all new work. The historical copy stays outside the 11 active repositories.
+
+Browser routing now lives in the [private prompts repository](examples/GeeLargeLanguageModelPrompts.md). Older frontend revisions that fetch the removed repository need a matching local snapshot or a move to the [current lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock). The backend now lives in [GeeBackendService](README.md#inside-the-private-backend).

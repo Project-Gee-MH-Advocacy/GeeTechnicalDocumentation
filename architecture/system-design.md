@@ -119,25 +119,25 @@ Keep calls in process where a separate network hop would add cost or latency wit
 
 | Package                       | Owns                                                        | Does not own                                     |
 | ----------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
+| GeeAgentFactChecker           | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeAgentMCP                   | Bounded lookup of an approved public source by ID           | Arbitrary browsing or access to a private record |
 | GeeAgentOrchestrator          | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
 | GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
-| GeeAwsInfrastructureCDK       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
+| GeeAwsInfrastructureCDK       | CDK definition for a private DEV Java function      | Application decisions or prompts                 |
 | GeeBackendService (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
-| GeeAgentFactChecker           | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
 | GeeLargeLanguageModelPrompts (private) | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
 | GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
-The [package directory](../README.md#packages) lists the eleven active repositories.
+The [repository index](../README.md#repository-index) lists nine public and two private repositories. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### Private DEV package boundaries
 
 The [private Java packages](../ENGINEERING.md#private-java-packages) build inside GeeBackendService.
-They sit behind the DEV handler. A public browser does not send a synthetic scenario.
+GeeRpcFormat validates the request and reply. GeeAgentBusinessLogicImpl uses the shared orchestrator, prompts and Fact Checker inside the handler. These two packages share the backend revision. The browser build only needs the topic selector from the prompts repository.
 
 ```mermaid
 flowchart TD

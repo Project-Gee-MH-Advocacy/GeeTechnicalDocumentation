@@ -7,22 +7,15 @@ trap 'rm -rf "$tmp"' EXIT
 cat >"$tmp/gh" <<'FAKE'
 #!/usr/bin/env bash
 case "$*" in
-  *repos\?per_page=100*)
-    case "$CASE" in
-      legacy) echo GeePrivateBackend ;;
-      horizontal) echo GeeHorizontalPromptAndRouting ;;
-      *) echo GeeBackendService ;;
-    esac ;;
   *GeeBackendService/actions/permissions*)
     if [[ $CASE == off ]]; then echo false; else printf 'true\tselected\ttrue\n'; fi ;;
   *GeeBackendService/actions/workflows*)
     printf 'active\t.github/workflows/dev-web.yml\n'
     [[ $CASE == missing ]] || printf 'active\t.github/workflows/dev-workers.yml\n'
     if [[ $CASE == extra ]]; then printf 'active\t.github/workflows/agent.yml\n'; fi ;;
-  *GeeBackendService*) printf 'true\tmain\n' ;;
-  *GeePrivateBackend/actions/permissions*)
-    if [[ $CASE == legacy ]]; then echo true; else echo false; fi ;;
-  *GeeHorizontalPromptAndRouting/actions/permissions*) echo true ;;
+  *GeeBackendService*) echo private/main ;;
+  *GeeAgentFactCheckerArchive/actions/permissions*)
+    if [[ $CASE == history ]]; then echo true; else echo false; fi ;;
   *GeeAgentFactChecker/actions/permissions*)
     if [[ $CASE == checker_enabled ]]; then echo true; else echo false; fi ;;
   *GeeAgentFactChecker/actions/workflows*)
@@ -32,13 +25,16 @@ case "$*" in
   */workflows*)
     if [[ $CASE == unreadable ]]; then exit 1; fi
     printf 'disabled_manually\t.github/workflows/test.yml\n' ;;
+  *GeeLargeLanguageModelPrompts*)
+    if [[ $CASE == prompts_public ]]; then echo public/main; else echo private/main; fi ;;
+  *repos/Project-Gee-MH-Advocacy/Gee*) echo public/main ;;
   *) exit 1 ;;
 esac
 FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing extra legacy horizontal unreadable checker_enabled checker_unreadable checker_active; do
+for scenario in off missing extra history prompts_public unreadable checker_enabled checker_unreadable checker_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1

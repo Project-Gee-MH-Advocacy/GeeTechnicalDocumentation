@@ -17,7 +17,7 @@ One confirmed request gets one deadline. The coordinator returns a draft only wh
 every factual claim and the supporting passages match the citations. The application supplies the catalogue,
 generator, checker and counters.
 
-Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/0713aa9af2ed55c3969d922ddd09c019a762fa0b/README.md) with Bash and JDK 21.
+Run `bash scripts/test.sh` in the [package checkout](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/main/README.md) with Bash and JDK 21.
 Expect `GeeAgentOrchestrator checks passed`. The tests use simulated dependencies and a controlled clock.
 
 ## 1. Follow a validated request

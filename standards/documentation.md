@@ -147,8 +147,9 @@ A missing checkout or a stale heading fails the check. Correct the link or resto
 
 Keep the [repository index](../README.md#repository-index) alphabetical. Label restricted repositories
 and links clearly and give public contributors a runnable example. Document nested packages with their
-own diagrams, compatibility rules and build commands under their parent repository. Update the inventory
-in the [pause check](../scripts/check-actions-pause.sh) when a repository is added or renamed.
+own diagrams, compatibility rules and build commands under their parent repository. Update the [package inventory](../architecture/packages.json) and the [workflow audit](../scripts/check-actions-pause.sh) together.
+Keep historical repositories separate and give each internal package its parent repository. Regenerate the
+[architecture diagrams](../scripts/system-architecture.mjs) and check both README modes after an access change.
 
 If you also have the private `GeeBackendService` and `GeeLargeLanguageModelPrompts` checkouts alongside the public repositories, add `--include-private`.
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.

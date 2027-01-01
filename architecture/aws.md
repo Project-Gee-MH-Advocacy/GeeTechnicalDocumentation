@@ -18,9 +18,9 @@
 ## Public website
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=5dc63d78ea5d">
-  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=993d28f24607">
-  <img src="../assets/site-architecture.svg?v=68aa2dfd6d2b" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=d31f4c40663e">
+  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=415f5465eb9d">
+  <img src="../assets/site-architecture.svg?v=12bf55c2ef16" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
@@ -161,12 +161,12 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=f3bb93c1ca64">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=bf227ef4dd12">
-  <img src="../assets/packages-architecture.svg?v=df22e7b31a83" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=78fb5fbca439">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=7be123eb3254">
+  <img src="../assets/packages-architecture.svg?v=742a59908d99" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-The [package guide](../PACKAGES.md) identifies which repositories require access. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The [package map](../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the private backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
 
 ## Stack inventory
 

@@ -142,24 +142,50 @@ const layouts = [
   ...['system', ...views].flatMap(part => sizes.map(size => part + '-' + size)),
   'request-flow', 'request-compact', 'request-mobile'
 ]
-// Keep all three architecture diagrams in sync with the public package index.
-const componentIndex = readme.split('### Repository index')[1]?.split('### ')[0] ?? ''
-const components = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
-const inventory = read('scripts/check-actions-pause.sh').match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
-if (inventory.length !== 11 || components.length !== inventory.length || new Set(components).size !== inventory.length ||
-    [...inventory].sort().join('|') !== components.join('|')) {
+// Keep the package directory, audit inventory and three diagram sizes in sync.
+const catalogue = JSON.parse(read('architecture/packages.json'))
+const items = catalogue.groups.flatMap(group => group.items)
+const active = items.filter(item => !item.owner)
+const internal = items.filter(item => item.owner)
+const components = active.map(item => item.name).sort()
+const privatePackages = internal.map(item => item.name).sort()
+const componentIndex = readme.split('### Repository index')[1]?.split(/^##+ /m)[0] ?? ''
+const listed = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(match => match[1])
+const audit = read('scripts/check-actions-pause.sh')
+const inventory = audit.match(/repos=\(([\s\S]*?)\n\)/)?.[1].trim().split(/\s+/) || []
+const names = [...items,...catalogue.history].map(item => item.name)
+if (new Set(names).size !== names.length || names.some(n => !/^Gee\w+$/.test(n))) {
+  errors.push('architecture/packages.json → invalid or repeated package')
+}
+if (listed.join('|') !== components.join('|') || inventory.sort().join('|') !== components.join('|')) {
   errors.push('README.md → list each active repository exactly once in alphabetical order')
 }
-const privateRepos = [...componentIndex.matchAll(/^\| \[(Gee\w+)\]\([^)]+\) \*\*Private\*\*/gm)].map(match => match[1])
+const org = 'https://github.com/Project-Gee-MH-Advocacy/'
+const privateRepos = active.filter(r => r.visibility === 'private').map(r => r.name).sort()
 if (privateRepos.join('|') !== 'GeeBackendService|GeeLargeLanguageModelPrompts') {
-  errors.push('README.md → mark the backend and prompt catalogue as private')
+  errors.push('architecture/packages.json → verify both private repositories')
 }
-requireLabels('README.md', readme, [components.length + ' active repositories'])
-
-const privatePackages = ['GeeAgentBusinessLogicImpl', 'GeeRpcFormat']
-for (const name of privatePackages) {
-  requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/${name}/README.md)`])
+for (const {name, visibility} of active) {
+  if (!['private','public'].includes(visibility)) errors.push(name + ' → missing access level')
+  const access = visibility === 'private' ? '**Private**' : 'Public'
+  requireLabels('README.md', componentIndex, ['| ['+name+']('+org+name+') | '+access+' |'])
 }
+requireLabels('README.md', readme, [components.length + ' active repositories',
+  (components.length-privateRepos.length)+' public repositories and '+privateRepos.length+' private repositories'])
+for (const {name,owner} of internal) {
+  if (!privateRepos.includes(owner)) errors.push(name + ' → unknown private host')
+  requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])
+}
+for (const {name,successor} of catalogue.history) {
+  if (!components.includes(successor) || !audit.includes(name)) errors.push(name+' → check history and workflow audit')
+  requireLabels('PACKAGES.md', read('PACKAGES.md'), ['['+name+']('+org+name+')',successor])
+}
+const directory = [...read('PACKAGES.md').matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(m => m[1]).sort()
+if (directory.join('|') !== items.map(i => i.name).sort().join('|')) {
+  errors.push('PACKAGES.md → include each active repository and internal package once')
+}
+const owners = [...read('architecture/system-design.md').matchAll(/^\| (Gee\w+)\s/gm)].map(m => m[1])
+if (owners.join('|') !== components.join('|')) errors.push('architecture/system-design.md → check repository responsibilities')
 const aws = read('architecture/aws.md')
 const snapshot = JSON.parse(read('architecture/stack-counts.json'))
 const counts = new Map()
@@ -223,7 +249,9 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (family === 'system' || views.includes(family)) {
     if (family === 'system' || family === 'packages') {
-      requireLabels(file, visible, [...components, components.length + ' ACTIVE REPOSITORIES'])
+      requireLabels(file, visible, [...components, ...privatePackages, components.length + ' ACTIVE REPOSITORIES'])
+      const cards = [...svg.matchAll(/<g data-package="(\w+)">/g)].map(m => m[1]).sort()
+      if (cards.join('|') !== directory.join('|')) errors.push(file+' → verify package ownership cards')
     }
     if (family === 'system') {
       requireLabels(file, visible, architectureLabels)

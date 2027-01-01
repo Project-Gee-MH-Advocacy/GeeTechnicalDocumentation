@@ -1,6 +1,12 @@
 // Run with Node.js 24. Each row is a flow (arrows) or a set of related components (no arrows).
 import { writeFileSync } from 'node:fs'
 import { icon } from './icons.mjs'
+import inventory from '../architecture/packages.json' with { type: 'json' }
+
+const { groups } = inventory
+const entries = groups.flatMap(group => group.items)
+const repos = entries.filter(item => !item.owner)
+const nested = entries.filter(item => item.owner)
 
 const sections = [
   ['site', '01', 'ProjectGee.com', 'DEPLOYED   /   CANADA CENTRAL', '#08675e', [
@@ -16,7 +22,7 @@ const sections = [
       ['APIGateway', 'API Gateway', 'Selected topic codes'],
       ['Lambda', 'Java 21 gateway', 'Check edition and sources'],
       ['DynamoDB', 'DynamoDB', 'Check model readiness']],
-    ['Two private Lambda workers call Amazon Bedrock', false,
+    ['Java 21 on AWS Lambda   ·   Two workers call Amazon Bedrock', false,
       ['Lambda', 'gee-find-answer', 'Draft from the passages'],
       ['Lambda', 'gee-fact-check', 'Review claim by claim'],
       ['Bedrock', 'Amazon Bedrock', 'Same model, two calls']],
@@ -93,32 +99,7 @@ const sections = [
       ['CodePipeline', 'AWS CodePipeline', 'Build orchestration'],
       ['CodeBuild', 'AWS CodeBuild', 'Run fixture checks']]
   ]],
-  ['packages', '04', 'Code and contracts', 'SOURCE   /   11 ACTIVE REPOSITORIES', '#12475d', [
-    ['Source finder   ·   Two pinned dependencies', false,
-      ['pkg','GeeFrontendWebApplication','Four-record demo'],
-      ['pkg','GeeLargeLanguageModelPrompts','Private · Routing and prompts'],
-      ['pkg','GeePrivacySafeguards','One-use confirmation']],
-    ['Public answer service   ·   Java 21 on AWS Lambda', false,
-      ['pkg','GeeBackendService','Private · Site and gateway'],
-      ['Lambda','gee-find-answer','Draft with Bedrock'],
-      ['Lambda','gee-fact-check','Review with Bedrock']],
-    ['Private DEV host   ·   Simulated model', false,
-      ['pkg','GeeRpcFormat','Versioned messages'],
-      ['pkg','GeeAgentBusinessLogicImpl','Evidence and callbacks'],
-      ['pkg','GeeAgentOrchestrator','One shared deadline']],
-    ['Drafting and verification   ·   DEV build', false,
-      ['doc','Prompt catalogue','Private · Draft and audit'],
-      ['pkg','GeeAgentFactChecker','Check every claim'],
-      ['pkg','GeeAgentTelemetry','Record attempt outcomes']],
-    ['Independent tools and verification', false,
-      ['pkg','GeeAgentMCP','Source metadata lookup'],
-      ['CDK','AWS CDK','GeeAwsInfrastructureCDK'],
-      ['pkg','GeeTestingPlatform','13 contributor suites']],
-    ['Where to start', false,
-      ['pkg','GeeTechnicalDocumentation','Design and release checks'],
-      ['doc','PACKAGES.md','Find a first contribution'],
-      ['doc','LOCAL_DEVELOPMENT.md','Run one fictional case']]
-  ]],
+  ['packages', '04', 'Package ownership', 'SOURCE   /   '+repos.length+' ACTIVE REPOSITORIES', '#12475d', []],
   ['context', '05', 'Account context', 'OBSERVED   /   NO APP PATH INFERRED', '#495571', [
     ['Network inventory   ·   Default VPC and resolver configuration', false,
       ['VPC','Amazon VPC','Default network'],
@@ -173,7 +154,7 @@ function websiteGraph(y,rect,text,svg) {
   box(24,348,'S3','Amazon S3','Verified page bundle')
   box(358,348,'DynamoDB','Amazon DynamoDB','Check model readiness')
   box(692,348,'CloudWatch','Amazon CloudWatch','Aggregate measurements')
-  text(24,y+474,'The Java gateway calls two private workers in order',20,teal,700)
+  text(24,y+474,'Java 21 on AWS Lambda   ·   The gateway calls two private workers in order',20,teal,700)
   box(24,493,'Lambda','1. gee-find-answer','Draft from the passages')
   right(332,535)
   box(358,493,'Bedrock','Amazon Bedrock','Same model, two calls')
@@ -217,6 +198,46 @@ export function renderArchitecture(layout, part = 'system') {
     const d = narrow ? 'v12m-4-4 4 4 4-4' : 'h19m-5-5 5 5-5 5'
     svg.push(`<path d="M${x} ${y}${d}" fill="none" stroke="${colour}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`)
   }
+  // Each source appears once. Repository visibility and internal ownership come from the inventory.
+  function packageMap(y) {
+    const counts = ['public','private'].map(v => repos.filter(r => r.visibility === v).length)
+    const summary = counts[0]+' public repos   ·   '+counts[1]+' private repos   ·   '+nested.length+' internal packages'
+    text(pad,y+26,summary,phone?12.5:16,'#3d536d',600)
+    y += 37
+    for (const { title, subtitle, items } of groups) {
+      if (narrow) {
+        text(pad,y+23,title,17,'#12475d',700)
+        text(pad,y+43,subtitle,14,'#425472')
+        y += 56
+      } else {
+        text(pad,y+31,title+'   ·   '+subtitle,19,'#12475d',700)
+        y += 45
+      }
+      const gap = 16
+      const w = narrow ? width - 2*pad : (width-2*pad-gap*(items.length-1))/items.length
+      const height = phone ? 89 : 102
+      for (const [i, entry] of items.entries()) {
+        const { name, role, visibility, owner } = entry
+        const x = pad + (narrow ? 0 : i*(w+gap))
+        const access = owner ? 'PRIVATE PACKAGE' : visibility.toUpperCase()+' REPOSITORY'
+        const tint = owner ? '#674899' : visibility === 'private' ? '#8c430d' : '#006b5a'
+        const background = owner ? '#f5f1ff' : visibility === 'private' ? '#fff5e8' : 'white'
+        const cdk = name === 'GeeAwsInfrastructureCDK'
+        const left = x + (cdk && !phone ? 72 : 15)
+        const room = x+w-left-11
+        svg.push('<g data-package="'+esc(name)+'">')
+        rect(x,y,w,height,12,background,'#cedae5')
+        if (cdk) svg.push(icon('CDK',phone?x+w-42:x+14,phone?y+10:y+28,phone?30:44))
+        text(left,y+(phone?20:24),access,phone?11:12,tint,700,room)
+        text(left,y+(phone?46:54),name,name.length>25?16.5:phone?16.5:18.5,ink,700,room)
+        text(left,y+(phone?70:80),role,phone?14.5:16,'#3d536d',400,room)
+        svg.push('</g>')
+        if(narrow) y+=height+7
+      }
+      y+=narrow?0:height+6
+    }
+    return y
+  }
   let y = 0
   for (const [id,n,title,tag,colour,rows] of sections) {
     if (part !== 'system' && part !== id) continue
@@ -227,6 +248,7 @@ export function renderArchitecture(layout, part = 'system') {
     text(pad,y+(narrow?58:73),title,phone?24:33,'white',700)
     y += narrow ? 82 : 104
     if(id==='site' && !narrow) y=websiteGraph(y,rect,text,svg)
+    else if (id==='packages') y=packageMap(y)
     else for (const [label,flow,...nodes] of rows) {
       const terms = label.split('   ·   ')
       if (phone && terms.length>1) {

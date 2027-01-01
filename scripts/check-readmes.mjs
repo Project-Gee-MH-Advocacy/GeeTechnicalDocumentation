@@ -28,8 +28,9 @@ const overview = page(join(here, 'README.md')).body
 const index = overview.split('### Repository index')[1]?.split(/^##+ /m)[0] || ''
 const roots = new Map([[guide, here]])
 const restricted = new Set()
-for (const [, name, href, privateLabel] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\)( \*\*Private\*\*)?/gm)) {
+for (const [, name, href, access] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\) \| (Public|\*\*Private\*\*) \|/gm)) {
   if (href !== org + name) errors.add('Check the repository link for ' + name)
+  const privateLabel = access === '**Private**'
   if (privateLabel) restricted.add(name)
   if (name !== guide && (!privateLabel || process.argv.includes('--include-private'))) {
     roots.set(name, resolve(here, '..', name))

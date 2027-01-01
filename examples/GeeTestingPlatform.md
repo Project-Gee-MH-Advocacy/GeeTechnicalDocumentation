@@ -11,7 +11,7 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
+**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
 
 Choose the smallest check that exercises your change. Run these commands from the test repository root.
 

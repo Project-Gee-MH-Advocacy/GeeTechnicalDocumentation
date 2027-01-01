@@ -63,9 +63,9 @@ The browser matches a question to public topics. When someone presses **Send** o
 **Hosted on AWS.** Amazon API Gateway sends page requests, answer requests and numeric reports to three separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=5dc63d78ea5d">
-  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=993d28f24607">
-  <img src="assets/site-architecture.svg?v=68aa2dfd6d2b" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=d31f4c40663e">
+  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=415f5465eb9d">
+  <img src="assets/site-architecture.svg?v=12bf55c2ef16" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
@@ -99,15 +99,15 @@ The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation sta
 </details>
 
 <details>
-<summary><strong>Every package, including the two private Java libraries</strong></summary>
+<summary><strong>Package map · 9 public repositories, 2 private repositories and 2 internal Java packages</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=f3bb93c1ca64">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=bf227ef4dd12">
-  <img src="assets/packages-architecture.svg?v=df22e7b31a83" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=78fb5fbca439">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=7be123eb3254">
+  <img src="assets/packages-architecture.svg?v=742a59908d99" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-[Go from a component to its source](PACKAGES.md#follow-the-code)
+[Find the source](PACKAGES.md#follow-the-code) · [Trace build dependencies](PACKAGES.md#build-dependencies)
 
 </details>
 
@@ -152,27 +152,34 @@ The website’s **Fact Checker confidence** describes how much of a reply has su
 
 ## Packages
 
-Start with the [package guide](PACKAGES.md#follow-the-code) to find the files behind a feature. The frontend and its [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder) are public. A full build also needs the browser module from the private prompts repository. The patient website and API live in the private backend.
+**9 public repositories and 2 private repositories** make up the active project. The [package guide](PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](PACKAGES.md#build-dependencies) show which other packages need to pick it up.
+
+**GeeLargeLanguageModelPrompts is private.** Anyone can run the [search tests](LOCAL_DEVELOPMENT.md#preview-the-source-finder). A full source finder build needs read access to copy the reviewed browser module. The model instructions stay out of the browser.
 
 ### Repository index
 
-| Repository | What it owns |
-| --- | --- |
-| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | [Claims, evidence and verdicts](examples/GeeAgentFactChecker.md) |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | [Metadata for one public ID](examples/GeeAgentMCP.md) |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | [Client and service counts](examples/GeeAgentTelemetry.md) |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | [Private DEV infrastructure](examples/GeeAwsInfrastructureCDK.md) |
-| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) **Private** | [Local topic selection](examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | [Architecture and standards](architecture/system-design.md) |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | [Offline website behaviour](examples/GeeTestingPlatform.md) |
+| Repository | Access | What it owns |
+| --- | --- | --- |
+| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Public | [Claims, evidence and verdicts](examples/GeeAgentFactChecker.md) |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Public | [Metadata for one public ID](examples/GeeAgentMCP.md) |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Public | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Public | [Client and service counts](examples/GeeAgentTelemetry.md) |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Public | [TypeScript CDK for the private Java DEV function](examples/GeeAwsInfrastructureCDK.md) |
+| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Public | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | **Private** | [Browser routing](examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Public | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Public | [Architecture and standards](architecture/system-design.md) |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Public | [13 contributor suites and source finder integration](examples/GeeTestingPlatform.md) |
 
-**Backend maintainers** · Use **GeeBackendService** for new work and releases. [Move an existing checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#move-an-existing-checkout) with maintainer access. The former repository, `GeePrivateBackend`, is retired. If you don’t have backend access, [choose a public contribution](CONTRIBUTING.md).
+### Inside the private backend
 
-The private backend contains two more packages. [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and assets. [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, evidence and verification. Both source links require maintainer access. The [public contracts](architecture/service-contract.md) are available to everyone.
+Two Java 21 packages live under `GeeBackendService/agent/`. They share the backend’s access controls and Git history.
+
+- [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, model callbacks and evidence checks.
+- [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and asset schemas.
+
+The [public contracts](architecture/service-contract.md) describe the interfaces. Maintainers can [move an existing backend checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#move-an-existing-checkout). For older builds, see [repository history](PACKAGES.md#repository-history).
 
 <a name="design"></a>
 <a name="target-architecture"></a>

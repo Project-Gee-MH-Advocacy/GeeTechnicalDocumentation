@@ -8,16 +8,8 @@ repos=(
   GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeTechnicalDocumentation GeeTestingPlatform
 )
-# Check superseded repositories separately while they remain accessible.
-inventory=$(gh api --hostname github.com --paginate "users/$owner/repos?per_page=100" --jq '.[].name')
-# Also check private repositories visible to the authenticated maintainer.
-accessible=$(gh api --hostname github.com --paginate "user/repos?per_page=100" --jq '.[] | select(.owner.login=="Project-Gee-MH-Advocacy") | .name')
-for legacy in GeePrivateBackend GeeHorizontalPromptAndRouting; do
-  if grep -Fxq "$legacy" <<< "$inventory
-$accessible"; then
-    repos+=("$legacy")
-  fi
-done
+# This public repository preserves prior builds and stays outside the active index.
+repos+=(GeeAgentFactCheckerArchive)
 issues=0
 for repo in "${repos[@]}"; do
   api="repos/$owner/$repo/actions"
@@ -30,12 +22,20 @@ for repo in "${repos[@]}"; do
   fi
   expected=false
   wanted=''
+  visibility=public
+  if [[ "$repo" == GeeBackendService || "$repo" == GeeLargeLanguageModelPrompts ]]; then
+    visibility=private
+  fi
+  if ! actual=$(gh api --hostname github.com "repos/$owner/$repo" --jq '.visibility + "/" + .default_branch') ||
+     [[ "$actual" != "$visibility/main" ]]; then
+    echo "$repo has unexpected visibility or default branch" >&2
+    issues=1
+  fi
   if [[ "$repo" == GeeBackendService ]]; then
     expected=true
     wanted=$(printf '%s\n' .github/workflows/dev-web.yml .github/workflows/dev-workers.yml)
-    if [[ "$enabled" != $'true\tselected\ttrue' ]] ||
-       ! gh api --hostname github.com "repos/$owner/$repo" --jq '[.private,.default_branch] | @tsv' | grep -Fxq $'true\tmain'; then
-      echo "Check private visibility, main branch, action allowlist and SHA pinning" >&2
+    if [[ "$enabled" != $'true\tselected\ttrue' ]]; then
+      echo "Check the backend action allowlist and SHA pinning" >&2
       issues=1
     fi
   fi
