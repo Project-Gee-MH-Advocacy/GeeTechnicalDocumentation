@@ -13,22 +13,30 @@ legacy=(GeePrivateBackend)
 issues=0
 for repo in "${repos[@]}" "${legacy[@]}"; do
   api="repos/$owner/$repo/actions"
-  if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '.enabled'); then
-    printf '%s  could not verify Actions permissions\n' "$repo" >&2
+  if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '[.enabled,.allowed_actions,.sha_pinning_required] | @tsv') ||
+     ! states=$(gh api --hostname github.com --paginate "$api/workflows?per_page=100" \
+       --jq '.workflows[] | [.state,.path] | @tsv'); then
+    echo "$repo could not be verified" >&2
     issues=1
     continue
   fi
-  if ! active=$(gh api --hostname github.com --paginate "$api/workflows?per_page=100" \
-    --jq '.workflows[] | select(.state == "active") | .path'); then
-    printf '%s  could not inspect workflows\n' "$repo" >&2
-    issues=1
-    continue
+  expected=false
+  wanted=''
+  if [[ "$repo" == GeeBackendService ]]; then
+    expected=true
+    wanted=$(printf '%s\n' .github/workflows/dev-web.yml .github/workflows/dev-workers.yml)
+    if [[ "$enabled" != $'true\tselected\ttrue' ]] ||
+       ! gh api --hostname github.com "repos/$owner/$repo" --jq '[.private,.default_branch] | @tsv' | grep -Fxq $'true\tmain'; then
+      echo "Check private visibility, main branch, action allowlist and SHA pinning" >&2
+      issues=1
+    fi
   fi
-  printf '%s  enabled=%s\n' "$repo" "$enabled"
-  if [[ -n "$active" ]]; then
-    printf '  Active workflow definitions (subject to repository permissions)\n%s\n' "$active"
-  fi
-  if [[ "$enabled" != false ]]; then
+  active=$(awk '$1=="active" {print $2}' <<< "$states" | LC_ALL=C sort)
+  paused=$(awk '$1=="disabled_manually" {n++} END {print n+0}' <<< "$states")
+  printf '%s  enabled=%s  manually disabled=%s\n' "$repo" "${enabled%%$'\t'*}" "$paused"
+  if [[ "${enabled%%$'\t'*}" != "$expected" || "$active" != "$wanted" || -z "$states" ]] ||
+     grep -Evq '^(disabled_manually|active)[[:space:]]' <<< "$states"; then
+    echo "Unexpected permissions or workflow states for $repo" >&2
     issues=1
   fi
 done

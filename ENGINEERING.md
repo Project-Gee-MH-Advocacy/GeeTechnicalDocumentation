@@ -501,11 +501,10 @@ The public Java adapter accepts fictional cases. It does not need the private ho
 
 ## Release checks
 
-**DEV deployments** · The former backend had separate workflows for [DEV web](architecture/aws.md#github-actions-for-dev-web)
-and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Each has its own build,
-AWS role and live checks. Both workflows are paused. The [settings audit](scripts/check-actions-pause.sh)
-requires Actions to be disabled on all active repositories and the deprecated public backend.
-The repository move leaves the AWS trust policies unchanged.
+**DEV deployments** · Only private GeeBackendService runs [DEV web](architecture/aws.md#github-actions-for-dev-web)
+and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Both start on relevant
+main pushes. Each has its own AWS role and live checks. The migration pause ended on 1 January 2027 UTC.
+Keep repository Actions on during publishing. Keep the other four workflows manually disabled.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
@@ -521,9 +520,9 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers with access to the 12 active repositories and the former backend can run [the read-only audit](scripts/check-actions-pause.sh)
-with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks each repository’s Actions setting and lists
-active workflow definitions. An enabled repository or an unreadable check fails the audit. Seeing
-zero recent runs is insufficient to establish that Actions is disabled.
+with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks 12 current repositories
+and the retired backend. It fails on missing access, an unexpected active workflow, disabled DEV workflows,
+a public backend, missing pinning or an unexpected repository setting. It never changes permissions.
 
 | Website stage | What it checks |
 | --- | --- |

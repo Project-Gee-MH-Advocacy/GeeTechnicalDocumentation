@@ -43,7 +43,11 @@ for (const [name, root] of roots) {
   if (!body.startsWith('# ' + name + '\n')) errors.add(name + ' needs its package title')
   if (!body.includes(nav)) errors.add(name + ' needs the shared navigation')
   if (!body.includes('> **Local verification**')) errors.add(name + ' needs a local check')
-  if (overview.includes('GitHub Actions is paused') !== body.includes('GitHub Actions is paused')) {
+  if (name === 'GeeBackendService') {
+    if (!body.includes('GitHub Actions runs only [DEV web]') || !body.includes('[DEV workers](#github-actions-for-dev-workers)')) {
+      errors.add('Describe the two private DEV workflows')
+    }
+  } else if (overview.includes('GitHub Actions is paused') !== body.includes('GitHub Actions is paused')) {
     errors.add(name + ' disagrees with the guide on the GitHub Actions pause')
   }
 }

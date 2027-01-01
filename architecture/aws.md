@@ -69,11 +69,14 @@ The health log group retains seven days, the answer log group 14 days and the si
 
 ### GitHub Actions for DEV web
 
-**Historical deployment** · Keep GitHub Actions disabled on both backend repositories.
-The previous web workflow requires private visibility and skips builds on public repositories.
-The previous repository built the IAM-protected DEV web app when selected files changed on main
-or a maintainer requested a run. The job tested fictional requests and recorded the web handler’s
-SHA-256 digest before deployment. Copying source does not transfer the AWS role or its trust policy.
+The move to private **GeeBackendService** paused Actions and copied workflows that referenced the
+retired repository. On 1 January 2027 UTC both DEV roles and workflows moved to the private repository’s
+immutable identity on main. Leave the deprecated repository disabled. Avoid skip-CI directives on DEV pushes.
+
+Web handler, workflow and build changes trigger DEV web. Changing the shared identity check triggers both
+workflows. Each build must pass before its deployment receives temporary AWS credentials. Revision
+`c59a1749` triggered both automatically. The web job passed nine tests and verified the live digest,
+signed HTTP 200 and anonymous HTTP 403. The build already matched AWS, so it skipped the stack write.
 
 The deployment job uses a short-lived AWS identity scoped to the DEV stack. It checks the tested
 source digest and current revision, updates only the inline web handler, and checks the running code.
@@ -83,11 +86,14 @@ job attempts to restore the previous code unless a newer revision has replaced i
 On 31 December 2026 UTC, a push triggered a successful GitHub build and CloudFormation update.
 The running code matched the tested source. The signed request returned HTTP 200 and the anonymous
 request returned HTTP 403. The processing workers, Java agent, Alpha, Gamma and public sites have separate release paths.
-The following audit describes the earlier AWS build path, which has no automatic handoff to DEV.
 
 ### GitHub Actions for DEV workers
 
-**Historical deployment** · This workflow is paused. It used a separate Java 21 build. Processing and deployment
+Worker inputs, tests, packaging and workflow changes on main trigger a Java 21 build.
+The same private push passed eight processing tests, six deployment tests and all seven live fixture
+checks. The deployed ZIP already matched the build, so CloudFormation needed no changes.
+
+Processing and deployment
 tests gate a single ZIP containing seven fictional samples. A separate job checks the revision and
 SHA-256, uses short-lived AWS credentials and pins the encrypted object version. A busy queue or
 unexpected deployed code blocks the change. Keep synthetic submissions paused during runtime changes.
@@ -103,7 +109,6 @@ seven live fixture checks passed. All four queue connections remained enabled. A
 the same package and all seven fixtures without updating the stack. These checks cover the
 worker code in memory. They do not exercise a full queued submission or start paid transcription.
 
-The following audit describes the earlier AWS build path, which has no automatic handoff to DEV.
 
 ### Manual AWS DEV verification
 
