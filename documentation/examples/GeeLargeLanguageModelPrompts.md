@@ -11,14 +11,14 @@
   <a href="../../README.md#packages">Packages</a>
 </p>
 
-**[Private repository](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)** · [Routing Logic](../architecture/routing-logic.md) · [Draft and audit contracts](../ENGINEERING.md#generation-and-audit-contracts) · [Run the public fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
+**[Public repository](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts)** · [Routing Logic](../architecture/routing-logic.md) · [Draft and audit contracts](../ENGINEERING.md#generation-and-audit-contracts) · [Run the public fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
 
 The browser can decide that “Can someone stay with me?” asks for company and “Why do I have to stay?” asks about detention.
 If the question combines both, Gee should offer a choice. The [source finder](GeeFrontendWebApplication.md)
 uses only the browser module from this repository. A confirmed hearing choice filters local records to Form 7
 and Section 25. No question leaves the tab.
 
-| Part of the private package | What it does | Maintainer check |
+| Part of the package | What it does | Maintainer check |
 | --- | --- | --- |
 | [Browser module](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/ROUTING.md) | Classifies a question locally and keeps follow-ups tied to the chosen topic and setting. | Run `bash scripts/test.sh` with Node.js 24 for 18 routing checks. |
 | Ask Gee prompts | Pair generation instructions with an audit of each claim. | Run `bash scripts/verify.sh` with jq and a SHA-256 utility to verify 11 rendered instructions. |

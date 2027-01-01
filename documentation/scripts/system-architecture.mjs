@@ -200,8 +200,8 @@ export function renderArchitecture(layout, part = 'system') {
   }
   // Each source appears once. Repository visibility and internal ownership come from the inventory.
   function packageMap(y) {
-    const counts = ['public','private'].map(v => repos.filter(r => r.visibility === v).length)
-    const summary = counts[0]+' public repos   ·   '+counts[1]+' private repos   ·   '+nested.length+' internal packages'
+    const count = repos.filter(r => r.visibility === 'public').length
+    const summary = count+' public repos   ·   '+nested.length+' internal packages'
     text(pad,y+26,summary,phone?12.5:16,'#3d536d',600)
     y += 37
     for (const { title, subtitle, items } of groups) {

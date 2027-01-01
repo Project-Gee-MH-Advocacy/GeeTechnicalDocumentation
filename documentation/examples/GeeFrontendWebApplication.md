@@ -60,7 +60,7 @@ cd GeeFrontendWebApplication &&
 node --test test/*.test.mjs
 ```
 
-For a full preview, use Bash, either `sha256sum` or `shasum` and Git credentials for the private
+For a full preview, use Bash, `sha256sum` or `shasum`, and Git to fetch the
 [prompts](GeeLargeLanguageModelPrompts.md) and [privacy](GeePrivacySafeguards.md) repositories. Continue in the frontend directory.
 
 ```bash

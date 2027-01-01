@@ -6,7 +6,7 @@
 <rect x="0" y="0" width="1020" height="96" rx="18" fill="#11263e" stroke="none"/>
 <text x="24" y="31" font-size="15" fill="#99edda" font-weight="700" data-right="996">04    /    SOURCE   /   11 ACTIVE REPOSITORIES</text>
 <text x="24" y="73" font-size="33" fill="white" font-weight="700" data-right="996">Package ownership</text>
-<text x="24" y="130" font-size="16" fill="#3d536d" font-weight="600" data-right="996">9 public repos   ·   2 private repos   ·   2 internal packages</text>
+<text x="24" y="130" font-size="16" fill="#3d536d" font-weight="600" data-right="996">11 public repos   ·   2 internal packages</text>
 <text x="24" y="172" font-size="19" fill="#12475d" font-weight="700" data-right="996">Source finder   ·   The build imports two browser modules</text>
 <g data-package="GeeFrontendWebApplication">
 <rect x="24" y="186" width="313.3333333333333" height="102" rx="12" fill="white" stroke="#cedae5"/>
@@ -15,14 +15,14 @@
 <text x="39" y="266" font-size="16" fill="#3d536d" font-weight="400" data-right="326.3333333333333">Local search and filters</text>
 </g>
 <g data-package="GeeLargeLanguageModelPrompts">
-<rect x="353.3333333333333" y="186" width="313.3333333333333" height="102" rx="12" fill="#fff5e8" stroke="#cedae5"/>
-<text x="368.3333333333333" y="210" font-size="12" fill="#8c430d" font-weight="700" data-right="655.6666666666666">PRIVATE REPOSITORY</text>
+<rect x="353.3333333333333" y="186" width="313.3333333333333" height="102" rx="12" fill="white" stroke="#cedae5"/>
+<text x="368.3333333333333" y="210" font-size="12" fill="#006b5a" font-weight="700" data-right="655.6666666666666">PUBLIC REPOSITORY</text>
 <text x="368.3333333333333" y="240" font-size="16.5" fill="#11263e" font-weight="700" data-right="655.6666666666666">GeeLargeLanguageModelPrompts</text>
 <text x="368.3333333333333" y="266" font-size="16" fill="#3d536d" font-weight="400" data-right="655.6666666666666">Routing, drafts and audits</text>
 </g>
 <g data-package="GeePrivacySafeguards">
-<rect x="682.6666666666666" y="186" width="313.3333333333333" height="102" rx="12" fill="#fff5e8" stroke="#cedae5"/>
-<text x="697.6666666666666" y="210" font-size="12" fill="#8c430d" font-weight="700" data-right="985">PRIVATE REPOSITORY</text>
+<rect x="682.6666666666666" y="186" width="313.3333333333333" height="102" rx="12" fill="white" stroke="#cedae5"/>
+<text x="697.6666666666666" y="210" font-size="12" fill="#006b5a" font-weight="700" data-right="985">PUBLIC REPOSITORY</text>
 <text x="697.6666666666666" y="240" font-size="18.5" fill="#11263e" font-weight="700" data-right="985">GeePrivacySafeguards</text>
 <text x="697.6666666666666" y="266" font-size="16" fill="#3d536d" font-weight="400" data-right="985">One-use confirmation</text>
 </g>

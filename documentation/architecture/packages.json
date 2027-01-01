@@ -11,12 +11,12 @@
         },
         {
           "name": "GeeLargeLanguageModelPrompts",
-          "visibility": "private",
+          "visibility": "public",
           "role": "Routing, drafts and audits"
         },
         {
           "name": "GeePrivacySafeguards",
-          "visibility": "private",
+          "visibility": "public",
           "role": "One-use confirmation"
         }
       ]

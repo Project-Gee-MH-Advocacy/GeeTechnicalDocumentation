@@ -107,7 +107,7 @@ Readers can [open the citations](https://projectgee.com/rights/how-it-works#chec
 The [answer service](architecture/system-design.md#12-how-the-reference-service-uses-amazon-bedrock) handles two kinds of selection.
 
 - **General question.** The service can select up to seven sources. The answer cites one to three. Changing
-  `next` to `written` in the [private question template](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/ask-gee/question.json)
+  `next` to `written` in the [question template](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/ask-gee/question.json)
   changes the requested style while keeping the same subject.
 - **Guided question.** One goal assigns passages to the sentences the model will write. The browser checks
   the ordered source references and a proof row for each sentence. It also checks that the answer, citations,
@@ -142,7 +142,7 @@ A neutral request adds nothing to that denominator. Use `accepted()` for the dec
 
 ### Generation and audit contracts
 
-The [private v2 examples](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/evaluations/ask-gee.md#2-pair-the-answer-and-checker)
+The [v2 examples](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/evaluations/ask-gee.md#2-pair-the-answer-and-checker)
 describe three intermediate model outputs. The focused example uses a reviewed follow-up.
 The [website’s guided path](#from-a-topic-code-to-a-checked-answer) has a separate contract. The browser
 receives the checked answer and its evidence.
@@ -170,7 +170,7 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 - **Model.** The site names Amazon Nova 2 Lite. A conditional Claude Sonnet profile also appears in configuration.
   Check the served build and its readiness record before attributing a request to a model.
 - **Instructions.** Keep each generation prompt with its matching [audit](#generation-and-audit-contracts) in the
-  [private prompts package](examples/GeeLargeLanguageModelPrompts.md). The audit checks each claim and the suggested question separately. Engineering prompts stay outside the reader’s request.
+  [prompts package](examples/GeeLargeLanguageModelPrompts.md). The audit checks each claim and the suggested question separately. Engineering prompts stay outside the reader’s request.
 
 ## Website and API
 
@@ -242,8 +242,8 @@ with **OR**, as do selected source types. The two groups combine with **AND**. C
 the query and the other group’s selections. This lets a reader see which other choices still have matching records.
 The offline fixture tests one topic at a time.
 The [four-record source finder](examples/GeeFrontendWebApplication.md) has public search tests.
-The full build imports the browser module from the [private prompts package](examples/GeeLargeLanguageModelPrompts.md)
-and the browser module from [GeePrivacySafeguards](examples/GeePrivacySafeguards.md), also private, to filter local records without a model request.
+The full build imports the browser module from the [prompts package](examples/GeeLargeLanguageModelPrompts.md)
+and the browser module from [GeePrivacySafeguards](examples/GeePrivacySafeguards.md) to filter local records without a model request.
 
 ### Reading Our Stats
 
@@ -395,7 +395,7 @@ In `cancel` it stops before returning an answer.
 
 ### Java DEV packages
 
-Both packages are public under `agent/` in **GeeBackendService**. The RPC build works offline. The business logic build also needs read access to **GeeLargeLanguageModelPrompts**.
+Both packages are public under `agent/` in **GeeBackendService**. The RPC build works offline. The business logic build also uses **GeeLargeLanguageModelPrompts**.
 Anyone can run the [public adapter tests](LOCAL_DEVELOPMENT.md#test-a-package) with Bash and JDK 21.
 
 | Package | Contract | Run from the backend root |
@@ -567,6 +567,6 @@ Start with the [README template](templates/package-readme.md) and
 for a design choice, a [runbook](templates/runbook.md) for recovery and the
 [review template](../.github/pull_request_template.md) for evidence.
 
-Maintainers with private repository access can pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
+Contributors can pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
 with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.md).
 Replace the package, task and write scope to match your change. Supply only the relevant, reviewed package files.

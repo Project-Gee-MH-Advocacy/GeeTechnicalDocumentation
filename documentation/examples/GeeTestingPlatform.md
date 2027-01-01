@@ -18,7 +18,7 @@ Choose the smallest check that exercises your change. Run these commands from th
 | Change | Command | What to expect |
 | --- | --- | --- |
 | Browser guidance | `node web/run.cjs` | Four groups covering routing, search, consent and evidence |
-| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with three public checkouts and the private [prompts](GeeLargeLanguageModelPrompts.md) and [privacy](GeePrivacySafeguards.md) repositories |
+| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five public checkouts, including the [prompts](GeeLargeLanguageModelPrompts.md) and [privacy](GeePrivacySafeguards.md) repositories |
 | Java integration | `bash agent/test.sh` | Accept the conforming stub and reject faulty adapters |
 | [Service contracts](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/services/README.md) | `java services/Run.java` | Run 36 service contracts and five operational exercises against in-memory fixtures |
 | Gateway reports | `bash tests/gateway.sh unit` | Validate the fixed conversation set and reject incomplete reports |

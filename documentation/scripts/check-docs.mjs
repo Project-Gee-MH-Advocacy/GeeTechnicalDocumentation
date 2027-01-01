@@ -118,7 +118,7 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'documentation/LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/ENGINEERING.md'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'documentation/LOCAL_DEVELOPMENT.md', '.github/CONTRIBUTING.md', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/ENGINEERING.md'])
 requireLabels('documentation/LOCAL_DEVELOPMENT.md', read('documentation/LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'documentation/scripts/trace-answer.mjs'])
 requireLabels('documentation/standards/technology.md', read('documentation/standards/technology.md'), ['JDK 21', 'Java 21'])
 for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeAgentFactChecker', 'GeeTestingPlatform']) {
@@ -161,17 +161,12 @@ if (listed.join('|') !== components.join('|') || inventory.sort().join('|') !== 
   errors.push('README.md → list each active repository exactly once in alphabetical order')
 }
 const org = 'https://github.com/Project-Gee-MH-Advocacy/'
-const privateRepos = active.filter(r => r.visibility === 'private').map(r => r.name).sort()
-if (privateRepos.join('|') !== 'GeeLargeLanguageModelPrompts|GeePrivacySafeguards') {
-  errors.push('documentation/architecture/packages.json → verify both private repositories')
-}
 for (const {name, visibility} of active) {
-  if (!['private','public'].includes(visibility)) errors.push(name + ' → missing access level')
-  const access = visibility === 'private' ? '**Private**' : 'Public'
-  requireLabels('README.md', componentIndex, ['| ['+name+']('+org+name+') | '+access+' |'])
+  if (visibility !== 'public') errors.push(name + ' → expected a public repository')
+  requireLabels('README.md', componentIndex, ['| ['+name+']('+org+name+') | Public |'])
 }
 requireLabels('README.md', readme, [components.length + ' active repositories',
-  (components.length-privateRepos.length)+' public repositories and '+privateRepos.length+' private repositories'])
+  components.length + ' public repositories'])
 for (const {name,owner} of internal) {
   if (!components.includes(owner)) errors.push(name + ' → unknown host repository')
   requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])

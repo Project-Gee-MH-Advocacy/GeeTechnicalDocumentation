@@ -114,7 +114,7 @@ separately from Java evidence coverage. None of these checks establishes which b
 
 ## 2. Design by responsibility
 
-Public repositories expose source code. Access to deployed services and private dependencies is controlled separately.
+Public repositories expose source code. Access to deployed services is controlled separately.
 Keep calls in process where a separate network hop would add cost or latency without improving isolation.
 
 | Package                       | Owns                                                        | Does not own                                     |
@@ -126,12 +126,12 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeAwsInfrastructureCDK       | CDK definition for a private DEV Java function      | Application decisions or prompts                 |
 | GeeBackendService             | Protected operations, independent validation and API access | Access to deployment credentials or data        |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
-| GeeLargeLanguageModelPrompts (private) | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
-| GeePrivacySafeguards (private) | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
+| GeeLargeLanguageModelPrompts | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
+| GeePrivacySafeguards | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
-The [repository index](../../README.md#repository-index) lists nine public and two private repositories. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
+The [repository index](../../README.md#repository-index) lists all 11 public repositories. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### Private DEV package boundaries

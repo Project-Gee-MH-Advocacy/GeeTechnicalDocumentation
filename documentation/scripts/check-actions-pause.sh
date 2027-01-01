@@ -20,12 +20,8 @@ for repo in "${repos[@]}"; do
   fi
   expected=false
   wanted=''
-  visibility=public
-  if [[ "$repo" == GeePrivacySafeguards || "$repo" == GeeLargeLanguageModelPrompts ]]; then
-    visibility=private
-  fi
   if ! actual=$(gh api --hostname github.com "repos/$owner/$repo" --jq '.visibility + "/" + .default_branch') ||
-     [[ "$actual" != "$visibility/main" ]]; then
+     [[ "$actual" != "public/main" ]]; then
     echo "$repo has unexpected visibility or default branch" >&2
     issues=1
   fi

@@ -11,7 +11,7 @@
   <a href="../../README.md#packages">Packages</a>
 </p>
 
-**[Private browser module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/5d2ac4cdecb5fb431d025cd15d557d0d9a766b3c/README.md)** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
+**[Browser module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards/blob/5d2ac4cdecb5fb431d025cd15d557d0d9a766b3c/README.md)** · [Data boundaries](../architecture/data-boundaries.md) · [Run the fixture](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
 
 The [JavaScript module](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) issues a single-use ticket and counts attempts
 in memory. Run `bash scripts/test.sh` in the package root with Node.js 24 and Bash. Expect nine checks.

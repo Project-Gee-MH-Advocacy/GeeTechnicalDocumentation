@@ -51,7 +51,7 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 | Search and testing | [Add a search case](documentation/LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
 | AI and verification | [Give the Fact Checker a misleading draft](documentation/PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
 
-All four tasks use public material. You can start without AWS credentials or access to the private application. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
+All four tasks use public material. You can start without AWS credentials. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](.github/CONTRIBUTING.md)
 
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
@@ -99,12 +99,12 @@ The diagrams reflect the earlier [31 December 2026 audit](documentation/architec
 </details>
 
 <details>
-<summary><strong>Package map · 9 public repositories, 2 private repositories and 2 internal Java packages</strong></summary>
+<summary><strong>Package map · 11 public repositories and 2 internal Java packages</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="documentation/assets/packages-mobile.svg?v=24dac7ad6396">
-  <source media="(max-width: 899px)" srcset="documentation/assets/packages-compact.svg?v=3fea9baee418">
-  <img src="documentation/assets/packages-architecture.svg?v=7220efbbfeba" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
+  <source media="(max-width: 499px)" srcset="documentation/assets/packages-mobile.svg?v=617164e9344f">
+  <source media="(max-width: 899px)" srcset="documentation/assets/packages-compact.svg?v=8bc40903432f">
+  <img src="documentation/assets/packages-architecture.svg?v=c5168c7d53d6" width="100%" alt="Eleven public repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
 [Find the source](documentation/PACKAGES.md#follow-the-code) · [Trace build dependencies](documentation/PACKAGES.md#build-dependencies)
@@ -152,9 +152,9 @@ The website’s **Fact Checker confidence** describes how much of a reply has su
 
 ## Packages
 
-**9 public repositories and 2 private repositories** make up the active project. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](documentation/PACKAGES.md#build-dependencies) show which other packages need to pick it up.
+**All 11 public repositories** are listed below. The two internal Java packages are part of GeeBackendService. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. The [build dependencies](documentation/PACKAGES.md#build-dependencies) show which other packages need to pick it up.
 
-Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full build needs read access to two private repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
+Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full build uses two public repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
 ### Repository index
 
@@ -167,8 +167,8 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Public | [TypeScript CDK for the private Java DEV function](documentation/examples/GeeAwsInfrastructureCDK.md) |
 | [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Public | [Website API](documentation/architecture/aws.md#public-website) and [Java DEV packages](documentation/ENGINEERING.md#java-dev-packages) |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Public | [Four-record source finder](documentation/examples/GeeFrontendWebApplication.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | **Private** | [Browser routing](documentation/examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](documentation/ENGINEERING.md#generation-and-audit-contracts) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | **Private** | [Review tickets and counters](documentation/examples/GeePrivacySafeguards.md) |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Public | [Browser routing](documentation/examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](documentation/ENGINEERING.md#generation-and-audit-contracts) |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Public | [Review tickets and counters](documentation/examples/GeePrivacySafeguards.md) |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Public | [Architecture and standards](documentation/architecture/system-design.md) |
 | [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Public | [13 contributor suites and source finder integration](documentation/examples/GeeTestingPlatform.md) |
 

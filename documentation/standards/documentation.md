@@ -149,9 +149,9 @@ Keep the [repository index](../../README.md#repository-index) alphabetical. Labe
 and links clearly and give public contributors a runnable example. Document nested packages with their
 own diagrams, compatibility rules and build commands under their parent repository. Update the [package inventory](../architecture/packages.json) and the [workflow audit](../scripts/check-actions-pause.sh) together.
 Keep historical repositories separate and give each internal package its parent repository. Regenerate the
-[architecture diagrams](../scripts/system-architecture.mjs) and check both README modes after an access change.
+[architecture diagrams](../scripts/system-architecture.mjs) and run the README checker after an access change.
 
-If you also have the private `GeePrivacySafeguards` and `GeeLargeLanguageModelPrompts` checkouts alongside the public repositories, add `--include-private`.
+The default check includes `GeePrivacySafeguards` and `GeeLargeLanguageModelPrompts` with the other nine repositories.
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
 Review pinned historical links, source files, rendered diagrams and external websites separately.
 

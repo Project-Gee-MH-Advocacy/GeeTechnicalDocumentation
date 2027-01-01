@@ -177,12 +177,12 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=24dac7ad6396">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=3fea9baee418">
-  <img src="../assets/packages-architecture.svg?v=7220efbbfeba" width="100%" alt="Nine public repositories, two private repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=617164e9344f">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=8bc40903432f">
+  <img src="../assets/packages-architecture.svg?v=c5168c7d53d6" width="100%" alt="Eleven public repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-The [package map](../../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The [package map](../../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins the browser modules from the prompts and privacy repositories. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
 
 ## Stack inventory
 

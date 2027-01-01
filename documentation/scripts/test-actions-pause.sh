@@ -28,9 +28,9 @@ case "$*" in
     if [[ $CASE == unreadable ]]; then exit 1; fi
     printf 'disabled_manually\t.github/workflows/test.yml\n' ;;
   *GeePrivacySafeguards*)
-    if [[ $CASE == privacy_public ]]; then echo public/main; else echo private/main; fi ;;
+    if [[ $CASE == privacy_private ]]; then echo private/main; else echo public/main; fi ;;
   *GeeLargeLanguageModelPrompts*)
-    if [[ $CASE == prompts_public ]]; then echo public/main; else echo private/main; fi ;;
+    if [[ $CASE == prompts_private ]]; then echo private/main; else echo public/main; fi ;;
   *repos/Project-Gee-MH-Advocacy/Gee*) echo public/main ;;
   *) exit 1 ;;
 esac
@@ -38,7 +38,7 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing no_contract extra checker_missing backend_private privacy_public prompts_public unreadable checker_enabled checker_unreadable checker_active; do
+for scenario in off missing no_contract extra checker_missing backend_private privacy_private prompts_private unreadable checker_enabled checker_unreadable checker_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1
