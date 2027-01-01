@@ -1,60 +1,66 @@
 <h1 align="center"><img src="assets/project-gee.svg?v=538134e47bd2" width="100%" alt="Project Gee · Patient rights in British Columbia"></h1>
 
-**Project Gee helps people held under B.C.’s *Mental Health Act* understand their rights, find the right form and reach an independent advocate.** You can use the [rights guide](https://projectgee.com/rights) without an account.
+**Project Gee helps people held under B.C.’s *Mental Health Act* find out what they can do next.** The [rights guide](https://projectgee.com/rights) brings together plain-language explanations, official forms and a way to reach an independent advocate. Anyone can use it without an account.
 
-> **“How do I get someone to review why I’m being held?”**
+> “How do I get someone to review why I’m being held?”
 
-You shouldn’t need to know the words *review panel* to find the [Mental Health Review Board’s Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). And you shouldn’t lose the form because a language model got something wrong.
+Someone asking that question might never type *review panel*. Gee should still help them find [Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). If a generated explanation fails its evidence checks, the form and the link to an advocate should still be there. [Try breaking the example yourself](LOCAL_DEVELOPMENT.md#replay-the-evidence-example).
 
-Try removing the supporting passage from a generated reply in our [browser simulation](LOCAL_DEVELOPMENT.md#replay-the-evidence-example). **Gee withholds the reply. The form and the link to an advocate stay.**
+[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Set up locally**](LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](assets/system-architecture.svg)
 
-[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Make your first change**](LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**Explore the full system map**](assets/system-architecture.svg)
+## Table of contents
 
-## Help us get the next question right
-
-“Can someone stay with me?” and “Why do I have to stay?” share a word. One person is asking for company. The other wants to understand why they’re being held. [Both questions are in the routing tests](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/main/test/routing.test.mjs).
-
-**What would someone say instead?** Bring a phrase we missed, a confusing explanation or a case where a correct citation could still lead someone astray. You can contribute without sharing a personal story.
-
-| If you like working on… | A useful first contribution |
-| --- | --- |
-| Plain language or advocacy | [Suggest a fictional question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Explain which words are hard to understand. |
-| Design and accessibility | [Try the source finder](LOCAL_DEVELOPMENT.md#preview-the-source-finder) with a keyboard. After clearing the filters, can you start another search without reaching for a mouse? |
-| Search and testing | [Add one search case](LOCAL_DEVELOPMENT.md#add-one-search-case). Make “Can a lawyer help with my hearing?” lead to representation before paperwork. Git and Node.js 24 are enough. |
-| AI and verification | [Give Oracle a misleading draft](PACKAGES.md#pick-a-change). Keep the citation and a favourable audit, change one number and show that the verifier catches it. |
-
-Use invented examples and public links only. [Find the right repository](PACKAGES.md) and [see what to include in a pull request](CONTRIBUTING.md). These first contributions need no AWS account or access to the private application.
+1. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
+2. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
+3. [System architecture](#system-architecture) — Follow a question from the browser to AWS.
+4. [Amazon Bedrock and Oracle](#amazon-bedrock-and-oracle) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
+5. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
+6. [Java and Bash migration](#java-and-bash-migration) — Compare the deployed service with the Java builds.
+7. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
 
 <a name="run-the-example"></a>
 <a name="replay-a-failed-answer"></a>
 
 ## One question, four outcomes
 
-Our [browser test](scripts/trace-answer.mjs) asks **“How do I request an MHRB hearing?”** The prepared guide can show Form 7 before the answer service responds. The test changes one thing at a time.
+The [offline simulation](scripts/trace-answer.mjs) asks **“How do I request an MHRB hearing?”** The prepared guide can show Form 7 while the answer service works. Run the same question four times, changing just the reply or when it arrives.
 
-| What the test sends back | What the reader sees |
+| What changes | What the reader sees |
 | --- | --- |
-| An answer with a matching passage | The explanation and a link to the source |
-| The same answer with its proof removed | The prepared guide, Form 7 and **Find an advocate** |
-| The answer with a repeated citation | The same fallback, with the draft withheld |
-| A valid answer after the reader clears the chat | An empty conversation |
+| The answer cites a matching passage | The explanation and a link to the source |
+| Remove the supporting passage | The prepared guide, Form 7 and **Find an advocate** |
+| Repeat a citation | The same guide and links, with the draft withheld |
+| Clear the chat before a valid reply arrives | An empty conversation |
 
-[Replay all four cases locally](LOCAL_DEVELOPMENT.md#replay-the-evidence-example) or [inspect the request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence). If the prepared guide’s **own** evidence fails, Gee withholds the affected guidance too.
-
-The [public test platform](PACKAGES.md#testing-infrastructure-and-documentation) goes further. Its guidance suite checks **420 fictional conversations with 1,140 replies**. Another suite checks 132 contract cases. Those numbers describe test coverage. The hardest question is still whether a reply helps someone do what they came to do.
+The prepared guide has its own evidence checks. If those fail, Gee withholds the affected guidance too. [Replay the four cases with Node.js](LOCAL_DEVELOPMENT.md#replay-the-evidence-example) or [inspect the request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
 
 <a name="reading-our-stats"></a>
 
-In our [first review](quality/acceptance-cases.md#answer-review), all 100 replies had source support, yet only **84** fully answered the question. By build 316, **all 100** met both checks on that same set. A new way of asking can expose a gap those tests miss. That’s where you can help.
+**A citation can be accurate and still miss the point.** In our [first review of 100 replies](quality/acceptance-cases.md#answer-review), all 100 had source support, but only **84** fully answered the question. By build 316, all 100 met both checks on that same set. A new way of asking can still expose a gap.
+
+## Help us get the next question right
+
+“Can someone stay with me?” asks for company. “Why do I have to stay?” asks about detention. Combine them into “Can someone stay with me if I have to stay?” and Gee should ask which question to answer first. [See all three routing tests](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting/blob/main/test/routing.test.mjs).
+
+**What would someone say instead?** A fictional question and the result you expected are enough to get started. Keep personal stories and patient records out of public issues and pull requests.
+
+| If you work on… | Try this first |
+| --- | --- |
+| Plain language or advocacy | [Suggest a question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Point out any wording that gets in the way. |
+| Design and accessibility | [Try the source finder](LOCAL_DEVELOPMENT.md#preview-the-source-finder) with a keyboard. After clearing the filters, can you start another search without reaching for a mouse? |
+| Search and testing | [Add a search case](LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
+| AI and verification | [Give Oracle a misleading draft](PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
+
+All four tasks use public material. You can start without AWS credentials or access to the private application. [Find the right package](PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
 
 ## System architecture
 
-The browser matches the question to public topics. The site can send those codes when someone presses **Send** or picks a suggestion. The person’s wording stays in the tab. A topic can still be sensitive. [See what crosses the boundary](architecture/data-boundaries.md).
+The browser matches a question to public topics. When someone presses **Send** or chooses a suggestion, Gee can send the topic codes to the answer service. The original wording stays in the tab. Even a topic code can reveal something sensitive. [See what leaves the browser](architecture/data-boundaries.md).
 
-**Hosted on AWS.** Amazon API Gateway routes the page, the answer and the numeric report to three different Lambda functions. A failed report leaves the answer on screen. A model failure leaves the independently checked guide available.
+**Hosted on AWS.** Amazon API Gateway sends page requests, answer requests and numeric reports to three separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
 
 <picture>
   <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=6620ed85cb27">
@@ -64,7 +70,7 @@ The browser matches the question to public topics. The site can send those codes
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
 
-The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 CloudFormation stacks and 250 stack resources**. The stacks span production, previews, development and retired infrastructure. Open a layer below to follow it without zooming out.
+The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 CloudFormation stacks and 250 stack resources**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -125,43 +131,28 @@ The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 C
 
 ## Amazon Bedrock and Oracle
 
-On an eligible **`POST /gee-answer`** request, the answer service builds a general question from the selected codes and supplies passages from the catalogue. Amazon Bedrock drafts the reply. **Oracle** asks the same model to check the draft against those passages. The service checks the result, then the browser checks the citations, excerpts and active conversation before display.
+An eligible **`POST /gee-answer`** request goes through three steps.
 
-The two calls can make the same mistake. Readers can follow the citations themselves. A `status` check generates no answer. **`POST /answer-metrics`** carries numeric reports separately.
+1. **Select evidence.** Build a general question from the topic codes and find relevant passages in the catalogue.
+2. **Draft and review.** Amazon Bedrock generates an explanation. Oracle asks the same model to check the claims against those passages. Both calls can make the same mistake.
+3. **Check before display.** The service validates the reply. The browser checks the citations, excerpts and active conversation before showing the answer and its sources.
+
+A `status` request checks readiness without generating an answer. **`POST /answer-metrics`** carries numeric reports separately.
 
 <a name="reproduce-an-oracle-decision"></a>
 <a name="decode-the-request-and-inspect-the-evidence"></a>
 
 ### What confidence means
 
-Imagine a source says *“The room opens at 10:00 by appointment only.”* An answer that says *“The room opens at 10:00”* gets the time right and drops the condition that decides whether a visit is worth making. The [Java verifier](ENGINEERING.md#reproduce-an-oracle-decision) rejects that wording.
+Suppose a source says *“The room opens at 10:00 by appointment only.”* A reply that says *“The room opens at 10:00”* gets the time right but leaves out the condition that decides whether the trip is worth making. The [Java verifier](ENGINEERING.md#reproduce-an-oracle-decision) rejects that wording.
 
-The website’s **Oracle confidence** describes how much of a reply has supporting evidence. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) and [follow a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
-
-<a name="design"></a>
-<a name="target-architecture"></a>
-<a name="java-integration-design"></a>
-<a name="java-development-stack"></a>
-<a name="private-java-packages"></a>
-
-### Java and Bash migration
-
-| Which system? | What runs there? |
-| --- | --- |
-| **Deployed website** | The AWS audit found a single Python 3.13 answer Lambda behind `POST /gee-answer`. A Node.js 24 health function checks the site every five minutes. |
-| **Website candidate in Git** | Bash builds a Java 21 gateway. It calls `gee-find-answer` to draft and `gee-fact-check` to review. Neither worker appeared in the deployed function inventory. |
-| **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeFactCheckerOracle checks claims against fictional evidence. This build uses a simulated model. |
-
-[Compare the two Java builds](ENGINEERING.md#java-integration-design) · [Trace the proposed nine-step request](ENGINEERING.md#request-flow) · [Review the deployed routes](architecture/aws.md#public-website)
+The website’s **Oracle confidence** describes how much of a reply has supporting evidence. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) or [trace a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
 
 <a name="3-work-in-a-gee-package"></a>
 
 ## Packages
 
-The [package guide](PACKAGES.md) takes you to the exact source files reviewed. The public frontend is a small, runnable source finder. The website itself lives in the private backend. You can work on routing, verification, prompts, accessibility and tests in public.
-
-<details>
-<summary><strong>Repository index · 11 public repositories and one private application</strong></summary>
+Start with the [package guide](PACKAGES.md#follow-the-code) to find the files behind a feature. The public frontend is a small source finder you can run locally. The patient website and its API live in the private backend. You can change the public routing, prompts, verification and test packages independently.
 
 ### Repository index
 
@@ -182,7 +173,24 @@ The [package guide](PACKAGES.md) takes you to the exact source files reviewed. T
 
 The private backend contains two more packages. [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and assets. [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, evidence and verification. Both source links require maintainer access. The [public contracts](architecture/service-contract.md) are available to everyone.
 
-</details>
+<a name="design"></a>
+<a name="target-architecture"></a>
+<a name="java-integration-design"></a>
+<a name="java-development-stack"></a>
+<a name="private-java-packages"></a>
+
+## Java and Bash migration
+
+The [31 December 2026 AWS inspection](architecture/aws.md#public-website) and the source tree describe different stages of the migration.
+
+| System | What runs there |
+| --- | --- |
+| **Deployed website** | The page renderer and answer service use separate Python 3.13 Lambdas. One answer function handles `POST /gee-answer`. A Node.js 24 health function checks the site every five minutes. |
+| **Website candidate in Git** | The page template specifies Java 21. Bash builds a separate Java 21 answer gateway that calls `gee-find-answer` to draft and `gee-fact-check` to review. Neither worker appeared in the deployed function inventory. |
+| **Public test platform** | [JDK 21 runs 36 service contracts and five simulated exercises](examples/GeeTestingPlatform.md). Node.js runs the suite launcher and web fixtures. |
+| **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeFactCheckerOracle checks claims against fictional evidence. This build uses a simulated model. |
+
+[Compare the two Java builds](ENGINEERING.md#java-integration-design) · [Trace the proposed nine-step request](ENGINEERING.md#request-flow) · [Review the deployed routes](architecture/aws.md#public-website)
 
 <a name="4-engineering-standards"></a>
 <a name="engineering-standards"></a>
@@ -192,6 +200,8 @@ The private backend contains two more packages. [GeeRpcFormat](https://github.co
 
 ## Engineering deep dive
 
+The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) checks **420 fictional conversations with 1,140 replies** and another **132 contract cases**. These fixtures let contributors repeat a failure locally. A production release needs separate verification.
+
 | Question | Start here |
 | --- | --- |
 | Which words leave the tab? | [Routing](architecture/routing-logic.md) · [Privacy](architecture/data-boundaries.md) · [Website and API](ENGINEERING.md#website-and-api) |
@@ -199,4 +209,4 @@ The private backend contains two more packages. [GeeRpcFormat](https://github.co
 | Can the server finish after a reader cancels? | [Shared deadline](ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](ENGINEERING.md#outcomes-and-failure-paths) |
 | What’s deployed, and how do I check a change? | [Stack inventory](architecture/aws.md#stack-inventory) · [Acceptance cases](quality/acceptance-cases.md) · [Engineering standards](standards/engineering.md) · [Release checks](ENGINEERING.md#release-checks) |
 
-GitHub Actions is paused for public repositories. The [private DEV web workflow](architecture/aws.md#github-actions-for-dev-web) is the only exception. Include local results with your change. **[Start with one fictional question →](LOCAL_DEVELOPMENT.md)**
+GitHub Actions is paused for public contributions. Include the revision, commands and local results with your change. [Check the documentation](LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)

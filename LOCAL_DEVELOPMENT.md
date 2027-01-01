@@ -91,30 +91,28 @@ For Java, check both `java -version` and `javac -version`. The four libraries re
 
 ```bash
 bash agent/test.sh
+java services/Run.java
 bash tests/gateway.sh unit
 bash telemetry/run.sh
 bash beta/monitoring.sh
 ```
 
-The public agent check uses a simulated adapter. Maintainers with access to [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
+The service runner needs a full JDK 21, including the compiler and release files. It runs [36 service contracts and five operational exercises](examples/GeeTestingPlatform.md) against in-memory fixtures. The public agent check uses a simulated adapter. Maintainers with access to [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
 
 ## Run the full suite
 
-Use the [testing platform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) for changes that span several layers. The 13 contributor suites use Node.js 24, npm, Bash, JDK 21, OpenSSL, Chromium and Python 3.12 for the simulated service tests. Installation requires network access. Some tests bind temporary loopback ports.
+Use the [testing platform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) for changes that span several layers. The 13 contributor suites use Node.js 24, npm, Bash, JDK 21, OpenSSL and Playwright Chromium. Installation requires network access. Some tests bind temporary loopback ports.
 
-Run in `GeeTestingPlatform`. The first command lists the suites and their dependencies without running them.
+Run in `GeeTestingPlatform`. The first command lists all 13 suites and identifies which ones need Chromium without running them.
 
 ```bash
 node run.cjs --matrix
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r services/requirements.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 npm test
 ```
 
-On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing. To rerun selected suites, use a command such as `node run.cjs web agent unit`. Set `TEST_PYTHON` to the virtual environment’s interpreter if another Python installation is selected.
+On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing. To rerun selected suites, use a command such as `node run.cjs web agent unit`. To run the public service fixtures alone, use `node run.cjs services`.
 
 The runner reports `0` for success, `1` for a failed check and `2` for a blocked run. Failures take precedence. Contract and guidance runs replace their JSON files in `reports/`. Keep these files local. A pass describes the selected fixtures only.
 

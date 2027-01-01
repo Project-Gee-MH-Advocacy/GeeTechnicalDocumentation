@@ -11,15 +11,16 @@
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
+**[Public test suite](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/README.md)** · [Contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/CONTRIBUTING.md) · [Paused workflows](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#paused-github-workflows)
 
 Choose the smallest check that exercises your change. Run these commands from the test repository root.
 
 | Change | Command | What to expect |
 | --- | --- | --- |
 | Browser guidance | `node web/run.cjs` | Four groups covering routing, search, consent and evidence |
-| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five adjacent public checkouts |
+| [Source finder](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/modules/README.md) | `bash modules/check.sh` | Exercise the assembled page in a simulated DOM with five adjacent public checkouts |
 | Java integration | `bash agent/test.sh` | Accept the conforming stub and reject faulty adapters |
+| [Service contracts](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/services/README.md) | `java services/Run.java` | Run 36 service contracts and five operational exercises against in-memory fixtures |
 | Gateway reports | `bash tests/gateway.sh unit` | Validate the fixed conversation set and reject incomplete reports |
 | Dashboard data | `bash telemetry/run.sh` | Check synthetic counts, report boundaries and dashboard output |
 | Beta alarms | `bash beta/monitoring.sh` | Validate the offline alarm and notification fixtures |
@@ -27,21 +28,17 @@ Choose the smallest check that exercises your change. Run these commands from th
 | All contributor tests | `npm test` | Every selected suite passes after setup |
 
 The [README example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) pins just the offline web checks. Those require only
-Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/agent/README.md) runs 17 synthetic requests against
+Node.js 24. The [agent contract](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/agent/README.md) runs 17 synthetic requests against
 a development adapter. Its standalone tests use Bash and JDK 21 and exercise the verifier itself.
 The [private DEV suite](../ENGINEERING.md#private-java-packages) adds 24 cases for v1 requests and replies.
 Record those results separately from the 17 original requests and the nine CDK smoke checks.
 
 **Set up the full suite**
 
-Use Node.js 24 with npm, Bash, JDK 21 and OpenSSL. Only the service suite needs Python 3.12 and Moto.
-The separate private release rehearsal still needs Python for the original AWS handlers. Installation requires network access.
+Use Node.js 24 with npm, Bash, a full JDK 21 and OpenSSL. Installation requires network access.
 Allow loopback connections for the contract and beta checks.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install -r services/requirements.txt
 npm ci --ignore-scripts
 npx playwright install chromium
 npm test
@@ -55,7 +52,7 @@ Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan ex
 and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
-The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/a821c04bfbf0de546ef485b68061773819642f11/run.cjs) lists 13 suites. Use its matrix for the current count.
+The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/run.cjs) lists 13 suites. Use its matrix for the current count.
 The evidence format and Bash example below illustrate the broader
 [acceptance cases](../quality/acceptance-cases.md). A passing fixture run covers only the version tested.
 
@@ -65,7 +62,7 @@ Platform maintainers own isolation, repeatable fixtures, result codes and report
 Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
 A passing test never authorises deployment.
 
-The public suite uses Java, Node.js, Playwright Chromium and Python with Moto for simulated cloud services.
+The public suite uses Java 21 for service simulations, Node.js for the runner and Playwright Chromium for browser checks.
 Keep test dependencies out of the visitor's download.
 
 ## 2. Runner contract

@@ -90,6 +90,22 @@ for (const [file, { body }] of pages) {
 }
 
 const readme = pages.get('README.md').body
+// The first link on each numbered line should lead to the next section.
+// Inline links to subsections are welcome, but don't count as another entry.
+const sections = [...readme.matchAll(/^## (.+)$/gm)]
+const firstSection = sections[1]?.index ?? readme.length
+const contents = readme.slice(sections[0]?.index ?? 0, firstSection)
+const entries = [...contents.matchAll(/^\d+\. \[([^\]]+)\]\(#([^)]+)\)/gm)]
+if (sections[0]?.[1] !== 'Table of contents' || !entries.length || entries.length !== sections.length - 1) {
+  errors.push('README.md → put a numbered table of contents before all other level-two headings')
+} else {
+  for (const [i, [, label, target]] of entries.entries()) {
+    const [heading, title] = sections[i + 1]
+    if (label !== title || !headings(heading).has(target)) {
+      errors.push('README.md → contents entry ' + (i + 1) + ' should link to “' + title + '”')
+    }
+  }
+}
 const routes = ['POST /gee-answer', 'POST /answer-metrics']
 const question = 'How do I request an MHRB hearing?'
 const branding = 'Hosted on AWS'

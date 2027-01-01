@@ -501,10 +501,10 @@ The public Java adapter accepts fictional cases. It does not need the private ho
 
 ## Release checks
 
-**DEV web** · Only the private backend uses [GitHub Actions for DEV web](architecture/aws.md#github-actions-for-dev-web).
-Its build checks the web handler before a separate job can update AWS. The eleven other repositories and
-the twenty earlier workflows remain disabled. Run the [settings audit](scripts/check-actions-pause.sh)
-with an authenticated GitHub CLI account that can read all twelve repositories.
+**DEV web** · The [31 December DEV deployment](architecture/aws.md#github-actions-for-dev-web) used a private backend workflow.
+That build checked the web handler before a separate job updated AWS. The [settings audit](scripts/check-actions-pause.sh)
+compares the repositories against that snapshot, including its DEV exception. A fully paused setup will differ.
+Keep workflows paused while verifying documentation locally.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
@@ -520,8 +520,8 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers with access to all 12 repositories can run [the read-only audit](scripts/check-actions-pause.sh)
-with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks both settings per repository.
-Investigate any enabled setting, empty workflow list or access error before pushing. Keep the pause in place during troubleshooting.
+with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It reads both repository permissions and workflow states.
+Review differences, empty workflow lists and access errors without changing permissions.
 
 | Website stage | What it checks |
 | --- | --- |
