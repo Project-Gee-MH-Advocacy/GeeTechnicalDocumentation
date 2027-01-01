@@ -6,7 +6,7 @@
 
 Someone asking that question might never type *review panel*. Gee should still help them find [Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). If a generated explanation fails its evidence checks, the form and the link to an advocate should still be there. [Try breaking the example yourself](LOCAL_DEVELOPMENT.md#replay-the-evidence-example).
 
-[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Set up locally**](LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](assets/system-architecture.svg)
+[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**AI operating contract**](contract/Gee-Operating-Contract.md) &nbsp; · &nbsp; [**Set up locally**](LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](assets/system-architecture.svg)
 
 ## Table of contents
 

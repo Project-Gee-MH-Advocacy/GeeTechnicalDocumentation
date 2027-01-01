@@ -60,7 +60,9 @@ for (const file of files) {
 }
 
 for (const [file, { body }] of pages) {
-  for (const [, href] of body.matchAll(/(?:\]\(|^ {0,3}\[[^\]\n]+\]:)\s*<?([^\s)>]+)/gm)) {
+  // A citation example inside an inline code span is literal Markdown.
+  const markdown = body.replace(/(?<!`)(`+)(?!`)[^\n]*?(?<!`)\1(?!`)/g, ' ')
+  for (const [, href] of markdown.matchAll(/(?:\]\(|^ {0,3}\[[^\]\n]+\]:)\s*<?([^\s)>]+)/gm)) {
     checkLink(file, href)
   }
   for (const [, href] of body.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
