@@ -527,7 +527,7 @@ Run `bash ci/check-release.sh` to check the pinned contributor suite, release co
 A GitHub branch records source history. Verify the deployed revision and artifact digests independently before declaring a cutover.
 
 **Public checks.** Use the
-[DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/scripts/test-dev.sh) to simulate
+[DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/d63f5ab8fdc1152dec00f9d3902dc7655d68e1b4/test/DevTest.java) to simulate
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers can run [the read-only audit](scripts/check-actions-pause.sh) with `bash scripts/check-actions-pause.sh`
@@ -553,7 +553,7 @@ to record which checks actually ran.
 
 ## Engineering standards
 
-- [Technology](standards/technology.md) — Use native browser features, Java services, TypeScript for AWS CDK and Bash for automation.
+- [Technology](standards/technology.md) — Use native browser features, TypeScript for AWS CDK, Java 21 for services and automation, and shell for small scripts.
 - [Code](standards/engineering.md) — Define the contract, handle failures explicitly and test the boundaries.
 - [Documentation](standards/documentation.md) — Include a diagram, a worked example and a way to verify it.
 - [Review and release](standards/review-and-release.md) — Record [test evidence](quality/acceptance-cases.md) and explain how to recover if the change fails.
@@ -568,5 +568,5 @@ for a design choice, a [runbook](templates/runbook.md) for recovery and the
 [review template](.github/pull_request_template.md) for evidence.
 
 Maintainers with private repository access can pair the [package engineer prompt](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/prompts/package-engineer.md)
-with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.txt).
+with the [frontend search work order](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts/blob/main/work-orders/frontend-source-search.md).
 Replace the package, task and write scope to match your change. Supply only the relevant, reviewed package files.

@@ -15,7 +15,7 @@ Someone asking that question might never type *review panel*. Gee should still h
 3. [System architecture](#system-architecture) — Follow a question from the browser to AWS.
 4. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
 5. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
-6. [Java and Bash migration](#java-and-bash-migration) — Compare the deployed service with the Java builds.
+6. [Java 21 migration](#java-21-migration) — See which components run Java in production and which still need a rollout.
 7. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
 
 <a name="run-the-example"></a>
@@ -60,7 +60,7 @@ All four tasks use public material. You can start without AWS credentials or acc
 
 The browser matches a question to public topics. When someone presses **Send** or chooses a suggestion, Gee can send the topic codes to the answer service. The original wording stays in the tab. Even a topic code can reveal something sensitive. [See what leaves the browser](architecture/data-boundaries.md).
 
-**Hosted on AWS.** Amazon API Gateway sends page requests, answer requests and numeric reports to three separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
+**Hosted on AWS.** Amazon API Gateway routes page requests, answers, numeric reports and public statistics to four separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
 
 <picture>
   <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=d31f4c40663e">
@@ -70,7 +70,7 @@ The browser matches a question to public topics. When someone presses **Send** o
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
 
-The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation stacks and 254 stack resources**. The [repository index](#repository-index) lists **11 active repositories**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
+The diagrams reflect the earlier [31 December 2026 audit](architecture/aws.md). It covered **19 CloudFormation stacks and 254 stack resources**. The [repository index](#repository-index) lists **11 active repositories**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -189,16 +189,20 @@ The [public contracts](architecture/service-contract.md) describe the interfaces
 <a name="java-development-stack"></a>
 <a name="private-java-packages"></a>
 
-## Java and Bash migration
+<a name="java-and-bash-migration"></a>
 
-The [production answer service](architecture/aws.md#public-website) runs on Java 21. You can work on the same evidence problems locally with fictional examples.
+## Java 21 migration
 
-| System | What runs there |
-| --- | --- |
-| **Live answer service** | A Java 21 gateway handles `POST /gee-answer`. It selects evidence, asks `gee-find-answer` for a draft and sends it to `gee-fact-check` for review. Only the two private workers can invoke Bedrock. |
-| **Page and monitoring** | Separate Python 3.13 functions render the page and handle metrics. The website repository also contains a Java page renderer. A Node.js 24 function checks site health every five minutes. |
-| **Public test platform** | [JDK 21 runs 36 service contracts and five simulated exercises](examples/GeeTestingPlatform.md). Node.js runs the suite launcher and web fixtures. |
-| **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeAgentFactChecker checks claims against fictional evidence. This build uses a simulated model. |
+**Source code.** The 11 active Project Gee repositories have no Python source files or Python dependency manifests on `main`. Use Java 21 for services, deployment logic and their tests. Keep shell scripts small. The browser uses JavaScript, CDK uses TypeScript and the web test harness uses Node.js.
+
+**Deployed services.** The [Lambda inventory](architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
+
+| Component | What runs today | Where to check the Java code |
+| --- | --- | --- |
+| Answer routing | A Python router selects a revision. Its Java 21 gateway calls separate Java workers for drafting and fact checking. | [Java router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/outputs/AWS/gee-com/ai/Router.java) and [release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) |
+| Website and metrics | Python functions serve the page and accept numeric reports. Java 21 serves the public statistics summary. | [Page, metrics and summary handlers](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/prod/java) |
+| DEV infrastructure | A Java 21 operator verifies the package and checks nine synthetic requests. TypeScript defines the stack. | [Run the operator tests](examples/GeeAwsInfrastructureCDK.md) |
+| Offline checks | JDK 21 runs 36 service contracts and five simulated exercises. The Java deployment tests cover routing, release and rollback. | [Run the Java checks](LOCAL_DEVELOPMENT.md#test-a-package) |
 
 [Compare the two Java builds](ENGINEERING.md#java-integration-design) · [Trace the proposed nine-step request](ENGINEERING.md#request-flow) · [Review the deployed routes](architecture/aws.md#public-website)
 
@@ -210,7 +214,7 @@ The [production answer service](architecture/aws.md#public-website) runs on Java
 
 ## Engineering deep dive
 
-The Java release exercised **432 catalogue entries, 176 guided plans and 146 sources**. In one routing test we sent each worker a task meant for the other. Across **504 simulated drafts and 473 simulated reviews**, only the intended worker accepted each task. You can explore the same failure mode by changing the [request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
+The Java release exercised **432 catalogue entries, 176 guided plans and 146 sources**. In one routing test we sent each worker a task meant for the other. In the [router migration tests](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/pull/8), the workers replayed **538 simulated drafts and 479 simulated reviews**. You can explore the same failure mode by changing the [request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
 
 The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) checks **420 fictional conversations with 1,140 replies** and another **132 contract cases**. These fixtures let contributors repeat a failure locally. A production release needs separate verification.
 

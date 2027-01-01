@@ -91,7 +91,7 @@ Clone the repository you want to change, then run the commands in its root. Each
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Exercise shared deadlines and cancellation | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Count attempts, including incomplete ones | `bash scripts/test.sh` · JDK 21. For browser compatibility, run `bash scripts/check-contract.sh` with Node.js 24 and a sibling `GeePrivacySafeguards`. |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Inspect the generated DEV template and test operator safeguards with simulated tools | `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test` and `bash scripts/test-dev.sh` · Node.js 24, npm, OpenSSL and jq |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Inspect the generated DEV template and test operator safeguards with simulated tools | `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test` and `sh scripts/test-dev.sh` · JDK 21, Node.js 24, npm and jq |
 
 For Java, check both `java -version` and `javac -version`. The four libraries require **JDK 21**, including the compiler. Their scripts compile into temporary directories and remove the classes on exit. The following focused checks also run in `GeeTestingPlatform` without a browser.
 
@@ -104,6 +104,16 @@ bash beta/monitoring.sh
 ```
 
 The service runner needs a full JDK 21, including the compiler and release files. It runs [36 service contracts and five operational exercises](examples/GeeTestingPlatform.md) against in-memory fixtures. The public agent check uses a simulated adapter. Maintainers with access to [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
+
+### Check answer routing and rollback
+
+Run from the [backend checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) with JDK 21 and Bash.
+
+```sh
+bash outputs/AWS/gee-com/build.sh test
+```
+
+The build tests the packaged Java router with fictional requests and exercises both deployment slots. It checks consent, request filtering, single delivery, version mismatches and rollback. The [offline planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) produces local files. The build and the planner both run offline.
 
 ## Run the full suite
 
