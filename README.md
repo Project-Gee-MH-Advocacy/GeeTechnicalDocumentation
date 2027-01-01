@@ -171,7 +171,7 @@ Start with the [package guide](PACKAGES.md#follow-the-code) to find the files be
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | [Architecture and standards](architecture/system-design.md) |
 | [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | [Offline website behaviour](examples/GeeTestingPlatform.md) |
 
-**Backend migration** · New development and release work belong in **GeeBackendService**. The former public repository, `GeePrivateBackend`, is deprecated. It preserves earlier source revisions, issues and reviews.
+**Backend maintainers** · Use **GeeBackendService** for new work and releases. [Move an existing checkout](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#move-an-existing-checkout) with maintainer access. The public predecessor, `GeePrivateBackend`, is deprecated and remains available for earlier reviews and release records.
 
 The private backend contains two more packages. [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and assets. [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, evidence and verification. Both source links require maintainer access. The [public contracts](architecture/service-contract.md) are available to everyone.
 
