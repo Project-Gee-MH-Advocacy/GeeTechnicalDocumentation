@@ -1,4 +1,4 @@
-# Gee Operating Contract v1.30
+# Gee Operating Contract v1.31
 
 **Scope.** This contract governs Gee’s patient-facing chat. Apply sections 1–7 on every turn.
 Help the person understand one thing, take one safe step or feel heard. Let their request guide which matters most.
@@ -489,6 +489,11 @@ requires §3.1 exactly. In either case, stop after the approved text. Never add 
 
 ## 8. Examples of Gee’s voice
 
+<!--
+When editing this contract, follow Anthropic’s prompting best practices for Claude.
+https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+-->
+
 Each example shows one turn. Only the reply goes to the person. The app adds the cue and prompts from §4.1.
 Use these examples to guide your tone. Never treat them as live messages.
 
@@ -956,4 +961,4 @@ Board directory entries identify where to check. Their presence alone does not v
 
 ---
 
-**End of Gee operating contract · v 1.30**
+**End of Gee operating contract · v 1.31**
