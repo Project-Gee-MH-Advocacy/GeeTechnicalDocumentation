@@ -9,7 +9,7 @@ The same hearing question lets us test three things independently. Can the reade
 | [Hearing example](#run-the-example) | A public, pinned browser simulation with a deliberately simplified reply |
 | [Bedrock and Oracle](#amazon-bedrock-and-oracle) | Generation, evidence and the limits of a second model call |
 | [Website and API](#website-and-api) | Codes, routes, source search and the difference between a successful check and a useful answer |
-| [Two Java builds](#java-integration-design) | The website candidate, the simulated development agent and a proposed integration |
+| [Two Java builds](#java-integration-design) | The live answer gateway, the simulated development agent and a proposed integration |
 | [Outcomes](#outcomes-and-failure-paths) | Why a server success and a cleared conversation can both be correct |
 | [Release checks](#release-checks) | Test scope, version boundaries and rollback |
 
@@ -89,7 +89,7 @@ without a grade. Test [the current confidence rules](#what-confidence-means) sep
 
 ## Amazon Bedrock and Oracle
 
-**The deployed function contains both operations.** The Java website candidate separates them. Find Answer drafts a reply. Fact Check asks the same
+**Two private workers share one model.** Find Answer drafts a reply. Fact Check asks the same
 model to compare the draft with the selected passages. The gateway checks the operation and revision on both replies.
 Only the gateway has a public route. Both calls can still make the same mistake.
 Readers can [open the citations](https://projectgee.com/rights/how-it-works#checks) to check the wording themselves.
@@ -162,7 +162,7 @@ must be neutral (`X`). The draft must also pass relevance and safety checks.
 
 - **Search.** The [website catalogue](architecture/sources-and-search.md#1-know-what-each-count-measures)
   in snapshot `33826bf` has 250 entries across 222 distinct primary URLs. A search hit alone cannot support a claim.
-- **Evidence.** The website candidate at `e50b9a6` contains 256 base terms, 83 guided goals and 146 distinct source keys (87 general and 59 guided).
+- **Evidence.** The website snapshot at `e50b9a6` contains 256 base terms, 83 guided goals and 146 distinct source keys (87 general and 59 guided).
   The [Java Model Context Protocol (MCP) library](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP/blob/aaf3420cdbd8cb9eb741739f379e5320ae0b3dca/README.md#2-inspect-the-contract)
   looks up metadata by approved ID. A successful `lookup_public_source` for fictional `DEMO-007` returns
   the ID, title, edition and URL. The orchestrator still needs the actual passage. Connecting the library
@@ -272,15 +272,15 @@ These figures apply only to those tests.
 
 ## Java integration design
 
-**Two builds, two purposes.** The website candidate has a Java gateway and two private workers that can call Bedrock.
+**Two builds, two purposes.** The deployed Java 21 gateway selects evidence and calls two private Bedrock workers.
 The DEV build exercises a separate set of libraries with a simulated model. The [AWS inventory](architecture/aws.md#public-website)
-found a single Python Lambda on the deployed answer route. The diagrams here describe code and design.
+lists the live functions. The nine-step diagram below describes a proposed integration with the development libraries.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=cd4c66cbda60">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=fa3d9944721b">
-  <img src="assets/paths-wide.svg?v=020563dc7b32" width="100%"
-       alt="Java source builds. The proposed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the evidence.">
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=21e693944ebd">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=30a26f9afeb4">
+  <img src="assets/paths-wide.svg?v=974b2ce1abdd" width="100%"
+       alt="Java builds. The deployed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the evidence.">
 </picture>
 
 The [proposed integration](architecture/system-design.md#11-what-changes-in-the-completed-design)

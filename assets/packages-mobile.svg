@@ -17,7 +17,7 @@
 <rect x="14" y="285" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="314" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeePrivacySafeguards</text>
 <text x="29" y="335" font-size="14.5" fill="#3d536d" font-weight="400" data-right="336">One-use confirmation</text>
-<text x="14" y="385" font-size="16" fill="#12475d" font-weight="700" data-right="346">Private website candidate</text>
+<text x="14" y="385" font-size="16" fill="#12475d" font-weight="700" data-right="346">Public answer service</text>
 <text x="14" y="405" font-size="14" fill="#425472" font-weight="400" data-right="346">Java 21 on AWS Lambda</text>
 <rect x="14" y="417" width="332" height="66" rx="12" fill="white" stroke="#cddae5"/>
 <text x="29" y="446" font-size="16.5" fill="#11263e" font-weight="700" data-right="336">GeePrivateBackend</text>

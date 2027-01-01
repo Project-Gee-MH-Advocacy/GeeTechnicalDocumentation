@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="1236" viewBox="0 0 520 1236" role="img" aria-labelledby="title desc">
   <title id="title">Website answer service and the Java development stack</title>
-  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
+  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <rect width="520" height="92" rx="20" fill="#0C263D"/>
     <text x="24" y="31" fill="#87EBD9" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1.5">JAVA 21    /    SOURCE CODE</text>
@@ -17,7 +17,7 @@
     <path d="M20 0H500q20 0 20 20V78H0V20Q0 0 20 0" fill="#0B3C42"/>
     <path transform="translate(24 24.6) scale(1.2)" d="M2 4h20v16H2zM2 10h20M5 7h.5M8 7h.5" fill="none" stroke="#81E8D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="66" y="47" fill="#FFFFFF" font-size="27" font-weight="700" text-anchor="start" letter-spacing="-0.65">ProjectGee.com</text>
-    <text x="496" y="44" fill="#DCFAF2" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1.4">CANDIDATE</text>
+    <text x="496" y="44" fill="#DCFAF2" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1.4">DEPLOYED</text>
     <path d="M39 129V186m-4-5 4 5 4-5" stroke="#00675D" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="39" cy="109" r="15" fill="#DCFAF2"/>
     <text x="39" y="114.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>

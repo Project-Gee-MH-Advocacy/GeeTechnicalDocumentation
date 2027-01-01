@@ -31,7 +31,7 @@ The [source finder build](https://github.com/Project-Gee-MH-Advocacy/GeeFrontend
 
 ### Drafting and verification
 
-The [Java website candidate](ENGINEERING.md#java-integration-design) separates the Bedrock workers `gee-find-answer` and `gee-fact-check`. [AWS showed a single Python answer function](architecture/aws.md#public-website). The separate Java 21 development build uses fictional inputs and a simulated model. Its private host, **GeePrivateBackend**, combines **GeeRpcFormat** (versioned messages and asset schemas) with **GeeAgentBusinessLogicImpl** (drafting and verification). You can test the following public packages independently.
+The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [private Lambda workers](architecture/aws.md#public-website). `gee-find-answer` drafts a reply and `gee-fact-check` reviews it. The separate Java 21 development build uses fictional inputs and a simulated model. Its private host, **GeePrivateBackend**, combines **GeeRpcFormat** (versioned messages and asset schemas) with **GeeAgentBusinessLogicImpl** (drafting and verification). You can test the following public packages independently.
 
 | Package | Where the behaviour lives |
 | --- | --- |

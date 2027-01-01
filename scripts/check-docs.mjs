@@ -209,7 +209,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'CANDIDATE', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
+      branding, 'ProjectGee.com', 'DEPLOYED', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)

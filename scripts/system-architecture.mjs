@@ -14,10 +14,14 @@ const sections = [
       ['DynamoDB', 'Amazon DynamoDB', 'Visits and page totals']],
     ['POST /gee-answer   ·   A topic selection, then two model calls', true,
       ['APIGateway', 'API Gateway', 'Selected topic codes'],
-      ['Lambda', 'Answer Lambda', 'Check edition and sources'],
-      ['Bedrock', 'Amazon Bedrock', 'Draft, then audit claims']],
+      ['Lambda', 'Java 21 gateway', 'Check edition and sources'],
+      ['DynamoDB', 'DynamoDB', 'Check model readiness']],
+    ['Two private Lambda workers call Amazon Bedrock', false,
+      ['Lambda', 'gee-find-answer', 'Draft from the passages'],
+      ['Lambda', 'gee-fact-check', 'Review claim by claim'],
+      ['Bedrock', 'Amazon Bedrock', 'Same model, two calls']],
     ['What can stop an answer', false,
-      ['DynamoDB', 'DynamoDB', 'Readiness and counts'],
+      ['DynamoDB', 'DynamoDB', 'Optional answer counts'],
       ['check', 'Oracle review', 'Claims, citations and limits'],
       ['tab', 'Browser', 'Check proof and selection']],
     ['POST /answer-metrics   ·   Counts travel separately', true,
@@ -94,7 +98,7 @@ const sections = [
       ['pkg','GeeFrontendWebApplication','Four-record demo'],
       ['pkg','GeeHorizontalPromptAndRouting','Topic and clarification'],
       ['pkg','GeePrivacySafeguards','One-use confirmation']],
-    ['Private website candidate   ·   Java 21 on AWS Lambda', false,
+    ['Public answer service   ·   Java 21 on AWS Lambda', false,
       ['pkg','GeePrivateBackend','Site and Java gateway'],
       ['Lambda','gee-find-answer','Draft with Bedrock'],
       ['Lambda','gee-fact-check','Review with Bedrock']],
@@ -164,11 +168,18 @@ function websiteGraph(y,rect,text,svg) {
     edge(x+152,315)
   }
   box(24,226,'Lambda','Page Lambda','Render the current view')
-  box(358,226,'Lambda','Answer Lambda','Select bundled passages')
+  box(358,226,'Lambda','Java 21 gateway','Select bundled passages')
   box(692,226,'Lambda','Metrics Lambda','Validate numeric reports')
   box(24,348,'S3','Amazon S3','Verified page bundle')
-  box(358,348,'Bedrock','Amazon Bedrock','Draft, then audit claims')
+  box(358,348,'DynamoDB','Amazon DynamoDB','Check model readiness')
   box(692,348,'CloudWatch','Amazon CloudWatch','Aggregate measurements')
+  text(24,y+474,'The Java gateway calls two private workers in order',20,teal,700)
+  box(24,493,'Lambda','1. gee-find-answer','Draft from the passages')
+  right(332,535)
+  box(358,493,'Bedrock','Amazon Bedrock','Same model, two calls')
+  line(`M688 ${y+535}h-21m6-5-6 5 6 5`)
+  box(692,493,'Lambda','2. gee-fact-check','Review claim by claim')
+  y+=146
   rect(24,y+452,972,86,12,'#dff3ee')
   svg.push(icon('DynamoDB',38,y+472,46))
   text(101,y+486,'Amazon DynamoDB',19,ink,700)

@@ -4,7 +4,7 @@ import { icon } from './icons.mjs'
 import { mark } from './aws-mark.mjs'
 
 const website = {
-  title: 'ProjectGee.com', tag: 'CANDIDATE', colour: '#00675D', tint: '#DCFAF2', bg: '#0B3C42',
+  title: 'ProjectGee.com', tag: 'DEPLOYED', colour: '#00675D', tint: '#DCFAF2', bg: '#0B3C42',
   steps: [
     ['Browser', 'Match the question locally.', 'Send codes for eligible topics.'],
     ['API Gateway + Lambda', 'Java 21 checks the topic codes', 'and selects reviewed passages.'],
@@ -41,7 +41,7 @@ export function renderPaths(layout) {
     out.push(`<text x="${x}" y="${y}" fill="${colour}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" letter-spacing="${spacing}">${message}</text>`)
   }
   function draw({ title, tag, colour, tint, bg, steps, output }, x, y) {
-    const web = tag === 'CANDIDATE'
+    const web = tag === 'DEPLOYED'
     const glyph = web
       ? 'M2 4h20v16H2zM2 10h20M5 7h.5M8 7h.5'
       : 'M8 3h8m-6 0v6L4 19q-1 2 1 2h14q2 0 1-2L14 9V3M8 14h8'
@@ -88,7 +88,7 @@ export function renderPaths(layout) {
   draw(development, wide ? panel + gap : 0, startY + (wide ? 0 : height + gap))
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${total}" viewBox="0 0 ${width} ${total}" role="img" aria-labelledby="title desc">
   <title id="title">Website answer service and the Java development stack</title>
-  <desc id="desc">Two separate paths. The Java website candidate calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
+  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     ${out.join('\n    ')}
   </g>

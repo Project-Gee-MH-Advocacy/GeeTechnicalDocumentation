@@ -83,10 +83,10 @@ repository name. The [web experience](web-experience.md) identifies the candidat
 ### 1.2 How the reference service uses Amazon Bedrock
 
 The [public explanation](https://projectgee.com/rights/how-it-works) describes the same-model check.
-The website implementation at `33826bf` used a Python answer handler. The [Java 21 candidate](../README.md#java-and-bash-migration)
+The website implementation at `33826bf` used a Python answer handler. The [Java 21 gateway](../README.md#java-and-bash-migration)
 packages the reviewed catalogue with its own Lambda handler. It sends drafting and review to separate private Java functions.
 Each worker can call Bedrock with an approved model profile. Neither worker can invoke the other. The DEV agent uses a simulated model.
-The page delivery functions remain separate, with Python handlers embedded in the website templates.
+The production page renderer runs separately on Python 3.13.
 
 1. The browser resolves an eligible question to public codes. By default **Send** can use AI immediately.
    **Customize** lets the reader inspect or change those codes first. A status check carries no question.

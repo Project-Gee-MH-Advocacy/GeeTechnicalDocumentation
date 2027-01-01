@@ -13,14 +13,14 @@
 
 [Full map](../assets/system-architecture.svg) · [Public website](#public-website) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
 
-**31 December 2026 · Canada Central (`ca-central-1`).** The account had 19 Project Gee CloudFormation stacks with 250 managed resources. They include previews, retired services and development tools. Three integrations serve the ProjectGee.com API. Arrows show the direction of a request or event. Boxes without arrows group related components.
+**31 December 2026 · Canada Central (`ca-central-1`).** The account had 19 Project Gee CloudFormation stacks with 254 managed resources. They include previews, retired services and development tools. Three integrations serve the ProjectGee.com API. Arrows show the direction of a request or event. Boxes without arrows group related components.
 
 ## Public website
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=6620ed85cb27">
-  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=a306caa33c34">
-  <img src="../assets/site-architecture.svg?v=89a319adea5a" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. Bedrock drafts and reviews answers. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=07ce1a9337f3">
+  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=cae74ad99583">
+  <img src="../assets/site-architecture.svg?v=61e156c45216" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
@@ -28,16 +28,16 @@
 | API Gateway route | Integration at inspection | What to check first |
 | --- | --- | --- |
 | `$default` | Page Lambda, 10-second timeout | Domain mapping, route, bundle version, cache and response headers |
-| `POST /gee-answer` | Answer Lambda, Python 3.13, 25-second timeout | Page and catalogue revision, availability, codes, proof and active selection |
+| `POST /gee-answer` | Java 21 gateway, 25-second timeout, two private Java 21 workers | Page and catalogue revision, availability, codes, proof and active selection |
 | `POST /answer-metrics` | Regional metrics Lambda, Python 3.13, 6-second timeout | Allowed numeric measurements and delivery to CloudWatch |
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
 
-**An answer.** The deployed answer template contains both draft and audit logic. It selects evidence from bundled material and defines Amazon Bedrock access for model invocation, profile inspection and logging checks. It references Nova 2 Lite and a conditional Sonnet profile. Configuration alone cannot identify the model that answered a particular request. The request may use an allowed cross-region profile. The Lambda region cannot guarantee where inference occurs.
+**An answer.** The gateway checks the catalogue edition and selects passages from its bundle. Before model input leaves the service it checks the profile, destinations and text logging settings. It calls `gee-find-answer` for a draft and `gee-fact-check` for review. Separate roles let each worker invoke Bedrock. The gateway can inspect profiles and invoke the workers. The template lists Nova 2 Lite and a conditional Sonnet profile. Configuration alone cannot identify the model that answered a particular request. The request may use an allowed cross-region profile. The Lambda region cannot guarantee where inference occurs.
 
 The DynamoDB table in the answer stack supports readiness and counting. Page and visitor totals use separate regional tables. The public [Knowledge Base](https://projectgee.com/rights/data-sources) searches a catalogue in the browser. The vector knowledge base in [development](#development-systems) has a different purpose. The deployed answer template showed no Bedrock knowledge-base retrieval path.
 
-**Java candidate in Git.** The private website source at `e50b9a6` defines a Java 21 gateway and two private Lambda workers. The gateway dispatches generation to `gee-find-answer` and review to `gee-fact-check`. The account inventory showed 17 Python and two Node.js Lambdas. No deployed Java function matched either worker or the private DEV agent. A page release alone cannot complete that migration. See [source versus deployment](../ENGINEERING.md#java-integration-design).
+**Java release.** The answer stack retained its API route, table and log group. Two workers and their roles bring the stack to 13 resources. We checked all three deployed code digests against the build, then sent a fictional hearing question with counting off. The catalogue and gateway both reported edition `204e4eda1f894ba3`. The page renderer and the [development agent](../ENGINEERING.md#java-integration-design) ship separately.
 
 ## Delivery and operations
 
@@ -58,7 +58,7 @@ The DynamoDB table in the answer stack supports readiness and counting. Page and
 | Check | Observed state | What it establishes |
 | --- | --- | --- |
 | Website health | EventBridge Scheduler enabled, every five minutes starting at minute 01 UTC | A Node.js 24 Lambda checks the home page, rights guide, revision-aware `status` response and visitor total on both public hostnames. It generates no answer and adds no visit. |
-| Answer model probe | EventBridge rule disabled, configured for 30 minutes | The deployed rule cannot establish current model readiness while disabled. The Java candidate’s template enables this rule. |
+| Answer model probe | EventBridge rule disabled, configured for 30 minutes | The release used a one-time fictional question. The five-minute schedule checks readiness without generating an answer. |
 | Gateway test | EventBridge rule disabled, configured for six hours | The scheduled CodeBuild test is separate from the website health function. |
 | DEV Sonnet check | EventBridge rule enabled, every 30 minutes | A development watcher checks model availability. This result says nothing about a public answer. |
 | Synthetic source change | EventBridge rule disabled, event-driven | A source change alone does not start this delivery pipeline through that rule. |
@@ -125,7 +125,7 @@ This review did not change AWS resources or send a request to the DEV applicatio
 </picture>
 
 - **Fixture processing.** Text, image, audio and video each have an SQS queue, dead-letter queue, Lambda worker and event-source mapping. GuardDuty provides malware protection on the fixture store. Workers use versioned S3 objects and DynamoDB job state. Audio and video can start Amazon Transcribe jobs. EventBridge routes completion events back to the processors.
-- **Reference search.** One active Bedrock knowledge base has one available S3 data source and S3 Vectors storage. The S3 Vectors inventory showed one vector bucket and one index. These service objects sit outside the 250 CloudFormation resources. The audit did not read the corpus or run a query.
+- **Reference search.** One active Bedrock knowledge base has one available S3 data source and S3 Vectors storage. The S3 Vectors inventory showed one vector bucket and one index. These service objects sit outside the 254 CloudFormation resources. The audit did not read the corpus or run a query.
 - **Development app and model trials.** A separate Lambda URL, application store, file bucket and configuration support development. The Sonnet stack contains a chat function and a watcher. Its permissions include Amazon SES notification capability. A verified identity alone cannot demonstrate delivery.
 - **Synthetic build.** CodeCommit, CodePipeline and CodeBuild have their own artifact bucket, encryption and roles. They are separate from GitHub Actions and from the website promotion functions.
 - **Operations.** Log metric filters, alarms, an EventBridge notification rule and an SQS alert queue support the development dashboard. AWS Backup has a plan, selection and vault. Recovery requires a separate restore test.
@@ -134,9 +134,9 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=9f9385f7c61e">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=c50303141502">
-  <img src="../assets/packages-architecture.svg?v=2112e5cac21b" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=d8ae159021a0">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=205cb15a8f7b">
+  <img src="../assets/packages-architecture.svg?v=b63d0903323a" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 The [package guide](../PACKAGES.md) follows the public code down to individual files. The source finder uses pinned routing and privacy modules. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
@@ -149,7 +149,7 @@ The rows below count CloudFormation resource records by function. Names are desc
 | --- | --- | ---: |
 | Public domains | Public website | 2 |
 | Web delivery | Public website | 14 |
-| Answer service | Public website | 9 |
+| Answer service | Public website | 13 |
 | Health check | Public website | 8 |
 | Regional site and shared metrics | Shared and former services | 42 |
 | Former site notice | Shared and former services | 8 |
@@ -166,9 +166,9 @@ The rows below count CloudFormation resource records by function. Names are desc
 | Synthetic processing | Development | 49 |
 | Operations and backup | Development | 25 |
 | Model watch | Development | 11 |
-| **All 19 stacks** | **Canada Central** | **250** |
+| **All 19 stacks** | **Canada Central** | **254** |
 
-**How to read the total.** The 250 records include 19 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 30 IAM roles, 23 log groups and 17 alarms. The website accounts for three of the 21 route records. The regional API accounts for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
+**How to read the total.** The 254 records include 21 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 32 IAM roles, 23 log groups and 17 alarms. The website accounts for three of the 21 route records. The regional API accounts for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
 
 ## Account context
 
@@ -178,7 +178,7 @@ The rows below count CloudFormation resource records by function. Names are desc
   <img src="../assets/context-architecture.svg?v=03cd9de98a20" width="100%" alt="The AWS inventory also includes default network, Athena, MemoryDB and X-Ray resources outside the reader request.">
 </picture>
 
-Service listings also found shared or independently created resources. Counts below overlap the stacks. Do not add them to 250.
+Service listings also found shared or independently created resources. Counts below overlap the stacks. Do not add them to 254.
 
 | Account-level observation | How it relates to the platform |
 | --- | --- |

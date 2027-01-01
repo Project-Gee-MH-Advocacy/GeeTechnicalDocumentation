@@ -35,8 +35,8 @@
         "ApiGatewayV2::Route": 1,
         "DynamoDB::Table": 1,
         "Events::Rule": 1,
-        "IAM::Role": 1,
-        "Lambda::Function": 1,
+        "IAM::Role": 3,
+        "Lambda::Function": 3,
         "Lambda::Permission": 2,
         "Logs::LogGroup": 1
       }

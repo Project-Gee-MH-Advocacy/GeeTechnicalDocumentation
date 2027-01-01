@@ -63,14 +63,14 @@ The browser matches a question to public topics. When someone presses **Send** o
 **Hosted on AWS.** Amazon API Gateway sends page requests, answer requests and numeric reports to three separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=6620ed85cb27">
-  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=a306caa33c34">
-  <img src="assets/site-architecture.svg?v=89a319adea5a" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. Bedrock drafts and reviews answers. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=07ce1a9337f3">
+  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=cae74ad99583">
+  <img src="assets/site-architecture.svg?v=61e156c45216" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
 
-The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 CloudFormation stacks and 250 stack resources**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
+The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 CloudFormation stacks and 254 stack resources**. The stacks span production, previews, development and retired infrastructure. Expand a diagram below to explore one part of the system.
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -102,9 +102,9 @@ The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 C
 <summary><strong>Every package, including the two private Java libraries</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=9f9385f7c61e">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=c50303141502">
-  <img src="assets/packages-architecture.svg?v=2112e5cac21b" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=d8ae159021a0">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=205cb15a8f7b">
+  <img src="assets/packages-architecture.svg?v=b63d0903323a" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 [Go from a component to its source](PACKAGES.md#follow-the-code)
@@ -134,7 +134,7 @@ The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 C
 An eligible **`POST /gee-answer`** request goes through three steps.
 
 1. **Select evidence.** Build a general question from the topic codes and find relevant passages in the catalogue.
-2. **Draft and review.** Amazon Bedrock generates an explanation. Oracle asks the same model to check the claims against those passages. Both calls can make the same mistake.
+2. **Draft and review.** `gee-find-answer` asks Amazon Bedrock to draft an explanation. For the Oracle review, `gee-fact-check` asks the same model to check the claims against the passages. Both calls can make the same mistake.
 3. **Check before display.** The service validates the reply. The browser checks the citations, excerpts and active conversation before showing the answer and its sources.
 
 A `status` request checks readiness without generating an answer. **`POST /answer-metrics`** carries numeric reports separately.
@@ -181,12 +181,12 @@ The private backend contains two more packages. [GeeRpcFormat](https://github.co
 
 ## Java and Bash migration
 
-The [31 December 2026 AWS inspection](architecture/aws.md#public-website) and the source tree describe different stages of the migration.
+The [production answer service](architecture/aws.md#public-website) runs on Java 21. You can work on the same evidence problems locally with fictional examples.
 
 | System | What runs there |
 | --- | --- |
-| **Deployed website** | The page renderer and answer service use separate Python 3.13 Lambdas. One answer function handles `POST /gee-answer`. A Node.js 24 health function checks the site every five minutes. |
-| **Website candidate in Git** | The page template specifies Java 21. Bash builds a separate Java 21 answer gateway that calls `gee-find-answer` to draft and `gee-fact-check` to review. Neither worker appeared in the deployed function inventory. |
+| **Live answer service** | A Java 21 gateway handles `POST /gee-answer`. It selects evidence, asks `gee-find-answer` for a draft and sends it to `gee-fact-check` for review. Only the two private workers can invoke Bedrock. |
+| **Page and monitoring** | Separate Python 3.13 functions render the page and handle metrics. The website repository also contains a Java page renderer. A Node.js 24 function checks site health every five minutes. |
 | **Public test platform** | [JDK 21 runs 36 service contracts and five simulated exercises](examples/GeeTestingPlatform.md). Node.js runs the suite launcher and web fixtures. |
 | **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeFactCheckerOracle checks claims against fictional evidence. This build uses a simulated model. |
 
@@ -199,6 +199,8 @@ The [31 December 2026 AWS inspection](architecture/aws.md#public-website) and th
 <a name="check-the-documentation-locally"></a>
 
 ## Engineering deep dive
+
+The Java release exercised **432 catalogue entries, 176 guided plans and 146 sources**. In one routing test we sent each worker a task meant for the other. Across **504 simulated drafts and 473 simulated reviews**, only the intended worker accepted each task. You can explore the same failure mode by changing the [request and reply](ENGINEERING.md#decode-the-request-and-inspect-the-evidence).
 
 The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) checks **420 fictional conversations with 1,140 replies** and another **132 contract cases**. These fixtures let contributors repeat a failure locally. A production release needs separate verification.
 
