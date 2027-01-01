@@ -178,19 +178,19 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 
 | Repository | Type | What it owns |
 | --- | --- | --- |
-| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) | Java library | Answer drafting and evidence checks. See the [backend implementation](#inside-geebackendservice). |
-| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Java library | [Claims, evidence and verdicts](documentation/examples/GeeAgentFactChecker.md) |
-| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | MCP tool | [Metadata for one public ID](documentation/examples/GeeAgentMCP.md) |
-| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java library | [Shared deadline and cancellation](documentation/examples/GeeAgentOrchestrator.md) |
-| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java library | [Client and service counts](documentation/examples/GeeAgentTelemetry.md) |
-| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Infrastructure | [TypeScript CDK for the private Java DEV function](documentation/examples/GeeAwsInfrastructureCDK.md) |
-| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Backend service | [Website API](documentation/architecture/aws.md#public-website) and [Java DEV packages](documentation/ENGINEERING.md#java-dev-packages) |
-| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Web app | [Four-record source finder](documentation/examples/GeeFrontendWebApplication.md) |
-| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Prompts | [Browser routing](documentation/examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](documentation/ENGINEERING.md#generation-and-audit-contracts) |
-| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Browser module | [Review tickets and counters](documentation/examples/GeePrivacySafeguards.md) |
-| [GeeRemoteProcedureCallContracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) | RPC contracts | Reserved for request and reply formats. See [GeeRpcFormat](#inside-geebackendservice). |
-| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Documentation | [Architecture and standards](documentation/architecture/system-design.md) |
-| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suite | [13 contributor suites and source finder integration](documentation/examples/GeeTestingPlatform.md) |
+| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) | Java library | Answer drafting and evidence checks |
+| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Java library | Claims, evidence and verdicts |
+| [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | MCP tool | Metadata for one public ID |
+| [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Java library | Shared deadline and cancellation |
+| [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Java library | Client and service counts |
+| [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Infrastructure | TypeScript CDK for the private Java DEV function |
+| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) | Backend service | Website API and Java DEV packages |
+| [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | Web app | Four-record source finder |
+| [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | Prompts | Browser routing, generation prompts and audit prompts |
+| [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Browser module | Review tickets and counters |
+| [GeeRemoteProcedureCallContracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) | RPC contracts | Reserved for request and reply formats |
+| [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | Documentation | Architecture and standards |
+| [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | Test suite | 13 contributor suites and source finder integration |
 
 <a name="inside-the-private-backend"></a>
 
