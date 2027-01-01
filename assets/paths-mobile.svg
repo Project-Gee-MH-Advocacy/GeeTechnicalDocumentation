@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="1088" viewBox="0 0 360 1088" role="img" aria-labelledby="title desc">
   <title id="title">Website answer service and the Java development stack</title>
-  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
+  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeAgentFactChecker checks the claims. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <rect width="360" height="80" rx="20" fill="#0C263D"/>
     <text x="17" y="26" fill="#87EBD9" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.5">JAVA 21    /    SOURCE CODE</text>
@@ -37,7 +37,7 @@
     <text x="61" y="311" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">gee-fact-check audits each claim.</text>
     <circle cx="32" cy="348" r="15" fill="#DCFAF2"/>
     <text x="32" y="353.5" fill="#00675D" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
-    <text x="61" y="354" fill="#00675D" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">Oracle confidence</text>
+    <text x="61" y="354" fill="#00675D" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">Fact Checker confidence</text>
     <text x="61" y="377" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">The browser checks each citation,</text>
     <text x="61" y="397" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">its evidence and any grade.</text>
     <path d="M2 411H358V470q0 18-18 18H20Q2 488 2 470Z" fill="#FFF5E4"/>
@@ -71,7 +71,7 @@
     <text x="61" y="311" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">and audit a fictional answer.</text>
     <circle cx="32" cy="348" r="15" fill="#EEE9FF"/>
     <text x="32" y="353.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">4</text>
-    <text x="61" y="354" fill="#5635A5" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeeFactCheckerOracle</text>
+    <text x="61" y="354" fill="#5635A5" font-size="18" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeeAgentFactChecker</text>
     <text x="61" y="377" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">Check each claim and citation</text>
     <text x="61" y="397" fill="#273C56" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">against the trusted passages.</text>
     <path d="M2 411H358V470q0 18-18 18H20Q2 488 2 470Z" fill="#FFF5E4"/>

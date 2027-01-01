@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md"><strong>Testing</strong></a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
@@ -247,7 +247,7 @@ The browser must stay clear.
 outcome in the next batch. If the first delivery is uncertain, record a gap and continue with fresh counts.
 Never replay that batch or repeat the question.
 
-## 15. Oracle confidence and evidence coverage
+## 15. Fact Checker confidence and evidence coverage
 
 Use separate fixtures for the [website meter and Java library](../ENGINEERING.md#what-confidence-means).
 The disabled documentation workflow specifies the earlier web fixture. Run the meter and Java tests separately.
@@ -260,9 +260,9 @@ The disabled documentation workflow specifies the earlier web fixture. Run the m
 | Website meter | No factual claims, or a valid earlier reply without a grade | Not scored |
 | Website meter | Grade disagrees with coverage, a factual claim has no proof or a citation repeats | Suppress the generated answer and retain local help |
 | Guided answer | Remove the binding, change only the follow-up or reorder the assigned evidence | Reject the draft even if the text looks correct |
-| Java Oracle | One supported and one unsupported factual row | 50% coverage and a withheld draft |
-| Java Oracle | Only neutral requests | No factual coverage and no accepted answer |
-| Java Oracle | Full support but a separate safety check fails | Withhold the draft |
+| Java Fact Checker | One supported and one unsupported factual row | 50% coverage and a withheld draft |
+| Java Fact Checker | Only neutral requests | No factual coverage and no accepted answer |
+| Java Fact Checker | Full support but a separate safety check fails | Withhold the draft |
 
 Use a generated reply with one supported paraphrase. Add only the allowed suggestion, leaving the evidence
 for sentence one alone. Expect High to become Moderate. Label that second reply High and expect rejection.

@@ -13,7 +13,7 @@ Someone asking that question might never type *review panel*. Gee should still h
 1. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
 2. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
 3. [System architecture](#system-architecture) — Follow a question from the browser to AWS.
-4. [Amazon Bedrock and Oracle](#amazon-bedrock-and-oracle) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
+4. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
 5. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
 6. [Java and Bash migration](#java-and-bash-migration) — Compare the deployed service with the Java builds.
 7. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
@@ -49,7 +49,7 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 | Plain language or advocacy | [Suggest a question](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/issues/new) and the official page you’d want someone to find. Point out any wording that gets in the way. |
 | Design and accessibility | Try the [public source catalogue](https://projectgee.com/rights/data-sources) with a keyboard. Can you reach each source and return to the list? |
 | Search and testing | [Add a search case](LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
-| AI and verification | [Give Oracle a misleading draft](PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
+| AI and verification | [Give the Fact Checker a misleading draft](PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
 
 All four tasks use public material. You can start without AWS credentials or access to the private application. [Find the right package](PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
@@ -63,9 +63,9 @@ The browser matches a question to public topics. When someone presses **Send** o
 **Hosted on AWS.** Amazon API Gateway sends page requests, answer requests and numeric reports to three separate Lambda functions. If a report fails, the answer stays on screen. If the model fails, the independently checked guide remains available.
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=07ce1a9337f3">
-  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=cae74ad99583">
-  <img src="assets/site-architecture.svg?v=61e156c45216" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="assets/site-mobile.svg?v=5dc63d78ea5d">
+  <source media="(max-width: 899px)" srcset="assets/site-compact.svg?v=993d28f24607">
+  <img src="assets/site-architecture.svg?v=68aa2dfd6d2b" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 [**Full system diagram**](assets/system-architecture.svg) · [Compact](assets/system-compact.svg) · [Phone](assets/system-mobile.svg) · [Text and resource inventory](architecture/aws.md) · [AWS icon credits](assets/ICONS.md)
@@ -102,9 +102,9 @@ The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation sta
 <summary><strong>Every package, including the two private Java libraries</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=033e8c0bb688">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=51fbe0ec8b56">
-  <img src="assets/packages-architecture.svg?v=cc3e99b2b04b" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=f3bb93c1ca64">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=bf227ef4dd12">
+  <img src="assets/packages-architecture.svg?v=df22e7b31a83" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 [Go from a component to its source](PACKAGES.md#follow-the-code)
@@ -128,27 +128,25 @@ The [31 December 2026 audit](architecture/aws.md) covers **19 CloudFormation sta
 <a name="request-flow"></a>
 <a name="website-and-api"></a>
 <a name="page-delivery-and-api-routes"></a>
-<a name="amazon-bedrock-and-fact-checker"></a>
 
-## Amazon Bedrock and Oracle
+## Amazon Bedrock and Fact Checker
 
 An eligible **`POST /gee-answer`** request goes through three steps.
 
 1. **Select evidence.** Build a general question from the topic codes and find relevant passages in the catalogue.
-2. **Draft and review.** `gee-find-answer` asks Amazon Bedrock to draft an explanation. For the Oracle review, `gee-fact-check` asks the same model to check the claims against the passages. Both calls can make the same mistake.
+2. **Draft and review.** `gee-find-answer` asks Amazon Bedrock to draft an explanation. The Fact Checker (`gee-fact-check`) asks the same model to compare each claim with the passages. Both calls can make the same mistake.
 3. **Check before display.** The service validates the reply. The browser checks the citations, excerpts and active conversation before showing the answer and its sources.
 
 A `status` request checks readiness without generating an answer. **`POST /answer-metrics`** carries numeric reports separately.
 
-<a name="reproduce-an-oracle-decision"></a>
 <a name="reproduce-a-fact-checker-decision"></a>
 <a name="decode-the-request-and-inspect-the-evidence"></a>
 
 ### What confidence means
 
-Suppose a source says *“The room opens at 10:00 by appointment only.”* A reply that says *“The room opens at 10:00”* gets the time right but leaves out the condition that decides whether the trip is worth making. The [Java verifier](ENGINEERING.md#reproduce-an-oracle-decision) rejects that wording.
+Suppose a source says *“The room opens at 10:00 by appointment only.”* A reply that says *“The room opens at 10:00”* gets the time right but leaves out the condition that decides whether the trip is worth making. The [Java verifier](ENGINEERING.md#reproduce-a-fact-checker-decision) rejects that wording.
 
-The website’s **Oracle confidence** describes how much of a reply has supporting evidence. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) or [trace a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
+The website’s **Fact Checker confidence** describes how much of a reply has supporting evidence. It cannot tell you the probability that a reply is true. [Compare the grades](ENGINEERING.md#what-confidence-means) or [trace a claim through the checks](ENGINEERING.md#from-a-topic-code-to-a-checked-answer).
 
 <a name="3-work-in-a-gee-package"></a>
 
@@ -160,12 +158,12 @@ Start with the [package guide](PACKAGES.md#follow-the-code) to find the files be
 
 | Repository | What it owns |
 | --- | --- |
+| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | [Claims, evidence and verdicts](examples/GeeAgentFactChecker.md) |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | [Metadata for one public ID](examples/GeeAgentMCP.md) |
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | [Client and service counts](examples/GeeAgentTelemetry.md) |
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | [Private DEV infrastructure](examples/GeeAwsInfrastructureCDK.md) |
 | [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
-| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | [Claims, evidence and verdicts](examples/GeeFactCheckerOracle.md) |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
 | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) **Private** | [Local topic selection](examples/GeeLargeLanguageModelPrompts.md) and [generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
@@ -191,7 +189,7 @@ The [production answer service](architecture/aws.md#public-website) runs on Java
 | **Live answer service** | A Java 21 gateway handles `POST /gee-answer`. It selects evidence, asks `gee-find-answer` for a draft and sends it to `gee-fact-check` for review. Only the two private workers can invoke Bedrock. |
 | **Page and monitoring** | Separate Python 3.13 functions render the page and handle metrics. The website repository also contains a Java page renderer. A Node.js 24 function checks site health every five minutes. |
 | **Public test platform** | [JDK 21 runs 36 service contracts and five simulated exercises](examples/GeeTestingPlatform.md). Node.js runs the suite launcher and web fixtures. |
-| **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeFactCheckerOracle checks claims against fictional evidence. This build uses a simulated model. |
+| **Java development build** | GeeAgentOrchestrator shares a deadline across lookup, generation and verification. GeeAgentFactChecker checks claims against fictional evidence. This build uses a simulated model. |
 
 [Compare the two Java builds](ENGINEERING.md#java-integration-design) · [Trace the proposed nine-step request](ENGINEERING.md#request-flow) · [Review the deployed routes](architecture/aws.md#public-website)
 

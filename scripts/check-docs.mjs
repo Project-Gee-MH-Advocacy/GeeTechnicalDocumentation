@@ -111,17 +111,17 @@ if (sections[0]?.[1] !== 'Table of contents' || !entries.length || entries.lengt
 const routes = ['POST /gee-answer', 'POST /answer-metrics']
 const question = 'How do I request an MHRB hearing?'
 const branding = 'Hosted on AWS'
-const answerComponents = ['Amazon Bedrock', 'GeeFactCheckerOracle', 'GeeAgentOrchestrator']
+const answerComponents = ['Amazon Bedrock', 'GeeAgentFactChecker', 'GeeAgentOrchestrator']
 function requireLabels(file, text, labels) {
   for (const label of labels) {
     if (!text.includes(label)) errors.push(`${file} → missing “${label}”`)
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Oracle confidence', 'LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'PACKAGES.md', 'architecture/aws.md', 'ENGINEERING.md'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'LOCAL_DEVELOPMENT.md', 'CONTRIBUTING.md', 'PACKAGES.md', 'architecture/aws.md', 'ENGINEERING.md'])
 requireLabels('LOCAL_DEVELOPMENT.md', read('LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'scripts/trace-answer.mjs'])
 requireLabels('standards/technology.md', read('standards/technology.md'), ['JDK 21', 'Java 21'])
-for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeFactCheckerOracle', 'GeeTestingPlatform']) {
+for (const library of ['GeeAgentMCP', 'GeeAgentOrchestrator', 'GeeAgentTelemetry', 'GeeAgentFactChecker', 'GeeTestingPlatform']) {
   const guide = 'examples/' + library + '.md'
   requireLabels(guide, read(guide), ['JDK 21'])
 }
@@ -214,7 +214,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'DEPLOYED', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...privatePackages, ...answerComponents
+      branding, 'ProjectGee.com', 'DEPLOYED', 'Fact Checker confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...privatePackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)

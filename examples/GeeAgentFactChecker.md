@@ -1,23 +1,23 @@
-# GeeFactCheckerOracle
+# GeeAgentFactChecker
 
 <!-- Project Gee navigation -->
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
   <a href="../README.md#packages">Packages</a>
 </p>
 
-**Java 21 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/main/java/com/projectgee/oracle/FactCheckerOracle.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/test/java/com/projectgee/oracle/OracleTest.java)
+**Java 21 library** · [Verification code](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/src/main/java/com/projectgee/factchecker/FactChecker.java) · [Executable cases](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/src/test/java/com/projectgee/factchecker/FactCheckerTest.java)
 
 The checker compares a draft with an independent audit and the exact passages in a trusted catalogue edition.
 One unsupported claim withholds the entire draft. The caller keeps local guidance available.
 
-Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/README.md) with Bash and JDK 21.
-Expect `GeeFactCheckerOracle checks passed.` The tests use fictional evidence and no model calls.
+Run `bash scripts/test.sh` from the [package root](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/README.md) with Bash and JDK 21.
+Expect `GeeAgentFactChecker checks passed.` The tests use fictional evidence and no model calls.
 
 The verifier accepts up to 256 passages on its own. The orchestrator supplies at most 128 passages
 from up to seven sources. Its caller must respect the narrower limit.
@@ -40,7 +40,7 @@ flowchart TD
 ```
 
 The caller binds the draft to its [v2 audit](../ENGINEERING.md#generation-and-audit-contracts)
-and supplies the relevant conflicts. `FactCheckerOracle.verify` checks the original passage or a paraphrase
+and supplies the relevant conflicts. `FactChecker.verify` checks the original passage or a paraphrase
 approved by the catalogue owner. Changed numbers and missing qualifications can still block an answer.
 The [orchestrator](GeeAgentOrchestrator.md) must check cancellation and the deadline before returning a result.
 

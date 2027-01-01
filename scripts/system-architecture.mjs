@@ -22,7 +22,7 @@ const sections = [
       ['Bedrock', 'Amazon Bedrock', 'Same model, two calls']],
     ['What can stop an answer', false,
       ['DynamoDB', 'DynamoDB', 'Optional answer counts'],
-      ['check', 'Oracle review', 'Claims, citations and limits'],
+      ['check', 'Fact Checker', 'Claims, citations and limits'],
       ['tab', 'Browser', 'Check proof and selection']],
     ['POST /answer-metrics   ·   Counts travel separately', true,
       ['APIGateway', 'API Gateway', 'Numeric reports'],
@@ -108,7 +108,7 @@ const sections = [
       ['pkg','GeeAgentOrchestrator','One shared deadline']],
     ['Drafting and verification   ·   DEV build', false,
       ['doc','Prompt catalogue','Private · Draft and audit'],
-      ['pkg','GeeFactCheckerOracle','Check every claim'],
+      ['pkg','GeeAgentFactChecker','Check every claim'],
       ['pkg','GeeAgentTelemetry','Record attempt outcomes']],
     ['Independent tools and verification', false,
       ['pkg','GeeAgentMCP','Source metadata lookup'],
@@ -185,7 +185,7 @@ function websiteGraph(y,rect,text,svg) {
   text(101,y+486,'Amazon DynamoDB',19,ink,700)
   text(101,y+512,'Page loads and visits use separate counters from model readiness and optional answer tallies.',17)
   text(24,y+578,'Before a reply appears',20,teal,700)
-  box(24,596,'check','Oracle review','Check each claim')
+  box(24,596,'check','Fact Checker','Check each claim')
   right(332,638)
   box(358,596,'tab','Browser','Check proof and selection')
   right(666,638)

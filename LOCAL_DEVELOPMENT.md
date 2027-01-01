@@ -89,7 +89,7 @@ Clone the repository you want to change, then run the commands in its root. Each
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | Whether an edit or reset invalidates consent | `bash scripts/test.sh` · Node.js 24 |
 | [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP) | Look up public source metadata by ID | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | Exercise shared deadlines and cancellation | `bash scripts/test.sh` · JDK 21 |
-| [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |
+| [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker) | Check which claims have enough supporting evidence | `bash scripts/test.sh` · JDK 21 |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | Count attempts, including incomplete ones | `bash scripts/test.sh` · JDK 21. For browser compatibility, run `bash scripts/check-contract.sh` with Node.js 24 and a sibling `GeePrivacySafeguards`. |
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | Inspect the generated DEV template and test operator safeguards with simulated tools | `npm ci --ignore-scripts --no-audit --no-fund`, then `npm test` and `bash scripts/test-dev.sh` · Node.js 24, npm, OpenSSL and jq |
 

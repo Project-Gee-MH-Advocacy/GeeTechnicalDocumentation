@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="360" height="1487" viewBox="0 0 360 1487">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeAgentFactChecker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>
@@ -91,7 +91,7 @@
     <text x="33" y="1076" fill="#0D1930" font-size="15" font-weight="700" letter-spacing="0" text-anchor="middle">8</text>
     <text x="62" y="1077" fill="#F9FBFF" font-size="18" font-weight="650" letter-spacing="-0.4" text-anchor="start">Verify each claim</text>
     <path d="M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6" transform="translate(62 1085) scale(0.8)" stroke="#9CD3FF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="87" y="1100" fill="#9CD3FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">GeeFactCheckerOracle</text>
+    <text x="87" y="1100" fill="#9CD3FF" font-size="15" font-weight="600" letter-spacing="-0.18" text-anchor="start">GeeAgentFactChecker</text>
     <text x="62" y="1123" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Compare the audit with</text>
     <text x="62" y="1143" fill="#D5E1F2" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">the cited passages.</text>
     <path d="M62 1157v5h8" stroke="#FFD491" stroke-width="1.8" fill="none"/>

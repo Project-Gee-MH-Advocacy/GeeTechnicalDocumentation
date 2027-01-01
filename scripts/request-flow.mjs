@@ -48,7 +48,7 @@ function render(layout) {
     5: ['DynamoDB', null],
     6: ['Local catalogue', 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'],
     7: ['Amazon Bedrock', null],
-    8: ['GeeFactCheckerOracle', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
+    8: ['GeeAgentFactChecker', 'M12 2Q9 5 3 5v6q0 7 9 11 9-4 9-11V5q-6 0-9-3zM8 12l3 3 5-6']
   }
 
   let y
@@ -133,7 +133,7 @@ function render(layout) {
   const height = y + size(39, 30)
   return `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <title id="title">How do I request an MHRB hearing?</title>
-  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeFactCheckerOracle verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
+  <desc id="desc">Java integration design. The browser offers Form 7 before consent. Only confirmed choices reach the Java API. GeeRpcFormat checks the internal selection. The service checks readiness and budget before orchestration. GeeAgentBusinessLogicImpl selects the prompt pair. Amazon Bedrock drafts from reviewed evidence and GeeAgentFactChecker verifies each claim. Unsupported or late replies stay hidden. Metrics run separately.</desc>
   <defs>
     <linearGradient id="local" x2="1" y2=".8"><stop stop-color="#0D3540"/><stop offset="1" stop-color="#0C1C35"/></linearGradient>
     <linearGradient id="service" x2="1" y2=".7"><stop stop-color="#20274C"/><stop offset="1" stop-color="#101C34"/></linearGradient>

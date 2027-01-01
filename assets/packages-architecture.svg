@@ -45,7 +45,7 @@
 <text x="100" y="602" font-size="18.5" fill="#11263e" font-weight="700" data-right="318">Prompt catalogue</text>
 <text x="100" y="627" font-size="16.5" fill="#3d536d" font-weight="400" data-right="318">Private · Draft and audit</text>
 <rect x="358" y="564" width="304" height="84" rx="12" fill="white" stroke="#cddae5"/>
-<text x="373" y="602" font-size="18.5" fill="#11263e" font-weight="700" data-right="652">GeeFactCheckerOracle</text>
+<text x="373" y="602" font-size="18.5" fill="#11263e" font-weight="700" data-right="652">GeeAgentFactChecker</text>
 <text x="373" y="627" font-size="16.5" fill="#3d536d" font-weight="400" data-right="652">Check every claim</text>
 <rect x="692" y="564" width="304" height="84" rx="12" fill="white" stroke="#cddae5"/>
 <text x="707" y="602" font-size="18.5" fill="#11263e" font-weight="700" data-right="986">GeeAgentTelemetry</text>

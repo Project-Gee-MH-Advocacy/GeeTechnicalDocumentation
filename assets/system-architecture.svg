@@ -79,7 +79,7 @@
 <rect x="24" y="846" width="304" height="84" rx="12" fill="#fff" stroke="#c5d8e4"/>
 <rect x="38" y="865" width="46" height="46" rx="8" fill="#e1f1f4" stroke="none"/>
 <path transform="translate(45 872)" d="M16 2L28 7V15Q28 25 16 30Q4 25 4 15V7ZM10 16L14 20L22 12" fill="none" stroke="#0f5868" stroke-width="2" stroke-linejoin="round"/>
-<text x="97" y="884" font-size="18.5" fill="#11263e" font-weight="700" data-right="319">Oracle review</text>
+<text x="97" y="884" font-size="18.5" fill="#11263e" font-weight="700" data-right="319">Fact Checker</text>
 <text x="97" y="908" font-size="16.5" fill="#3d536d" font-weight="400" data-right="319">Check each claim</text>
 <path d="M332 888h21m-6-5 6 5-6 5" fill="none" stroke="#08675e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="358" y="846" width="304" height="84" rx="12" fill="#fff" stroke="#c5d8e4"/>
@@ -353,7 +353,7 @@
 <text x="100" y="3911" font-size="18.5" fill="#11263e" font-weight="700" data-right="318">Prompt catalogue</text>
 <text x="100" y="3936" font-size="16.5" fill="#3d536d" font-weight="400" data-right="318">Private · Draft and audit</text>
 <rect x="358" y="3873" width="304" height="84" rx="12" fill="white" stroke="#cddae5"/>
-<text x="373" y="3911" font-size="18.5" fill="#11263e" font-weight="700" data-right="652">GeeFactCheckerOracle</text>
+<text x="373" y="3911" font-size="18.5" fill="#11263e" font-weight="700" data-right="652">GeeAgentFactChecker</text>
 <text x="373" y="3936" font-size="16.5" fill="#3d536d" font-weight="400" data-right="652">Check every claim</text>
 <rect x="692" y="3873" width="304" height="84" rx="12" fill="white" stroke="#cddae5"/>
 <text x="707" y="3911" font-size="18.5" fill="#11263e" font-weight="700" data-right="986">GeeAgentTelemetry</text>

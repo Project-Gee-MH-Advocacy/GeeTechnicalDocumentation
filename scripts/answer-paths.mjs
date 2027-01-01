@@ -9,7 +9,7 @@ const website = {
     ['Browser', 'Match the question locally.', 'Send codes for eligible topics.'],
     ['API Gateway + Lambda', 'Java 21 checks the topic codes', 'and selects reviewed passages.'],
     ['Amazon Bedrock', 'gee-find-answer drafts a reply.', 'gee-fact-check audits each claim.'],
-    ['Oracle confidence', 'The browser checks each citation,', 'its evidence and any grade.']
+    ['Fact Checker confidence', 'The browser checks each citation,', 'its evidence and any grade.']
   ],
   output: ['If the draft fails', 'Keep the guide and sources available.']
 }
@@ -19,7 +19,7 @@ const development = {
     ['GeeBackendService', 'Count the start. GeeRpcFormat', 'checks the v1 request.'],
     ['GeeAgentOrchestrator', 'Set one deadline for retrieval,', 'drafting and verification.'],
     ['GeeAgentBusinessLogicImpl', 'Simulated model callbacks draft', 'and audit a fictional answer.'],
-    ['GeeFactCheckerOracle', 'Check each claim and citation', 'against the trusted passages.']
+    ['GeeAgentFactChecker', 'Check each claim and citation', 'against the trusted passages.']
   ],
   output: ['If verification fails', 'Return an outcome without the draft.']
 }
@@ -88,7 +88,7 @@ export function renderPaths(layout) {
   draw(development, wide ? panel + gap : 0, startY + (wide ? 0 : height + gap))
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${total}" viewBox="0 0 ${width} ${total}" role="img" aria-labelledby="title desc">
   <title id="title">Website answer service and the Java development stack</title>
-  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the claims. A failed check withholds the draft.</desc>
+  <desc id="desc">Two separate paths. The Java answer service calls Amazon Bedrock and checks source support in the browser. The private Java handler validates the request with GeeRpcFormat. GeeAgentBusinessLogicImpl uses a simulated model and GeeAgentFactChecker checks the claims. A failed check withholds the draft.</desc>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     ${out.join('\n    ')}
   </g>

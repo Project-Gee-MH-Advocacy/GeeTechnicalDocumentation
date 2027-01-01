@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
@@ -40,7 +40,7 @@ It cannot establish permission. Keep the protected flow separate and deny it whe
    the remaining time and a cancellation signal to `run`. The shared deadline covers queueing, local lookup,
    drafting and verification. One transient local catalogue read may be retried if time permits. Generate and
    check at most once each.
-3. **[Fact checker](../examples/GeeFactCheckerOracle.md).** The adapter supplies the original passages and
+3. **[Fact Checker](../examples/GeeAgentFactChecker.md).** The adapter supplies the original passages and
    an independent audit of the same ordered draft. Check every factual claim and the suggested question.
    A partially supported draft stays withheld even when some citations are valid.
 4. **Return to the browser.** Only `READY` carries a draft and verdict. The service must map the verified
@@ -80,7 +80,7 @@ Keep [attempt metrics](../examples/GeeAgentTelemetry.md) independent of the Java
 ## 3. Contract exercise
 
 Use a fictional public catalogue. Select a topic that maps to the Blue Room schedule in the
-[evidence example](../examples/GeeFactCheckerOracle.md). Ask for a plain explanation with the optional tally off.
+[evidence example](../examples/GeeAgentFactChecker.md). Ask for a plain explanation with the optional tally off.
 No live calls are needed.
 
 1. Return a supported statement with its appointment condition and matching reference. Expect an answer

@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
@@ -63,7 +63,7 @@ Use fictional library hours and simulated dependencies with external traffic dis
 1. Select an explanation of Saturday opening hours in plain language with optional counting off.
 2. Resolve the approved selection to `DEMO-007`. The fictional guide’s May schedule says the Blue Room opens
    at 10:00 on Saturdays by appointment only.
-3. Give [GeeFactCheckerOracle](GeeFactCheckerOracle.md) a draft promising walk-in access. Expect the entire draft
+3. Give [GeeAgentFactChecker](GeeAgentFactChecker.md) a draft promising walk-in access. Expect the entire draft
    to be withheld. Repeat with the appointment condition preserved and expect a citation to the schedule.
 4. Remove the passage, supersede it or supply conflicting current hours. Each case should withhold the unsupported
    answer pending review.
@@ -89,4 +89,4 @@ after the reader clears a request. Never include wording, topics or source IDs i
 
 ---
 
-[← Packages](../README.md#packages) &nbsp;·&nbsp; [Fact checker →](GeeFactCheckerOracle.md)
+[← Packages](../README.md#packages) &nbsp;·&nbsp; [Fact Checker →](GeeAgentFactChecker.md)

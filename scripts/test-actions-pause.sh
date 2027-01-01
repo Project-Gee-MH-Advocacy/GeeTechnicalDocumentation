@@ -23,6 +23,11 @@ case "$*" in
   *GeePrivateBackend/actions/permissions*)
     if [[ $CASE == legacy ]]; then echo true; else echo false; fi ;;
   *GeeHorizontalPromptAndRouting/actions/permissions*) echo true ;;
+  *GeeAgentFactChecker/actions/permissions*)
+    if [[ $CASE == checker_enabled ]]; then echo true; else echo false; fi ;;
+  *GeeAgentFactChecker/actions/workflows*)
+    if [[ $CASE == checker_unreadable ]]; then exit 1; fi
+    if [[ $CASE == checker_active ]]; then printf 'active\t.github/workflows/test.yml\n'; fi ;;
   */permissions*) echo false ;;
   */workflows*)
     if [[ $CASE == unreadable ]]; then exit 1; fi
@@ -33,10 +38,10 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing extra legacy horizontal unreadable; do
+for scenario in off missing extra legacy horizontal unreadable checker_enabled checker_unreadable checker_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1
   fi
 done
-echo 'Seven offline Actions audit scenarios passed'
+echo 'Ten offline Actions audit scenarios passed'

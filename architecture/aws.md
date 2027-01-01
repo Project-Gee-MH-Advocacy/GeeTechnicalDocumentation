@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
@@ -18,9 +18,9 @@
 ## Public website
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=07ce1a9337f3">
-  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=cae74ad99583">
-  <img src="../assets/site-architecture.svg?v=61e156c45216" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
+  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=5dc63d78ea5d">
+  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=993d28f24607">
+  <img src="../assets/site-architecture.svg?v=68aa2dfd6d2b" width="100%" alt="A browser reaches the page, answer or metrics Lambda through API Gateway. S3 supplies the site. DynamoDB stores counts and readiness. A Java gateway calls gee-find-answer and gee-fact-check. Each uses Bedrock. A five-minute health check runs separately.">
 </picture>
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
@@ -161,9 +161,9 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=033e8c0bb688">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=51fbe0ec8b56">
-  <img src="../assets/packages-architecture.svg?v=cc3e99b2b04b" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=f3bb93c1ca64">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=bf227ef4dd12">
+  <img src="../assets/packages-architecture.svg?v=df22e7b31a83" width="100%" alt="Eleven active repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 The [package guide](../PACKAGES.md) identifies which repositories require access. The source finder pins the browser module from the private prompts repository and the public privacy module. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
@@ -215,7 +215,7 @@ Service listings also found shared or independently created resources. Counts be
 | Five CloudWatch dashboards, two defined by these stacks | Public activity, gateway, answer and development views. The dashboard count differs from the alarm count. |
 | One logging multi-region CloudTrail trail and one Resource Explorer index with a view | Account audit and discovery. The search index has a different set of supported types from CloudFormation. |
 | Default VPC, resolver rule, Athena primary workgroup, default X-Ray group and sampling rule, MemoryDB defaults with zero clusters | Inventory context only. None establishes an application dependency. |
-| No regional WAF web ACL, SNS topic, Bedrock agent or Bedrock guardrail returned by the checks | Oracle is application logic. The infrastructure inventory alone cannot establish application safeguards. |
+| No regional WAF web ACL, SNS topic, Bedrock agent or Bedrock guardrail returned by the checks | The Fact Checker runs in the application. The infrastructure inventory alone cannot establish application safeguards. |
 
 ## How to repeat the audit
 

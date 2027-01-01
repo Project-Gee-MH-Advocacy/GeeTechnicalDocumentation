@@ -3,9 +3,9 @@
 set -euo pipefail
 owner=Project-Gee-MH-Advocacy
 repos=(
-  GeeAgentMCP GeeAgentOrchestrator GeeAgentTelemetry GeeAwsInfrastructureCDK
-  GeeBackendService GeeFactCheckerOracle GeeFrontendWebApplication
-  GeeLargeLanguageModelPrompts GeePrivacySafeguards
+  GeeAgentFactChecker GeeAgentMCP GeeAgentOrchestrator
+  GeeAgentTelemetry GeeAwsInfrastructureCDK GeeBackendService
+  GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeTechnicalDocumentation GeeTestingPlatform
 )
 # Check superseded repositories separately while they remain accessible.
@@ -42,6 +42,10 @@ for repo in "${repos[@]}"; do
   active=$(awk '$1=="active" {print $2}' <<< "$states" | LC_ALL=C sort)
   paused=$(awk '$1=="disabled_manually" {n++} END {print n+0}' <<< "$states")
   printf '%s  enabled=%s  manually disabled=%s\n' "$repo" "${enabled%%$'\t'*}" "$paused"
+  # The Fact Checker ships without workflows. A successful empty list is valid only when Actions is off.
+  if [[ "$repo" == GeeAgentFactChecker && -z "$states" && "${enabled%%$'\t'*}" == false ]]; then
+    continue
+  fi
   if [[ "${enabled%%$'\t'*}" != "$expected" || "$active" != "$wanted" || -z "$states" ]] ||
      grep -Evq '^(disabled_manually|active)[[:space:]]' <<< "$states"; then
     echo "Unexpected permissions or workflow states for $repo" >&2

@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md">Sources</a> &nbsp;·&nbsp;
@@ -16,7 +16,7 @@ account. The companion site reference preserves earlier entry choices and access
 consistent while preventing the public experience from depending on protected records.
 
 The **reference** describes the reviewed site and fixtures. The **design** shows how the packages
-fit together. The [orchestrator](../examples/GeeAgentOrchestrator.md), [fact checker](../examples/GeeFactCheckerOracle.md)
+fit together. The [orchestrator](../examples/GeeAgentOrchestrator.md), [Fact Checker](../examples/GeeAgentFactChecker.md)
 and [telemetry collector](../examples/GeeAgentTelemetry.md) have Java 21 implementations. Their library tests
 do not establish which versions the website uses.
 
@@ -72,7 +72,7 @@ show the proposed Java integration for the website. The older companion design h
 | ----------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | Web delivery      | A page function verifies a pinned HTML bundle from S3, serves a view and records traffic.                | Keep the public routes and page checks behind API Gateway. Use Java for the functions.                                          |
 | Question handling | The answer function builds a general question from public concepts and bundled sources.                  | The private caller validates the selection. The orchestrator coordinates local lookup, generation and checking under one deadline. |
-| Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The fact checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
+| Verification      | The answer path checks citation IDs and numbers, then audits the draft against the cited evidence.       | The Fact Checker owns claim support, qualifications and conflicts. The browser checks the current view and supporting passages. |
 | Metrics           | Numeric answer signals can miss aborted work. Page measurements and optional usage tallies are separate. | Start every attempt before routing or validation. Batch counts separately from answer requests.                                 |
 | Delivery tools    | The reference deployment uses AWS stack definitions and a versioned bundle.                              | The current CDK package covers a private DEV Lambda. Bash runs repeatable checks. The testing platform exercises failure and rollback.       |
 
@@ -107,7 +107,7 @@ Only a question-free availability check may automatically retry once. An outdate
 refresh and one reader-initiated retry with the optional tally switched off. A failed evidence check does
 not permit this retry. Keep the prepared guide independently available.
 
-The [Java Oracle](../examples/GeeFactCheckerOracle.md) is a separate, deterministic verifier.
+The [Java Fact Checker](../examples/GeeAgentFactChecker.md) is a separate, deterministic verifier.
 The private development stack runs the libraries with a simulated model. The
 [confidence meter](../ENGINEERING.md#what-confidence-means) in the reviewed website code grades source support
 separately from Java evidence coverage. None of these checks establishes which build a visitor received.
@@ -124,7 +124,7 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
 | GeeAwsInfrastructureCDK       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
 | GeeBackendService (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
-| GeeFactCheckerOracle          | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
+| GeeAgentFactChecker           | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
 | GeeLargeLanguageModelPrompts (private) | Local topic selection, clarification, follow-ups, Ask Gee prompts and engineering prompts | Sending requests, approving answers or deploying changes |
 | GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
@@ -148,7 +148,7 @@ flowchart TD
     C -->|Yes| D["GeeAgentBusinessLogicImpl"]
     D --> E["GeeAgentOrchestrator"]
     E --> F["Fictional draft and review"]
-    F --> G{"GeeFactCheckerOracle accepts?"}
+    F --> G{"GeeAgentFactChecker accepts?"}
     G -->|Yes| H["Answer with evidence"]
     C -->|No| I["Outcome without a draft"]
     G -->|No| I
@@ -159,7 +159,7 @@ flowchart TD
 ```
 
 A valid message can still carry an unsupported claim. The format library checks fields and consistency.
-The business package supplies the prompt pair, the orchestrator enforces one deadline and Oracle compares
+The business package supplies the prompt pair, the orchestrator enforces one deadline and the Fact Checker compares
 the review with the original passages. If the export fails, retry only the outstanding counts.
 Keep model calls and private records outside the synthetic handler.
 
@@ -184,7 +184,7 @@ defines the handoff.
 The orchestrator reads reviewed passages from up to seven sources in one local catalogue edition.
 The [Model Context Protocol (MCP) adapter](../examples/GeeAgentMCP.md) identifies approved sources by ID. Metadata alone cannot support a claim.
 The generator supplies Amazon Bedrock with the general question and reviewed passages. The draft needs one to
-three distinct, relevant citations. [GeeFactCheckerOracle](../examples/GeeFactCheckerOracle.md) compares a separate audit with the draft and evidence.
+three distinct, relevant citations. [GeeAgentFactChecker](../examples/GeeAgentFactChecker.md) compares a separate audit with the draft and evidence.
 Unsupported numbers, omitted qualifications and unresolved conflicts block the reply. The browser still checks
 that the selection is current and the required supporting passages are present.
 
@@ -214,7 +214,7 @@ availability checks are separate operations. Neither increments the Ask Gee atte
    Resolve approved [source metadata](../examples/GeeAgentMCP.md) to the exact passage and edition.
    A title or link alone is insufficient.
 5. **Generate and check.** The orchestrator supplies Amazon Bedrock with a general question and reviewed material.
-   [GeeFactCheckerOracle](../examples/GeeFactCheckerOracle.md) compares the draft and audit with the passage.
+   [GeeAgentFactChecker](../examples/GeeAgentFactChecker.md) compares the draft and audit with the passage.
    If the source says “by appointment”, a draft promising unrestricted entry must be withheld.
 6. **Display.** Accept only a current response with recognized source references. Present its qualifications
    alongside the claim. Keep the selected sentence separate from the rest of the screen.

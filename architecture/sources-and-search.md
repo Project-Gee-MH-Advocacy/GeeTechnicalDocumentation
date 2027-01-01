@@ -4,7 +4,7 @@
 <p align="center">
   <a href="../README.md#system-architecture">Overview</a> &nbsp;·&nbsp;
   <a href="../architecture/web-experience.md">Website</a> &nbsp;·&nbsp;
-  <a href="../README.md#amazon-bedrock-and-oracle">Answer checks</a> &nbsp;·&nbsp;
+  <a href="../README.md#amazon-bedrock-and-fact-checker">Answer checks</a> &nbsp;·&nbsp;
   <a href="../quality/acceptance-cases.md">Testing</a> &nbsp;·&nbsp;
   <a href="../architecture/data-boundaries.md">Privacy</a> &nbsp;·&nbsp;
   <a href="../architecture/sources-and-search.md"><strong>Sources</strong></a> &nbsp;·&nbsp;
@@ -55,7 +55,7 @@ The other 27 entries rely on a public reference alone. Preserve sequence zero as
 A shared asset can cover several sections. Check the passage and destination before merging similar titles.
 
 For an optional answer, resolve the source key to a reviewed passage in the selected edition.
-The [fact checker](../examples/GeeFactCheckerOracle.md) needs the original wording, applicable conditions
+The [Fact Checker](../examples/GeeAgentFactChecker.md) needs the original wording, applicable conditions
 and any known conflicts. A search hit or a matching URL alone cannot establish support.
 
 ## 3. Match numbers and preserve links

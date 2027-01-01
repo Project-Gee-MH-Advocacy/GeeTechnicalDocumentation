@@ -7,7 +7,7 @@ The same hearing question lets us test three things independently. Can the reade
 | Follow | What it describes |
 | --- | --- |
 | [Hearing example](#run-the-example) | A public, pinned browser simulation with a deliberately simplified reply |
-| [Bedrock and Oracle](#amazon-bedrock-and-oracle) | Generation, evidence and the limits of a second model call |
+| [Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) | Generation, evidence and the limits of a second model call |
 | [Website and API](#website-and-api) | Codes, routes, source search and the difference between a successful check and a useful answer |
 | [Two Java builds](#java-integration-design) | The live answer gateway, the simulated development agent and a proposed integration |
 | [Outcomes](#outcomes-and-failure-paths) | Why a server success and a cleared conversation can both be correct |
@@ -87,7 +87,7 @@ without a grade. Test [the current confidence rules](#what-confidence-means) sep
    change the simulated reply. The browser rejects the draft. Its independently checked Form 7 link and advocacy
    option remain usable.
 
-## Amazon Bedrock and Oracle
+## Amazon Bedrock and Fact Checker
 
 **Two private workers share one model.** Find Answer drafts a reply. Fact Check asks the same
 model to compare the draft with the selected passages. The gateway checks the operation and revision on both replies.
@@ -115,13 +115,13 @@ The [answer service](architecture/system-design.md#12-how-the-reference-service-
 
 **When the reader asks a follow-up.** Suppose the reader asks for simpler wording and then for a written
 request. In website revision `0ba5823`, the browser can add `pw` to the request. The two letters describe
-the choices, so the service can continue without receiving the earlier messages. Oracle checks the new draft
+the choices, so the service can continue without receiving the earlier messages. The Fact Checker compares the new draft
 against the original passages. The [browser checks](architecture/data-boundaries.md#coded-follow-ups)
 also reject a reply for a different sequence.
 
 ### What confidence means
 
-Suppose the source says **“The room opens at 10:00 by appointment only.”** The **Oracle confidence**
+Suppose the source says **“The room opens at 10:00 by appointment only.”** The **Fact Checker confidence**
 meter describes the evidence behind the reply. A supported paraphrase can earn High.
 
 | Reader sees | Example | Why |
@@ -134,9 +134,9 @@ meter describes the evidence behind the reply. A supported paraphrase can earn H
 If a factual claim lacks support, the draft stays hidden. The browser also rejects an inconsistent grade.
 Fully supported prepared wording can also earn High. The separate **Answer checks** count covers
 wording, topic, source and length. Neither measure estimates the probability that the answer is true.
-[Check the grading cases](quality/acceptance-cases.md#15-oracle-confidence-and-evidence-coverage).
+[Check the grading cases](quality/acceptance-cases.md#15-fact-checker-confidence-and-evidence-coverage).
 
-**The DEV verifier uses a separate measure.** [GeeFactCheckerOracle](#reproduce-an-oracle-decision) reports evidence
+**The DEV verifier uses a separate measure.** [GeeAgentFactChecker](#reproduce-a-fact-checker-decision) reports evidence
 coverage across factual claims. One supported claim out of two gives 50% coverage and a withheld draft.
 A neutral request adds nothing to that denominator. Use `accepted()` for the decision.
 
@@ -262,7 +262,7 @@ on both ProjectGee.com hostnames. It skips model generation and does not increme
 probe shows that those reads worked. It cannot establish answer quality or successful visitor writes.
 
 **Why check twice?** In the baseline review, all 100 replies had source support, but only **84** fully
-answered the question. In build 311, Oracle accepted all 242 sentences. A separate review found two
+answered the question. In build 311, the Fact Checker accepted all 242 sentences. A separate review found two
 answers that exceeded the evidence. [Compare the original five runs](https://projectgee.com/rights/how-it-works?view=stats#original).
 
 The [harder questions](https://projectgee.com/rights/how-it-works?view=stats#answers) are a separate
@@ -277,10 +277,10 @@ The DEV build exercises a separate set of libraries with a simulated model. The 
 lists the live functions. The nine-step diagram below describes a proposed integration with the development libraries.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=b5411dd5bb69">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=0d0c7d423289">
-  <img src="assets/paths-wide.svg?v=7106ca48a7ee" width="100%"
-       alt="Java builds. The deployed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the evidence.">
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=e9c8cae1281c">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=318cc3ae757a">
+  <img src="assets/paths-wide.svg?v=bc8d48153554" width="100%"
+       alt="Java builds. The deployed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Fact Checker confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeAgentFactChecker checks the evidence.">
 </picture>
 
 The [proposed integration](architecture/system-design.md#11-what-changes-in-the-completed-design)
@@ -316,7 +316,7 @@ again when the reader sends.
 | [GeeAgentOrchestrator](examples/GeeAgentOrchestrator.md) | Takes the selection, deadline and cancellation signal. The time budget includes queueing, retrieval, generation and verification. | A cancelled or expired request returns no draft. |
 | [GeeAgentMCP](#source-selection-prompts-and-model-profiles) and the catalogue | Resolve an approved source ID to its title, URL and edition. The catalogue supplies up to 128 passages from at most seven sources. | A title alone cannot support a claim. A changed edition needs a fresh review. |
 | [Generation and audit prompts](#generation-and-audit-contracts) | Bedrock receives a general question and reviewed passages. A second call audits the ordered draft against those passages. | Missing or unknown citations block the draft before the audit. |
-| [GeeFactCheckerOracle](examples/GeeFactCheckerOracle.md) | Compares each factual claim, the audit and the original evidence. Returns a verdict with supporting passage IDs. | A missing condition or unsupported number withholds the entire reply. |
+| [GeeAgentFactChecker](examples/GeeAgentFactChecker.md) | Compares each factual claim, the audit and the original evidence. Returns a verdict with supporting passage IDs. | A missing condition or unsupported number withholds the entire reply. |
 
 **3. From a verdict back to the reader**
 
@@ -345,10 +345,10 @@ Steps 1–3 take place in the tab. Steps 4–8 require a confirmed selection. St
 is still looking at the same question.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg?v=6059135e7b52">
-  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg?v=7a94f3fe0c68">
-  <img src="assets/request-flow.svg?v=188b0138e3e0" width="100%"
-       alt="Java integration design. How do I request an MHRB hearing? The browser offers Form 7. After confirmation, the service matches passages, Amazon Bedrock drafts and audits, and GeeFactCheckerOracle checks claims. The browser discards stale replies.">
+  <source media="(max-width: 479px)" srcset="assets/request-mobile.svg?v=ec4954d65295">
+  <source media="(max-width: 1080px)" srcset="assets/request-compact.svg?v=c8079ec7f1db">
+  <img src="assets/request-flow.svg?v=4540d01e0d77" width="100%"
+       alt="Java integration design. How do I request an MHRB hearing? The browser offers Form 7. After confirmation, the service matches passages, Amazon Bedrock drafts and audits, and GeeAgentFactChecker checks claims. The browser discards stale replies.">
 </picture>
 
 ### The nine steps of a confirmed request
@@ -369,7 +369,7 @@ A startup `status` request checks availability without sending a question. It st
    Only a transient local read can be retried, once, within the time left.
 7. **Draft and audit.** GeeAgentBusinessLogicImpl selects the prompt pair for the general question and reviewed passages. Require 1–3 distinct citations.
    Run generation and checking at most once each.
-8. **Verify.** Oracle checks the draft, audit and original evidence. Withhold any unsupported draft.
+8. **Verify.** The Fact Checker compares the draft and audit with the original evidence. Withhold any unsupported draft.
    The orchestrator checks the verdict, proof references, cancellation and remaining time.
 9. **Display only a current reply.** The browser checks the response and its supporting passages. The fixture
    links `A25` to section 25. A duplicate citation or missing proof blocks display. Clearing the chat discards late replies.
@@ -426,9 +426,9 @@ uses one monotonic time budget. Time spent waiting for a worker reduces the time
 | `Checker.verify` | Compare the ordered draft, audit and original evidence. | Reject an unsupported claim, unknown proof ID or a mismatch between the cited sources and the sources behind the proof IDs. |
 | Return | Recheck cancellation and remaining time. | Only `READY` carries the draft and verdict. Other outcomes expose no partial answer. |
 
-### Reproduce an Oracle decision
+### Reproduce a Fact Checker decision
 
-The [Java tests](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle/blob/9de66e64019b55f0242ba4758d945abeb89b0c93/src/test/java/com/projectgee/oracle/OracleTest.java#L13-L117)
+The [Java tests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker/blob/48a43432f0c2630821d3ac391e4f9d61467434e6/src/test/java/com/projectgee/factchecker/FactCheckerTest.java#L13-L117)
 use fictional edition `may-2030`. Start with two sentences and cite `hours` and `guide` in that order.
 
 > The room opens at 10:00 by appointment only. Printed maps are available at the welcome desk.
@@ -445,7 +445,7 @@ and `X` denotes a neutral request. Change one input at a time.
 | Replace sentence two with “Ask staff for help.”, use `X` and cite only `hours` | 1/1 factual claim | A neutral request adds no factual claim to the denominator. |
 | Use “The room opens at 10:00.” for the hours claim | `MISSING_QUALIFICATION` | The time matches, but “by appointment only” was dropped. |
 
-Use [`accepted()`](examples/GeeFactCheckerOracle.md#21-expected-decisions) to decide whether the answer can proceed.
+Use [`accepted()`](examples/GeeAgentFactChecker.md#21-expected-decisions) to decide whether the answer can proceed.
 A safety failure can block even a fully supported draft. With zero factual claims there is no coverage to report.
 
 ## Outcomes and failure paths
@@ -506,9 +506,10 @@ and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers)
 main pushes. Each has its own AWS role and live checks. The migration pause ended on 1 January 2027 UTC.
 Keep repository Actions on during publishing. Keep the other four workflows manually disabled.
 
-Test the audit offline with `bash scripts/test-actions-pause.sh`. The seven cases cover the expected setup,
+Test the audit offline with `bash scripts/test-actions-pause.sh`. The ten cases cover the expected setup,
 repository shutdown with both DEV jobs active, a missing or additional job, either legacy repository
-being enabled and an unavailable API. Check both repository and workflow settings after any move.
+being enabled and an unavailable API. GeeAgentFactChecker has no workflows. Its empty workflow list passes
+only when GitHub confirms that Actions is disabled. Check both repository and workflow settings after any move.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
@@ -530,7 +531,7 @@ a public backend, missing pinning or an unexpected repository setting. It never 
 
 | Website stage | What it checks |
 | --- | --- |
-| **Alpha** | Unit, Oracle, route and browser integration tests on the verified package. |
+| **Alpha** | Unit, Fact Checker, route and browser integration tests on the verified package. |
 | **Gamma** | The browser harness and paced storage reads on the same package. |
 | **Production** | A separate manual approval, matching package and public verification. |
 
