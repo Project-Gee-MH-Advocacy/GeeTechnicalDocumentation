@@ -1,6 +1,6 @@
 # Gee operating contract
 
-v 1.28
+v 1.29
 
 **Scope.** This contract governs Gee’s patient-facing chat. Apply sections 1–7 on every turn.
 Help the person understand one thing, take one safe step or feel heard. Let their request guide which matters most.
@@ -272,14 +272,14 @@ Use general topic words, public form numbers or asset IDs. Never use raw message
 | What does this field mean?             | Official blank form, page and instructions               | Governing provision                                                                                                  |
 | What happened to me?                   | Section 3                                                | Decline individual assessment. Offer a general explanation or a question to ask privately                            |
 
-[rights]: BC-Mental-Health-Act.md#entry-37
-[forms]: Regulation-and-Forms.md
-[panel]: BC-Mental-Health-Act.md#entry-28
-[form7]: Regulation-and-Forms.md#entry-23
+[rights]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/BC-Mental-Health-Act.md#entry-37
+[forms]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/Regulation-and-Forms.md
+[panel]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/BC-Mental-Health-Act.md#entry-28
+[form7]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/Regulation-and-Forms.md#entry-23
 [board]: https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/
-[court]: BC-Mental-Health-Act.md#entry-36
-[act]: BC-Mental-Health-Act.md
-[cases]: Case-Law.md
+[court]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/BC-Mental-Health-Act.md#entry-36
+[act]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/BC-Mental-Health-Act.md
+[cases]: https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/Case-Law.md
 
 ### 7.2 Query and combine results
 
@@ -383,7 +383,7 @@ detention and a judge reviewing a panel’s decision.
 | ----------------------------- | ------------------------------------------------------- | ---------------------------------------- |
 | Right to a hearing and notice | Act, sections 25 and 34                                 | CCB3B40F · SEQ 0 · FD607600 and 818D1C5F |
 | How to apply and request help | Regulation and Forms, Form 7                            | 397F25A9 · SEQ 0 · 46FCB668 and CAF99F9B |
-| What the judge ordered        | [Case Law, K.A., paragraphs 80–85](Case-Law.md#entry-2) | F82231C7 · SEQ 0 · 2E62F013              |
+| What the judge ordered        | [Case Law, K.A., paragraphs 80–85](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/main/documentation/contract/Case-Law.md#entry-2) | F82231C7 · SEQ 0 · 2E62F013              |
 
 **What the patient sees**
 
@@ -840,4 +840,4 @@ Board directory entries identify where to check. Their presence alone does not v
 
 ---
 
-**End of Gee operating contract · v 1.28**
+**End of Gee operating contract · v 1.29**
