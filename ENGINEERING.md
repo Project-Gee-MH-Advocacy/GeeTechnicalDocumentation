@@ -386,7 +386,7 @@ In `cancel` it stops before returning an answer.
 | What to verify | Where it runs | Expected result |
 | --- | --- | --- |
 | [Java consumer contract](LOCAL_DEVELOPMENT.md#test-a-package) | Local adapter | 17 requests, including recovery after failures |
-| Versioned RPC | Private DEV build | 519 checks across 20 schemas, then 24 versioned handler cases |
+| Versioned RPC | Private DEV build | 538 checks across 20 schemas, then 24 versioned handler cases |
 | Asset fixtures | Private DEV build | Seven fictional processor outputs and eleven evidence records satisfy their contracts |
 | [CDK operator tests](examples/GeeAwsInfrastructureCDK.md#1-review-a-change) | Simulated AWS commands | Nine invocations without cloud access |
 | [DEV smoke check](examples/GeeAwsInfrastructureCDK.md) | After a private DEV deployment | Check that the runtime is `java21`, the digest matches and only `map` returns text across the same nine cases |
