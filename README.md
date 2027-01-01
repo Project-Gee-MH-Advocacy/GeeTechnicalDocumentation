@@ -56,7 +56,7 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 | Search and testing | [Add a search case](documentation/LOCAL_DEVELOPMENT.md#add-one-search-case) so “Can a lawyer help with my hearing?” leads to representation before paperwork. You need Git and Node.js 24. |
 | AI and verification | [Give the Fact Checker a misleading draft](documentation/PACKAGES.md#pick-a-change). Leave the citation and a favourable review in place, change one number and check that the verifier catches it. |
 
-All four tasks use public material. You can start without AWS credentials. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](.github/CONTRIBUTING.md)
+All four tasks use public material. You can start without AWS credentials. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>

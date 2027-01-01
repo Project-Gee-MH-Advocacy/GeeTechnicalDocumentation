@@ -122,7 +122,7 @@ function requireLabels(file, text, labels) {
   }
 }
 
-requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'GEE-OPERATING-CONTRACT.md', 'documentation/LOCAL_DEVELOPMENT.md', '.github/CONTRIBUTING.md', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/architecture/verification.md', 'GET /statistics/summary', 'documentation/ENGINEERING.md'])
+requireLabels('README.md', readme, [branding, question, ...routes, ...answerComponents, 'Fact Checker confidence', 'GEE-OPERATING-CONTRACT.md', 'documentation/LOCAL_DEVELOPMENT.md', '](CONTRIBUTING.md)', 'documentation/PACKAGES.md', 'documentation/architecture/aws.md', 'documentation/architecture/verification.md', 'GET /statistics/summary', 'documentation/ENGINEERING.md'])
 requireLabels('documentation/architecture/service-contract.md', read('documentation/architecture/service-contract.md'),
   [...routes, 'GET /statistics/summary', 'X-Gee-Answer', 'status', 'ask/', 'chat/', 'consent', 'history'])
 requireLabels('documentation/LOCAL_DEVELOPMENT.md', read('documentation/LOCAL_DEVELOPMENT.md'), ['JDK 21', 'node web/run.cjs', 'documentation/scripts/trace-answer.mjs'])
