@@ -97,7 +97,7 @@ bash telemetry/run.sh
 bash beta/monitoring.sh
 ```
 
-The service runner needs a full JDK 21, including the compiler and release files. It runs [36 service contracts and five operational exercises](examples/GeeTestingPlatform.md) against in-memory fixtures. The public agent check uses a simulated adapter. Maintainers with access to [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
+The service runner needs a full JDK 21, including the compiler and release files. It runs [36 service contracts and five operational exercises](examples/GeeTestingPlatform.md) against in-memory fixtures. The public agent check uses a simulated adapter. Maintainers with access to [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
 
 ## Run the full suite
 

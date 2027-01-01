@@ -102,9 +102,9 @@ The [31 December 2026 audit](architecture/aws.md) covers **12 repositories, 19 C
 <summary><strong>Every package, including the two private Java libraries</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=d8ae159021a0">
-  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=205cb15a8f7b">
-  <img src="assets/packages-architecture.svg?v=b63d0903323a" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="assets/packages-mobile.svg?v=79dd399b9bf5">
+  <source media="(max-width: 899px)" srcset="assets/packages-compact.svg?v=b0d599080bf7">
+  <img src="assets/packages-architecture.svg?v=4a92d2ec0db0" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 [Go from a component to its source](PACKAGES.md#follow-the-code)
@@ -162,16 +162,18 @@ Start with the [package guide](PACKAGES.md#follow-the-code) to find the files be
 | [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator) | [Shared deadline and cancellation](examples/GeeAgentOrchestrator.md) |
 | [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry) | [Client and service counts](examples/GeeAgentTelemetry.md) |
 | [GeeAwsInfrastructureCDK](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK) | [Private DEV infrastructure](examples/GeeAwsInfrastructureCDK.md) |
+| [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
 | [GeeFactCheckerOracle](https://github.com/Project-Gee-MH-Advocacy/GeeFactCheckerOracle) | [Claims, evidence and verdicts](examples/GeeFactCheckerOracle.md) |
 | [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication) | [Four-record source finder](examples/GeeFrontendWebApplication.md) |
 | [GeeHorizontalPromptAndRouting](https://github.com/Project-Gee-MH-Advocacy/GeeHorizontalPromptAndRouting) | [Local topic selection](examples/GeeHorizontalPromptAndRouting.md) |
 | [GeeLargeLanguageModelPrompts](https://github.com/Project-Gee-MH-Advocacy/GeeLargeLanguageModelPrompts) | [Generation and audit prompts](ENGINEERING.md#generation-and-audit-contracts) |
 | [GeePrivacySafeguards](https://github.com/Project-Gee-MH-Advocacy/GeePrivacySafeguards) | [Review tickets and counters](examples/GeePrivacySafeguards.md) |
-| [GeePrivateBackend](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend) **Private** | [Website API](architecture/aws.md#public-website) and [private DEV packages](ENGINEERING.md#private-java-packages) |
 | [GeeTechnicalDocumentation](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation) | [Architecture and standards](architecture/system-design.md) |
 | [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) | [Offline website behaviour](examples/GeeTestingPlatform.md) |
 
-The private backend contains two more packages. [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and assets. [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, evidence and verification. Both source links require maintainer access. The [public contracts](architecture/service-contract.md) are available to everyone.
+**Backend migration** · New development and release work belong in **GeeBackendService**. The former public repository, `GeePrivateBackend`, is deprecated. It preserves earlier source revisions, issues and reviews.
+
+The private backend contains two more packages. [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) validates versioned messages and assets. [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) connects prompts, evidence and verification. Both source links require maintainer access. The [public contracts](architecture/service-contract.md) are available to everyone.
 
 <a name="design"></a>
 <a name="target-architecture"></a>
@@ -211,4 +213,4 @@ The [testing platform](PACKAGES.md#testing-infrastructure-and-documentation) che
 | Can the server finish after a reader cancels? | [Shared deadline](ENGINEERING.md#one-deadline-across-three-stages) · [Failure paths and counting](ENGINEERING.md#outcomes-and-failure-paths) |
 | What’s deployed, and how do I check a change? | [Stack inventory](architecture/aws.md#stack-inventory) · [Acceptance cases](quality/acceptance-cases.md) · [Engineering standards](standards/engineering.md) · [Release checks](ENGINEERING.md#release-checks) |
 
-GitHub Actions is paused for public contributions. Include the revision, commands and local results with your change. [Check the documentation](LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)
+GitHub Actions is paused. Run the checks locally. Include the revision, commands and local results with your change. [Check the documentation](LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)

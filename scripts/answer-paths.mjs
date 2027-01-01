@@ -16,7 +16,7 @@ const website = {
 const development = {
   title: 'DEV agent', tag: 'PRIVATE DEV', colour: '#5635A5', tint: '#EEE9FF', bg: '#2C2755',
   steps: [
-    ['GeePrivateBackend', 'Count the start. GeeRpcFormat', 'checks the v1 request.'],
+    ['GeeBackendService', 'Count the start. GeeRpcFormat', 'checks the v1 request.'],
     ['GeeAgentOrchestrator', 'Set one deadline for retrieval,', 'drafting and verification.'],
     ['GeeAgentBusinessLogicImpl', 'Simulated model callbacks draft', 'and audit a fictional answer.'],
     ['GeeFactCheckerOracle', 'Check each claim and citation', 'against the trusted passages.']

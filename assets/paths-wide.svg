@@ -54,7 +54,7 @@
     <path d="M39 129V186m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="39" cy="109" r="15" fill="#EEE9FF"/>
     <text x="39" y="114.5" fill="#5635A5" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0">1</text>
-    <text x="75" y="115" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeePrivateBackend</text>
+    <text x="75" y="115" fill="#5635A5" font-size="22" font-weight="700" text-anchor="start" letter-spacing="-0.35">GeeBackendService</text>
     <text x="75" y="143" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">Count the start. GeeRpcFormat</text>
     <text x="75" y="166" fill="#273C56" font-size="18" font-weight="400" text-anchor="start" letter-spacing="0">checks the v1 request.</text>
     <path d="M39 226V283m-4-5 4 5 4-5" stroke="#5635A5" stroke-opacity=".65" fill="none" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>

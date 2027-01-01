@@ -1,31 +1,34 @@
 #!/usr/bin/env bash
-# Read-only. Requires authenticated GitHub CLI access to all Project Gee repositories.
+# Read only. Repository-level disablement blocks both existing and future workflows.
 set -euo pipefail
 owner=Project-Gee-MH-Advocacy
 repos=(
   GeeAgentMCP GeeAgentOrchestrator GeeAgentTelemetry GeeAwsInfrastructureCDK
-  GeeFactCheckerOracle GeeFrontendWebApplication GeeHorizontalPromptAndRouting
-  GeeLargeLanguageModelPrompts GeePrivacySafeguards GeePrivateBackend
+  GeeBackendService GeeFactCheckerOracle GeeFrontendWebApplication
+  GeeHorizontalPromptAndRouting GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeTechnicalDocumentation GeeTestingPlatform
 )
+# Retain coverage of the former backend without listing it as an active component.
+legacy=(GeePrivateBackend)
 issues=0
-for repo in "${repos[@]}"; do
+for repo in "${repos[@]}" "${legacy[@]}"; do
   api="repos/$owner/$repo/actions"
-  expected=false
-  [[ "$repo" != GeePrivateBackend ]] || expected=true
-  if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '.enabled') ||
-     ! counts=$(gh api --hostname github.com "$api/workflows?per_page=100" \
-       --jq '[.total_count, ([.workflows[] | select(.state == "disabled_manually")] | length),
-         ([.workflows[] | select(.state == "active" and (.path == ".github/workflows/dev-web.yml" or .path == ".github/workflows/dev-workers.yml"))] | length)] | @tsv'); then
-    echo "$repo could not be verified" >&2
+  if ! enabled=$(gh api --hostname github.com "$api/permissions" --jq '.enabled'); then
+    printf '%s  could not verify Actions permissions\n' "$repo" >&2
     issues=1
     continue
   fi
-  read -r total paused dev <<< "$counts"
-  allowed=0
-  [[ "$repo" != GeePrivateBackend ]] || allowed=2
-  printf '%s  enabled=%s  paused=%s/%s\n' "$repo" "$enabled" "$paused" "$total"
-  if [[ "$enabled" != "$expected" || ! "$total" =~ ^[1-9][0-9]*$ || "$dev" != "$allowed" || "$paused" != "$((total-allowed))" ]]; then
+  if ! active=$(gh api --hostname github.com --paginate "$api/workflows?per_page=100" \
+    --jq '.workflows[] | select(.state == "active") | .path'); then
+    printf '%s  could not inspect workflows\n' "$repo" >&2
+    issues=1
+    continue
+  fi
+  printf '%s  enabled=%s\n' "$repo" "$enabled"
+  if [[ -n "$active" ]]; then
+    printf '  Active workflow definitions (subject to repository permissions)\n%s\n' "$active"
+  fi
+  if [[ "$enabled" != false ]]; then
     issues=1
   fi
 done

@@ -69,10 +69,11 @@ The health log group retains seven days, the answer log group 14 days and the si
 
 ### GitHub Actions for DEV web
 
-The web workflow requires private repository visibility. While the repository is public, its build is skipped.
-The backend builds the IAM-protected DEV web app on relevant changes to main or a manual
-main-branch run. GitHub Actions replaces CodeBuild for this path. The build tests fictional requests
-and outputs the SHA-256 of the web handler. Only a successful build unlocks the deployment job.
+**Historical deployment** · Keep GitHub Actions disabled on both backend repositories.
+The previous web workflow requires private visibility and skips builds on public repositories.
+The previous repository built the IAM-protected DEV web app when selected files changed on main
+or a maintainer requested a run. The job tested fictional requests and recorded the web handler’s
+SHA-256 digest before deployment. Copying source does not transfer the AWS role or its trust policy.
 
 The deployment job uses a short-lived AWS identity scoped to the DEV stack. It checks the tested
 source digest and current revision, updates only the inline web handler, and checks the running code.
@@ -82,10 +83,11 @@ job attempts to restore the previous code unless a newer revision has replaced i
 On 31 December 2026 UTC, a push triggered a successful GitHub build and CloudFormation update.
 The running code matched the tested source. The signed request returned HTTP 200 and the anonymous
 request returned HTTP 403. The processing workers, Java agent, Alpha, Gamma and public sites have separate release paths.
+The following audit describes the earlier AWS build path, which has no automatic handoff to DEV.
 
 ### GitHub Actions for DEV workers
 
-Relevant main pushes or a manual main run start a separate Java 21 build. Processing and deployment
+**Historical deployment** · This workflow is paused. It used a separate Java 21 build. Processing and deployment
 tests gate a single ZIP containing seven fictional samples. A separate job checks the revision and
 SHA-256, uses short-lived AWS credentials and pins the encrypted object version. A busy queue or
 unexpected deployed code blocks the change. Keep synthetic submissions paused during runtime changes.
@@ -154,9 +156,9 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Packages and cloud boundaries
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=d8ae159021a0">
-  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=205cb15a8f7b">
-  <img src="../assets/packages-architecture.svg?v=b63d0903323a" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
+  <source media="(max-width: 499px)" srcset="../assets/packages-mobile.svg?v=79dd399b9bf5">
+  <source media="(max-width: 899px)" srcset="../assets/packages-compact.svg?v=b0d599080bf7">
+  <img src="../assets/packages-architecture.svg?v=4a92d2ec0db0" width="100%" alt="Twelve code repositories plus the private business logic and RPC packages grouped by how they connect to the source finder, Java gateway and development agent.">
 </picture>
 
 The [package guide](../PACKAGES.md) follows the public code down to individual files. The source finder uses pinned routing and privacy modules. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.

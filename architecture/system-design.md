@@ -123,12 +123,12 @@ Keep calls in process where a separate network hop would add cost or latency wit
 | GeeAgentOrchestrator          | Request lifetime, ordering, cancellation and fallback       | Authoritative publication of a source            |
 | GeeAgentTelemetry             | Approved aggregates and comparable definitions              | A transcript or proof that an answer is correct  |
 | GeeAwsInfrastructureCDK       | Environment-specific resources and recovery boundaries      | Application decisions or prompts                 |
+| GeeBackendService (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
 | GeeFactCheckerOracle          | Claim support, qualifications and uncertainty               | Individualized clinical or legal decisions       |
 | GeeFrontendWebApplication     | Rendering, keyboard focus, transient state and local search | Permission decisions for protected resources     |
 | GeeHorizontalPromptAndRouting | Clarification, local intent and follow-up behaviour         | Network requests and final evidence decisions    |
 | GeeLargeLanguageModelPrompts  | Ask Gee prompt revisions and separate engineering prompts  | Approval of generated answers or deployments     |
 | GeePrivacySafeguards          | Allowed data, consent rules, clearing and negative tests    | A guarantee that every recipient stores nothing  |
-| GeePrivateBackend (private)   | Protected operations, independent validation and API access | Public exposure of private source or data        |
 | GeeTechnicalDocumentation     | Architecture, contracts, standards and examples            | Application deployment or live service status    |
 | GeeTestingPlatform            | Isolated fixtures and reproducible verification             | Authority to release                             |
 
@@ -137,7 +137,7 @@ Keep engineering prompts outside the patient request path. Review patient-facing
 
 ### Private DEV package boundaries
 
-The [private Java packages](../ENGINEERING.md#private-java-packages) build inside GeePrivateBackend.
+The [private Java packages](../ENGINEERING.md#private-java-packages) build inside GeeBackendService.
 They sit behind the DEV handler. A public browser does not send a synthetic scenario.
 
 ```mermaid

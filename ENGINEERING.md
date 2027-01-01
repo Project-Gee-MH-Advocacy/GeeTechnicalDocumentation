@@ -277,9 +277,9 @@ The DEV build exercises a separate set of libraries with a simulated model. The 
 lists the live functions. The nine-step diagram below describes a proposed integration with the development libraries.
 
 <picture>
-  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=21e693944ebd">
-  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=30a26f9afeb4">
-  <img src="assets/paths-wide.svg?v=974b2ce1abdd" width="100%"
+  <source media="(max-width: 479px)" srcset="assets/paths-mobile.svg?v=b5411dd5bb69">
+  <source media="(max-width: 959px)" srcset="assets/paths-compact.svg?v=0d0c7d423289">
+  <img src="assets/paths-wide.svg?v=7106ca48a7ee" width="100%"
        alt="Java builds. The deployed website service calls Amazon Bedrock to draft and audit. The browser checks proof and Oracle confidence. In private DEV, GeeRpcFormat checks messages, GeeAgentBusinessLogicImpl uses a simulated model and GeeFactCheckerOracle checks the evidence.">
 </picture>
 
@@ -376,7 +376,7 @@ A startup `status` request checks availability without sending a question. It st
 
 ## Java development stack
 
-The Java 21 agent in **GeePrivateBackend** runs fictional scenarios through a simulated model.
+The Java 21 agent in **GeeBackendService** runs fictional scenarios through a simulated model.
 The handler counts a start before validating the input and schedules an aggregate export even when
 validation fails. The [two private packages](#private-java-packages) build separately from the handler.
 
@@ -393,13 +393,13 @@ In `cancel` it stops before returning an answer.
 
 ### Private Java packages
 
-Both packages live under `agent/` in **GeePrivateBackend**. The source links below require repository access.
+Both packages live under `agent/` in **GeeBackendService**. The source links below require repository access.
 Anyone can run the [public adapter tests](LOCAL_DEVELOPMENT.md#test-a-package) with Bash and JDK 21.
 
 | Package | Contract | Run from the backend root |
 | --- | --- | --- |
-| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) | Loads the reviewed prompt pair, coordinates drafting and verification, and withholds unsupported answers. | `bash agent/build.sh --logic-only` |
-| [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/GeeRpcFormat/README.md) | Version 1.0.0 bundles JSON Schema and Java checks for messages, typed assets, evidence and totals. | `bash agent/build.sh --rpc-only` |
+| [GeeAgentBusinessLogicImpl](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeAgentBusinessLogicImpl/README.md) | Loads the reviewed prompt pair, coordinates drafting and verification, and withholds unsupported answers. | `bash agent/build.sh --logic-only` |
+| [GeeRpcFormat](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/GeeRpcFormat/README.md) | Version 1.0.0 bundles JSON Schema and Java checks for messages, typed assets, evidence and totals. | `bash agent/build.sh --rpc-only` |
 
 **Try a version boundary.** A DEV caller sends `{"version":1,"scenario":"map"}`. The handler checks the
 selection, loads the fictional passages and verifies the draft. Only a supported result carries answer text.
@@ -501,10 +501,11 @@ The public Java adapter accepts fictional cases. It does not need the private ho
 
 ## Release checks
 
-**DEV deployments** · The backend has two enabled workflows for [DEV web](architecture/aws.md#github-actions-for-dev-web)
+**DEV deployments** · The former backend had separate workflows for [DEV web](architecture/aws.md#github-actions-for-dev-web)
 and [four synthetic workers](architecture/aws.md#github-actions-for-dev-workers). Each has its own build,
-AWS role and live checks. The [settings audit](scripts/check-actions-pause.sh) requires both workflows,
-four disabled backend workflows and eleven disabled repositories. Keep all other workflows paused.
+AWS role and live checks. Both workflows are paused. The [settings audit](scripts/check-actions-pause.sh)
+requires Actions to be disabled on all active repositories and the deprecated public backend.
+The repository move leaves the AWS trust policies unchanged.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
 [pinned browser example](#run-the-example). Record the revision, commands and skipped checks.
@@ -519,9 +520,10 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 [DEV operator checks](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/b2bfc4af54ef8cf46a182b6965a9c57f630a4e05/scripts/test-dev.sh) to simulate
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
-Maintainers with access to all 12 repositories can run [the read-only audit](scripts/check-actions-pause.sh)
-with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It reads both repository permissions and workflow states.
-Review differences, empty workflow lists and access errors without changing permissions.
+Maintainers with access to the 12 active repositories and the former backend can run [the read-only audit](scripts/check-actions-pause.sh)
+with `bash scripts/check-actions-pause.sh` and an authenticated GitHub CLI. It checks each repository’s Actions setting and lists
+active workflow definitions. An enabled repository or an unreadable check fails the audit. Seeing
+zero recent runs is insufficient to establish that Actions is disabled.
 
 | Website stage | What it checks |
 | --- | --- |

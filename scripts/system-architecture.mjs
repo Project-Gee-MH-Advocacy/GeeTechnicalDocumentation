@@ -99,7 +99,7 @@ const sections = [
       ['pkg','GeeHorizontalPromptAndRouting','Topic and clarification'],
       ['pkg','GeePrivacySafeguards','One-use confirmation']],
     ['Public answer service   ·   Java 21 on AWS Lambda', false,
-      ['pkg','GeePrivateBackend','Site and Java gateway'],
+      ['pkg','GeeBackendService','Site and Java gateway'],
       ['Lambda','gee-find-answer','Draft with Bedrock'],
       ['Lambda','gee-fact-check','Review with Bedrock']],
     ['Private DEV host   ·   Simulated model', false,

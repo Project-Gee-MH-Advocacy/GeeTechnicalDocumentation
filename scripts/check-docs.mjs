@@ -150,12 +150,12 @@ if (inventory.length < 12 || new Set(components).size !== inventory.length ||
     [...inventory].sort().join('|') !== components.join('|')) {
   errors.push('README.md → list each repository in the pause audit exactly once in alphabetical order')
 }
-if (!/^\| \[GeePrivateBackend\]\([^)]+\) \*\*Private\*\*/m.test(componentIndex)) {
+if (!/^\| \[GeeBackendService\]\([^)]+\) \*\*Private\*\*/m.test(componentIndex)) {
   errors.push('README.md → identify the private repository')
 }
 const privatePackages = ['GeeAgentBusinessLogicImpl', 'GeeRpcFormat']
 for (const name of privatePackages) {
-  requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeePrivateBackend/blob/main/agent/${name}/README.md)`])
+  requireLabels('README.md', readme, [`[${name}](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/${name}/README.md)`])
 }
 const aws = read('architecture/aws.md')
 const snapshot = JSON.parse(read('architecture/stack-counts.json'))
@@ -211,7 +211,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (name.startsWith('paths-')) {
     requireLabels(file, visible, [
-      branding, 'ProjectGee.com', 'DEPLOYED', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeePrivateBackend', ...privatePackages, ...answerComponents
+      branding, 'ProjectGee.com', 'DEPLOYED', 'Oracle confidence', 'PRIVATE DEV', 'Simulated model', 'Java 21', 'GeeBackendService', ...privatePackages, ...answerComponents
     ])
     if (svg !== renderPaths(name.slice('paths-'.length))) {
       errors.push(`${file} → regenerate with node scripts/answer-paths.mjs`)

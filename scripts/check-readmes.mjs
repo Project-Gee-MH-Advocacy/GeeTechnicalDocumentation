@@ -29,10 +29,10 @@ const index = overview.split('### Repository index')[1]?.split(/^##+ /m)[0] || '
 const roots = new Map([[guide, here]])
 for (const [, name, href] of index.matchAll(/^\| \[(Gee\w+)\]\(([^)]+)\)/gm)) {
   if (href !== org + name) errors.add('Check the repository link for ' + name)
-  if (name !== guide && name !== 'GeePrivateBackend') roots.set(name, resolve(here, '..', name))
+  if (name !== guide && name !== 'GeeBackendService') roots.set(name, resolve(here, '..', name))
 }
 if (roots.size < 2) errors.add('No packages found in the repository index')
-if (process.argv.includes('--include-private')) roots.set('GeePrivateBackend', resolve(here, '../GeePrivateBackend'))
+if (process.argv.includes('--include-private')) roots.set('GeeBackendService', resolve(here, '../GeeBackendService'))
 
 const queue = new Set()
 for (const [name, root] of roots) {
@@ -58,7 +58,7 @@ for (const file of queue) {
       const match = path.slice(org.length).match(/^(Gee\w+)(?:\/blob\/main\/(.+\.md))?\/?$/)
       if (!match) continue
       if (!roots.has(match[1])) {
-        if (match[1] !== 'GeePrivateBackend') errors.add(file + ' → unknown repository ' + href)
+        if (match[1] !== 'GeeBackendService') errors.add(file + ' → unknown repository ' + href)
         continue
       }
       target = resolve(roots.get(match[1]), match[2] || 'README.md')
