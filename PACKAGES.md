@@ -78,6 +78,6 @@ A routing fix can pass its own tests while the source finder still uses the earl
 
 ## Repository history
 
-[GeeAgentFactCheckerArchive](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactCheckerArchive) is a public historical copy for reproducing earlier builds. Use [GeeAgentFactChecker](examples/GeeAgentFactChecker.md) for all new work. The historical copy stays outside the 11 active repositories.
+`GeeAgentFactCheckerArchive` was deleted on 31 December 2026. Use [GeeAgentFactChecker](examples/GeeAgentFactChecker.md) for evidence checks. To reproduce the backend build, use the revision in [agent/sources.lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock).
 
 Browser routing now lives in the [private prompts repository](examples/GeeLargeLanguageModelPrompts.md). Older frontend revisions that fetch the removed repository need a matching local snapshot or a move to the [current lock](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication/blob/main/modules.lock). The backend now lives in [GeeBackendService](README.md#inside-geebackendservice).

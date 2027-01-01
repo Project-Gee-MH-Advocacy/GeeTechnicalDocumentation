@@ -513,8 +513,8 @@ updates [this copy](contract/Gee-Operating-Contract.md) automatically. It compar
 checks hourly for missed changes. Direct edits to the copy will be replaced. Actions stays off in this repository.
 
 Test the audit offline with `bash scripts/test-actions-pause.sh`. The thirteen cases cover repository visibility,
-repository shutdown with both DEV jobs active, a missing or additional job, an enabled history repository, a public
-prompt catalogue and an unavailable API. GeeAgentFactChecker has no workflows. Its empty workflow list passes
+repository shutdown with both DEV jobs active, missing or additional jobs and unavailable repositories.
+The audit skips the deleted archive and fails if it cannot read GeeAgentFactChecker. Its empty workflow list passes
 only when GitHub confirms that Actions is disabled. Check both repository and workflow settings after any move.
 
 **Other checks** · Use the [local checks](standards/documentation.md#51-check-this-repository) and
@@ -531,7 +531,7 @@ A GitHub branch records source history. Verify the deployed revision and artifac
 nine invocations without accessing AWS. Only the map scenario can return answer text.
 
 Maintainers can run [the read-only audit](scripts/check-actions-pause.sh) with `bash scripts/check-actions-pause.sh`
-and an authenticated GitHub CLI. It checks the 11 active repositories and the [Fact Checker history repository](PACKAGES.md#repository-history).
+and an authenticated GitHub CLI. It checks the 11 active repositories listed in the [repository index](README.md#repository-index).
 It checks visibility, the default branch and the expected workflow states. Missing access, an unexpected
 workflow or a change to the backend’s action allowlist or pinning policy fails the check. It never changes permissions.
 

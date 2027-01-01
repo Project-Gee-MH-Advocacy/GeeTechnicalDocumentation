@@ -16,9 +16,9 @@ case "$*" in
     if [[ $CASE == extra ]]; then printf 'active\t.github/workflows/agent.yml\n'; fi ;;
   *GeeBackendService*)
     if [[ $CASE == backend_private ]]; then echo private/main; else echo public/main; fi ;;
-  *GeeAgentFactCheckerArchive/actions/permissions*)
-    if [[ $CASE == history ]]; then echo true; else echo false; fi ;;
+  *GeeAgentFactCheckerArchive*) echo 'Audit queried a deleted repository' >&2; exit 1 ;;
   *GeeAgentFactChecker/actions/permissions*)
+    if [[ $CASE == checker_missing ]]; then exit 1; fi
     if [[ $CASE == checker_enabled ]]; then echo true; else echo false; fi ;;
   *GeeAgentFactChecker/actions/workflows*)
     if [[ $CASE == checker_unreadable ]]; then exit 1; fi
@@ -38,7 +38,7 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing no_contract extra history backend_private privacy_public prompts_public unreadable checker_enabled checker_unreadable checker_active; do
+for scenario in off missing no_contract extra checker_missing backend_private privacy_public prompts_public unreadable checker_enabled checker_unreadable checker_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1

@@ -8,8 +8,6 @@ repos=(
   GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeTechnicalDocumentation GeeTestingPlatform
 )
-# This public repository preserves prior builds and stays outside the active index.
-repos+=(GeeAgentFactCheckerArchive)
 issues=0
 for repo in "${repos[@]}"; do
   api="repos/$owner/$repo/actions"

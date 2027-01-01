@@ -176,9 +176,16 @@ for (const {name,owner} of internal) {
   if (!components.includes(owner)) errors.push(name + ' → unknown host repository')
   requireLabels('README.md', readme, ['['+name+']('+org+owner+'/blob/main/agent/'+name+'/README.md)'])
 }
-for (const {name,successor} of catalogue.history) {
-  if (!components.includes(successor) || !audit.includes(name)) errors.push(name+' → check history and workflow audit')
-  requireLabels('PACKAGES.md', read('PACKAGES.md'), ['['+name+']('+org+name+')',successor])
+for (const {name,successor,status} of catalogue.history) {
+  const packages = read('PACKAGES.md')
+  if (!components.includes(successor)) errors.push(name+' → unknown successor')
+  if (status === 'deleted') {
+    if (audit.includes(name) || packages.includes(org+name)) errors.push(name+' → remove deleted repository from audit and links')
+    requireLabels('PACKAGES.md', packages, ['`'+name+'`',successor])
+  } else {
+    if (!audit.includes(name)) errors.push(name+' → check history and workflow audit')
+    requireLabels('PACKAGES.md', packages, ['['+name+']('+org+name+')',successor])
+  }
 }
 const directory = [...read('PACKAGES.md').matchAll(/^\| \[(Gee\w+)\]\(/gm)].map(m => m[1]).sort()
 if (directory.join('|') !== items.map(i => i.name).sort().join('|')) {

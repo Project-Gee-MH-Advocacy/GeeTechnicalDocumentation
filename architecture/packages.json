@@ -99,7 +99,7 @@
   "history": [
     {
       "name": "GeeAgentFactCheckerArchive",
-      "visibility": "public",
+      "status": "deleted",
       "successor": "GeeAgentFactChecker"
     }
   ]
