@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=71f2efdb6869">
-  <img src="../assets/topology-wide.svg?v=0ed98921adfd" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. The nurse reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=f474a6dac68e">
+  <img src="../assets/topology-wide.svg?v=d57693f1214f" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. The nurse reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -101,7 +101,7 @@ The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackend
 
 The nurse’s role is to review low-confidence answers. The engineer develops and tests the agent. The [public portal](https://developer-platform.projectgee.com/) shows service checks and public development work. It has no patient records or answer review queue.
 
-The browser reads public repositories, pull requests and deployment records directly from GitHub. A regional REST API serves the page, checks Production and Preprod pages and reads public statistics. A page check only confirms that the page responded. The map shows the [portal design](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/207a0f803a2be7891f7c3974e79d67f22e2f387c/infra/portal.ts) alongside the previews. The dated [stack inventory](#stack-inventory) excludes the portal stack.
+The browser reads public repositories and pull requests directly from GitHub. A regional REST API serves the page, checks Production and Preprod pages and reads public statistics. A page check only confirms that the page responded. The [portal](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/1aa9a98ae295909e711246f0ed7cf929af9ea078/infra/portal.ts) uses a separate read-only Lambda to identify the Production release. The dated [stack inventory](#stack-inventory) excludes the portal stack.
 
 ## Delivery and operations
 

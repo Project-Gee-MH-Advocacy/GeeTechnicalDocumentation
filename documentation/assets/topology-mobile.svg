@@ -216,8 +216,8 @@
 <circle cx="280" cy="293" r="4.2" fill="#bfd0e3"/>
 <g transform="translate(116 352)" fill="none" stroke="#c6d8ef" stroke-width="4"><circle cx="-15" cy="-17" r="7"/><circle cx="-15" cy="18" r="7"/><circle cx="15" cy="-17" r="7"/><path d="M-15-10V11M15-10Q15 3-1 3Q-15 3-15 12"/></g>
 <text x="116" y="401" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">GitHub API</text>
-<text x="116" y="425" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">Public code, changes</text>
-<text x="116" y="450" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">and deployments</text>
+<text x="116" y="425" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">Public repositories</text>
+<text x="116" y="450" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">and pull requests</text>
 <use href="#icon-APIGateway" x="416" y="326" width="52" height="52"/>
 <text x="442" y="401" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">API Gateway</text>
 <text x="442" y="425" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">REST API</text>
