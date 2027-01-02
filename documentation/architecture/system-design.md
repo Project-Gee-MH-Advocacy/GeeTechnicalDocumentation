@@ -11,6 +11,15 @@
   <a href="../../README.md#packages">Packages</a>
 </p>
 
+## System architecture
+
+<picture>
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=c75ba9b324d0">
+  <img src="../assets/topology-wide.svg?v=8269314deb04" width="100%" alt="Project Gee on AWS. API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+</picture>
+
+[Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)
+
 The [AWS inventory](aws.md) records the deployed routes and the retirement of the former companion site. The patient site provides information and support without an
 account. The companion site reference preserves earlier entry choices and access rules. The design keeps shared public content
 consistent while preventing the public experience from depending on protected records.
@@ -49,7 +58,7 @@ sequenceDiagram
     end
 ```
 
-At the December inspection the [renderer](aws.md#lambda-runtime-inventory) ran on Python 3.13. The repository includes a Java 21 replacement. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
+At the January inspection the [renderer](aws.md#lambda-runtime-inventory) ran on Python 3.13. The repository includes a Java 21 replacement. Amazon S3 holds the approved site artifact. Amazon DynamoDB supports
 aggregate counters. The template may already be cached. A page response includes a per-response content security
 policy and does not require a patient account. A missing path and a temporary service failure need different
 responses. Neither should echo raw request data or an implementation exception.
@@ -163,7 +172,7 @@ Keep calls in process where a separate network hop would add cost or latency wit
   - **Owns** — Isolated fixtures and reproducible verification
   - **Does not own** — Authority to release
 
-The table covers the repositories in the 31 December build. The [repository index](../../README.md#repository-index) also lists the new repositories for business logic and RPC contracts. The [build guide](../PACKAGES.md#build-dependencies) identifies which revisions each consumer uses.
+The list covers the repositories in the 31 December build. See [packages and cloud boundaries](aws.md#packages-and-cloud-boundaries) for the January review and the [build guide](../PACKAGES.md#build-dependencies) for the revisions each consumer uses.
 Keep engineering prompts outside the patient request path. Review patient-facing guidance separately.
 
 ### Private DEV package boundaries

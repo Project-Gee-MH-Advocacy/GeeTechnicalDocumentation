@@ -11,4 +11,8 @@ The generator embeds the bytes so a reader can open the diagram offline. The Bed
 Knowledge Bases. Service Quotas uses the AWS Management and Governance category icon because this set has
 no separate Service Quotas artwork. Every service has a visible text label.
 
+The [AWS system map](../scripts/topology.mjs) reuses the AWS logo from the [existing mark](hosted-on-aws.svg)
+and embeds one copy of each service icon per SVG. The AWS logo belongs to Amazon Web Services.
+The separate [flow diagrams](../scripts/system-architecture.mjs) preserve the earlier walkthrough.
+
 [System map](../../README.md#system-architecture) · [AWS inventory](../architecture/aws.md)

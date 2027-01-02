@@ -5,6 +5,7 @@ import { headings, prose, repositoryEntries } from './markdown.mjs'
 import { renderPaths } from './answer-paths.mjs'
 import { icons } from './icons.mjs'
 import { renderArchitecture, sizes, views } from './system-architecture.mjs'
+import { renderTopology } from './topology.mjs'
 import { dirname, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -44,7 +45,8 @@ const read = path => readFileSync(join(root, path), 'utf8')
 
 // A new URL keeps a cached diagram from describing an older version of the README.
 const versioned = (file, from = '') => file + '?v=' + createHash('sha256').update(read(join(from, file))).digest('hex').slice(0, 12)
-const diagramPages = ['README.md', 'documentation/ENGINEERING.md', 'documentation/architecture/aws.md']
+const design = 'documentation/architecture/system-design.md'
+const diagramPages = ['README.md', 'documentation/ENGINEERING.md', 'documentation/architecture/aws.md', design]
 if (process.argv.includes('--refresh-images')) {
   for (const page of diagramPages) {
     const original = read(page)
@@ -96,17 +98,17 @@ for (const [file, { body }] of pages) {
 }
 
 const readme = pages.get('README.md').body
-// The first link on each numbered line should lead to the next section.
+// The first entry links back to the map. The rest follow in reading order.
 // Inline links to subsections are welcome, but don't count as another entry.
 const sections = [...readme.matchAll(/^## (.+)$/gm)]
-const firstSection = sections[1]?.index ?? readme.length
-const contents = readme.slice(sections[0]?.index ?? 0, firstSection)
+const indexedSections = sections.filter((_, i) => i !== 1)
+const contents = readme.slice(sections[1]?.index ?? 0, sections[2]?.index)
 const entries = [...contents.matchAll(/^\d+\. \[([^\]]+)\]\(#([^)]+)\)/gm)]
-if (sections[0]?.[1] !== 'Table of contents' || !entries.length || entries.length !== sections.length - 1) {
-  errors.push('README.md → put a numbered table of contents before all other level-two headings')
+if (sections[1]?.[1] !== 'Table of contents' || !entries.length || entries.length !== indexedSections.length) {
+  errors.push('README.md → put a numbered table of contents immediately after the system map')
 } else {
   for (const [i, [, label, target]] of entries.entries()) {
-    const [heading, title] = sections[i + 1]
+    const [heading, title] = indexedSections[i]
     if (label !== title || !headings(heading).has(target)) {
       errors.push('README.md → contents entry ' + (i + 1) + ' should link to “' + title + '”')
     }
@@ -144,6 +146,7 @@ else requireLabels('documentation/LOCAL_DEVELOPMENT.md', read('documentation/LOC
 
 if (revision) requireLabels('documentation/ENGINEERING.md', read('documentation/ENGINEERING.md'), ['GeeTestingPlatform/blob/' + revision + '/web/consent.cjs'])
 const layouts = [
+  'topology-wide', 'topology-mobile',
   'paths-wide', 'paths-compact', 'paths-mobile',
   ...['system', ...views].flatMap(part => sizes.map(size => part + '-' + size)),
   'request-flow', 'request-compact', 'request-mobile'
@@ -222,6 +225,13 @@ for (const { name, scope, types } of snapshot.stacks) {
   total += n
 }
 requireLabels('README.md', readme, [platform.size + ' CloudFormation stacks', total + ' stack resources'])
+if (sections[0]?.[1] !== 'System architecture' || !readme.slice(sections[0].index, sections[1]?.index).includes('topology-wide.svg')) {
+  errors.push('README.md → lead with the AWS service map before the table of contents')
+}
+requireLabels('documentation/architecture/aws.md', aws, [
+  '**All ' + platform.size + ' stacks**', '**' + total + '**',
+  counts.get('ApiGateway::Method') + ' methods', ...expectedIndex
+])
 requireLabels('documentation/architecture/aws.md', aws, [platform.size + ' Project Gee CloudFormation stacks', total + ' managed resources',
   counts.get('Lambda::Function') + ' Lambda functions', counts.get('ApiGatewayV2::Route') + ' route records',
   counts.get('IAM::Role') + ' IAM roles', counts.get('Logs::LogGroup') + ' log groups', counts.get('CloudWatch::Alarm') + ' alarms'])
@@ -241,6 +251,7 @@ for (const name of ['project-gee', ...layouts]) {
   if (family === 'system') requireLabels('README.md', readme, ['(' + file + ')'])
   else {
     const expected = family === 'request' || family === 'paths' ? ['documentation/ENGINEERING.md']
+      : family === 'topology' ? ['README.md', 'documentation/architecture/aws.md', design]
       : family === 'project' ? ['README.md'] : ['README.md','documentation/architecture/aws.md']
     for (const page of expected) {
       if (!images.has(page + ':' + url)) errors.push(page + ' → expected ' + url + '. Run node documentation/scripts/check-docs.mjs --refresh-images')
@@ -255,6 +266,17 @@ for (const name of ['project-gee', ...layouts]) {
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
     requireLabels(file, visible, ['Project Gee', 'PATIENT RIGHTS IN B.C.'])
+    continue
+  }
+  if (family === 'topology') {
+    requireLabels(file, visible, ['System architecture', 'AWS Cloud', snapshot.region, snapshot.asOf,
+      platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
+      'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
+    requireLabels(file, svg, ['id="aws-logo"', 'id="browser"', 'id="answer-service"', 'id="supporting-services"'])
+    if (svg !== renderTopology(name.split('-')[1])) {
+      errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
+    }
     continue
   }
   if (name.startsWith('paths-')) {

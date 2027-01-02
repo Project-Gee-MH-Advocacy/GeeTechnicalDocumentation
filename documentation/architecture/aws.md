@@ -11,15 +11,25 @@
   <a href="../../README.md#packages">Packages</a>
 </p>
 
-[Full map](../assets/system-architecture.svg) · [Public website](#public-website) · [Lambda runtimes](#lambda-runtime-inventory) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
+[Full map](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Public website](#public-website) · [Lambda runtimes](#lambda-runtime-inventory) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
 
-**31 December 2026 · Canada Central (`ca-central-1`).** The original stack inventory recorded 19 Project Gee CloudFormation stacks
-with 254 managed resources, including previews, retired services and development tools. A later inspection found four
-API integrations. The website diagram combines those routes with the [1 January source review](verification.md).
-The other cloud views retain the December snapshot. Arrows show request or event flow. Unconnected cards group related components.
+**1 January 2027 · Pacific time.** Across 18 enabled regions, the review found **21 Project Gee CloudFormation stacks**
+and **302 managed resources** in Canada Central (`ca-central-1`). The map groups resources by purpose. A solid arrow
+links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
-**Evidence limit.** The January review checked builds and public pages. No new AWS configuration, schedule, runtime,
-stack count or deployed code digest was verified. Confirm those directly before planning a release.
+<picture>
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=c75ba9b324d0">
+  <img src="../assets/topology-wide.svg?v=8269314deb04" width="100%" alt="Project Gee on AWS. API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+</picture>
+
+**What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
+The first inventory had 19 stacks and 254 records. The answer stack grew by nine records, public statistics added five,
+and the Preprod address for Gamma added 34. The [older diagrams](../assets/system-architecture.svg) below explain flows
+and retain their original dates. Use the [inventory](#stack-inventory) for counts.
+
+**Scope.** The review compared deployed templates, routes, function configurations and timers with the source.
+It did not read user data, invoke a model, test a release or match the deployed binaries to a Git revision.
+The [source and browser checks](verification.md) are separate evidence.
 
 ## Public website
 
@@ -46,6 +56,11 @@ stack count or deployed code digest was verified. Confirm those directly before 
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
 
+**Two answer revisions.** The deployed template groups seven Lambda functions behind one route.
+One router selects a revision. Each revision has a Java gateway, a draft worker and a fact checker.
+The two gateways share a DynamoDB table. The template gives the workers permission to invoke Bedrock.
+The gateway role can check the inference profile and invoke its workers.
+
 **Selecting a gateway.** The [Java router in source](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/b0a62deb8177194aab3cbde8a0a0ad68575bbfea/outputs/AWS/gee-com/ai/Router.java)
 checks the origin, page revision and request type. It passes the minimum fields to one matching target.
 It needs an enabled chat revision for approved messages and never replays failed calls.
@@ -63,7 +78,7 @@ The DynamoDB table in the answer stack supports readiness and counting. Page and
 
 ### Lambda runtime inventory
 
-On 31 December 2026 (Pacific time), a separate check of the latest Lambda configurations across 18 enabled regions found **26 Project Gee functions**, all in Canada Central. The route list above uses the API mappings and integrations from this check. The older [stack inventory](#stack-inventory) predates the second answer revision, router and statistics endpoint.
+On 1 January 2027 (Pacific time), Lambda listed **26 Project Gee functions** across 18 enabled regions, all in Canada Central. The [stack inventory](#stack-inventory) accounts for all 26. The route list uses API Gateway domain mappings, routes and integration targets.
 
 - **Runtime** — Java 21
   - **Functions** — 11
@@ -83,6 +98,10 @@ The counts describe configured functions, including previews and retired endpoin
 The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) builds changes locally. Before switching traffic, check the packaged handler, immutable object version, role and active page revision. Rehearse rollback and verify the current page, an older tab and the new revision. Recheck the deployed runtime and code digest after each change.
 
 ## Delivery and operations
+
+**Two previews, three addresses.** Alpha and Gamma each serve their own S3 snapshot.
+The Preprod hostname maps to a regional REST API. Its 20 methods forward GET and HEAD for ten paths to Gamma.
+It has no separate renderer, snapshot or answer worker. Compare the [CDK definition](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/main/lib/preprod-stack.ts) with the HTTP APIs in the earlier flow below.
 
 <picture>
   <source media="(max-width: 499px)" srcset="../assets/operations-mobile.svg?v=9e210a9100ef">
@@ -204,7 +223,7 @@ This review did not change AWS resources or send a request to the DEV applicatio
 </picture>
 
 - **Fixture processing.** Text, image, audio and video each have an SQS queue, dead-letter queue, Lambda worker and event-source mapping. GuardDuty provides malware protection on the fixture store. Workers use versioned S3 objects and DynamoDB job state. Audio and video can start Amazon Transcribe jobs. EventBridge routes completion events back to the processors.
-- **Reference search.** One active Bedrock knowledge base has one available S3 data source and S3 Vectors storage. The S3 Vectors inventory showed one vector bucket and one index. These service objects sit outside the 254 CloudFormation resources. The audit did not read the corpus or run a query.
+- **Reference search.** One active Bedrock knowledge base has one available S3 data source and S3 Vectors storage. The S3 Vectors inventory showed one vector bucket and one index. These service objects sit outside the 302 CloudFormation resources. The audit did not read the corpus or run a query.
 - **Development app and model trials.** A separate Lambda URL, application store, file bucket and configuration support development. The Sonnet stack contains a chat function and a watcher. Its permissions include Amazon SES notification capability. A verified identity alone cannot demonstrate delivery.
 - **Synthetic build.** CodeCommit, CodePipeline and CodeBuild have their own artifact bucket, encryption and roles. They are separate from GitHub Actions and from the website promotion functions.
 - **Operations.** Log metric filters, alarms, an EventBridge notification rule and an SQS alert queue support the development dashboard. AWS Backup has a plan, selection and vault. Recovery requires a separate restore test.
@@ -218,7 +237,12 @@ This review did not change AWS resources or send a request to the DEV applicatio
   <img src="../assets/packages-architecture.svg?v=c5168c7d53d6" width="100%" alt="Eleven public repositories and two Java packages inside GeeBackendService. GeeLargeLanguageModelPrompts supplies the browser router and model instructions.">
 </picture>
 
-The [package map](../../README.md#repository-index) separates repository access from deployment. The two internal Java packages share the public backend checkout. The public CDK repository describes a private DEV function. The source finder pins browser modules from GeeLargeLanguageModelPrompts and GeePrivacySafeguards. The separate private development build uses versioned messages, the orchestrator, paired prompts, evidence rules and telemetry. The local MCP metadata client is independent. A package in this diagram does not imply a deployed function of the same name.
+The diagram above preserves the December build. The [current repository index](../../README.md#repository-index) and the [backend lockfile](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock) show where the code lives now.
+
+- **Website.** GeeBackendService owns the renderer, public API, answer handlers, deployment templates and health monitor. GeeFrontendWebApplication builds the source finder with browser modules from GeeLargeLanguageModelPrompts and GeePrivacySafeguards.
+- **DEV agent.** GeeRpcFormat still lives in the backend. GeeAgentBusinessLogicImpl now has its own repository. The DEV build pins it alongside GeeAgentOrchestrator, GeeAgentFactChecker, GeeAgentTelemetry, the prompts and test fixtures. The build packages the agent libraries into one JAR.
+- **Infrastructure.** GeeAwsInfrastructureCDK defines the Preprod address and a separate private Java DEV agent. The latter is a source design. The January inventory found the IAM-protected Node.js web function and four Java media workers in DEV. It did not find a separate CDK agent stack.
+- **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools describes a planned developer portal.
 
 ## Stack inventory
 
@@ -232,7 +256,10 @@ The entries below count CloudFormation resource records by function. Names are d
   - **Resources** — 14
 - **Stack role** — Answer service
   - **Scope** — Public website
-  - **Resources** — 13
+  - **Resources** — 22
+- **Stack role** — Public statistics
+  - **Scope** — Public website
+  - **Resources** — 5
 - **Stack role** — Health check
   - **Scope** — Public website
   - **Resources** — 8
@@ -251,6 +278,9 @@ The entries below count CloudFormation resource records by function. Names are d
 - **Stack role** — Gamma preview
   - **Scope** — Website delivery
   - **Resources** — 12
+- **Stack role** — Preprod address for Gamma
+  - **Scope** — Website delivery
+  - **Resources** — 34
 - **Stack role** — Alpha release storage
   - **Scope** — Website delivery
   - **Resources** — 4
@@ -281,11 +311,11 @@ The entries below count CloudFormation resource records by function. Names are d
 - **Stack role** — Model watch
   - **Scope** — Development
   - **Resources** — 11
-- **Stack role** — **All 19 stacks**
+- **Stack role** — **All 21 stacks**
   - **Scope** — **Canada Central**
-  - **Resources** — **254**
+  - **Resources** — **302**
 
-**How to read the total.** The original 254 records include 21 Lambda functions, five HTTP APIs, 21 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 32 IAM roles, 23 log groups and 17 alarms. The website accounted for three of the 21 route records. The regional API accounted for 15, the two previews and retired API for one each. The counts describe infrastructure, not traffic or answer quality.
+**How to read the total.** The 302 records include 26 Lambda functions, five HTTP APIs, 22 route records, eight S3 buckets, eight DynamoDB tables, nine queues, 37 IAM roles, 23 log groups and 17 alarms. The main website accounts for four HTTP routes, the regional API for 15, and the two previews and retired API for one each. The Preprod REST API has 20 methods counted separately from HTTP routes.
 
 ## Account context
 
@@ -295,13 +325,13 @@ The entries below count CloudFormation resource records by function. Names are d
   <img src="../assets/context-architecture.svg?v=03cd9de98a20" width="100%" alt="The AWS inventory also includes default network, Athena, MemoryDB and X-Ray resources outside the reader request.">
 </picture>
 
-Service listings also found shared or independently created resources. Counts below overlap the stacks. Do not add them to 254.
+Service listings also found shared or independently created resources. Counts below overlap the stacks. Do not add them to 302.
 
 - **Account-level observation** — 11 standard S3 buckets, nine with versioning enabled
   - **How it relates to the platform** — Eight stack buckets plus storage associated with audit logs, templates and the development collection. S3 Vectors has a separate API.
-- **Account-level observation** — 19 KMS keys
-  - **How it relates to the platform** — 16 customer-managed and three AWS-managed. The stacks declare 11 keys.
-- **Account-level observation** — Three issued ACM certificates in use
+- **Account-level observation** — 20 KMS keys
+  - **How it relates to the platform** — 16 customer-managed and four AWS-managed. The stacks declare 11 keys.
+- **Account-level observation** — Four issued Gee ACM certificates in use in Canada Central. One additional certificate in US East (N. Virginia) showed no use.
   - **How it relates to the platform** — HTTPS for custom domains. Both current public hostnames route directly to API Gateway. The account returned zero CloudFront distributions and zero Route 53 hosted zones. External DNS ownership was outside this audit.
 - **Account-level observation** — Five CloudWatch dashboards, two defined by these stacks
   - **How it relates to the platform** — Public activity, gateway, answer and development views. The dashboard count differs from the alarm count.
@@ -317,7 +347,7 @@ Service listings also found shared or independently created resources. Counts be
 1. Record the date, account scope and default-branch revisions. Compare [the package map](../PACKAGES.md) with the organization’s software repositories. Exclude unrelated personal archives.
 2. Discover enabled regions with EC2 `DescribeRegions`. Check CloudFormation stacks, Lambda functions, API Gateway v2 APIs, tagged resources and Resource Explorer indexes in each. This pass covered 18 enabled regions. All Project Gee stacks, functions and HTTP APIs appeared in Canada Central.
 3. List every stack’s resources, including pagination, and group by type. Compare the result with the [count file](stack-counts.json). Inspect templates and deployed function configurations independently of source. Review domains, mappings, stages, integrations, runtimes, schedules, rules and targets.
-4. Reconcile the regional Resource Explorer view with service APIs. Its regional search returned 251 indexed entries. A broader search included five global dashboards as well. Indexed entries and stack records have different boundaries. Recheck storage, databases, queues, backups, model resources, build tools, identities, certificates, logs and alarms. Inspect global services separately.
-5. Publish only functional roles, states and counts. Keep identifiers, credentials, customer data and operational payloads out of public documentation. Update the [diagram generator](../scripts/system-architecture.mjs), [icon provenance](../assets/ICONS.md) and [documentation checks](../LOCAL_DEVELOPMENT.md#check-the-documentation) together.
+4. Reconcile the regional Resource Explorer view with service APIs. The Canada Central search returned 320 entries across the account, including resources outside Gee. Recheck storage, databases, queues, backups, model resources, build tools, identities, certificates, logs and alarms. Inspect global services separately. Check REST methods and base paths as well as HTTP API routes.
+5. Publish only functional roles, states and counts. Keep identifiers, credentials, customer data and operational payloads out of public documentation. Update the [topology generator](../scripts/topology.mjs), [icon provenance](../assets/ICONS.md) and [documentation checks](../LOCAL_DEVELOPMENT.md#check-the-documentation) together.
 
 This is a dated, read-only configuration review. It establishes what was visible through the checked APIs. It does not certify a particular release digest, the contents of stored data, all effective permissions, model accuracy or an end-to-end production run.

@@ -212,6 +212,11 @@ xmllint --nonet --noout documentation/assets/*.svg
 
 The checks cover internal links, headings, generated diagrams and XML syntax. If you have every public package checked out alongside the guide, run `node documentation/scripts/check-readmes.mjs` to check navigation across repositories.
 
+For an [AWS architecture](architecture/aws.md) change, compare the deployed resources with the [stack counts](architecture/stack-counts.json).
+Edit the [service map](scripts/topology.mjs) for changes to services or their connections. Keep the [request flows](scripts/system-architecture.mjs) separate.
+Run `node documentation/scripts/topology.mjs`, then `node documentation/scripts/check-docs.mjs --refresh-images`.
+Check both SVG sizes and repeat the checks above.
+
 ### Replay the evidence example
 
 Use a separate copy of the [pinned test revision](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/tree/cb03378c2b9bee8b29eb0c411263a1713ef428c9) so you keep your working branch intact. Start in `GeeTechnicalDocumentation`.
