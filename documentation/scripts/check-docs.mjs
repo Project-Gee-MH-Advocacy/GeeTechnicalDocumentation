@@ -269,11 +269,12 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   if (family === 'topology') {
-    requireLabels(file, visible, ['System architecture', 'AWS Cloud', snapshot.region, snapshot.asOf,
+    requireLabels(file, visible, ['Project Gee | System architecture', 'AWS Cloud',
+      `Region: Canada Central (${snapshot.region})`, snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
-    requireLabels(file, svg, ['id="aws-logo"', 'id="browser"', 'id="answer-service"', 'id="supporting-services"'])
+    requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="browser"', 'id="answer-service"', 'id="supporting-services"'])
     if (svg !== renderTopology(name.split('-')[1])) {
       errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
     }
