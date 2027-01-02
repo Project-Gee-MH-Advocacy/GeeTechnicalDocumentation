@@ -636,7 +636,7 @@ on the backend’s main branch. [Contract publication](https://github.com/Projec
 updates [this copy](../GEE-OPERATING-CONTRACT.md) automatically. It compares the full text and
 checks hourly for missed changes. Direct edits to the copy will be replaced. Actions stays off in this repository.
 
-Test the audit offline with `bash documentation/scripts/test-actions-pause.sh`. The thirteen cases cover repository visibility,
+Test the audit offline with `bash documentation/scripts/test-actions-pause.sh`. The cases cover repository visibility,
 repository shutdown with both DEV jobs active, missing or additional jobs and unavailable repositories.
 The audit skips the deleted archive and fails if it cannot read GeeAgentFactChecker. Its empty workflow list passes
 only when GitHub confirms that Actions is disabled. Check both repository and workflow settings after any move.

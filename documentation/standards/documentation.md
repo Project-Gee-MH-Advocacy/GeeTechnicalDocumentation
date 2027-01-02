@@ -157,7 +157,10 @@ own diagrams, compatibility rules and build commands under their parent reposito
 Keep historical repositories separate and give each internal package its parent repository. Regenerate the
 [architecture diagrams](../scripts/system-architecture.mjs) and run the README checker after an access change.
 
-The default check includes `GeePrivacySafeguards` and `GeeLargeLanguageModelPrompts` with the other nine repositories.
+Every package README needs the shared notes. A title and description alone fail the check.
+For repositories marked `none` in the inventory, link to the repository root. They have no README to check.
+Run `node --test documentation/test/check-readmes.test.mjs` to test the checker without sibling checkouts.
+
 The checker leaves the bundled web fixture alone. Verify that copy against its upstream revision.
 Review pinned historical links, source files, rendered diagrams and external websites separately.
 
