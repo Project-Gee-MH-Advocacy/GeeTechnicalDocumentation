@@ -25,9 +25,9 @@ A release decision still needs a direct check of the deployed page, router and w
 - **Evidence** — Public HTML on 1 January
   - **Observation** — All six GETs returned HTTP 200 and catalogue `2afd2ca0f89c3b85`.
   - **What remains open** — A page response cannot confirm worker readiness, the active model or a successful answer.
-- **Evidence** — [AWS inspection on 31 December](aws.md#public-website)
-  - **Observation** — Four API integrations, including the revision router and public summary. A separate, earlier inventory counted 19 stacks.
-  - **What remains open** — No new AWS configuration, deployment digest, schedule execution or runtime inventory was verified.
+- **Evidence** — [AWS configuration on 1 January](aws.md#stack-inventory)
+  - **Observation** — 21 Gee stacks, 302 managed resources and 26 Lambda functions in Canada Central. Four integrations serve the main website. A separate REST API connects Preprod to Gamma.
+  - **What remains open** — Configuration checks do not establish which binaries ran, whether a scheduled check succeeded or whether the model answered a request.
 
 The public sample covered [Home](https://projectgee.com/), [Know your rights](https://projectgee.com/rights),
 [Knowledge Base](https://projectgee.com/rights/data-sources), [Privacy](https://projectgee.com/rights/privacy),

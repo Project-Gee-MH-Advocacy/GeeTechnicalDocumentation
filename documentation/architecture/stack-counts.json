@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-31",
+  "asOf": "2027-01-01",
   "region": "ca-central-1",
   "stacks": [
     {
@@ -35,16 +35,28 @@
         "ApiGatewayV2::Route": 1,
         "DynamoDB::Table": 1,
         "Events::Rule": 1,
-        "IAM::Role": 3,
-        "Lambda::Function": 3,
-        "Lambda::Permission": 2,
+        "IAM::Role": 7,
+        "Lambda::Function": 7,
+        "Lambda::Permission": 3,
         "Logs::LogGroup": 1
+      }
+    },
+    {
+      "name": "Public statistics",
+      "scope": "Public website",
+      "status": "CREATE_COMPLETE",
+      "types": {
+        "ApiGatewayV2::Integration": 1,
+        "ApiGatewayV2::Route": 1,
+        "IAM::Role": 1,
+        "Lambda::Function": 1,
+        "Lambda::Permission": 1
       }
     },
     {
       "name": "Health check",
       "scope": "Public website",
-      "status": "CREATE_COMPLETE",
+      "status": "UPDATE_COMPLETE",
       "types": {
         "CloudWatch::Alarm": 1,
         "IAM::Role": 2,
@@ -146,6 +158,20 @@
       }
     },
     {
+      "name": "Preprod address for Gamma",
+      "scope": "Website delivery",
+      "status": "UPDATE_COMPLETE",
+      "types": {
+        "ApiGateway::BasePathMapping": 1,
+        "ApiGateway::Deployment": 1,
+        "ApiGateway::DomainName": 1,
+        "ApiGateway::Method": 20,
+        "ApiGateway::Resource": 9,
+        "ApiGateway::RestApi": 1,
+        "ApiGateway::Stage": 1
+      }
+    },
+    {
       "name": "Alpha release storage",
       "scope": "Website delivery",
       "status": "UPDATE_COMPLETE",
@@ -169,7 +195,7 @@
     {
       "name": "Production switch",
       "scope": "Website delivery",
-      "status": "CREATE_COMPLETE",
+      "status": "UPDATE_COMPLETE",
       "types": {
         "IAM::Role": 2,
         "Lambda::Function": 1,
@@ -191,7 +217,7 @@
     {
       "name": "Development app",
       "scope": "Development",
-      "status": "CREATE_COMPLETE",
+      "status": "UPDATE_COMPLETE",
       "types": {
         "DynamoDB::Table": 1,
         "IAM::Role": 1,

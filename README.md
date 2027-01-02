@@ -4,29 +4,43 @@
 
 The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for every chat reply. It explains how Gee must protect personal information and respond to urgent requests for help. When answering questions about rights, Gee must cite its sources and say what it can’t verify.
 
-> “How do I get someone to review why I’m being held?”
+[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Contents**](#table-of-contents) &nbsp; · &nbsp; [**Set up locally**](documentation/LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**Verification report**](documentation/architecture/verification.md)
 
-Someone asking that question might never type *review panel*. Gee should still help them find [Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). If a generated explanation fails its evidence checks, the form and the link to an advocate should still be there. [Try breaking the example yourself](documentation/LOCAL_DEVELOPMENT.md#replay-the-evidence-example).
+<a name="1-system-architecture"></a>
+<a name="what-runs-where"></a>
 
-[**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Set up locally**](documentation/LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**View the full system map**](documentation/assets/system-architecture.svg)
+## System architecture
 
-**[Verification report · 1 January 2027](documentation/architecture/verification.md)** — Compare the source, offline tests,
-public pages and last AWS inventory. Start here before making a claim about production.
+<picture>
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=c75ba9b324d0">
+  <img src="documentation/assets/topology-wide.svg?v=8269314deb04" width="100%" alt="Project Gee on AWS. API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+</picture>
+
+[**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
+
+**The guide can still load when the model is unavailable.** The guide and the answer service share one regional HTTP API. The page renderer reads a site bundle from S3. Only the answer route reaches the model workers.
+
+**1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. Preprod serves Gamma’s snapshot. The DEV vector index sits outside the public answer path.
 
 ## Table of contents
 
-1. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
-2. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
-3. [System architecture](#system-architecture) — Follow a question from the browser to AWS.
-4. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
-5. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
-6. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
-7. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
+1. [System architecture](#system-architecture) — See the AWS services and what connects them.
+2. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
+3. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
+4. [Request flows](#request-flows) — Follow a question from the browser to AWS.
+5. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
+6. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
+7. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
+8. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
 
 <a name="run-the-example"></a>
 <a name="replay-a-failed-answer"></a>
 
 ## One question, four outcomes
+
+> “How do I get someone to review why I’m being held?”
+
+Someone asking that question might never type *review panel*. Gee should still help them find [Form 7](https://www.bcmhrb.ca/i-am-a-patient/apply-for-a-hearing/). If a generated explanation fails its evidence checks, the form and the link to an advocate should still be there. [Try breaking the example yourself](documentation/LOCAL_DEVELOPMENT.md#replay-the-evidence-example).
 
 The [offline simulation](documentation/scripts/trace-answer.mjs) asks **“How do I request an MHRB hearing?”** The prepared guide can show Form 7 while the answer service works. Run the same question four times, changing just the reply or when it arrives.
 
@@ -62,10 +76,7 @@ The prepared guide has its own evidence checks. If those fail, Gee withholds the
 
 All four tasks use public material. You can start without AWS credentials. [Find the right package](documentation/PACKAGES.md) · [Prepare a pull request](CONTRIBUTING.md)
 
-<a name="1-system-architecture"></a>
-<a name="what-runs-where"></a>
-
-## System architecture
+## Request flows
 
 **What leaves the browser depends on the question.** [Compare the requests](documentation/architecture/data-boundaries.md) before changing a prompt or a test.
 
@@ -88,11 +99,9 @@ A failed report leaves the answer visible. A failed model call leaves the prepar
   <img src="documentation/assets/site-architecture.svg?v=495ee7e6d3ac" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
 </picture>
 
-[**Full system diagram**](documentation/assets/system-architecture.svg) · [Compact](documentation/assets/system-compact.svg) · [Phone](documentation/assets/system-mobile.svg) · [Text and resource inventory](documentation/architecture/aws.md) · [AWS icon credits](documentation/assets/ICONS.md)
+[**All flow diagrams**](documentation/assets/system-architecture.svg) · [Compact](documentation/assets/system-compact.svg) · [Phone](documentation/assets/system-mobile.svg) · [AWS architecture](#system-architecture) · [AWS icon credits](documentation/assets/ICONS.md)
 
-The [31 December 2026 inventory](documentation/architecture/aws.md) counted **19 CloudFormation stacks and 254 stack resources**
-across production, previews, development and retired services. The website diagram combines the later route inspection
-with the [request paths in source](documentation/architecture/verification.md). See the [repository index](#repository-index) for the current package list.
+These flows combine the 31 December 2026 snapshot with [request paths in source](documentation/architecture/verification.md). For current counts, use the [stack inventory](documentation/architecture/aws.md#stack-inventory) and [repository index](#repository-index).
 
 <details>
 <summary><strong>Delivery, monitoring, identity and the retired site</strong></summary>
@@ -245,7 +254,7 @@ The [public contracts](documentation/architecture/service-contract.md) describe 
 
 **Source code.** The 11 repositories in the [review](documentation/architecture/verification.md) had no Python source files or Python dependency manifests. Use Java 21 for services, deployment logic and their tests. Keep shell scripts small. The browser uses JavaScript, CDK uses TypeScript and the web test harness uses Node.js.
 
-**31 December 2026 snapshot.** The [Lambda inventory](documentation/architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
+**1 January 2027 snapshot.** The [Lambda inventory](documentation/architecture/aws.md#lambda-runtime-inventory) found 11 Java 21 functions, 13 Python functions and two Node.js functions. Each remaining Python function needs a separate rollout and verification.
 
 - **Component** — Answer routing
   - **Last inspection or local test** — A Python router selects a revision. Its Java 21 gateway calls separate Java workers for drafting and fact checking.
