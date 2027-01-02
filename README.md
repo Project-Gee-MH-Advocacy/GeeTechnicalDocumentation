@@ -189,7 +189,7 @@ The chat heading **Source support** shows the **Fact Checker confidence** grade 
 
 ## Packages
 
-The [repository index](#repository-index) lists **13 public repositories** and what each one does. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. Check the [build dependencies](documentation/PACKAGES.md#build-dependencies) to see which packages use it.
+The [repository index](#repository-index) lists **14 public repositories** and what each one does. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. Check the [build dependencies](documentation/PACKAGES.md#build-dependencies) to see which packages use it.
 
 Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full source finder build uses two public repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
@@ -201,6 +201,9 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 - **Repository** — [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker)
   - **Type** — Java library
   - **What it owns** — Claims, evidence and verdicts
+- **Repository** — [GeeAgentLlmExperimentation](https://github.com/Project-Gee-MH-Advocacy/GeeAgentLlmExperimentation)
+  - **Type** — Java CLI
+  - **What it owns** — Compare prompt variants on fictional inputs, inspect replies and measure time in ms
 - **Repository** — [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)
   - **Type** — MCP tool
   - **What it owns** — Metadata for one public ID
