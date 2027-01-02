@@ -1,5 +1,5 @@
 // Two independent executions. Stack the columns on smaller screens.
-import { writeFileSync } from 'node:fs'
+import { diagrams } from './diagram-cli.mjs'
 import { icon } from './icons.mjs'
 import { mark } from './aws-mark.mjs'
 
@@ -97,7 +97,6 @@ export function renderPaths(layout) {
 }
 
 if (import.meta.main) {
-  for (const layout of ['wide', 'compact', 'mobile']) {
-    writeFileSync(new URL(`../assets/paths-${layout}.svg`, import.meta.url), renderPaths(layout))
-  }
+  diagrams(import.meta.url, ['wide', 'compact', 'mobile'].map(layout =>
+    [`paths-${layout}.svg`, () => renderPaths(layout)]))
 }

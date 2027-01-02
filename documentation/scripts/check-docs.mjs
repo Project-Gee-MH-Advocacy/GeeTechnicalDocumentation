@@ -8,6 +8,19 @@ import { renderArchitecture, sizes, views } from './system-architecture.mjs'
 import { renderBanner, renderTopology } from './topology.mjs'
 import { dirname, join, resolve } from 'node:path'
 
+const args = process.argv.slice(2)
+const usage = `Usage: node documentation/scripts/check-docs.mjs [--refresh-images]
+With no arguments, check the guide without writing files.
+--refresh-images updates diagram versions in Markdown before checking.`
+if (args.length === 1 && ['--help', '-h'].includes(args[0])) {
+  console.log(usage)
+  process.exit(0)
+}
+if (args.length && (args.length !== 1 || args[0] !== '--refresh-images')) {
+  console.error(usage)
+  process.exit(2)
+}
+
 const root = resolve(import.meta.dirname, '../..')
 const files = new Set()
 const pages = new Map()
@@ -47,7 +60,7 @@ const read = path => readFileSync(join(root, path), 'utf8')
 const versioned = (file, from = '') => file + '?v=' + createHash('sha256').update(read(join(from, file))).digest('hex').slice(0, 12)
 const design = 'documentation/architecture/system-design.md'
 const diagramPages = ['README.md', 'documentation/ENGINEERING.md', 'documentation/architecture/aws.md', design]
-if (process.argv.includes('--refresh-images')) {
+if (args[0] === '--refresh-images') {
   for (const page of diagramPages) {
     const original = read(page)
     const updated = original.replace(/(src(?:set)?=")((?:\.\.\/|documentation\/)?assets\/\w[\w-]*\.svg)(?:\?v=[\da-f]+)?"/g,

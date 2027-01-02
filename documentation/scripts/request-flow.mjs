@@ -1,6 +1,6 @@
 // One source for all three GitHub layouts. Run from the repository root with Node.js 24.
 import { icon as awsIcon } from './icons.mjs'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { diagrams } from './diagram-cli.mjs'
 
 function render(layout) {
   const mobile = layout === 'mobile'
@@ -152,14 +152,7 @@ ${out.join('\n')}
 `
 }
 
-for (const layout of ['flow', 'compact', 'mobile']) {
-  const path = new URL(`../assets/request-${layout}.svg`, import.meta.url)
-  const svg = render(layout)
-  if (process.argv.includes('--check')) {
-    if (readFileSync(path, 'utf8') !== svg) {
-      throw Error(path.pathname + ' is out of date. Run node documentation/scripts/request-flow.mjs')
-    }
-  } else {
-    writeFileSync(path, svg)
-  }
+if (import.meta.main) {
+  diagrams(import.meta.url, ['flow', 'compact', 'mobile'].map(layout =>
+    [`request-${layout}.svg`, () => render(layout)]))
 }
