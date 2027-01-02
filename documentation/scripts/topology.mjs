@@ -17,37 +17,25 @@ const awsLogo = readFileSync(new URL('hosted-on-aws.svg', assets), 'utf8')
 const shield = readFileSync(new URL('gee-shield.svg', assets)).toString('base64')
 const siteFont = '-apple-system, system-ui, Arial, sans-serif'
 
-function masthead(height, radius = 0) {
-  return `<defs>
-<linearGradient id="night" x2="1" y2=".3"><stop stop-color="#0d253f"/><stop offset=".47" stop-color="#121e3b"/><stop offset="1" stop-color="#0e3246"/></linearGradient>
-<clipPath id="frame"><rect width="100%" height="${height}" rx="${radius}"/></clipPath>
-</defs>
-<g clip-path="url(#frame)">
-<rect width="100%" height="${height}" fill="url(#night)"/>
-<svg width="960" height="${height}" viewBox="0 0 800 232" preserveAspectRatio="none">
-  <path fill="#1b5060" opacity=".49" d="M0 172C102 209 186 222 276 214C391 203 461 208 566 220Q706 226 800 169V232H0Z"/>
-  <path fill="#0a2441" d="M0 195C120 230 211 202 337 218C461 236 672 243 800 183V232H0Z"/>
-  <path fill="none" stroke="#68e6cc" opacity=".6" stroke-width="3" d="M0 203C175 240 194 193 354 220S637 238 800 193"/>
-  <path fill="none" stroke="#59b5d7" opacity=".48" stroke-width="2" d="M0 213C136 244 238 199 376 223S670 235 800 205"/>
-</svg>
-</g>`
-}
+const tagline = 'Advocacy for Involuntary Patients'
 
-function brand(x, y, width, textX, baseline, size, endWidth) {
-  const fit = endWidth ? ` text-anchor="end" textLength="${endWidth}" lengthAdjust="spacingAndGlyphs"` : ''
+function brand(x, y, width, right, baseline, size, length) {
+  // Share the final e's right edge. Allow for the larger P's left side bearing.
+  const fit = 'x="' + right + '" text-anchor="end" lengthAdjust="spacingAndGlyphs"'
   return `<image id="project-gee-logo" x="${x}" y="${y}" width="${width}" height="${width * 178 / 160}" href="data:image/svg+xml;base64,${shield}"/>
-<text x="${textX}" y="${baseline}"${fit} font-family="Helvetica Neue, Arial, sans-serif" font-size="${size}" font-weight="500" letter-spacing="-.01em" fill="#f9fbff">Project <tspan font-family="Baskerville, Georgia, serif" font-size="1.24em" font-weight="600" font-style="italic" fill="#88f5da">Gee</tspan></text>`
+<text ${fit} y="${baseline}" textLength="${length}" font-family="Helvetica Neue, Arial, sans-serif" font-size="${size}" font-weight="500" letter-spacing="-.01em" fill="#f9fbff">Project <tspan font-family="Baskerville, Georgia, serif" font-size="1.24em" font-weight="600" font-style="italic" fill="#88f5da">Gee</tspan></text>
+<text ${fit} y="${baseline + Math.round(size * .5)}" textLength="${length - Math.round(size * .07)}" font-family="Avenir Next, Arial, sans-serif" font-size="${Math.round(size * .35)}" font-weight="600" fill="#e3f2fc">${tagline}</text>`
 }
 
 export function renderBanner() {
-  // Match the visible edges of the P and I while sharing the final e's right edge.
-  const right = 793
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
-<title id="title">Project Gee · Involuntary Patient Advocacy Organization</title>
+<title id="title">Project Gee · ${tagline}</title>
 <desc id="desc">The Project Gee shield shows a person between a police officer and a doctor.</desc>
-${masthead(180, 24)}
-${brand(164, 21, 124, right, 99, 86, 477)}
-<text x="${right}" y="141" text-anchor="end" textLength="472" lengthAdjust="spacing" font-family="Avenir Next, Arial, sans-serif" font-size="22" font-weight="600" fill="#e3f2fc">Involuntary Patient Advocacy Organization</text>
+<defs>
+<linearGradient id="night" x2="1" y2=".3"><stop stop-color="#0d253f"/><stop offset=".47" stop-color="#121e3b"/><stop offset="1" stop-color="#0e3246"/></linearGradient>
+</defs>
+<rect width="100%" height="180" rx="24" fill="url(#night)"/>
+${brand(164, 21, 124, 793, 99, 86, 477)}
 </svg>\n`
 }
 
@@ -224,7 +212,7 @@ ${['arrow','event','public','preview'].map(id =>
   start('heading')
   // A narrow highlight separates the masthead from the legend.
   add(`<path d="M0 ${phone ? 100 : 118}h${width}" stroke="url(#horizon)" stroke-opacity=".6" stroke-width="1.5"/>`)
-  add(phone ? brand(20, 15, 60, 94, 61, 34) : brand(38, 15, 82, 143, 78, 50))
+  add(phone ? brand(20, 15, 60, 283, 54, 34, 189) : brand(38, 15, 82, 420, 67, 50, 277))
   text(phone ? 318 : 484, phone ? 60 : 76, '|', phone ? 37 : 44, 300, '#80a9bb')
   if (phone) {
     text(338, 43, 'System', 23, 500, ink, 'start')

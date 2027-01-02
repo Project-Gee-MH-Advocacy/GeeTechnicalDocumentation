@@ -278,12 +278,12 @@ for (const name of ['project-gee', ...layouts]) {
   const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
-    requireLabels(file, visible, ['Project Gee', 'Involuntary Patient Advocacy Organization'])
+    requireLabels(file, visible, ['Project Gee', 'Advocacy for Involuntary Patients'])
     if (svg !== renderBanner()) errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
     continue
   }
   if (family === 'topology') {
-    requireLabels(file, visible, ['Project Gee | System Architecture',
+    requireLabels(file, visible, ['Project Gee Advocacy for Involuntary Patients | System Architecture',
       'Supporting Systems Canada Central &amp; Globalized Services', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock',
