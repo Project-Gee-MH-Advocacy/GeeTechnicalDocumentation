@@ -42,8 +42,11 @@ Choose the smallest check that exercises your change. Run these commands from th
 - **Change** — [Checks without a browser](../LOCAL_DEVELOPMENT.md#choose-a-test-run)
   - **Command** — `node run.cjs --no-browser`
   - **What to expect** — Six suites with Node.js 24, Bash and JDK 21. No npm install is needed.
+- **Change** — Browser setup
+  - **Command** — After [installing dependencies](../LOCAL_DEVELOPMENT.md#run-the-full-suite), run `node run.cjs forms` with Chromium or `GEE_USE_CHROME=1 node run.cjs forms` with installed Chrome.
+  - **What to expect** — Four simulated form flows in one browser suite
 - **Change** — All contributor tests
-  - **Command** — `npm test`
+  - **Command** — `npm test` with Chromium or `GEE_USE_CHROME=1 npm test` with installed Chrome
   - **What to expect** — Every selected suite passes after setup
 - **Change** — Shell entry points
   - **Command** — `java test/ScriptTests.java ../GeeTechnicalDocumentation`
@@ -61,7 +64,7 @@ Record those results separately from the 17 original requests and the nine CDK s
 **Set up the full suite**
 
 Use Node.js 24 with npm, Bash, a full JDK 21 and OpenSSL. Installation requires network access.
-Allow loopback connections for the contract and beta checks.
+Allow loopback connections for the contract and beta checks. For Playwright Chromium, run the following commands.
 
 ```bash
 npm ci --ignore-scripts
@@ -69,6 +72,7 @@ npx playwright install chromium
 npm test
 ```
 
+If you already have Chrome, run `npm ci --ignore-scripts` and `GEE_USE_CHROME=1 npm test` instead.
 GitHub Actions is disabled. If a local run fails, fix the cause and copy the printed `Rerun` command to retry the affected suites.
 Run the [source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md)
 separately with the documented sibling revisions. Include the command, result counts and tested revision in the review. Keep raw reports local.
@@ -89,7 +93,7 @@ Platform maintainers own isolation, repeatable fixtures, result codes and report
 Package maintainers own expected behaviour and regression tests. Reviewers assess coverage.
 A passing test never authorises deployment.
 
-The public suite uses Java 21 for service simulations, Node.js for the runner and Playwright Chromium for browser checks.
+The public suite uses Java 21 for service simulations, Node.js for the runner and Playwright with Chromium or Chrome for browser checks.
 Keep test dependencies out of the visitor's download.
 
 ## 2. Runner contract
