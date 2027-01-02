@@ -33,18 +33,21 @@ function masthead(height, radius = 0) {
 </g>`
 }
 
-function brand(x, y, width, textX, baseline, size) {
+function brand(x, y, width, textX, baseline, size, endWidth) {
+  const fit = endWidth ? ` text-anchor="end" textLength="${endWidth}" lengthAdjust="spacingAndGlyphs"` : ''
   return `<image id="project-gee-logo" x="${x}" y="${y}" width="${width}" height="${width * 178 / 160}" href="data:image/svg+xml;base64,${shield}"/>
-<text x="${textX}" y="${baseline}" font-family="Helvetica Neue, Arial, sans-serif" font-size="${size}" font-weight="500" letter-spacing="-.01em" fill="#f9fbff">Project <tspan font-family="Baskerville, Georgia, serif" font-size="1.24em" font-weight="600" font-style="italic" fill="#88f5da">Gee</tspan></text>`
+<text x="${textX}" y="${baseline}"${fit} font-family="Helvetica Neue, Arial, sans-serif" font-size="${size}" font-weight="500" letter-spacing="-.01em" fill="#f9fbff">Project <tspan font-family="Baskerville, Georgia, serif" font-size="1.24em" font-weight="600" font-style="italic" fill="#88f5da">Gee</tspan></text>`
 }
 
 export function renderBanner() {
+  // Match the visible edges of the P and I while sharing the final e's right edge.
+  const right = 793
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
 <title id="title">Project Gee · Involuntary Patient Advocacy Organization</title>
 <desc id="desc">The Project Gee shield shows a person between a police officer and a doctor.</desc>
 ${masthead(180, 24)}
-${brand(164, 21, 124, 316, 99, 86)}
-<text x="318" y="141" font-family="Avenir Next, Arial, sans-serif" font-size="22" font-weight="600" fill="#e3f2fc">Involuntary Patient Advocacy Organization</text>
+${brand(164, 21, 124, right, 99, 86, 477)}
+<text x="${right}" y="141" text-anchor="end" textLength="472" lengthAdjust="spacing" font-family="Avenir Next, Arial, sans-serif" font-size="22" font-weight="600" fill="#e3f2fc">Involuntary Patient Advocacy Organization</text>
 </svg>\n`
 }
 
