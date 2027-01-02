@@ -37,8 +37,11 @@ Choose the smallest check that exercises your change. Run these commands from th
   - **Command** — `bash beta/monitoring.sh`
   - **What to expect** — Validate the offline alarm and notification fixtures
 - **Change** — Suite inventory
-  - **Command** — `node run.cjs --matrix`
-  - **What to expect** — One entry per contributor suite
+  - **Command** — `node run.cjs --list`
+  - **What to expect** — Required tools for each suite. Use `--matrix` for JSON with suite names and Chromium flags.
+- **Change** — [Checks without a browser](../LOCAL_DEVELOPMENT.md#choose-a-test-run)
+  - **Command** — `node run.cjs --no-browser`
+  - **What to expect** — Six suites with Node.js 24, Bash and JDK 21. No npm install is needed.
 - **Change** — All contributor tests
   - **Command** — `npm test`
   - **What to expect** — Every selected suite passes after setup
@@ -66,15 +69,15 @@ npx playwright install chromium
 npm test
 ```
 
-GitHub Actions is disabled. Run `node run.cjs --matrix` to list suites and `npm test` to run them locally.
+GitHub Actions is disabled. If a local run fails, fix the cause and copy the printed `Rerun` command to retry the affected suites.
 Run the [source finder integration](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/modules/README.md)
-separately with the documented sibling revisions. Include local output and the tested revision in the review.
+separately with the documented sibling revisions. Include the command, result counts and tested revision in the review. Keep raw reports local.
 
 Browser checks cover 132 chat cases, 420 guided conversations, encrypted plan expiry, beta sessions
 and dashboard reports. The beta suite also starts a temporary local HTTPS responder.
 These suites use synthetic examples. Contributors need no cloud credentials or private application checkout.
 
-The reviewed [runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/e15ea9c77ba3d787704e52b2221a8fc14e3703ee/run.cjs) lists 13 suites. Use its matrix for the current count.
+The [current runner](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/run.cjs) defines the suite list and prints the time for each suite in ms.
 Run [shell pairing and coverage](../LOCAL_DEVELOPMENT.md#verify-shell-scripts-and-java-coverage) separately.
 The [integration suite](../LOCAL_DEVELOPMENT.md#check-several-repositories-together) also has separate inputs.
 The evidence format and Bash example below illustrate the broader
