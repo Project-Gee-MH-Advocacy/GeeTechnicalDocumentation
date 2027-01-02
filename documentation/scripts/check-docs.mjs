@@ -271,7 +271,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (family === 'topology') {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
-      `AWS Region: ${snapshot.region}`, 'Supporting Systems', 'Region: Canada Central', snapshot.asOf,
+      `AWS Region: ${snapshot.region}`, 'Supporting Systems Canada Central &amp; Globalized Services', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock',
       'Public Portal', 'Health Check', '4 Workers', 'Page Switch', 'Former Site', 'Move Notice', 'DEV App',
