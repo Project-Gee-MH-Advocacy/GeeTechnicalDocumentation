@@ -275,11 +275,16 @@ for (const name of ['project-gee', ...layouts]) {
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Revision router', 'AI answers', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
-    requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="answer-service"', 'id="supporting-services"'])
-    // Keep both people on each map, with their own point of entry.
-    const [site, previews = ''] = svg.split('<g id="previews"')
-    requireLabels(file, site, ['id="public-site"', 'id="patient"', '>Patient</text>', '>API Gateway</text>'])
-    requireLabels(file, previews, ['id="developer"', '>Developer</text>', '>Preprod</text>'])
+    requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="supporting-services"'])
+    // Both layouts start with the same three people and two public entry points.
+    const [people, services = ''] = svg.split('<g id="public-site"')
+    const [site, portal = ''] = services.split('<g id="platform"')
+    requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="patient"', '>Patient</text>',
+      'id="nurse"', '>Nurse</text>', 'id="developer"', '>Developer</text>', 'id="public-access"', 'id="platform-access"'])
+    requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"'])
+    requireLabels(file, portal, ['>Developer &amp; Provider Platform</text>', 'id="portal"', '>GitHub API</text>',
+      '>API Gateway</text>', 'id="previews"', '>Preprod</text>'])
+    if (visible.includes('Read-only previews')) errors.push(file + ' → label the full platform')
     if (visible.includes('Browser')) errors.push(file + ' → label the person using each service')
     if (svg !== renderTopology(name.split('-')[1])) {
       errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')

@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=88a40acf67bb">
-  <img src="../assets/topology-wide.svg?v=a205f4210f38" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). A patient opens the rights guide through API Gateway without needing AI. A developer previews Alpha or reaches Gamma through Preprod. Neither preview changes the live site.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=8dedf01b4da3">
+  <img src="../assets/topology-wide.svg?v=aa1636d46578" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -96,6 +96,12 @@ On 1 January 2027 (Pacific time), Lambda listed **26 Project Gee functions** acr
 The counts describe configured functions, including previews and retired endpoints. They do not measure traffic. Count each function once, regardless of its published versions. To repeat the check, list functions in each enabled region, inspect runtime and handler, then match the website’s API Gateway integrations to the functions that receive requests.
 
 The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/tree/main/outputs/AWS/gee-com/deploy) builds changes locally. Before switching traffic, check the packaged handler, immutable object version, role and active page revision. Rehearse rollback and verify the current page, an older tab and the new revision. Recheck the deployed runtime and code digest after each change.
+
+## Developer & Provider Platform
+
+A nurse can use the [public portal](https://developer-platform.projectgee.com/) to check whether the Production and Preprod home pages respond. A successful check confirms only that the home page responded. The portal does not show patient records.
+
+The portal reads public repositories and open pull requests directly from GitHub. A regional REST API serves the page and runs two fixed HTTPS checks. The map shows the [portal design](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/307fd1e57849cb4d381e98a25f68df609d583e01/infra/portal.ts) alongside the previews. The dated [stack inventory](#stack-inventory) excludes the portal stack.
 
 ## Delivery and operations
 
@@ -242,7 +248,7 @@ The diagram above preserves the December build. The [current repository index](.
 - **Website.** GeeBackendService owns the renderer, public API, answer handlers, deployment templates and health monitor. GeeFrontendWebApplication builds the source finder with browser modules from GeeLargeLanguageModelPrompts and GeePrivacySafeguards.
 - **DEV agent.** GeeRpcFormat still lives in the backend. GeeAgentBusinessLogicImpl now has its own repository. The DEV build pins it alongside GeeAgentOrchestrator, GeeAgentFactChecker, GeeAgentTelemetry, the prompts and test fixtures. The build packages the agent libraries into one JAR.
 - **Infrastructure.** GeeAwsInfrastructureCDK defines the Preprod address and a separate private Java DEV agent. The latter is a source design. The January inventory found the IAM-protected Node.js web function and four Java media workers in DEV. It did not find a separate CDK agent stack.
-- **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools describes a planned developer portal.
+- **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools provides the [public portal](#developer--provider-platform).
 
 ## Stack inventory
 
