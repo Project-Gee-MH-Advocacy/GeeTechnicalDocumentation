@@ -14,8 +14,8 @@
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=647787e2223a">
-  <img src="../assets/topology-wide.svg?v=500fa72888d6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=055d5cfb41ba">
+  <img src="../assets/topology-wide.svg?v=5c867badd941" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 [Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)

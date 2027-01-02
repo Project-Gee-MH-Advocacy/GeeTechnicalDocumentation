@@ -12,13 +12,13 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=647787e2223a">
-  <img src="documentation/assets/topology-wide.svg?v=500fa72888d6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=055d5cfb41ba">
+  <img src="documentation/assets/topology-wide.svg?v=5c867badd941" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
 
-**The patient uses the website.** The rights guide works without AI. The page renderer loads it from S3. Only the answer route calls the model workers.
+**The involuntary patient talks to the agent on the website.** The rights guide works without AI. The page renderer loads it from S3. Only the answer route calls the model workers.
 
 **The nurse reviews [low-confidence answers](#what-confidence-means).** This role is separate from the automated fact check. Patient conversations stay off the public portal.
 
