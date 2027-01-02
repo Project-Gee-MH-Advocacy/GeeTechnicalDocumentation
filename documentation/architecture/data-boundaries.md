@@ -190,4 +190,4 @@ Retest the same case after correction, including the delayed completion of an ea
 
 ---
 
-[← System architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Service contract →](service-contract.md)
+[← System Architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Service contract →](service-contract.md)

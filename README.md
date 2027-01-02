@@ -1,4 +1,4 @@
-<h1 align="center"><img src="documentation/assets/project-gee.svg?v=538134e47bd2" width="100%" alt="Project Gee · Patient rights in British Columbia"></h1>
+<h1 align="center"><img src="documentation/assets/project-gee.svg?v=5e2c090d2402" width="100%" alt="Project Gee · Patient rights in British Columbia"></h1>
 
 **Project Gee helps people held under B.C.’s *Mental Health Act* find out what they can do next.** The [rights guide](https://projectgee.com/rights) brings together plain-language explanations, official forms and a way to reach an independent advocate. Anyone can use it without an account.
 
@@ -9,11 +9,11 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
 
-## System architecture
+## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=14bb854dc9e2">
-  <img src="documentation/assets/topology-wide.svg?v=024cce51d320" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=2774dfe8c58a">
+  <img src="documentation/assets/topology-wide.svg?v=5645faf6d606" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
@@ -24,7 +24,7 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 
 ## Table of contents
 
-1. [System architecture](#system-architecture) — See the AWS services and what connects them.
+1. [System Architecture](#system-architecture) — See the AWS services and what connects them.
 2. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
 3. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
 4. [Request flows](#request-flows) — Follow a question from the browser to AWS.

@@ -184,4 +184,4 @@ Record the site, revision, route, viewport, text size, expected focus and actual
 
 ---
 
-[← System architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Routing Logic →](routing-logic.md)
+[← System Architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Routing Logic →](routing-logic.md)

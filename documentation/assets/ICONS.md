@@ -1,5 +1,10 @@
 # Diagram artwork
 
+The [Project Gee shield](gee-shield.svg) comes from the [Project Gee homepage](https://projectgee.com/).
+The README banner and both system maps embed the same shield and use the site's two-colour wordmark.
+To update all three, run `node documentation/scripts/topology.mjs` from the repository root,
+then run `node documentation/scripts/check-docs.mjs --refresh-images`.
+
 AWS Architecture Icons © Amazon.com, Inc. or its affiliates. All rights reserved.
 The unmodified PNGs come from [AWS Icons for PlantUML](https://github.com/awslabs/aws-icons-for-plantuml/tree/e26e2c05daf8b6bc4c764669fc2be04c314ccb8c/dist)
 under the [Creative Commons Attribution-NoDerivatives 2.0 licence](https://creativecommons.org/licenses/by-nd/2.0/).
