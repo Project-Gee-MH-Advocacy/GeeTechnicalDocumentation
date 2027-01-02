@@ -283,9 +283,9 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
     for (const [role, label, first, second] of [
-      ['patient', 'Patient', 'Reads our website and talks to our agent, Gee',
+      ['patient', 'Involuntary Patient', 'Reads our website and talks to our agent, Gee',
         'Finds the knowledge they need to regain their voice'],
-      ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents',
+      ['nurse', 'Registered Nurse', 'Amends, cancels, or uploads Knowledge Base documents',
         'Reviews and updates Gee’s real answers flagged as low-evidence'],
       ['engineer', 'Software Engineer', 'Develops and Tests the Agent Adds website features',
         'Handles end-to-end testing, deployments, and operations']
