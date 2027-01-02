@@ -23,15 +23,15 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=7911b31999bb">
-  <img src="documentation/assets/topology-wide.svg?v=8c444525e56e" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse uploads, amends, or cancels documents for the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=b936f63d4aed">
+  <img src="documentation/assets/topology-wide.svg?v=14be083b7bd7" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse uploads, amends, or cancels a document in the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
 
 **The involuntary patient** reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The rights guide works without AI. The page renderer loads it from S3. Only the answer route calls the model workers.
 
-**The registered nurse** uploads, amends, or cancels documents for the knowledge base. The nurse also reviews and updates Gee’s real answers [flagged as low-evidence](#what-confidence-means). This review is separate from the automated fact check. Patient conversations stay off the public portal.
+**The registered nurse** uploads, amends, or cancels a document in the knowledge base. The nurse also reviews and updates Gee’s real answers [flagged as low-evidence](#what-confidence-means). This review is separate from the automated fact check. Patient conversations stay off the public portal.
 
 **The software engineer** develops and tests the agent. They add website features and handle end-to-end testing, deployments, and operations. The [Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform) shows public code, proposed changes and service checks. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let engineers test pages without changing the live site.
 
