@@ -1,4 +1,4 @@
-// BRIEF: A single responsive map. Lead with the three people, then show the
+// BRIEF: A single responsive map. Lead with three large, lifelike portraits, then show the
 // public website and the Developer & Provider Platform above their dependencies.
 import portraits from './portraits.json' with { type: 'json' }
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -48,7 +48,13 @@ if (answers.types['Lambda::Function'] !== 7) throw Error('Review the router and 
 export function renderTopology(size) {
   const phone = size === 'mobile'
   const width = phone ? 600 : 1280
-  const top = phone ? 604 : 643
+  // Keep the top of each portrait clear of the legend. The labels, connectors
+  // and service panels move together when the portrait diameter changes.
+  const radius = phone ? 92 : 174
+  const portraitY = 220 + radius
+  const labelOffset = radius + (phone ? 43 : 59)
+  const connectorY = portraitY + labelOffset + (phone ? 18 : 22)
+  const top = connectorY + (phone ? 156 : 68)
   const panelHeight = 1136
   const platformTop = top + (phone ? panelHeight + 28 : 0)
   const support = platformTop + panelHeight + 125
@@ -104,18 +110,17 @@ export function renderTopology(size) {
   }
   // The source is a horizontal strip of three square portraits. Reuse its bytes
   // in both layouts and mask each portrait at its display size.
-  const radius = phone ? 83 : 137
   function person(id, name, x, accent) {
     const offset = radius * (2 * portraits.roles.indexOf(id) + 1)
-    start(id, x, phone ? 304 : 357)
+    start(id, x, portraitY)
     add(`<defs><radialGradient id="${id}-halo">
 <stop stop-color="${accent}" stop-opacity=".42"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
 </radialGradient></defs>
-<circle r="${radius*1.55}" fill="url(#${id}-halo)"/>
-<circle r="${radius+7}" stroke="${accent}" stroke-opacity=".4" fill="none"/>
+<circle r="${radius*1.4}" fill="url(#${id}-halo)"/>
+<circle r="${radius + (phone ? 3 : 7)}" stroke="${accent}" stroke-opacity=".4" fill="none"/>
 <g clip-path="url(#portrait-crop)"><use href="#portraits" x="-${offset}" y="-${radius}"/></g>
 <circle r="${radius}" fill="none" stroke="${accent}" stroke-opacity=".85" stroke-width="2"/>`)
-    text(0, phone ? 126 : 196, name, phone ? 27 : 37, 600)
+    text(0, labelOffset, name, phone ? 27 : 37, 600)
     end()
   }
   function section(id, right, title, caption) {
@@ -180,7 +185,7 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
     const target = phone ? 154 : 334
     const centre = width / 2
     const outside = phone ? 106 : 241
-    const y = phone ? 448 : 575
+    const y = connectorY
     const join = y + (phone ? 29 : 33)
     start(right ? 'platform-access' : 'public-access')
     if (right) add(`<g transform="translate(${width} 0) scale(-1 1)">`)
@@ -192,9 +197,9 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
     end()
   }
   if (phone) {
-    text(154, 546, 'Public website', 25, 600, teal)
-    text(446, 535, 'Developer &', 25, 600, blue)
-    text(446, 565, 'Provider Platform', 25, 600, blue)
+    text(154, connectorY + 98, 'Public website', 25, 600, teal)
+    text(446, connectorY + 87, 'Developer &', 25, 600, blue)
+    text(446, connectorY + 117, 'Provider Platform', 25, 600, blue)
   }
   end()
 
