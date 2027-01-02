@@ -265,7 +265,7 @@ for (const name of ['project-gee', ...layouts]) {
   const visible = [...svg.matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)]
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
-    requireLabels(file, visible, ['Project Gee', 'PATIENT RIGHTS IN B.C.'])
+    requireLabels(file, visible, ['Project Gee', 'Involuntary Patient Advocacy Organization'])
     if (svg !== renderBanner()) errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
     continue
   }

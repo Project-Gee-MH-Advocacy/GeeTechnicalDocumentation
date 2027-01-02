@@ -1,4 +1,4 @@
-<h1 align="center"><img src="documentation/assets/project-gee.svg?v=5e2c090d2402" width="100%" alt="Project Gee · Patient rights in British Columbia"></h1>
+<h1 align="center"><img src="documentation/assets/project-gee.svg?v=e2c66c5af9f5" width="100%" alt="Project Gee · Involuntary Patient Advocacy Organization"></h1>
 
 **Project Gee helps people held under B.C.’s *Mental Health Act* find out what they can do next.** The [rights guide](https://projectgee.com/rights) brings together plain-language explanations, official forms and a way to reach an independent advocate. Anyone can use it without an account.
 
@@ -23,8 +23,8 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=401161fc42a6">
-  <img src="documentation/assets/topology-wide.svg?v=da968d2bc052" width="100%" alt="Project Gee. Region: Canada Central (ca-central-1). The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The nurse uploads, amends, or cancels a document in the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=3e749b5f1c33">
+  <img src="documentation/assets/topology-wide.svg?v=9b992741b071" width="100%" alt="Project Gee. Region: Canada Central (ca-central-1). The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The nurse uploads, amends, or cancels a document in the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)

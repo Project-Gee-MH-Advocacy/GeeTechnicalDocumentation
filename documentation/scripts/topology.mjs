@@ -18,25 +18,32 @@ const siteFont = '-apple-system, system-ui, Arial, sans-serif'
 
 function masthead(height, radius = 0) {
   return `<defs>
-<linearGradient id="night" x2="1" y2=".47"><stop stop-color="#0c2d45"/><stop offset=".48" stop-color="#092238"/><stop offset="1" stop-color="#0b3043"/></linearGradient>
-<radialGradient id="glow" cx=".5" cy="1.45" r=".85"><stop stop-color="#23546a"/><stop offset="1" stop-color="#23546a" stop-opacity="0"/></radialGradient>
+<linearGradient id="night" x2="1" y2=".3"><stop stop-color="#0d253f"/><stop offset=".47" stop-color="#121e3b"/><stop offset="1" stop-color="#0e3246"/></linearGradient>
+<clipPath id="frame"><rect width="100%" height="${height}" rx="${radius}"/></clipPath>
 </defs>
-<rect width="100%" height="${height}" rx="${radius}" fill="url(#night)"/>
-<rect width="100%" height="${height}" rx="${radius}" fill="url(#glow)"/>`
+<g clip-path="url(#frame)">
+<rect width="100%" height="${height}" fill="url(#night)"/>
+<svg width="960" height="${height}" viewBox="0 0 800 232" preserveAspectRatio="none">
+  <path fill="#1b5060" opacity=".49" d="M0 172C102 209 186 222 276 214C391 203 461 208 566 220Q706 226 800 169V232H0Z"/>
+  <path fill="#0a2441" d="M0 195C120 230 211 202 337 218C461 236 672 243 800 183V232H0Z"/>
+  <path fill="none" stroke="#68e6cc" opacity=".6" stroke-width="3" d="M0 203C175 240 194 193 354 220S637 238 800 193"/>
+  <path fill="none" stroke="#59b5d7" opacity=".48" stroke-width="2" d="M0 213C136 244 238 199 376 223S670 235 800 205"/>
+</svg>
+</g>`
 }
 
 function brand(x, y, width, textX, baseline, size) {
   return `<image id="project-gee-logo" x="${x}" y="${y}" width="${width}" height="${width * 178 / 160}" href="data:image/svg+xml;base64,${shield}"/>
-<text x="${textX}" y="${baseline}" font-family="${siteFont}" font-size="${size}" font-weight="600" letter-spacing=".026em" fill="#f7fbff">Project <tspan fill="#89ebd6">Gee</tspan></text>`
+<text x="${textX}" y="${baseline}" font-family="Helvetica Neue, Arial, sans-serif" font-size="${size}" font-weight="500" letter-spacing="-.01em" fill="#f9fbff">Project <tspan font-family="Baskerville, Georgia, serif" font-size="1.24em" font-weight="600" font-style="italic" fill="#88f5da">Gee</tspan></text>`
 }
 
 export function renderBanner() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="180" viewBox="0 0 960 180" role="img" aria-labelledby="title desc">
-<title id="title">Project Gee · Patient rights in British Columbia</title>
+<title id="title">Project Gee · Involuntary Patient Advocacy Organization</title>
 <desc id="desc">The Project Gee shield shows a person between a police officer and a doctor.</desc>
 ${masthead(180, 24)}
-${brand(164, 21, 124, 322, 99, 86)}
-<text x="326" y="140" font-family="${siteFont}" font-size="24" font-weight="500" letter-spacing=".15em" fill="#e0edf1">PATIENT RIGHTS IN B.C.</text>
+${brand(164, 21, 124, 316, 99, 86)}
+<text x="318" y="141" font-family="Avenir Next, Arial, sans-serif" font-size="22" font-weight="600" fill="#e3f2fc">Involuntary Patient Advocacy Organization</text>
 </svg>\n`
 }
 
