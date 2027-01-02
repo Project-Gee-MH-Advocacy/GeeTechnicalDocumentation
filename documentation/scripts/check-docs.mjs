@@ -282,13 +282,16 @@ for (const name of ['project-gee', ...layouts]) {
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     for (const [role, label, task] of [
-      ['patient', 'Involuntary Patient', 'Patient Talks to the Agent'],
-      ['nurse', 'Lia, RPN', 'Reviews low-confidence answers'],
+      ['patient', 'Patient', 'Reads Website Chats with Agent'],
+      ['nurse', 'Registered Nurse', 'Reviews and updates low-evidence answers'],
       ['engineer', 'Engineer', 'Develops and tests the agent']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
-      const caption = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join(' ')
-      if (caption !== label + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
+      const lines = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1])
+      if (lines.join(' ') !== label + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
+      if (role === 'patient' && (lines[1] !== 'Reads Website' || lines[2] !== 'Chats with Agent')) {
+        errors.push(file + ' → show each patient task on its own line')
+      }
     }
     requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
       'The rights guide works without AI.'])
