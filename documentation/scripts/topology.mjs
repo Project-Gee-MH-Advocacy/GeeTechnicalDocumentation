@@ -4,7 +4,8 @@
 // Show direct checks of Production and Gamma, with separate Gamma and Alpha previews.
 // Capitalize the words in icon titles. Keep the detail line in its original case.
 import portraits from './portraits.json' with { type: 'json' }
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
+import { diagrams } from './diagram-cli.mjs'
 import { icon } from './icons.mjs'
 import inventory from '../architecture/stack-counts.json' with { type: 'json' }
 
@@ -482,8 +483,9 @@ ${['arrow','event','public','preview'].map(id =>
 }
 
 if (import.meta.main) {
-  writeFileSync(new URL('project-gee.svg', assets), renderBanner())
-  for (const size of ['wide','mobile']) {
-    writeFileSync(new URL('topology-' + size + '.svg',assets),renderTopology(size))
-  }
+  diagrams(import.meta.url, [
+    ['project-gee.svg', renderBanner],
+    ['topology-wide.svg', () => renderTopology('wide')],
+    ['topology-mobile.svg', () => renderTopology('mobile')]
+  ])
 }

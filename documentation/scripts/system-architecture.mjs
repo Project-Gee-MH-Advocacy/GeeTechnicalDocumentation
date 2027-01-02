@@ -1,5 +1,5 @@
 // Run with Node.js 24. Each row is a flow (arrows) or a set of related components (no arrows).
-import { writeFileSync } from 'node:fs'
+import { diagrams } from './diagram-cli.mjs'
 import { icon } from './icons.mjs'
 import inventory from '../architecture/packages.json' with { type: 'json' }
 
@@ -245,7 +245,6 @@ ${svg.join('\n')}
 `
 }
 if (import.meta.main) {
-  for (const part of ['system',...views]) for (const size of sizes) {
-    writeFileSync(new URL(`../assets/${part}-${size}.svg`, import.meta.url), renderArchitecture(size, part))
-  }
+  diagrams(import.meta.url, ['system', ...views].flatMap(part => sizes.map(size =>
+    [`${part}-${size}.svg`, () => renderArchitecture(size, part)])))
 }

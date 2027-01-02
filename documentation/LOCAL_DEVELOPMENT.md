@@ -217,7 +217,8 @@ node test/merge.mjs --list
 node test/merge.mjs --plan GeeTechnicalDocumentation
 ```
 
-Expect a shell test step followed by a Java coverage step. The name in brackets shows where each step runs.
+Expect four steps. Shell tests and Java coverage come first, then the local guide and request diagram checks.
+The name in brackets shows where each step runs.
 Try `node test/merge.mjs --plan GeeDeveloperTools` to see the extra portal tests.
 Use a name from `--list` exactly as printed. A plan runs no tests and posts no GitHub status.
 
@@ -230,7 +231,8 @@ node test/merge.mjs "$JACOCO_LIB" GeeTechnicalDocumentation
 ```
 
 Look for both revisions, two passing shell tests and `N/A` for Java coverage. The guide has no production Java.
-Run the [documentation checks](#check-the-documentation) separately to catch broken links and diagrams.
+The final steps check local links, headings and generated diagrams without rewriting them.
+Run the [documentation checks](#check-the-documentation) separately for XML syntax and diagram tool tests.
 If setup stops with exit code 2, check the repository name, sibling directory and JaCoCo files.
 See [how maintainers verify the reviewed commit](standards/review-and-release.md#22-check-the-pull-request-revision).
 
@@ -309,15 +311,28 @@ git clone https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation.g
 cd GeeTechnicalDocumentation
 node documentation/scripts/check-docs.mjs
 node documentation/scripts/request-flow.mjs --check
+node --test documentation/test/diagrams.test.mjs
 xmllint --nonet --noout documentation/assets/*.svg
 ```
 
 The checks cover internal links, headings, generated diagrams and XML syntax. If you have every public package checked out alongside the guide, run `node documentation/scripts/check-readmes.mjs` to check navigation across repositories.
 
-For an [AWS architecture](architecture/aws.md) change, compare the deployed resources with the [stack counts](architecture/stack-counts.json).
-Edit the [service map](scripts/topology.mjs) for changes to services or their connections. Keep the [request flows](scripts/system-architecture.mjs) separate.
-Run `node documentation/scripts/topology.mjs`, then `node documentation/scripts/check-docs.mjs --refresh-images`.
-Check both SVG sizes and repeat the checks above.
+**Check one diagram family.** Add `--check` to compare files without writing. Use `--help` for usage.
+
+| What changed | Read-only check |
+| --- | --- |
+| [Service map and banner](scripts/topology.mjs) | `node documentation/scripts/topology.mjs --check` |
+| [Architecture and package views](scripts/system-architecture.mjs) | `node documentation/scripts/system-architecture.mjs --check` |
+| [Answer paths](scripts/answer-paths.mjs) | `node documentation/scripts/answer-paths.mjs --check` |
+| [Hearing request](scripts/request-flow.mjs) | `node documentation/scripts/request-flow.mjs --check` |
+
+Exit code 1 flags a check failure. A missing or stale diagram is listed by name.
+Exit code 2 means the arguments were invalid. No files change in either check case.
+
+**Regenerate after an edit.** Run the matching command without `--check` to write its SVGs.
+Run `node documentation/scripts/check-docs.mjs --refresh-images` to update the image versions in Markdown.
+Inspect the diff and repeat the checks above. For an [AWS architecture](architecture/aws.md) change,
+also compare the deployed resources with the [stack counts](architecture/stack-counts.json).
 
 ### Replay the evidence example
 
