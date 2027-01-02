@@ -74,12 +74,12 @@
 <text x="0" y="173" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">Reads our</text>
 <text x="0" y="201" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">website and</text>
 <text x="0" y="229" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">talks to our</text>
-<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">agent, Gee.</text>
+<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">agent, Gee</text>
 <text x="0" y="303" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">Finds the</text>
 <text x="0" y="331" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">knowledge</text>
 <text x="0" y="359" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">they need</text>
 <text x="0" y="387" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">to regain</text>
-<text x="0" y="415" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">their voice.</text>
+<text x="0" y="415" text-anchor="middle" font-size="21" font-weight="500" fill="#89ebd6">their voice</text>
 <path d="M-20 273h40" stroke="#89ebd6" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="nurse" transform="translate(300 281)">
@@ -95,11 +95,11 @@
 <text x="0" y="173" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">Amends, cancels,</text>
 <text x="0" y="201" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">or creates</text>
 <text x="0" y="229" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">Knowledge Base</text>
-<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">documents.</text>
+<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">documents</text>
 <text x="0" y="317" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">Reviews and</text>
 <text x="0" y="345" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">updates Gee’s real</text>
 <text x="0" y="373" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">answers flagged</text>
-<text x="0" y="401" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">as low-evidence.</text>
+<text x="0" y="401" text-anchor="middle" font-size="21" font-weight="500" fill="#ffbbbf">as low-evidence</text>
 <path d="M-20 273h40" stroke="#ffbbbf" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="engineer" transform="translate(494 281)">
@@ -113,14 +113,14 @@
 <text x="0" y="101" text-anchor="middle" font-size="27" font-weight="600" fill="#f7fbff">Software</text>
 <text x="0" y="137" text-anchor="middle" font-size="27" font-weight="600" fill="#f7fbff">Engineer</text>
 <text x="0" y="173" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">Develops and</text>
-<text x="0" y="201" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">Tests the Agent.</text>
+<text x="0" y="201" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">Tests the Agent</text>
 <text x="0" y="229" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">Adds website</text>
-<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">features.</text>
+<text x="0" y="257" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">features</text>
 <text x="0" y="303" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">Handles</text>
 <text x="0" y="331" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">end-to-end</text>
 <text x="0" y="359" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">testing,</text>
 <text x="0" y="387" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">deployments,</text>
-<text x="0" y="415" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">and operations.</text>
+<text x="0" y="415" text-anchor="middle" font-size="21" font-weight="500" fill="#a5ceff">and operations</text>
 <path d="M-20 273h40" stroke="#a5ceff" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="public-access" transform="translate(0 0)">

@@ -71,9 +71,9 @@
 <circle r="116" fill="none" stroke="#89ebd6" stroke-opacity=".85" stroke-width="2"/>
 <text x="0" y="168" text-anchor="middle" font-size="37" font-weight="600" fill="#f7fbff">Patient</text>
 <text x="0" y="204" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">Reads our website and</text>
-<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">talks to our agent, Gee.</text>
+<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">talks to our agent, Gee</text>
 <text x="0" y="278" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">Finds the knowledge they</text>
-<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">need to regain their voice.</text>
+<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#89ebd6">need to regain their voice</text>
 <path d="M-20 248h40" stroke="#89ebd6" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="nurse" transform="translate(640 336)">
@@ -86,9 +86,9 @@
 <circle r="116" fill="none" stroke="#ffbbbf" stroke-opacity=".85" stroke-width="2"/>
 <text x="0" y="168" text-anchor="middle" font-size="37" font-weight="600" fill="#f7fbff">Registered Nurse</text>
 <text x="0" y="204" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">Amends, cancels, or creates</text>
-<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">Knowledge Base documents.</text>
+<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">Knowledge Base documents</text>
 <text x="0" y="278" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">Reviews and updates Gee’s real</text>
-<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">answers flagged as low-evidence.</text>
+<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#ffbbbf">answers flagged as low-evidence</text>
 <path d="M-20 248h40" stroke="#ffbbbf" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="engineer" transform="translate(1039 336)">
@@ -100,10 +100,10 @@
 <g clip-path="url(#portrait-crop)"><use href="#portraits" x="-580" y="-116"/></g>
 <circle r="116" fill="none" stroke="#a5ceff" stroke-opacity=".85" stroke-width="2"/>
 <text x="0" y="168" text-anchor="middle" font-size="37" font-weight="600" fill="#f7fbff">Software Engineer</text>
-<text x="0" y="204" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">Develops and Tests the Agent.</text>
-<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">Adds website features.</text>
+<text x="0" y="204" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">Develops and Tests the Agent</text>
+<text x="0" y="232" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">Adds website features</text>
 <text x="0" y="278" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">Handles end-to-end testing,</text>
-<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">deployments, and operations.</text>
+<text x="0" y="306" text-anchor="middle" font-size="22" font-weight="500" fill="#a5ceff">deployments, and operations</text>
 <path d="M-20 248h40" stroke="#a5ceff" stroke-opacity=".5" stroke-width="2"/>
 </g>
 <g id="public-access" transform="translate(0 0)">

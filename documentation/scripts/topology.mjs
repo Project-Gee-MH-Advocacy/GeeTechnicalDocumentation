@@ -60,22 +60,22 @@ export function renderTopology(size) {
   const people = [
     { id: 'patient', x: phone ? 106 : 241, accent: teal,
       heading: ['Patient'],
-      first: phone ? ['Reads our', 'website and', 'talks to our', 'agent, Gee.']
-        : ['Reads our website and', 'talks to our agent, Gee.'],
-      second: phone ? ['Finds the', 'knowledge', 'they need', 'to regain', 'their voice.']
-        : ['Finds the knowledge they', 'need to regain their voice.'] },
+      first: phone ? ['Reads our', 'website and', 'talks to our', 'agent, Gee']
+        : ['Reads our website and', 'talks to our agent, Gee'],
+      second: phone ? ['Finds the', 'knowledge', 'they need', 'to regain', 'their voice']
+        : ['Finds the knowledge they', 'need to regain their voice'] },
     { id: 'nurse', x: width / 2, accent: '#ffbbbf',
       heading: phone ? ['Registered', 'Nurse'] : ['Registered Nurse'],
-      first: phone ? ['Amends, cancels,', 'or creates', 'Knowledge Base', 'documents.']
-        : ['Amends, cancels, or creates', 'Knowledge Base documents.'],
-      second: phone ? ['Reviews and', 'updates Gee’s real', 'answers flagged', 'as low-evidence.']
-        : ['Reviews and updates Gee’s real', 'answers flagged as low-evidence.'] },
+      first: phone ? ['Amends, cancels,', 'or creates', 'Knowledge Base', 'documents']
+        : ['Amends, cancels, or creates', 'Knowledge Base documents'],
+      second: phone ? ['Reviews and', 'updates Gee’s real', 'answers flagged', 'as low-evidence']
+        : ['Reviews and updates Gee’s real', 'answers flagged as low-evidence'] },
     { id: 'engineer', x: phone ? 494 : 1039, accent: blue,
       heading: phone ? ['Software', 'Engineer'] : ['Software Engineer'],
-      first: phone ? ['Develops and', 'Tests the Agent.', 'Adds website', 'features.']
-        : ['Develops and Tests the Agent.', 'Adds website features.'],
-      second: phone ? ['Handles', 'end-to-end', 'testing,', 'deployments,', 'and operations.']
-        : ['Handles end-to-end testing,', 'deployments, and operations.'] }
+      first: phone ? ['Develops and', 'Tests the Agent', 'Adds website', 'features']
+        : ['Develops and Tests the Agent', 'Adds website features'],
+      second: phone ? ['Handles', 'end-to-end', 'testing,', 'deployments,', 'and operations']
+        : ['Handles end-to-end testing,', 'deployments, and operations'] }
   ]
   // Centre each duty in a shared row and keep connectors below the longest caption.
   const headingRows = Math.max(...people.map(person => person.heading.length))

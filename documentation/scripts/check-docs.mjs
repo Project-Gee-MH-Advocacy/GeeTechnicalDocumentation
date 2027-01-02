@@ -283,12 +283,12 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
     for (const [role, label, first, second] of [
-      ['patient', 'Patient', 'Reads our website and talks to our agent, Gee.',
-        'Finds the knowledge they need to regain their voice.'],
-      ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents.',
-        'Reviews and updates Gee’s real answers flagged as low-evidence.'],
-      ['engineer', 'Software Engineer', 'Develops and Tests the Agent. Adds website features.',
-        'Handles end-to-end testing, deployments, and operations.']
+      ['patient', 'Patient', 'Reads our website and talks to our agent, Gee',
+        'Finds the knowledge they need to regain their voice'],
+      ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents',
+        'Reviews and updates Gee’s real answers flagged as low-evidence'],
+      ['engineer', 'Software Engineer', 'Develops and Tests the Agent Adds website features',
+        'Handles end-to-end testing, deployments, and operations']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const lines = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1])

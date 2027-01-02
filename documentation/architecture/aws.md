@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=a61aba243eef">
-  <img src="../assets/topology-wide.svg?v=b7be212cfcdb" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=d072ed269b94">
+  <img src="../assets/topology-wide.svg?v=e71c418de217" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
