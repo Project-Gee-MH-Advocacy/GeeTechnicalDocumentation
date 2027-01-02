@@ -217,7 +217,8 @@ node test/merge.mjs --list
 node test/merge.mjs --plan GeeTechnicalDocumentation
 ```
 
-Expect four steps. Shell tests and Java coverage come first, then the local guide and request diagram checks.
+Expect five steps. Checkstyle runs before the shell tests and Java coverage. The guide and diagram checks run last.
+Set `CHECKSTYLE_JAR` as shown in the [build guide](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform#build-with-java-checks).
 The name in brackets shows where each step runs.
 Try `node test/merge.mjs --plan GeeDeveloperTools` to see the extra portal tests.
 Use a name from `--list` exactly as printed. A plan runs no tests and posts no GitHub status.
@@ -244,13 +245,13 @@ The coverage runner additionally needs Node.js 24, Git, Bash, jq and JaCoCo 0.8.
 Set `JACOCO_LIB` to the directory containing `jacocoagent.jar` and `jacococli.jar`.
 
 ```bash
-java test/ScriptTests.java ../GeeTechnicalDocumentation
-java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform
+java tst/com/projectgee/testing/ScriptTests.java ../GeeTechnicalDocumentation
+java tst/com/projectgee/testing/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform
 ```
 
 Expect two shell tests in this guide. The second command measures the testing platform's Java code.
 Replace the final repository argument with `--all` on either command to check every repository in that runner's list.
-Use `java test/ScriptTests.java --list` and `java test/JavaCoverage.java --list` to check the names before cloning.
+Use `java tst/com/projectgee/testing/ScriptTests.java --list` and `java tst/com/projectgee/testing/JavaCoverage.java --list` to check the names before cloning.
 Both lists need only JDK 21. The shell runner takes a checkout path. The coverage runner takes a repository name.
 Keep the prompts and privacy packages and the backend's pinned dependency commits locally. The coverage runner does no fetching.
 [Apply the thresholds per repository](standards/review-and-release.md#2-match-tests-to-risk).

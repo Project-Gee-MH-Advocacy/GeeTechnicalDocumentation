@@ -16,6 +16,7 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 6. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
 7. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
 8. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
+9. [Build checks](#build-checks) — Check Java style, script tests and coverage.
 
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
@@ -302,3 +303,10 @@ The [testing platform](documentation/PACKAGES.md#testing-infrastructure-and-docu
   - **Start here** — [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Acceptance cases](documentation/quality/acceptance-cases.md) · [Engineering standards](documentation/standards/engineering.md) · [Release checks](documentation/ENGINEERING.md#release-checks)
 
 GitHub Actions is paused in this documentation repository. The [DEV web](documentation/architecture/aws.md#github-actions-for-dev-web) and [DEV worker](documentation/architecture/aws.md#github-actions-for-dev-workers) jobs skip builds and deployments while GeeBackendService is public. Run documentation checks locally. Include the revision, commands and local results with your change. [Check the documentation](documentation/LOCAL_DEVELOPMENT.md#check-the-documentation) · [Back to the table of contents](#table-of-contents)
+
+## Build checks
+
+Run `make build` with [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform#build-with-java-checks)
+beside this checkout. Follow its setup for JDK 21, Node.js 24, Checkstyle
+and JaCoCo. The build checks Java packages, style and script tests.
+Production Java requires 100% branch and at least 90% line coverage.

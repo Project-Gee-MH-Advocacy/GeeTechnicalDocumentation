@@ -104,9 +104,9 @@ A script should identify its target, describe intended changes in a read-only mo
 use a unique temporary directory and clean up only its own files. Run `sh -n` or `bash -n` with the declared interpreter and use ShellCheck where available.
 Exercise success, missing input, a path containing spaces, failure halfway through and a second identical run.
 
-Give each `.sh`, `.bash` or shell launcher its own Java 21 test under `test/scripts/`. Capitalize each part
+Give each `.sh`, `.bash` or shell launcher its own Java 21 test under `tst/com/projectgee/scripts/`. Capitalize each part
 of the full path and append `Test.java`. For example, [scripts/check-actions-pause.sh](../scripts/check-actions-pause.sh)
-pairs with [ScriptsCheckActionsPauseShTest.java](../test/scripts/ScriptsCheckActionsPauseShTest.java).
+pairs with [ScriptsCheckActionsPauseShTest.java](../../tst/com/projectgee/scripts/ScriptsCheckActionsPauseShTest.java).
 Exercise the real launcher against local doubles. The [script runner](../LOCAL_DEVELOPMENT.md#verify-shell-scripts-and-java-coverage)
 rejects missing tests, orphan tests and name collisions.
 
