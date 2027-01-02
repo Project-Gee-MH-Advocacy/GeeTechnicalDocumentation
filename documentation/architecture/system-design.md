@@ -14,8 +14,8 @@
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=2774dfe8c58a">
-  <img src="../assets/topology-wide.svg?v=5645faf6d606" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=88a40acf67bb">
+  <img src="../assets/topology-wide.svg?v=a205f4210f38" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). A patient opens the rights guide through API Gateway without needing AI. A developer previews Alpha or reaches Gamma through Preprod. Neither preview changes the live site.">
 </picture>
 
 [Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)

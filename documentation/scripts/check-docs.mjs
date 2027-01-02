@@ -273,9 +273,14 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
       `Region: Canada Central (${snapshot.region})`, snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
-      'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'API Gateway', 'Revision router', 'AI answers', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
-    requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="browser"', 'id="answer-service"', 'id="supporting-services"'])
+    requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="answer-service"', 'id="supporting-services"'])
+    // Keep both people on each map, with their own point of entry.
+    const [site, previews = ''] = svg.split('<g id="previews"')
+    requireLabels(file, site, ['id="public-site"', 'id="patient"', '>Patient</text>', '>API Gateway</text>'])
+    requireLabels(file, previews, ['id="developer"', '>Developer</text>', '>Preprod</text>'])
+    if (visible.includes('Browser')) errors.push(file + ' → label the person using each service')
     if (svg !== renderTopology(name.split('-')[1])) {
       errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
     }
