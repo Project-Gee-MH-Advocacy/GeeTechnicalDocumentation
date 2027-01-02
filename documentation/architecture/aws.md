@@ -14,12 +14,13 @@
 [Full map](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Public website](#public-website) · [Lambda runtimes](#lambda-runtime-inventory) · [Delivery](#delivery-and-operations) · [Development](#development-systems) · [Stack inventory](#stack-inventory) · [Method](#how-to-repeat-the-audit)
 
 **1 January 2027 · Pacific time.** Across 18 enabled regions, the review found **21 Project Gee CloudFormation stacks**
-and **302 managed resources** in Canada Central (`ca-central-1`). The map groups resources by purpose. A solid arrow
-links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
+and **302 managed resources** in Canada Central (`ca-central-1`). The map groups resources by purpose.
+A blue arrow with one open tip shows a read. An amber arrow with two tips shows a write or update.
+Solid triangles show calls or general access. Dashed lines mark events and monitoring signals.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=c7f6d722315c">
-  <img src="../assets/topology-wide.svg?v=417fac3d0381" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or uploads Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=2fc103e28bcc">
+  <img src="../assets/topology-wide.svg?v=45434ea3812d" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or uploads Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -55,6 +56,9 @@ The [source and browser checks](verification.md) are separate evidence.
   - **What to check first** — Published aggregate values and freshness
 
 These are function timeouts. The browser and the application can stop earlier. The metrics integration also appears on the regional API. An unreliable count is a reason to inspect the report path, never to replay a question.
+
+The page renderer reads the site from S3 and updates DynamoDB counters. Public Stats reads totals
+from DynamoDB and usage metrics from CloudWatch. The metrics handler writes to CloudWatch.
 
 **Two answer revisions.** The deployed template groups seven Lambda functions behind one route.
 One router selects a revision. Each revision has a Java gateway, a draft worker and a fact checker.

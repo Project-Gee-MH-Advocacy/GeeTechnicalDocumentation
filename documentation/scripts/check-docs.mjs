@@ -280,6 +280,18 @@ for (const name of ['project-gee', ...layouts]) {
     // Both layouts start with the same three people and two public entry points.
     const [people, services = ''] = svg.split('<g id="public-site"')
     const [site, portal = ''] = services.split('<g id="platform"')
+    const legend = people.split('<g id="legend"')[1]?.split('</g>')[0] ?? ''
+    requireLabels(file, legend, ['>Call or access</text>', '>Read</text>', '>Write</text>', '>Event</text>'])
+    if (/AWS Lambda|#icon-Lambda/.test(legend) || />(Read|Write|Update|HTTPS checks)<\/text>/.test(services)) {
+      errors.push(file + ' → keep arrow labels in the legend and Lambda icons on services')
+    }
+    const integrations = site.split('<g id="web-integrations"')[1]?.split('</g>')[0] ?? ''
+    for (const [kind, count] of [['read', 3], ['write', 2]]) {
+      const marker = 'marker-end="url(#' + kind + ')"'
+      if (!legend.includes(marker) || integrations.split(marker).length - 1 !== count) {
+        errors.push(file + ' → check ' + kind + ' arrows against the legend')
+      }
+    }
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
     for (const [role, label, first, second] of [
