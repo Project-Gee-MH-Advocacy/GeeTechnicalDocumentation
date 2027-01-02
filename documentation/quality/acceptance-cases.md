@@ -28,13 +28,15 @@ navigation. Opening a form must never indicate submission.
 
 ### Guide navigation
 
-1. Compare the nine main links, order and destinations on Home, My Story, both topic pages and every
-   [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
+1. Compare the nine patient links and the external **Dev Platform** link on Home, My Story, both topic pages
+   and every [guide view](../architecture/web-experience.md#11-patient-site). Check order and destinations.
+   Verify the external link uses `noreferrer`. At 680, 681 and 960 pixels, open Menu and press Escape.
+   Check focus and the remaining shortcuts. At 961 pixels, expect all ten links without opening Menu.
 2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
    visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
    Open the [technical deep dive](https://projectgee.com/rights/how-it-works#deep-dive) directly and from Overview.
    Check that the heading receives focus and Overview remains selected. Reload and repeat the check.
-3. From Testing, open Privacy and confirm **How Gee Works** stays active. Open **Data Sources (KB)**.
+3. From Testing, open Privacy and confirm **How it Works** stays active. Open **Data Sources (KB)**.
    Verify that search loads, **Knowledge Base** becomes the current main link and only one guide link is current.
    Open **Knowledge Base** directly from the main menu and verify the same catalogue opens with no filter.
    Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
@@ -87,29 +89,29 @@ five runs or use them as a prediction of live accuracy.
 
 On **31 December 2026 at 14:32:44 UTC**, Canada Central CodeBuild run **296** exercised version
 `badefd54502834ec`. Six sessions repeated ten synthetic questions across the two Project Gee hostnames.
-The runner excluded the eight-second warm-up and measured one minute without automatic retries.
+The runner excluded the 8,000 ms warm-up and measured one minute without automatic retries.
 
 - **Runner** — Mac
   - **Chat version** — `c6b2fd7ca7c937ac`
   - **Responses in one minute** — 242
   - **With citations** — 240
-  - **Median** — 1.42 s
-  - **95th percentile** — 1.82 s
+  - **Median** — 1,420 ms
+  - **95th percentile** — 1,820 ms
 - **Runner** — Mac
   - **Chat version** — `134dc126dd4694c6`
   - **Responses in one minute** — 176
   - **With citations** — 176
-  - **Median** — 1.71 s
-  - **95th percentile** — 2.90 s
+  - **Median** — 1,710 ms
+  - **95th percentile** — 2,900 ms
 - **Runner** — AWS
   - **Chat version** — `badefd54502834ec`
   - **Responses in one minute** — 210
   - **With citations** — 210
-  - **Median** — 1.65 s
-  - **95th percentile** — 2.23 s
+  - **Median** — 1,650 ms
+  - **95th percentile** — 2,230 ms
 
-Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1.39 s to
-1.68 s between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
+Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1,390 ms to
+1,680 ms between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
 reduced the number of questions a fixed number of sessions could complete. Versions and run times differed,
 so the results cannot isolate a single cause. The AWS sample had about 3 ms of mean time outside the gateway.
 
@@ -227,7 +229,10 @@ In a fresh ready session, ask the same question and return a supported reply. Re
 Expect a [verification failure](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L638-L668),
 **Find an advocate**, no retry button and no unverified answer in any view. The prepared guide reopened
 for the review hearing question. The MHRB wording in §4.3 produced no prepared guide on rejection in the site replay.
-Keep this fallback gap open. Never silently replay a submitted question.
+Repeat with “How do I request a hearing?”, “How do I request an MHRB hearing?” and the same
+question with `MHRBX`. Intercept the response and simulate a withheld draft. Check the selected topic
+and the presence of an open guide independently. An advocate link alone does not establish that the guide
+was available. Keep this fallback gap open. Never silently replay a submitted question.
 
 **Earlier fixture.** [Repeat a citation](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L175-L192)
 after confirmation. Withhold the reply and retain the prepared hearing answer.
