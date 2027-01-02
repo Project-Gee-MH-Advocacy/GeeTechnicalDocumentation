@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=055d5cfb41ba">
-  <img src="../assets/topology-wide.svg?v=5c867badd941" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=cfd046f9da2b">
+  <img src="../assets/topology-wide.svg?v=da143eda8e51" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -34,9 +34,9 @@ The [source and browser checks](verification.md) are separate evidence.
 ## Public website
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=9edb3d5d0919">
-  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=1076b61a1e83">
-  <img src="../assets/site-architecture.svg?v=495ee7e6d3ac" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
+  <source media="(max-width: 499px)" srcset="../assets/site-mobile.svg?v=bc2a110e0596">
+  <source media="(max-width: 899px)" srcset="../assets/site-compact.svg?v=7137f377d9bd">
+  <img src="../assets/site-architecture.svg?v=16e5ca52c028" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
 </picture>
 
 **A direct visit.** The apex and www domains map to the same regional HTTP API. AWS Certificate Manager provides TLS. The default route sends page requests to a Python 3.13 Lambda. The renderer can reuse a cached template or load the pinned Amazon S3 bundle. It uses DynamoDB for shared counts. `GET /rights` and `GET /visitor-count` reach the renderer through that default route.
@@ -223,9 +223,9 @@ This review did not change AWS resources or send a request to the DEV applicatio
 ## Development systems
 
 <picture>
-  <source media="(max-width: 499px)" srcset="../assets/development-mobile.svg?v=75081f110c29">
-  <source media="(max-width: 899px)" srcset="../assets/development-compact.svg?v=1342a00750ad">
-  <img src="../assets/development-architecture.svg?v=19c7c493277a" width="100%" alt="Synthetic processing, media queues, Transcribe, the DEV Bedrock knowledge base on S3 Vectors, the model watcher, backups and the synthetic build pipeline.">
+  <source media="(max-width: 499px)" srcset="../assets/development-mobile.svg?v=4d5ca893e16b">
+  <source media="(max-width: 899px)" srcset="../assets/development-compact.svg?v=a3a71dccb8b9">
+  <img src="../assets/development-architecture.svg?v=27eb8543e36e" width="100%" alt="Synthetic processing, media queues, Transcribe, the DEV Bedrock knowledge base on S3 Vectors, the model watcher, backups and the synthetic build pipeline.">
 </picture>
 
 - **Fixture processing.** Text, image, audio and video each have an SQS queue, dead-letter queue, Lambda worker and event-source mapping. GuardDuty provides malware protection on the fixture store. Workers use versioned S3 objects and DynamoDB job state. Audio and video can start Amazon Transcribe jobs. EventBridge routes completion events back to the processors.

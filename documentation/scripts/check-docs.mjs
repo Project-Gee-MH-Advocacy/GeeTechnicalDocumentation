@@ -98,14 +98,14 @@ for (const [file, { body }] of pages) {
 }
 
 const readme = pages.get('README.md').body
-// The first entry links back to the map. The rest follow in reading order.
+// The contents list every following section in reading order, starting with the map.
 // Inline links to subsections are welcome, but don't count as another entry.
 const sections = [...readme.matchAll(/^## (.+)$/gm)]
-const indexedSections = sections.filter((_, i) => i !== 1)
-const contents = readme.slice(sections[1]?.index ?? 0, sections[2]?.index)
+const indexedSections = sections.slice(1)
+const contents = readme.slice(sections[0]?.index ?? 0, sections[1]?.index)
 const entries = [...contents.matchAll(/^\d+\. \[([^\]]+)\]\(#([^)]+)\)/gm)]
-if (sections[1]?.[1] !== 'Table of contents' || !entries.length || entries.length !== indexedSections.length) {
-  errors.push('README.md → put a numbered table of contents immediately after the system map')
+if (sections[0]?.[1] !== 'Table of contents' || !entries.length || entries.length !== indexedSections.length) {
+  errors.push('README.md → put a numbered table of contents before System Architecture')
 } else {
   for (const [i, [, label, target]] of entries.entries()) {
     const [heading, title] = indexedSections[i]
@@ -225,8 +225,8 @@ for (const { name, scope, types } of snapshot.stacks) {
   total += n
 }
 requireLabels('README.md', readme, [platform.size + ' CloudFormation stacks', total + ' stack resources'])
-if (sections[0]?.[1] !== 'System Architecture' || !readme.slice(sections[0].index, sections[1]?.index).includes('topology-wide.svg')) {
-  errors.push('README.md → lead with the AWS service map before the table of contents')
+if (sections[1]?.[1] !== 'System Architecture' || !readme.slice(sections[1].index, sections[2]?.index).includes('topology-wide.svg')) {
+  errors.push('README.md → place System Architecture and its AWS service map immediately after the table of contents')
 }
 requireLabels('documentation/architecture/aws.md', aws, [
   '**All ' + platform.size + ' stacks**', '**' + total + '**',
@@ -237,7 +237,7 @@ requireLabels('documentation/architecture/aws.md', aws, [platform.size + ' Proje
   counts.get('IAM::Role') + ' IAM roles', counts.get('Logs::LogGroup') + ' log groups', counts.get('CloudWatch::Alarm') + ' alarms'])
 const architectureLabels = [
   ...components, ...internalPackages, 'Amazon API Gateway', 'Amazon Bedrock', 'DynamoDB', 'Amazon S3',
-  'Java 21 on AWS Lambda', 'EventBridge', 'CloudWatch', 'gee-find-answer', 'gee-fact-check', ...routes,
+  'Java 21 on AWS Lambda', 'EventBridge', 'CloudWatch', ...routes,
   'GET /rights', 'Service Quotas', 'AWS Backup', 'Amazon S3 Vectors', 'Amazon GuardDuty'
 ]
 for (const name of ['project-gee', ...layouts]) {
@@ -273,7 +273,8 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
       `AWS Region: ${snapshot.region}`, 'Supporting Systems', 'Region: Canada Central', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
-      'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'Public Portal', 'Health Check', '4 Workers', 'Page Switch', 'Former Site', 'Move Notice', 'DEV App',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
     requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="supporting-services"'])
     // Both layouts start with the same three people and two public entry points.
@@ -311,8 +312,13 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (family === 'system' || views.includes(family)) {
     if (family === 'site' || family === 'system') {
-      requireLabels(file, visible, ['GET /rights', ...routes, 'GET /statistics/summary', 'Revision router',
+      requireLabels(file, visible, ['GET /rights', ...routes, 'GET /statistics/summary', 'Revision Router',
+        'Java 21 Gateway', 'Selected Passages', 'Screened Message', 'Screen The Reply', 'Gee Find Answer', 'Gee Fact Check',
         'Rights codes', 'Everyday chat', 'Only after consent', 'Up to three earlier pairs'])
+      requireLabels(file, svg, ['gee-find-answer', 'gee-fact-check'])
+    }
+    if (family === 'development' || family === 'system') {
+      requireLabels(file, visible, ['App And Chat Lambdas'])
     }
     if (family === 'system' || family === 'packages') {
       requireLabels(file, visible, [...components, ...internalPackages, components.length + ' ACTIVE REPOSITORIES'])

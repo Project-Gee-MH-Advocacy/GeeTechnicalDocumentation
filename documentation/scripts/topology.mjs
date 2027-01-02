@@ -1,5 +1,6 @@
 // BRIEF: Lead with three portraits and a task for each person. Keep the guide,
 // AI checks, home page checks and site previews distinct at both screen sizes.
+// Capitalize the words in icon titles. Keep the detail line in its original case.
 import portraits from './portraits.json' with { type: 'json' }
 import { readFileSync, writeFileSync } from 'node:fs'
 import { icon } from './icons.mjs'
@@ -234,8 +235,8 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
     line(`M36 ${y}H${x-33}`)
     if (y !== router) dot(36,y)
   }
-  service('Lambda',x,page,'Page renderer','$default')
-  service('Lambda',x,stats,'Public stats','/statistics/summary')
+  service('Lambda',x,page,'Page Renderer','$default')
+  service('Lambda',x,stats,'Public Stats','/statistics/summary')
   service('Lambda',x,metrics,'Metrics','/answer-metrics')
   service('S3',dx,page,'Amazon S3','Site and rights guide')
   service('DynamoDB',dx,stats,'DynamoDB','Page and visitor totals')
@@ -255,14 +256,14 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
 
   start('answer-service')
   subsection('AI answers and fact-checking', 'AI checks rights answers against sources.', '#ffd393')
-  service('Lambda',x,router,'Revision router','/gee-answer')
+  service('Lambda',x,router,'Revision Router','/gee-answer')
   text(390,846,'Two Java 21 revisions',22,600)
   text(390,876,'One handles each request.',20,450,grey)
   const mid = 1046, worker = 307, model = 484
   box(27, mid-98, 372, 196, '#917449', '#1e303b', 18, '6 5')
   line(`M${x} ${router+84}V${mid-33}`)
   service('Lambda',x,mid,'Gateway')
-  for (const [y,label] of [[mid-48,'Draft'],[mid+35,'Fact check']]) {
+  for (const [y,label] of [[mid-48,'Draft'],[mid+35,'Fact Check']]) {
     line(`M${x+32} ${mid}H${x+60}V${y}H${worker-29}`)
     service('Lambda',worker,y,label,'',40)
     line(`M${worker+26} ${y}H${model-64}V${mid}`,false,false)
@@ -279,7 +280,7 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
   section('platform', true, 'Developer & Provider Platform', 'Public code, service checks and site previews.')
   start('portal')
   add('<g transform="translate(280 161)" stroke="#afd5ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-32" y="-26" width="64" height="52" rx="7"/><path d="M-32-12H32M-23-19h1m7 0h1m7 0h1M-11 0l-8 7 8 7M11 0l8 7-8 7M3-2l-6 18"/></g>')
-  text(280, 221, 'Public portal', 23, 650)
+  text(280, 221, 'Public Portal', 23, 650)
   text(280, 250, 'developer-platform.projectgee.com', 21, 450, grey)
   line('M280 268V293H132Q116 293 116 309V318')
   line('M280 293H426Q442 293 442 309V318')
@@ -319,7 +320,7 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
   text(width-(phone ? 20 : 40),support-36,'Region: Canada Central',20,500,teal,'end')
   panel('health',0,0,'Website health',blue)
   service('EventBridgeScheduler',91,125,'EventBridge','Every 5 min')
-  service('Lambda',280,125,'Health check','Public pages')
+  service('Lambda',280,125,'Health Check','Public pages')
   service('CloudWatch',467,125,'CloudWatch','Health alarm')
   line('M124 125H247',true)
   line('M313 125H434',true)
@@ -338,7 +339,7 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
 
   panel('synthetic',0,1,'Synthetic files · DEV',teal)
   service('SQS',102,93,'Amazon SQS','4 queues, 4 DLQs')
-  service('Lambda',280,93,'4 workers','Text & media')
+  service('Lambda',280,93,'4 Workers','Text & media')
   service('DynamoDB',458,93,'DynamoDB','Job records')
   line('M135 93H247',true)
   line('M313 93H425')
@@ -367,10 +368,10 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
   panel('release',0,2,'Release controls',blue)
   side('IAM',23,82,'IAM & STS','Release roles')
   side('S3',294,82,'Amazon S3','Release buckets')
-  side('Lambda',23,170,'Page switch','Production')
+  side('Lambda',23,170,'Page Switch','Production')
   side('CloudFormation',294,170,'CloudFormation','Stack updates')
-  side('APIGateway',23,258,'Former site','Old hostnames')
-  side('Lambda',294,258,'Move notice','Retired site')
+  side('APIGateway',23,258,'Former Site','Old hostnames')
+  side('Lambda',294,258,'Move Notice','Retired site')
   line('M224 258H284')
   end()
 
@@ -386,7 +387,7 @@ ${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
 
   panel('dev-app',0,3,'App and model checks · DEV',teal)
   service('S3',91,93,'Amazon S3','DEV files')
-  service('Lambda',280,93,'DEV app','IAM access')
+  service('Lambda',280,93,'DEV App','IAM access')
   service('DynamoDB',467,93,'DynamoDB','App store')
   line('M248 93H124')
   line('M313 93H434')
