@@ -23,8 +23,8 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=79c8d3c2b2ff">
-  <img src="documentation/assets/topology-wide.svg?v=0f3b428d6791" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads the website and talks to Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer adds features to the websites and Gee, runs tests, and manages operations. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=4550cadd94bd">
+  <img src="documentation/assets/topology-wide.svg?v=37a49e234ad9" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads the website and talks to Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent, adds website features, and manages operations. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
@@ -33,7 +33,7 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 
 **The registered nurse** amends, cancels, or creates Knowledge Base documents. The nurse also reviews and updates Gee’s real answers [flagged as low-evidence](#what-confidence-means). This review is separate from the automated fact check. Patient conversations stay off the public portal.
 
-**The software engineer** adds new features to the websites and the Agent. The engineer also handles testing and operations. The [Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform) shows public code, proposed changes and service checks. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let engineers test pages without changing the live site.
+**The software engineer** develops and tests the Agent. The engineer also adds website features and manages operations. The [Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform) shows public code, proposed changes and service checks. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let engineers test pages without changing the live site.
 
 **1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. The DEV vector index sits outside the public answer path.
 
