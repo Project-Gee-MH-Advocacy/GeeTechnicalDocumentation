@@ -56,7 +56,7 @@ export function renderTopology(size) {
   // and service panels move together when the portrait diameter changes.
   const radius = phone ? 61 : 116
   // Scale each portrait and caption together, keeping the three column centres fixed.
-  const personScale = 0.94
+  const personScale = 0.89
   const portraitY = 220 + Math.round(radius * personScale)
   const labelOffset = radius + (phone ? 43 : 56)
   const labelStep = 36
