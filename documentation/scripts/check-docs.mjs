@@ -286,12 +286,15 @@ for (const name of ['project-gee', ...layouts]) {
       ['patient', 'Patient', 'Reads the website.', 'Talks to our Agent, Gee.'],
       ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents.',
         'Reviews and updates Gee’s real answers flagged as low-evidence.'],
-      ['engineer', 'Software Engineer', 'Adds new features to the websites and the Agent.',
-        'Handles testing and operations.']
+      ['engineer', 'Software Engineer', 'Develops and Tests the Agent',
+        'Adds website features and manages operations.']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const lines = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1])
       if (lines.join(' ') !== [label, first, second].join(' ')) errors.push(file + ' → check ' + role + ' and tasks')
+      if (!lines.some((_, i) => lines.slice(0, i).join(' ') === label)) {
+        errors.push(file + ' → start the first ' + role + ' task on a new line')
+      }
       if (!lines.some((_, i) => lines.slice(i).join(' ') === second)) {
         errors.push(file + ' → start the second ' + role + ' task on a new line')
       }

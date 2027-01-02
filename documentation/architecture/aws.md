@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=79c8d3c2b2ff">
-  <img src="../assets/topology-wide.svg?v=0f3b428d6791" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads the website and talks to Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer adds features to the websites and Gee, runs tests, and manages operations. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=4550cadd94bd">
+  <img src="../assets/topology-wide.svg?v=37a49e234ad9" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads the website and talks to Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent, adds website features, and manages operations. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -99,7 +99,7 @@ The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackend
 
 ## Developer & Provider Platform
 
-The patient reads the website and talks to our Agent, Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer adds new features to the websites and the Agent, runs tests, and manages operations.
+The patient reads the website and talks to our Agent, Gee. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent, adds website features, and manages operations.
 
 The [public portal](https://developer-platform.projectgee.com/) shows service checks and public development work. It has no patient records or answer review queue.
 
