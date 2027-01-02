@@ -54,7 +54,9 @@ export function renderTopology(size) {
   // Keep the top of each portrait clear of the legend. The labels, connectors
   // and service panels move together when the portrait diameter changes.
   const radius = phone ? 61 : 116
-  const portraitY = 220 + radius
+  // Scale each portrait and caption together, keeping the three column centres fixed.
+  const personScale = 0.94
+  const portraitY = 220 + Math.round(radius * personScale)
   const labelOffset = radius + (phone ? 40 : 52)
   const labelStep = 36
   const taskStep = 28
@@ -84,7 +86,8 @@ export function renderTopology(size) {
   const secondRows = Math.max(...people.map(person => person.second.length))
   const firstY = labelOffset + headingRows * labelStep
   const secondY = firstY + firstRows * taskStep + 18
-  const connectorY = portraitY + secondY + (secondRows - 1) * taskStep + 24
+  const lastLine = secondY + (secondRows - 1) * taskStep
+  const connectorY = portraitY + Math.round(lastLine * personScale) + 24
   const top = connectorY + (phone ? 156 : 68)
   const panelHeight = 1272
   const platformTop = top + (phone ? panelHeight + 28 : 0)
@@ -154,7 +157,7 @@ export function renderTopology(size) {
   // in both layouts and mask each portrait at its display size.
   function person({ id, heading, first, second, x, accent }) {
     const offset = radius * (2 * portraits.roles.indexOf(id) + 1)
-    start(id, x, portraitY)
+    add(`<g id="${id}" transform="translate(${x} ${portraitY}) scale(${personScale})">`)
     add(`<defs><radialGradient id="${id}-halo">
 <stop stop-color="${accent}" stop-opacity=".42"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
 </radialGradient></defs>
