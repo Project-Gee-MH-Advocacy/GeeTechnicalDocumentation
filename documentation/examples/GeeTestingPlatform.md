@@ -39,6 +39,9 @@ Choose the smallest check that exercises your change. Run these commands from th
 - **Change** — Suite inventory
   - **Command** — `node run.cjs --list`
   - **What to expect** — Required tools for each suite. Use `--matrix` for JSON with suite names and Chromium flags.
+- **Change** — [Check the local setup](../LOCAL_DEVELOPMENT.md#choose-a-test-run)
+  - **Command** — `node run.cjs --doctor` for all suites, or `node run.cjs --doctor web access` for two Node.js suites
+  - **What to expect** — A command for the suites you can run and help with any missing tools. No tests run.
 - **Change** — [Checks without a browser](../LOCAL_DEVELOPMENT.md#choose-a-test-run)
   - **Command** — `node run.cjs --no-browser`
   - **What to expect** — Six suites with Node.js 24, Bash and JDK 21. No npm install is needed.

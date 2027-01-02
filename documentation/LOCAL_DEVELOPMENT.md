@@ -261,6 +261,19 @@ A missing dependency blocks that check. A successful shell test alone says nothi
 Start in `GeeTestingPlatform`. Run `node run.cjs --list` to see each suite's tools without installing packages or starting tests.
 Use `node run.cjs --matrix` for the same suite names and Chromium flags as JSON.
 
+**Find out what works on this computer.** Run `node run.cjs --doctor` to check the tools for all 13 suites.
+To check just the tools you need, add suite names or `--no-browser`.
+
+```bash
+node run.cjs --doctor web access
+node run.cjs --doctor --no-browser
+```
+
+The first command needs only Node.js. The second also checks Bash and JDK 21.
+Copy the **Ready to run** command to start the suites with available tools.
+Exit code 2 means some tools are missing or the selection is invalid.
+The setup check installs nothing, runs no tests and leaves earlier reports intact.
+
 - **Node.js 24 alone** — Run `node run.cjs web access` for two suites with simulated inputs.
 - **With Bash and JDK 21** — Run `node run.cjs --no-browser` for all six browser-free suites, including the first two.
 - **With npm, OpenSSL and a browser too** — Use [installed Chrome or Playwright Chromium](#run-the-full-suite) for all 13 suites.
@@ -281,6 +294,7 @@ Start in `GeeTestingPlatform`. Choose one setup below. Both install the locked d
 
 ```bash
 npm ci --ignore-scripts
+GEE_USE_CHROME=1 node run.cjs --doctor
 GEE_USE_CHROME=1 npm test
 ```
 
@@ -289,11 +303,13 @@ GEE_USE_CHROME=1 npm test
 ```bash
 npm ci --ignore-scripts
 npx playwright install chromium
+node run.cjs --doctor
 npm test
 ```
 
 On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing.
-To check the setup quickly, run `GEE_USE_CHROME=1 node run.cjs forms` with Chrome or `node run.cjs forms` with Chromium.
+The setup check opens and closes the selected browser without loading a page.
+To try one browser suite, run `GEE_USE_CHROME=1 node run.cjs forms` with Chrome or `node run.cjs forms` with Chromium.
 Expect four simulated form flows and one passing suite. The printed retry command keeps Chrome selected when needed.
 If you change browsers, change that flag on the retry too.
 For a focused run without a browser, try `node run.cjs web agent unit` or `node run.cjs services` for the service fixtures alone.
