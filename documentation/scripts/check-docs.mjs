@@ -271,7 +271,7 @@ for (const name of ['project-gee', ...layouts]) {
   }
   if (family === 'topology') {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
-      `Region: Canada Central (${snapshot.region})`, snapshot.asOf,
+      `AWS Region: ${snapshot.region}`, 'Supporting Systems', 'Region: Canada Central', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
@@ -281,7 +281,7 @@ for (const name of ['project-gee', ...layouts]) {
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     for (const [role, label, task] of [
-      ['patient', 'Patient', 'Uses the website'],
+      ['patient', 'Involuntary Patient', 'Patient Talks to the Agent'],
       ['nurse', 'Lia, RPN', 'Reviews low-confidence answers'],
       ['engineer', 'Engineer', 'Develops and tests the agent']
     ]) {
