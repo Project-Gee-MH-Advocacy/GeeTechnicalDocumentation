@@ -12,15 +12,17 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=2774dfe8c58a">
-  <img src="documentation/assets/topology-wide.svg?v=5645faf6d606" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=88a40acf67bb">
+  <img src="documentation/assets/topology-wide.svg?v=a205f4210f38" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). A patient opens the rights guide through API Gateway without needing AI. A developer previews Alpha or reaches Gamma through Preprod. Neither preview changes the live site.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
 
-**The guide can still load when the model is unavailable.** The guide and the answer service share one regional HTTP API. The page renderer reads a site bundle from S3. Only the answer route reaches the model workers.
+**Patients can read the guide even when AI is unavailable.** The guide and the answer service share one regional HTTP API. The page renderer reads the site from S3. Only the answer route calls the model workers.
 
-**1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. Preprod serves Gamma’s snapshot. The DEV vector index sits outside the public answer path.
+**Developers can check pages without changing the live site.** The [read-only previews](documentation/architecture/aws.md#delivery-and-operations) use two snapshots. Preprod opens Gamma’s snapshot. Alpha has its own copy.
+
+**1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. The DEV vector index sits outside the public answer path.
 
 ## Table of contents
 

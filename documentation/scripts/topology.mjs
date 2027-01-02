@@ -1,5 +1,5 @@
-// BRIEF: Editable AWS topology for Project Gee. The website is the focal point.
-// Lead with the Gee mark and name, keep AWS at top right and name the region.
+// BRIEF: One AWS map for two people. Follow the patient to the public guide
+// and the developer to read-only previews. Reflow both paths on phones.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { icon } from './icons.mjs'
 import inventory from '../architecture/stack-counts.json' with { type: 'json' }
@@ -37,34 +37,73 @@ ${brand(164, 21, 124, 322, 99, 86)}
 }
 
 const region = `Region: Canada Central (${inventory.region})`
-const ink = '#162d45', blue = '#166385', teal = '#087769', grey = '#425872'
+const ink = '#f7fbff', blue = '#9bceff', teal = '#89ebd6', grey = '#bed2e2'
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
 const count = type => inventory.stacks.reduce((sum, s) => sum + (type
   ? s.types[type] || 0 : Object.values(s.types).reduce((a,b) => a+b, 0)), 0)
 const answers = inventory.stacks.find(s => s.name === 'Answer service')
 if (answers.types['Lambda::Function'] !== 7) throw Error('Review the router and its two sets of three functions')
 
+// Original portraits share the ink outlines and mint highlights of the site shield.
+function portrait(id, scale) {
+  const patient = id === 'patient'
+  const accent = patient ? teal : blue
+  const skin = patient ? '#ffdbb0' : '#d99870'
+  const outline = '#092337'
+  return `<g transform="scale(${scale})">
+<defs><clipPath id="${id}-crop"><circle r="56"/></clipPath></defs>
+<circle r="65" fill="${accent}" fill-opacity=".06" stroke="${accent}" stroke-opacity=".24"/>
+<circle r="56" fill="${patient ? '#176060' : '#214e77'}"/>
+<g clip-path="url(#${id}-crop)" stroke="${outline}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+${patient ? '' : '<path d="M-26 29Q-55 16-35-9C-53-36-24-55-10-38Q20-50 31-13L35 26Z" fill="#11283d"/>'}
+<path d="M-54 62Q-52 28-18 23L10 22Q47 24 53 63Z" fill="${patient ? '#42b8aa' : '#5b95d6'}"/>
+<path d="M-14 11L-15 26Q-2 43 14 27L13 11" fill="${skin}"/>
+<path d="M-14 13L13 15V24Q6 30-14 19Z" fill="${patient ? '#e7a577' : '#ae6448'}" stroke="none"/>
+<path d="M-20-16Q-28-8-21 4Q-19 9-15 8Q-8 21 6 22Q29 21 29-10Q28-34 3-34Q-21-32-20-16Z" fill="${skin}"/>
+${patient ? `<path d="M-21 2Q-34-8-29-23L-33-25Q-28-39-13-39Q3-52 22-38Q35-33 32-15Q20-14 11-26Q3-15-14-14L-15-3Q-22-9-21 2Z" fill="#18374b"/>
+<path d="M-23-24Q-15-35-3-35M4-38Q16-39 22-32" stroke="#527588" fill="none"/>
+<path d="M-11 52L-30 27L-17 20L1 38L15 21L27 27L11 55" fill="#c9fff2"/>
+<path d="M1 39V56" stroke="#18665f"/>` :
+  `<path d="M-21 3Q-30-10-23-29Q-15-45 5-41Q28-41 30-16Q12-17 5-29Q1-18-15-14L-16-5Q-23-9-21 3Z" fill="#142c42"/>
+<path d="M-31-24Q-33-33-23-35M-16-29Q-11-37 0-36" fill="none" stroke="#4d6381"/>
+<path d="M-15 21Q-29 18-32 27L-8 45L0 36L13 45L28 26Q24 21 16 22L1 35Z" fill="#bddfff"/>
+<path d="M-13-9H3V-3Q-4 6-12-3ZM12-9H28L27-3Q20 6 13-3ZM4-7H12M-19-9H-14" fill="none" stroke-width="2.6"/>
+<path d="M-42 36H19L26 62H-36Z" fill="#203f5a"/><path d="M-15 42L-19 45L-15 48M-7 42L-3 45L-7 48" stroke="${accent}" stroke-width="2" fill="none"/>`}
+<path d="M-7-5V-4M20-5V-4M-10-13Q-6-15-2-13M17-13Q21-15 24-13" fill="none" stroke-width="2.8"/>
+<path d="M8-5L10 2L7 3" stroke="#aa634a" fill="none" stroke-width="2"/>
+<path d="M2 9Q8 14 15 9" fill="none" stroke-width="2.4"/>
+</g>
+<circle r="56" fill="none" stroke="${accent}" stroke-width="2.5"/>
+</g>`
+}
+
 export function renderTopology(size) {
   const phone = size === 'mobile'
-  const width = phone ? 600 : 1220
-  const support = phone ? 1410 : 880
-  const height = support + (phone ? 2780 : 1368)
+  const width = phone ? 600 : 1280
+  const support = phone ? 1860 : 1456
+  const step = phone ? 354 : 350
+  const height = support + step * (phone ? 8 : 4) + (phone ? 84 : 46)
   const nodes = []
   const add = s => nodes.push(s)
   // Store each original PNG once, even when the map shows many Lambda functions.
   const symbols = new Set()
   function stamp(key, x, y, px) {
     symbols.add(key)
+    // The stand-alone AWS resource marks are transparent and need a light ground.
+    if (['EventBridgeScheduler', 'CloudWatchLogs', 'S3Vectors'].includes(key)) {
+      add(`<rect x="${x-2}" y="${y-2}" width="${px+4}" height="${px+4}" rx="6" fill="#f7fbff"/>`)
+    }
     add(`<use href="#icon-${key}" x="${x}" y="${y}" width="${px}" height="${px}"/>`)
   }
   function text(x, y, label, font = 19, weight = 600, colour = ink, align = 'middle') {
     add(`<text x="${x}" y="${y}" text-anchor="${align}" font-size="${font}" font-weight="${weight}" fill="${colour}">${esc(label)}</text>`)
   }
-  function box(x, y, w, h, stroke, fill = '#fff', radius = 0, dash = '') {
-    add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1.6" rx="${radius}" stroke-dasharray="${dash || 'none'}"/>`)
+  function box(x, y, w, h, stroke, fill, radius = 18, dash = '') {
+    add(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" rx="${radius}" stroke-dasharray="${dash || 'none'}"/>`)
   }
-  function line(d, event = false, end = true) {
-    add(`<path fill="none" d="${d}" stroke="${event ? teal : grey}" stroke-width="2.4" stroke-linejoin="round"${event ? ' stroke-dasharray="7 5"' : ''}${end ? ' marker-end="url(#' + (event ? 'event' : 'arrow') + ')"' : ''}/>`)
+  function line(d, event = false, end = true, colour = event ? teal : grey) {
+    const marker = colour === blue ? 'preview' : colour === teal ? 'event' : 'arrow'
+    add(`<path fill="none" d="${d}" stroke="${colour}" stroke-width="2.5" stroke-linejoin="round"${event ? ' stroke-dasharray="7 5"' : ''}${end ? ' marker-end="url(#' + marker + ')"' : ''}/>`)
   }
   function dot(x,y) {
     add(`<circle cx="${x}" cy="${y}" r="4.2" fill="${grey}"/>`)
@@ -84,78 +123,97 @@ export function renderTopology(size) {
     text(x+px+12, y+20, detail, phone ? 18 : 17, 400, grey, 'start')
   }
   function panel(id, col, row, label, colour) {
-    start(id, phone ? 20 : 32 + col * 596, support + (phone ? 343 * (row*2+col) : row*332))
-    box(0, 0, 560, 314, colour, '#fff', 3)
-    add(`<rect width="7" height="39" fill="${colour}"/>`)
-    text(21, 27, label, 21, 700, colour, 'start')
+    const x = phone ? 20 : 40 + col * 612
+    const w = phone ? 560 : 588
+    const inset = (w-560)/2
+    start(id, x+inset, support + step * (phone ? row*2+col : row) + 11)
+    box(-inset, -11, w, 328, '#2a495e', '#0e2b40')
+    add(`<path d="M${-inset} 40h${w}" stroke="#2a495e"/>`)
+    text(22-inset, 23, label, 21, 650, colour, 'start')
   }
-  add(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
-<!-- BRIEF: Project Gee mark and name at left, AWS at right, region above the services. Generated by topology.mjs. -->
+  function person(id, x, y) {
+    start(id, x, y)
+    const patient = id === 'patient'
+    add(portrait(id, phone ? .82 : 1))
+    text(0, phone ? 84 : 104, patient ? 'Patient' : 'Developer', phone ? 26 : 30, 650, patient ? teal : blue)
+    text(phone ? 122 : 0, phone ? -12 : 134, 'HTTPS', 18, 500, grey)
+    end()
+  }
+  add(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc" font-family="${siteFont}">
+<!-- BRIEF: A single AWS map with a patient on the public site and a developer viewing snapshots. Generated by topology.mjs. -->
 <title id="title">Project Gee | System Architecture on AWS</title>
-<desc id="desc">${region}. The regional HTTP API connects the browser to four Lambda integrations. Two answer slots share counters and use Bedrock. Preprod reaches Gamma. Identity, synthetic processing and the DEV vector index are separate from public answers.</desc>
+<desc id="desc">${region}. A patient opens the rights guide through API Gateway. The guide loads from S3 independently of the Bedrock answer workers. A developer opens read-only previews. Preprod serves Gamma, and Alpha has its own snapshot. Identity and development systems are separate from patient requests.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${grey}"/></marker>
-<marker id="event" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${teal}"/></marker>
+${[['arrow',grey],['event',teal],['preview',blue]].map(([id,colour]) =>
+    `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${colour}"/></marker>`).join('\n')}
+<linearGradient id="ocean" x2=".95" y2=".22"><stop stop-color="#0c3746"/><stop offset="1" stop-color="#0a2338"/></linearGradient>
+<linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#123754"/><stop offset="1" stop-color="#0d263f"/></linearGradient>
 </defs>
-<rect width="100%" height="100%" fill="#fff"/>`)
+<rect width="100%" height="100%" fill="#071e31"/>`)
   start('heading')
-  add(masthead(phone ? 125 : 94))
-  add(phone ? brand(18, 13, 56, 87, 56, 35) : brand(22, 9, 68, 110, 49, 46))
-  text(phone ? 323 : 411, phone ? 56 : 48, '|', phone ? 38 : 42, 400, '#82aebd')
+  add(masthead(phone ? 100 : 122))
+  // A low-contrast contour behind the masthead leaves the service paths clear.
+  if (!phone) {
+    for (let i=0; i<15; i++) {
+      add(`<path d="M${730+i*21} 0C935 129 1014 ${4+i*7} 1280 ${5+i*8}" fill="none" stroke="#89ebd6" stroke-opacity=".12"/>`)
+    }
+  }
+  add(phone ? brand(20, 15, 60, 94, 61, 34) : brand(38, 15, 82, 143, 78, 50))
+  text(phone ? 318 : 484, phone ? 60 : 76, '|', phone ? 37 : 44, 300, '#80a9bb')
   if (phone) {
-    text(343, 37, 'System', 22, 500, '#f7fbff', 'start')
-    text(343, 62, 'Architecture', 22, 500, '#f7fbff', 'start')
-  } else text(439, 47, 'System Architecture', 31, 400, '#f7fbff', 'start')
-  text(phone ? 24 : 112, phone ? 105 : 78, inventory.stacks.length + ' stacks   ·   ' + count() + ' resources   ·   ' + count('Lambda::Function') + ' Lambda functions', phone ? 22 : 20, 500, '#e0edf1', 'start')
-  add(`<g id="aws-logo" aria-label="AWS" transform="${phone ? 'translate(506 26) scale(.28)' : 'translate(1098 21) scale(.36)'}">${awsLogo}</g>`)
+    text(338, 43, 'System', 23, 500, ink, 'start')
+    text(338, 70, 'Architecture', 23, 500, ink, 'start')
+  } else text(518, 75, 'System Architecture', 35, 450, ink, 'start')
+  add(`<g id="aws-logo" aria-label="AWS" transform="${phone ? 'translate(497 29) scale(.29)' : 'translate(1132 31) scale(.42)'}">${awsLogo}</g>`)
+  end()
+  start('legend', phone ? 20 : 40, phone ? 132 : 157)
+  add(`<path d="M8 7a7 7 0 0 1-1-14 10 10 0 0 1 19-1 8 8 0 0 1 0 15Z" stroke="${teal}" fill="none" stroke-width="2"/>`)
+  text(46, 5, 'AWS Cloud', 20, 650, ink, 'start')
+  text(178, 5, region, phone ? 19 : 20, 550, teal, 'start')
+  const lx = phone ? 4 : 657
+  const ly = phone ? 43 : 0
+  stamp('Lambda',lx,ly-14,26)
+  text(lx+36,ly+6,'AWS Lambda',18,550,grey,'start')
+  line(`M${lx+166} ${ly}h36`)
+  text(lx+215,ly+6,'Call or access',18,500,grey,'start')
+  line(`M${lx+366} ${ly}h36`,true)
+  text(lx+415,ly+6,'Event signal',18,500,teal,'start')
   end()
 
-  // The browser is outside the AWS boundary. No VPC, CDN or DNS provider is inferred.
-  const left = phone ? 20 : 146
-  const base = phone ? 1315 : 818
-  const top = phone ? 142 : 108
+  // Each person sits outside the regional services they use.
+  const left = phone ? 178 : 216
   start('aws-cloud')
-  add(`<path d="M${left} ${top}H${width-20}V${base}H${left}${phone ? 'V331H134V182H20' : ''}Z" fill="#f9fbfd" stroke="${ink}" stroke-width="2"/>`)
-  box(left, top, 175, 40, ink, ink)
-  add(`<path transform="translate(${left+13} ${top+7})" d="M8 23a7 7 0 0 1-1-14 10 10 0 0 1 19-1 8 8 0 0 1 0 15Z" stroke="white" fill="none" stroke-width="2"/>`)
-  text(left+60, top+27, 'AWS Cloud', 19, 700, '#fff', 'start')
-  text(left+193, top+27, region, 19, 700, teal, 'start')
-  if (!phone) {
-    stamp('Lambda',707,115,26)
-    text(743,134,'AWS Lambda',17,600,grey,'start')
-    line('M877 128h32')
-    text(918,134,'Call or access',17,500,grey,'start')
-    line('M1043 128h32', true)
-    text(1084,134,'Event signal',17,500,teal,'start')
-  }
-  const by = phone ? 232 : 393
-  start('browser', 70, by)
-  add(`<path d="M-30-24H30V16H-30ZM-39 24H39M-30-13H30M-23-18H-20M-14-18H-11" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`)
-  text(0,50,'Browser',20,700)
-  text(0,73,'HTTPS',17,500,grey)
-  end()
+  start('public-site')
+  if (phone) {
+    add('<path d="M198 216H560Q580 216 580 236V1248Q580 1268 560 1268H40Q20 1268 20 1248V456Q20 436 40 436H158Q178 436 178 416V236Q178 216 198 216Z" fill="url(#ocean)" stroke="#296064" stroke-width="1.5"/>')
+  } else box(left,192,1024,776,'#296064','url(#ocean)',22)
+  text(left+26,phone ? 256 : 237,'Public website',26,650,teal,'start')
+  if (!phone) text(1210,237,'The rights guide works without AI.',21,500,ink,'end')
+  else text(204,283,'The rights guide works without AI.',19,500,ink,'start')
+  const by = phone ? 344 : 445
+  person('patient',phone ? 93 : 108,by)
   start('ingress')
   if (phone) {
-    line('M111 232H231')
-    service('APIGateway',269,232,'API Gateway','projectgee.com',60)
-    service('CertificateManager',478,232,'ACM','TLS certificate')
-    line('M447 232H307')
-    line('M269 313V345H48V787',false,false)
+    line('M151 344H255',false,true,teal)
+    service('APIGateway',292,344,'API Gateway','projectgee.com',58)
+    service('CertificateManager',490,344,'ACM','TLS certificate')
+    line('M457 344H329')
+    line('M292 423V444H54V865',false,false)
   } else {
-    line('M111 393H197')
-    service('APIGateway',237,393,'API Gateway','projectgee.com',64)
-    service('CertificateManager',237,233,'ACM','TLS certificate')
-    line('M237 314V354')
-    line('M275 393H345M345 215V655',false,false)
-    dot(345,393)
+    line('M181 445H306',false,true,teal)
+    service('APIGateway',346,445,'API Gateway','projectgee.com',64)
+    service('CertificateManager',346,302,'ACM','TLS certificate')
+    line('M346 380V405')
+    line('M386 445H461M461 302V782',false,false)
+    dot(461,445)
   }
   end()
   start('web-integrations')
-  const x = phone ? 173 : 467
-  const dx = phone ? 436 : 747
-  const rows = phone ? [403,539,675,787] : [215,337,459,655]
+  const x = phone ? 177 : 601
+  const dx = phone ? 448 : 951
+  const rows = phone ? [494,619,744,865] : [302,445,584,782]
   const [page, stats, metrics, router] = rows
-  const spine = phone ? 48 : 345
+  const spine = phone ? 54 : 461
   for (const y of rows) {
     line(`M${spine} ${y}H${x-33}`)
     if (y !== router && (phone || y !== page)) dot(spine,y)
@@ -164,9 +222,13 @@ export function renderTopology(size) {
   service('Lambda',x,stats,'Public stats','/statistics/summary')
   service('Lambda',x,metrics,'Metrics','/answer-metrics')
   service('Lambda',x,router,'Revision router','/gee-answer')
-  service('S3',dx,page,'Amazon S3','Site bundle')
-  service('DynamoDB',dx,stats,'DynamoDB','Page & visitor totals')
-  service('CloudWatch',dx,metrics,'CloudWatch','Measurements')
+  function destination(key, y, name, detail) {
+    if (phone) service(key,dx,y,name,detail)
+    else side(key,dx-26,y,name,detail,52)
+  }
+  destination('S3',page,'Amazon S3','Site and rights guide')
+  destination('DynamoDB',stats,'DynamoDB','Page and visitor totals')
+  destination('CloudWatch',metrics,'CloudWatch','Usage metrics')
   for (const y of [page,stats,metrics]) line(`M${x+32} ${y}H${dx-33}`)
   // Separate arrowheads distinguish the two callers of each shared dependency.
   for (const [a,b] of [[page,stats],[stats,metrics]]) {
@@ -181,15 +243,15 @@ export function renderTopology(size) {
   text(dx-89,metrics+23,'Write',17,500,grey)
   end()
   start('answer-service')
-  const gateway = phone ? 155 : 680
-  const mid = phone ? 1010 : 655
-  const worker = phone ? 322 : 886
-  const model = phone ? 498 : 1094
-  const frame = phone ? 47 : 566
-  box(frame,mid-113,phone ? 363 : 408,203,'#b66b1b','#fffbf3',4,'6 4')
-  text(frame+14,mid-86,'2 revision slots  ·  Java 21',19,700,'#8b4e10','start')
-  if (phone) line('M205 787H302V877H35V1010H122')
-  else line('M499 655H647')
+  const gateway = phone ? x : 794
+  const mid = phone ? 1070 : 782
+  const worker = phone ? 326 : 990
+  const model = phone ? 505 : 1157
+  const frame = phone ? 48 : 710
+  box(frame,mid-111,phone ? 371 : 365,210,'#9d8f70','#233541',14,'6 5')
+  text(frame+16,mid-82,'AI answers',19,650,'#ffd393','start')
+  text(frame+149,mid-82,'2 revisions  ·  Java 21',19,500,'#ffd393','start')
+  line(phone ? `M${x} ${router+80}V${mid-33}` : `M${x+32} ${mid}H${gateway-33}`)
   service('Lambda',gateway,mid,'Gateway')
   for (const [y,label] of [[mid-48,'Draft'],[mid+31,'Fact check']]) {
     line(`M${gateway+32} ${mid}H${gateway+60}V${y}H${worker-29}`)
@@ -199,43 +261,57 @@ export function renderTopology(size) {
   line(`M${model-64} ${mid}H${model-33}`)
   dot(model-64,mid)
   service('Bedrock',model,mid,'Bedrock','Inference')
-  line(`M${gateway} ${mid+58}V${mid+103}`)
-  side('DynamoDB',gateway-22,mid+125,'DynamoDB','Readiness & counts',38)
+  line(`M${gateway} ${mid+58}V${mid+108}`)
+  side('DynamoDB',gateway-20,mid+136,'DynamoDB','Readiness and counts',40)
   end()
-  start('health')
+  end()
+
+  // Preprod forwards to Gamma. Only Gamma and Alpha have snapshots.
+  start('previews')
   if (phone) {
-    line('M136 1230H264',true)
-    line('M336 1230H465',true)
-    service('EventBridgeScheduler',103,1230,'Scheduler','Every 5 min')
-    service('Lambda',300,1230,'Health check','Public pages')
-    service('CloudWatch',500,1230,'CloudWatch','Health alarm')
+    add('<path d="M198 1292H560Q580 1292 580 1312V1764Q580 1784 560 1784H40Q20 1784 20 1764V1520Q20 1500 40 1500H158Q178 1500 178 1480V1312Q178 1292 198 1292Z" fill="url(#sky)" stroke="#36597a" stroke-width="1.5"/>')
+  } else box(left,992,1024,368,'#36597a','url(#sky)',22)
+  text(left+26,phone ? 1333 : 1036,'Read-only previews',26,650,blue,'start')
+  text(phone ? 204 : 1210,phone ? 1362 : 1036,'Test pages without changing the live site.',phone ? 19 : 21,500,ink,phone ? 'start' : 'end')
+  person('developer',phone ? 93 : 108,phone ? 1400 : 1170)
+  if (phone) {
+    line('M151 1400H354',false,true,blue)
+    line('M225 1400V1511H48V1689H116',false,true,blue)
+    dot(225,1400)
+    service('APIGateway',387,1400,'Preprod','REST API')
+    line('M387 1479V1525H149V1540')
   } else {
-    box(921,167,244,363,'#9fb7c6','#fff',3)
-    service('EventBridgeScheduler',1043,203,'EventBridge Scheduler','Every 5 min',44)
-    line('M1043 276V302',true)
-    service('Lambda',1043,330,'Health check','Public pages',44)
-    line('M1043 402V428',true)
-    service('CloudWatch',1043,455,'CloudWatch','Health alarm',44)
+    line('M181 1170H276V1103H363',false,true,blue)
+    line('M276 1170V1254H582',false,true,blue)
+    dot(276,1170)
+    service('APIGateway',396,1103,'Preprod','REST API')
+    line('M429 1103H582')
+  }
+  const api = phone ? 149 : 615
+  const renderer = phone ? 320 : 853
+  const store = phone ? 491 : 1091
+  for (const [name,y] of [['Gamma',phone ? 1573 : 1103],['Alpha',phone ? 1689 : 1254]]) {
+    service('APIGateway',api,y,name,'HTTP API')
+    service('Lambda',renderer,y,'Page','Read only')
+    service('S3',store,y,'Amazon S3','Snapshot')
+    line(`M${api+33} ${y}H${renderer-33}`)
+    line(`M${renderer+33} ${y}H${store-33}`)
   }
   end()
   end()
   start('supporting-services')
-  text(24, support-24, 'Supporting systems', 24, 700, ink, 'start')
-  text(width-32, support-24, 'Canada Central', 19, 500, teal, 'end')
-  panel('previews',0,0,'Preproduction | read-only snapshots',blue)
-  service('APIGateway',71,93,'Preprod','REST API')
-  service('APIGateway',210,93,'Gamma','HTTP API')
-  service('APIGateway',210,228,'Alpha','HTTP API')
-  line('M104 93H177')
-  for (const y of [93,228]) {
-    service('Lambda',346,y,'Page','Read only')
-    service('S3',482,y,'S3','Snapshot')
-    line(`M242 ${y}H313`)
-    line(`M378 ${y}H449`)
-  }
+  text(phone ? 20 : 40,support-28,'Supporting systems',phone ? 26 : 30,650,ink,'start')
+  text(width-40,support-28,'Canada Central',19,500,teal,'end')
+  panel('health',0,0,'Website health',blue)
+  service('EventBridgeScheduler',91,125,'EventBridge','Every 5 min')
+  service('Lambda',280,125,'Health check','Public pages')
+  service('CloudWatch',467,125,'CloudWatch','Health alarm')
+  line('M124 125H247',true)
+  line('M313 125H434',true)
+  text(280,258,'These checks run separately from patient visits.',19,500,grey)
   end()
 
-  panel('identity',1,0,'Identity | separate from public reading',blue)
+  panel('identity',1,0,'Identity | sign-in and sessions',blue)
   service('Cognito',91,93,'Cognito','DEV & prod')
   service('Lambda',280,93,'Login','Two functions')
   service('DynamoDB',467,93,'DynamoDB','Sessions')
@@ -273,7 +349,7 @@ export function renderTopology(size) {
   line('M313 228H434')
   end()
 
-  panel('release',0,2,'Delivery | roles and release controls',blue)
+  panel('release',0,2,'Delivery | release controls',blue)
   side('IAM',23,82,'IAM & STS','Release roles')
   side('S3',294,82,'Amazon S3','Release buckets')
   side('Lambda',23,170,'Page switch','Production')
@@ -322,16 +398,9 @@ export function renderTopology(size) {
   end()
   end()
 
-  if (phone) {
-    stamp('Lambda',24,1327,26)
-    text(60,1346,'AWS Lambda',18,600,grey,'start')
-    line('M194 1340h38')
-    text(243,1346,'Call or access',18,500,grey,'start')
-    line('M390 1340h38',true)
-    text(439,1346,'Event signal',18,500,teal,'start')
-  }
-  text(24,height-21,'CloudFormation inventory | ' + inventory.asOf,18,500,grey,'start')
-  if (!phone) text(width-32,height-21,'Nodes group related resources. Arrows show dependencies.',17,400,grey,'end')
+  const totals = inventory.stacks.length + ' stacks · ' + count() + ' resources · ' + count('Lambda::Function') + ' Lambda functions'
+  text(phone ? 300 : 40,height-(phone ? 62 : 28),'CloudFormation inventory | ' + inventory.asOf,19,500,grey,phone ? 'middle' : 'start')
+  text(phone ? 300 : width-40,height-28,totals,20,600,ink,phone ? 'middle' : 'end')
   const definitions = [...symbols].map(key =>
     `<symbol id="icon-${key}" viewBox="0 0 64 64">${icon(key,0,0,64)}</symbol>`)
   return nodes.join('\n').replace('</defs>', () => definitions.join('\n') + '\n</defs>') + '\n</svg>\n'
