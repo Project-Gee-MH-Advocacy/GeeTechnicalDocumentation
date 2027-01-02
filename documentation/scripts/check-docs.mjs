@@ -295,11 +295,11 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
     for (const [role, label, first, second] of [
-      ['patient', 'Involuntary Patient', 'Reads our website and talks to our agent, Gee',
+      ['patient', 'Involuntary patient', 'Reads our website and talks to our agent, Gee',
         'Finds the knowledge they need to regain their voice'],
-      ['nurse', 'Registered Nurse', 'Amends, cancels, or uploads Knowledge Base documents',
+      ['nurse', 'Registered nurse', 'Write, amend, and cancel documents for knowledge base',
         'Reviews and updates Gee’s real answers flagged as low-evidence'],
-      ['engineer', 'Software Engineer', 'Develops and Tests the Agent Adds website features',
+      ['engineer', 'Software engineer', 'Develops and tests the agent Adds website features',
         'Handles end-to-end testing, deployments, and operations']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
