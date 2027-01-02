@@ -15,7 +15,7 @@ let checked = 0
 function page(file) {
   if (!pages.has(file)) {
     try {
-      const body = prose(readFileSync(file, 'utf8'))
+      const body = prose(readFileSync(file, 'utf8')).replace(/<!--[\s\S]*?(?:-->|$)/g, '')
       pages.set(file, { body, ids: headings(body) })
     } catch (error) {
       errors.add(file + ' (' + error.code + ')')
@@ -25,7 +25,29 @@ function page(file) {
   return pages.get(file)
 }
 
+// A quote consumes the marker and up to one column. Tabs reach the next tab stop.
+function quoteIndent(prefix) {
+  let column = 0
+  for (const char of prefix) column += char === '\t' ? 4 - column % 4 : 1
+  return ' '.repeat(Math.max(0, column - prefix.indexOf('>') - 2))
+}
+
+// shortcut: The template uses one quote level. Use a full parser for nested lists or quotes.
+function noteText(body) {
+  // Parse fences within each quote. Inline code cannot cross a quote boundary.
+  const blocks = body.replace(/^ {0,3}>.*(?:\n {0,3}>.*)*/gm, quote => {
+    const content = quote.replace(/^ {0,3}>[ \t]*/gm, quoteIndent)
+    return '\n\n' + prose(content).replace(/^ {0,3}(?=\S)/gm, '> ') + '\n\n'
+  })
+  // Code spans can cross lines and close only on an equal run of backticks.
+  return blocks.replace(/^(?: {4}| {0,3}\t).*$/gm, '')
+    .split(/\n[ \t]*\n/)
+    .map(block => block.replace(/(?<![\\`])(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, ' '))
+    .join('\n\n')
+}
+
 const overview = page(join(here, 'README.md')).body
+const paused = noteText(overview).includes('GitHub Actions is paused')
 const index = overview.split('### Repository index')[1]?.split(/^##+ /m)[0] || ''
 const roots = new Map([[guide, here]])
 const mapped = inventory.groups.flatMap(group => group.items).filter(item => !item.owner)
@@ -51,18 +73,17 @@ for (const [name, root] of roots) {
   const file = join(root, 'README.md')
   queue.add(file)
   const { body } = page(file)
-  if (!body || name === guide) continue
+  if (name === guide) continue
   if (!body.startsWith('# ' + name + '\n')) errors.add(name + ' needs its package title')
-  // A starter README has a title and description. Check its links below too.
-  if (repositories.get(name)?.readme === 'starter' && body.trim().split('\n').length === 2) continue
-  if (!body.includes(nav)) errors.add(name + ' needs the shared navigation')
-  if (!body.includes('> **Local verification**')) errors.add(name + ' needs a local check')
+  const notes = noteText(body)
+  if (!notes.includes(nav)) errors.add(name + ' needs the shared navigation')
+  if (!/^ {0,3}> \*\*Local verification\*\*/m.test(notes)) errors.add(name + ' needs a local check')
   if (name === 'GeeBackendService') {
-    if (!body.includes('[DEV web](#github-actions-for-dev-web)') || !body.includes('[DEV workers](#github-actions-for-dev-workers)') ||
-        !body.includes('github.event.repository.private == true') || !body.includes('While this repository is public, GitHub skips')) {
+    if (!notes.includes('[DEV web](#github-actions-for-dev-web)') || !notes.includes('[DEV workers](#github-actions-for-dev-workers)') ||
+        !body.includes('github.event.repository.private == true') || !notes.includes('While this repository is public, GitHub skips')) {
       errors.add('Describe the two DEV workflows and their private repository requirement')
     }
-  } else if (overview.includes('GitHub Actions is paused') !== body.includes('GitHub Actions is paused')) {
+  } else if (paused !== notes.includes('GitHub Actions is paused')) {
     errors.add(name + ' disagrees with the guide on the GitHub Actions pause')
   }
 }
@@ -74,7 +95,7 @@ for (const file of queue) {
     let [path, fragment] = href.split('#')
     let target
     if (path.startsWith(org)) {
-      const match = path.slice(org.length).match(/^(Gee\w+)(?:\/blob\/main\/(.+\.md))?\/?$/)
+      const match = path.slice(org.length).match(/^(\w+)(?:\/blob\/main\/(.+\.md))?\/?$/)
       if (!match) continue
       if (repositories.get(match[1])?.readme === 'none' && path === org + match[1] && !fragment) continue
       if (!roots.has(match[1])) {

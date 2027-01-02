@@ -97,8 +97,11 @@
     }
   ],
   "additionalRepositories": [
-    { "name": "GeeAgentBusinessLogicImpl", "visibility": "public", "readme": "starter" },
-    { "name": "GeeRemoteProcedureCallContracts", "visibility": "public", "readme": "none" }
+    { "name": "GeeAgentBusinessLogicImpl", "visibility": "public" },
+    { "name": "GeeAgentPatientJourneyTests", "visibility": "public" },
+    { "name": "GeeDeveloperTools", "visibility": "public" },
+    { "name": "GeeRemoteProcedureCallContracts", "visibility": "public", "readme": "none" },
+    { "name": "ProjectGeeKiroCrew", "visibility": "public", "readme": "none" }
   ],
   "history": [
     {
