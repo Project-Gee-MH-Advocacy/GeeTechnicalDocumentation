@@ -297,9 +297,9 @@ for (const name of ['project-gee', ...layouts]) {
     for (const [role, label, first, second] of [
       ['patient', 'Involuntary patient', 'Reads our website and talks to our agent, Gee',
         'Finds the knowledge they need to regain their voice'],
-      ['nurse', 'Registered nurse', 'Uploads, amends, or cancels documents for knowledge base',
+      ['nurse', 'Registered nurse', 'Uploads, amends, or cancels a document in the knowledge base',
         'Reviews and updates Gee’s real answers flagged as low-evidence'],
-      ['engineer', 'Software engineer', 'Develops and tests the agent Adds website features',
+      ['engineer', 'Software engineer', 'Develops and tests the agent and adds website features',
         'Handles end-to-end testing, deployments, and operations']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
