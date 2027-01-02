@@ -14,8 +14,8 @@
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=743a81e6f7f2">
-  <img src="../assets/topology-wide.svg?v=1a648ed65b91" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=222e2c795e45">
+  <img src="../assets/topology-wide.svg?v=0ccdbd44eef6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). Patients and nurses can read the guide without AI. AI checks rights answers against sources. Nurses can check the live and test home pages. Developers can review code and preview changes on the Developer &amp; Provider Platform.">
 </picture>
 
 [Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)

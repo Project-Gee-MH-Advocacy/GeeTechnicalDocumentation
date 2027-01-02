@@ -273,7 +273,7 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
       `Region: Canada Central (${snapshot.region})`, snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
-      'API Gateway', 'Revision router', 'AI answers', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
     requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="supporting-services"'])
     // Both layouts start with the same three people and two public entry points.
@@ -281,9 +281,11 @@ for (const name of ['project-gee', ...layouts]) {
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="patient"', '>Patient</text>',
       'id="nurse"', '>Nurse</text>', 'id="developer"', '>Developer</text>', 'id="public-access"', 'id="platform-access"'])
-    requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"'])
+    requireLabels(file, people, ['>Read the guide</text>', '>Check site status</text>', '>Preview changes</text>'])
+    requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
+      'The rights guide works without AI.'])
     requireLabels(file, portal, ['>Developer &amp; Provider Platform</text>', 'id="portal"', '>GitHub API</text>',
-      '>API Gateway</text>', 'id="previews"', '>Preprod</text>'])
+      '>API Gateway</text>', '>Live home page</text>', '>Test home page</text>', 'id="previews"', '>Preprod</text>'])
     if (visible.includes('Read-only previews')) errors.push(file + ' → label the full platform')
     if (visible.includes('Browser')) errors.push(file + ' → label the person using each service')
     if (svg !== renderTopology(name.split('-')[1])) {

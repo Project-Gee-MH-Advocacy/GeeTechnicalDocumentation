@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=743a81e6f7f2">
-  <img src="../assets/topology-wide.svg?v=1a648ed65b91" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=222e2c795e45">
+  <img src="../assets/topology-wide.svg?v=0ccdbd44eef6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). Patients and nurses can read the guide without AI. AI checks rights answers against sources. Nurses can check the live and test home pages. Developers can review code and preview changes on the Developer &amp; Provider Platform.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
