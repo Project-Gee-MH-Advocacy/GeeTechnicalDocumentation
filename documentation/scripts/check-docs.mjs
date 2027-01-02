@@ -281,16 +281,19 @@ for (const name of ['project-gee', ...layouts]) {
     const [people, services = ''] = svg.split('<g id="public-site"')
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
-    for (const [role, label, task] of [
-      ['patient', 'Patient', 'Reads Website Chats with Agent'],
-      ['nurse', 'Registered Nurse', 'Reviews and updates low-evidence answers'],
-      ['engineer', 'Engineer', 'Develops and tests the agent']
+    requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
+    for (const [role, label, first, second] of [
+      ['patient', 'Patient', 'Reads the website.', 'Talks to our Agent, Gee.'],
+      ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents.',
+        'Reviews and updates Gee’s real answers flagged as low-evidence.'],
+      ['engineer', 'Software Engineer', 'Adds new features to the websites and the Agent.',
+        'Handles testing and operations.']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const lines = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1])
-      if (lines.join(' ') !== label + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
-      if (role === 'patient' && (lines[1] !== 'Reads Website' || lines[2] !== 'Chats with Agent')) {
-        errors.push(file + ' → show each patient task on its own line')
+      if (lines.join(' ') !== [label, first, second].join(' ')) errors.push(file + ' → check ' + role + ' and tasks')
+      if (!lines.some((_, i) => lines.slice(i).join(' ') === second)) {
+        errors.push(file + ' → start the second ' + role + ' task on a new line')
       }
     }
     requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
