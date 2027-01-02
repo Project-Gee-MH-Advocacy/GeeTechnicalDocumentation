@@ -7,7 +7,8 @@
 **Pick the right checkout.** The first example exercises a simulated browser.
 To [choose tests by the tools you have](#choose-a-test-run), start in GeeTestingPlatform. For the actual website,
 [test both rights readers](#test-both-rights-readers). For a change to a shell script or Java code,
-[check the owning repository](#verify-shell-scripts-and-java-coverage). The [verification report](architecture/verification.md)
+[check the owning repository](#verify-shell-scripts-and-java-coverage). Before review,
+[preview the merge checks](#preview-the-merge-checks) for your package. The [verification report](architecture/verification.md)
 records the revisions and results separately.
 
 ## Add one search case
@@ -194,6 +195,33 @@ CI=1 NODE_PATH="$PWD/../GeeTestingPlatform/node_modules" node outputs/AWS/gee-co
 Expect five passing widths. If Chromium is missing, install the browser for the same Playwright version.
 Keep both generated HTML files outside Git and remove them after comparison.
 
+### Preview the merge checks
+
+Start in a trusted `GeeTestingPlatform` checkout with Node.js 24. Preview the steps for a change to this guide.
+You can do this before installing dependencies or cloning the guide.
+
+```bash
+node test/merge.mjs --list
+node test/merge.mjs --plan GeeTechnicalDocumentation
+```
+
+Expect a shell test step followed by a Java coverage step. The name in brackets shows where each step runs.
+Try `node test/merge.mjs --plan GeeDeveloperTools` to see the extra portal tests.
+Use a name from `--list` exactly as printed. A plan runs no tests and posts no GitHub status.
+
+To run the guide checks, put the reviewed `GeeTechnicalDocumentation` checkout beside `GeeTestingPlatform`.
+Follow the [tool setup](#verify-shell-scripts-and-java-coverage) below. Review scripts and dependencies before running them.
+From `GeeTestingPlatform`, run the following command.
+
+```bash
+node test/merge.mjs "$JACOCO_LIB" GeeTechnicalDocumentation
+```
+
+Look for both revisions, two passing shell tests and `N/A` for Java coverage. The guide has no production Java.
+Run the [documentation checks](#check-the-documentation) separately to catch broken links and diagrams.
+If setup stops with exit code 2, check the repository name, sibling directory and JaCoCo files.
+See [how maintainers verify the reviewed commit](standards/review-and-release.md#22-check-the-pull-request-revision).
+
 ### Verify shell scripts and Java coverage
 
 Run from `GeeTestingPlatform` with sibling checkouts named after their repositories. The first check needs
@@ -208,8 +236,8 @@ java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform
 
 Expect two shell tests in this guide. The second command measures the testing platform's Java code.
 Replace the final repository argument with `--all` on either command to check every repository in that runner's list.
-Check the lists in [ScriptTests.java](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/test/ScriptTests.java)
-and [JavaCoverage.java](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/test/JavaCoverage.java) before cloning.
+Use `java test/ScriptTests.java --list` and `java test/JavaCoverage.java --list` to check the names before cloning.
+Both lists need only JDK 21. The shell runner takes a checkout path. The coverage runner takes a repository name.
 Keep the prompts and privacy packages and the backend's pinned dependency commits locally. The coverage runner does no fetching.
 [Apply the thresholds per repository](standards/review-and-release.md#2-match-tests-to-risk).
 A missing dependency blocks that check. A successful shell test alone says nothing about branch coverage.
