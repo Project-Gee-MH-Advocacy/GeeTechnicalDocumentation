@@ -1,4 +1,5 @@
 // BRIEF: Show how patients regain their voice and who reviews flagged answers.
+// Match each title to its portrait ring and align the two duties across roles.
 // Keep the engineer’s Agent work first, followed by website features and operations.
 // Show direct checks of Production and Gamma, with separate Gamma and Alpha previews.
 // Capitalize the words in icon titles. Keep the detail line in its original case.
@@ -57,7 +58,7 @@ export function renderTopology(size) {
   // Scale each portrait and caption together, keeping the three column centres fixed.
   const personScale = 0.94
   const portraitY = 220 + Math.round(radius * personScale)
-  const labelOffset = radius + (phone ? 40 : 52)
+  const labelOffset = radius + (phone ? 43 : 56)
   const labelStep = 36
   const taskStep = 28
   const people = [
@@ -71,7 +72,7 @@ export function renderTopology(size) {
       heading: phone ? ['Registered', 'Nurse'] : ['Registered Nurse'],
       first: phone ? ['Amends, cancels,', 'or uploads', 'Knowledge Base', 'documents']
         : ['Amends, cancels, or uploads', 'Knowledge Base documents'],
-      second: phone ? ['Reviews and', 'updates Gee’s real', 'answers flagged', 'as low-evidence']
+      second: phone ? ['Reviews and', 'updates Gee’s', 'real answers', 'flagged as', 'low-evidence']
         : ['Reviews and updates Gee’s real', 'answers flagged as low-evidence'] },
     { id: 'engineer', x: phone ? 494 : 1039, accent: blue,
       heading: phone ? ['Software', 'Engineer'] : ['Software Engineer'],
@@ -84,10 +85,13 @@ export function renderTopology(size) {
   const headingRows = Math.max(...people.map(person => person.heading.length))
   const firstRows = Math.max(...people.map(person => person.first.length))
   const secondRows = Math.max(...people.map(person => person.second.length))
-  const firstY = labelOffset + headingRows * labelStep
-  const secondY = firstY + firstRows * taskStep + 18
+  const firstY = labelOffset + (headingRows - 1) * labelStep + (phone ? 39 : 42)
+  const dutyGap = phone ? 26 : 30
+  const secondY = firstY + firstRows * taskStep + dutyGap
+  // Centre the rule between the text baselines, accounting for the letter height.
+  const dividerY = secondY - (taskStep + dutyGap) / 2 - 7
   const lastLine = secondY + (secondRows - 1) * taskStep
-  const connectorY = portraitY + Math.round(lastLine * personScale) + 24
+  const connectorY = portraitY + Math.round(lastLine * personScale) + (phone ? 26 : 28)
   const top = connectorY + (phone ? 156 : 68)
   const panelHeight = 1272
   const platformTop = top + (phone ? panelHeight + 28 : 0)
@@ -166,12 +170,12 @@ export function renderTopology(size) {
 <g clip-path="url(#portrait-crop)"><use href="#portraits" x="-${offset}" y="-${radius}"/></g>
 <circle r="${radius}" fill="none" stroke="${accent}" stroke-opacity=".85" stroke-width="2"/>`)
     const headingY = labelOffset + (headingRows - heading.length) * labelStep / 2
-    heading.forEach((label, i) => text(0, headingY + i * labelStep, label, phone ? 27 : 37, 600))
+    heading.forEach((label, i) => text(0, headingY + i * labelStep, label, phone ? 27 : 34, 630, accent))
     for (const [lines, y, rows] of [[first, firstY, firstRows], [second, secondY, secondRows]]) {
       const startY = y + (rows - lines.length) * taskStep / 2
-      lines.forEach((label, i) => text(0, startY + i * taskStep, label, phone ? 21 : 22, 500, accent))
+      lines.forEach((label, i) => text(0, startY + i * taskStep, label, phone ? 21 : 22, phone ? 500 : 450, '#e0edf1'))
     }
-    add(`<path d="M-20 ${secondY - 30}h40" stroke="${accent}" stroke-opacity=".5" stroke-width="2"/>`)
+    add(`<path d="M-32 ${dividerY}h64" stroke="${accent}" stroke-opacity=".6" stroke-width="2"/>`)
     end()
   }
   function section(id, right, title, caption) {
