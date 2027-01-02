@@ -3,7 +3,7 @@
 set -euo pipefail
 owner=Project-Gee-MH-Advocacy
 repos=(
-  GeeAgentBusinessLogicImpl GeeAgentFactChecker GeeAgentMCP GeeAgentOrchestrator
+  GeeAgentBusinessLogicImpl GeeAgentFactChecker GeeAgentLlmExperimentation GeeAgentMCP GeeAgentOrchestrator
   GeeAgentTelemetry GeeAwsInfrastructureCDK GeeBackendService
   GeeFrontendWebApplication GeeLargeLanguageModelPrompts GeePrivacySafeguards
   GeeRemoteProcedureCallContracts GeeTechnicalDocumentation GeeTestingPlatform
@@ -38,7 +38,7 @@ for repo in "${repos[@]}"; do
   printf '%s  enabled=%s  manually disabled=%s\n' "$repo" "${enabled%%$'\t'*}" "$paused"
   # Only packages known to have no workflows may return an empty list with Actions off.
   case "$repo" in
-    GeeAgentBusinessLogicImpl|GeeAgentFactChecker|GeeRemoteProcedureCallContracts)
+    GeeAgentBusinessLogicImpl|GeeAgentFactChecker|GeeAgentLlmExperimentation|GeeRemoteProcedureCallContracts)
       if [[ -z "$states" && "${enabled%%$'\t'*}" == false ]]; then continue; fi ;;
   esac
   if [[ "${enabled%%$'\t'*}" != "$expected" || "$active" != "$wanted" || -z "$states" ]] ||

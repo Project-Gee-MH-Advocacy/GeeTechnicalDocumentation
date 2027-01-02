@@ -8,7 +8,7 @@ public final class ScriptsTestActionsPauseShTest {
     public static void main(String[] args) throws Exception {
         Path tmp = Files.createTempDirectory("script test ");
         try {
-            check(tmp, 0, "Fifteen offline Actions audit scenarios passed");
+            check(tmp, 0, "Sixteen offline Actions audit scenarios passed");
         } finally {
             Files.deleteIfExists(tmp.resolve("output"));
             Files.delete(tmp);

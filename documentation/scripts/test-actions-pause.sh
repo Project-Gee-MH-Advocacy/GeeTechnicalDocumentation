@@ -20,6 +20,8 @@ case "$*" in
   *GeeAgentBusinessLogicImpl/actions/permissions*)
     if [[ $CASE == logic_enabled ]]; then echo true; else echo false; fi ;;
   *GeeAgentBusinessLogicImpl/actions/workflows*) exit 0 ;;
+  *GeeAgentLlmExperimentation/actions/workflows*)
+    if [[ $CASE == experiment_active ]]; then printf 'active\t.github/workflows/test.yml\n'; fi ;;
   *GeeRemoteProcedureCallContracts/actions/workflows*)
     if [[ $CASE == contracts_active ]]; then printf 'active\t.github/workflows/test.yml\n'; fi ;;
   *GeeAgentFactChecker/actions/permissions*)
@@ -43,10 +45,10 @@ FAKE
 chmod +x "$tmp/gh"
 export PATH="$tmp:$PATH"
 CASE=valid bash check-actions-pause.sh >/dev/null
-for scenario in off missing no_contract extra checker_missing backend_private privacy_private prompts_private unreadable checker_enabled checker_unreadable checker_active logic_enabled contracts_active; do
+for scenario in off missing no_contract extra checker_missing backend_private privacy_private prompts_private unreadable checker_enabled checker_unreadable checker_active logic_enabled contracts_active experiment_active; do
   if CASE="$scenario" bash check-actions-pause.sh >/dev/null 2>&1; then
     echo "Audit accepted $scenario" >&2
     exit 1
   fi
 done
-echo 'Fifteen offline Actions audit scenarios passed'
+echo 'Sixteen offline Actions audit scenarios passed'

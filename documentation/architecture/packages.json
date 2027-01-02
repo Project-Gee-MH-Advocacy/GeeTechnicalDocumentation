@@ -98,6 +98,7 @@
   ],
   "additionalRepositories": [
     { "name": "GeeAgentBusinessLogicImpl", "visibility": "public", "readme": "starter" },
+    { "name": "GeeAgentLlmExperimentation", "visibility": "public" },
     { "name": "GeeRemoteProcedureCallContracts", "visibility": "public", "readme": "none" }
   ],
   "history": [
