@@ -273,7 +273,7 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
       `AWS Region: ${snapshot.region}`, 'Supporting Systems', 'Region: Canada Central', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
-      'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',
+      'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock',
       'Public Portal', 'Health Check', '4 Workers', 'Page Switch', 'Former Site', 'Move Notice', 'DEV App',
       'CloudWatch', 'DynamoDB', 'Amazon SQS', 'S3 Vectors', 'Cognito', 'AWS Backup', 'CodePipeline'])
     requireLabels(file, svg, ['id="project-gee-logo"', 'id="aws-logo"', 'id="supporting-services"'])
@@ -302,8 +302,15 @@ for (const name of ['project-gee', ...layouts]) {
     }
     requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
       'The rights guide works without AI.'])
-    requireLabels(file, portal, ['>Developer &amp; Provider Platform</text>', 'id="portal"', '>GitHub API</text>',
-      '>API Gateway</text>', '>Live site and statistics</text>', '>Test pages</text>', 'id="previews"', '>Preprod</text>'])
+    const [checks, previewSection = ''] = portal.split('<g id="previews"')
+    const [previews] = previewSection.split('<g id="supporting-services"')
+    requireLabels(file, checks, ['>Developer &amp; Provider Platform</text>', 'id="portal"', '>GitHub API</text>',
+      '>API Gateway</text>', '>Production</text>', '>Live site and statistics</text>', '>Gamma</text>', '>Test pages</text>'])
+    requireLabels(file, previews, ['>Gamma</text>', '>Alpha</text>'])
+    if (/preprod/i.test(visible) || previews.includes('>REST API</text>') ||
+        previews.match(/href="#icon-APIGateway"/g)?.length !== 2) {
+      errors.push(file + ' → show only the Gamma and Alpha preview endpoints')
+    }
     if (visible.includes('Read-only previews')) errors.push(file + ' → label the full platform')
     if (visible.includes('Browser')) errors.push(file + ' → label the person using each service')
     if (svg !== renderTopology(name.split('-')[1])) {

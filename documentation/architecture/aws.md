@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=2d0a1fbe947d">
-  <img src="../assets/topology-wide.svg?v=63babf2b6b1b" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=8057a2cb8b99">
+  <img src="../assets/topology-wide.svg?v=d7855fb73367" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse amends, cancels, or creates Knowledge Base documents. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the Agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -103,13 +103,11 @@ The patient reads our website and talks to our agent, Gee. They find the knowled
 
 The [public portal](https://developer-platform.projectgee.com/) shows service checks and public development work. It has no patient records or answer review queue.
 
-The browser reads public repositories and pull requests directly from GitHub. A regional REST API serves the page, checks Production and Preprod pages and reads public statistics. A page check only confirms that the page responded. The [portal](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/1aa9a98ae295909e711246f0ed7cf929af9ea078/infra/portal.ts) uses a separate read-only Lambda to identify the Production release. The dated [stack inventory](#stack-inventory) excludes the portal stack.
+The browser reads public repositories and pull requests directly from GitHub. The [portal’s regional REST API](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/6f9a6d2aef0da6392bcfb43fba1f7e2f2784a7bc/infra/portal.ts) serves the page, checks Production and Gamma directly and reads public statistics. A page check only confirms that the page responded. The portal uses a separate read-only Lambda to identify the Production release. The dated [stack inventory](#stack-inventory) excludes the portal stack.
 
 ## Delivery and operations
 
-**Two previews, three addresses.** Alpha and Gamma each serve their own S3 snapshot.
-The Preprod hostname maps to a regional REST API. Its 20 methods forward GET and HEAD for ten paths to Gamma.
-It has no separate renderer, snapshot or answer worker. Compare the [CDK definition](https://github.com/Project-Gee-MH-Advocacy/GeeAwsInfrastructureCDK/blob/main/lib/preprod-stack.ts) with the HTTP APIs in the earlier flow below.
+**Site previews.** Gamma and Alpha each have an HTTP API, a read-only page Lambda and a separate S3 snapshot. Engineers can test one copy without changing the other or the live site.
 
 <picture>
   <source media="(max-width: 499px)" srcset="../assets/operations-mobile.svg?v=9e210a9100ef">
@@ -117,7 +115,7 @@ It has no separate renderer, snapshot or answer worker. Compare the [CDK definit
   <img src="../assets/operations-architecture.svg?v=080d4fe35283" width="100%" alt="Preview APIs use S3 snapshots. Release roles and the production switch are separate. Former hostnames serve a move notice. Cognito supports identity. The model probe and gateway timer are paused.">
 </picture>
 
-**Preview and promotion.** Alpha and Gamma each have an API, domain, read-only page Lambda and snapshot bucket. Two additional stacks hold release buckets, role definitions and the GitHub OpenID Connect provider. The production switch is a versioned Lambda with separate permissions. Identity and Access Management (IAM), Security Token Service (STS) and Key Management Service (KMS) support access, temporary credentials and encryption. Provisioned roles do not establish that a release ran. [Release checks](../ENGINEERING.md#release-checks) describe the review process.
+**Promotion.** Two additional stacks hold release buckets, role definitions and the GitHub OpenID Connect provider. The production switch is a versioned Lambda with separate permissions. Identity and Access Management (IAM), Security Token Service (STS) and Key Management Service (KMS) support access, temporary credentials and encryption. Provisioned roles do not establish that a release ran. [Release checks](../ENGINEERING.md#release-checks) describe the review process.
 
 **Former site.** Both former domain aliases map to a retirement handler. The earlier regional API and resources remain provisioned. The metrics integration is still in use by the main site. The [companion routes](web-experience.md#12-companion-site) document the historical interface. Treat a retirement notice and deletion of underlying resources as separate changes.
 
@@ -249,7 +247,7 @@ The diagram above preserves the December build. The [current repository index](.
 
 - **Website.** GeeBackendService owns the renderer, public API, answer handlers, deployment templates and health monitor. GeeFrontendWebApplication builds the source finder with browser modules from GeeLargeLanguageModelPrompts and GeePrivacySafeguards.
 - **DEV agent.** GeeRpcFormat still lives in the backend. GeeAgentBusinessLogicImpl now has its own repository. The DEV build pins it alongside GeeAgentOrchestrator, GeeAgentFactChecker, GeeAgentTelemetry, the prompts and test fixtures. The build packages the agent libraries into one JAR.
-- **Infrastructure.** GeeAwsInfrastructureCDK defines the Preprod address and a separate private Java DEV agent. The latter is a source design. The January inventory found the IAM-protected Node.js web function and four Java media workers in DEV. It did not find a separate CDK agent stack.
+- **Infrastructure.** GeeAwsInfrastructureCDK defines a private Java DEV agent. The January inventory found the IAM-protected Node.js web function and four Java media workers in DEV. It did not find a separate CDK agent stack.
 - **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools provides the [public portal](#developer--provider-platform).
 
 ## Stack inventory
