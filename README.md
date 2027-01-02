@@ -6,14 +6,25 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 
 [**Try Gee**](https://projectgee.com/) &nbsp; · &nbsp; [**Contents**](#table-of-contents) &nbsp; · &nbsp; [**Set up locally**](documentation/LOCAL_DEVELOPMENT.md) &nbsp; · &nbsp; [**Verification report**](documentation/architecture/verification.md)
 
+## Table of contents
+
+1. [System Architecture](#system-architecture) — See the AWS services and what connects them.
+2. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
+3. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
+4. [Request flows](#request-flows) — Follow a question from the browser to AWS.
+5. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
+6. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
+7. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
+8. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
+
 <a name="1-system-architecture"></a>
 <a name="what-runs-where"></a>
 
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=055d5cfb41ba">
-  <img src="documentation/assets/topology-wide.svg?v=5c867badd941" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=cfd046f9da2b">
+  <img src="documentation/assets/topology-wide.svg?v=da143eda8e51" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient talks to the agent on the website. Lia, RPN, represents the nurse who reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
@@ -25,17 +36,6 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 **The engineer develops and tests the agent.** The [Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform) shows public code, proposed changes and service checks. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let engineers test pages without changing the live site.
 
 **1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. The DEV vector index sits outside the public answer path.
-
-## Table of contents
-
-1. [System Architecture](#system-architecture) — See the AWS services and what connects them.
-2. [One question, four outcomes](#one-question-four-outcomes) — What happens when an answer fails a check?
-3. [Help us get the next question right](#help-us-get-the-next-question-right) — Pick a first contribution.
-4. [Request flows](#request-flows) — Follow a question from the browser to AWS.
-5. [Amazon Bedrock and Fact Checker](#amazon-bedrock-and-fact-checker) — See how Gee checks a draft and [what confidence means](#what-confidence-means).
-6. [Packages](#packages) — Find the [repository](#repository-index) that owns a change.
-7. [Java 21 migration](#java-21-migration) — Compare the last runtime inventory with the Java source.
-8. [Engineering deep dive](#engineering-deep-dive) — Inspect the contracts, tests and release checks.
 
 <a name="run-the-example"></a>
 <a name="replay-a-failed-answer"></a>
@@ -98,9 +98,9 @@ The answer router selects the revision that matches the page. Numeric reports an
 A failed report leaves the answer visible. A failed model call leaves the prepared guide available.
 
 <picture>
-  <source media="(max-width: 499px)" srcset="documentation/assets/site-mobile.svg?v=9edb3d5d0919">
-  <source media="(max-width: 899px)" srcset="documentation/assets/site-compact.svg?v=1076b61a1e83">
-  <img src="documentation/assets/site-architecture.svg?v=495ee7e6d3ac" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
+  <source media="(max-width: 499px)" srcset="documentation/assets/site-mobile.svg?v=bc2a110e0596">
+  <source media="(max-width: 899px)" srcset="documentation/assets/site-compact.svg?v=7137f377d9bd">
+  <img src="documentation/assets/site-architecture.svg?v=16e5ca52c028" width="100%" alt="API Gateway separates page delivery, revision routing, numeric reports and public statistics. Rights requests use codes and two model steps. Consented chat uses text. Health checks run separately.">
 </picture>
 
 [**All flow diagrams**](documentation/assets/system-architecture.svg) · [Compact](documentation/assets/system-compact.svg) · [Phone](documentation/assets/system-mobile.svg) · [AWS architecture](#system-architecture) · [AWS icon credits](documentation/assets/ICONS.md)
@@ -124,9 +124,9 @@ These flows combine the 31 December 2026 snapshot with [request paths in source]
 <summary><strong>Development, media processing, backups and the vector knowledge base</strong></summary>
 
 <picture>
-  <source media="(max-width: 499px)" srcset="documentation/assets/development-mobile.svg?v=75081f110c29">
-  <source media="(max-width: 899px)" srcset="documentation/assets/development-compact.svg?v=1342a00750ad">
-  <img src="documentation/assets/development-architecture.svg?v=19c7c493277a" width="100%" alt="Synthetic processing, media queues, Transcribe, the DEV Bedrock knowledge base on S3 Vectors, the model watcher, backups and the synthetic build pipeline.">
+  <source media="(max-width: 499px)" srcset="documentation/assets/development-mobile.svg?v=4d5ca893e16b">
+  <source media="(max-width: 899px)" srcset="documentation/assets/development-compact.svg?v=a3a71dccb8b9">
+  <img src="documentation/assets/development-architecture.svg?v=27eb8543e36e" width="100%" alt="Synthetic processing, media queues, Transcribe, the DEV Bedrock knowledge base on S3 Vectors, the model watcher, backups and the synthetic build pipeline.">
 </picture>
 
 [See which resources belong to development](documentation/architecture/aws.md#development-systems)

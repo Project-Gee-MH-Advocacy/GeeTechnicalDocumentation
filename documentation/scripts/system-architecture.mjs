@@ -21,20 +21,20 @@ const sections = [
       ['DynamoDB', 'Amazon DynamoDB', 'Readiness and counters']],
     ['POST /gee-answer   ·   One matching revision', true,
       ['APIGateway', 'API Gateway', 'Page revision and origin'],
-      ['Lambda', 'Revision router', 'Forward once to one slot'],
-      ['Lambda', 'Java 21 gateway', 'Check type and readiness']],
+      ['Lambda', 'Revision Router', 'Forward once to one slot'],
+      ['Lambda', 'Java 21 Gateway', 'Check type and readiness']],
     ['Rights codes   ·   Java 21 on AWS Lambda', true,
-      ['doc', 'Selected passages', 'Match public topic codes'],
-      ['Lambda', 'gee-find-answer', 'Draft with Amazon Bedrock'],
-      ['Lambda', 'gee-fact-check', 'Audit with the same model']],
+      ['doc', 'Selected Passages', 'Match public topic codes'],
+      ['Lambda', 'Gee Find Answer', 'Draft with Amazon Bedrock'],
+      ['Lambda', 'Gee Fact Check', 'Audit with the same model']],
     ['Rights reply   ·   Withhold a failed draft', true,
       ['check', 'Gateway', 'Check the worker replies'],
       ['tab', 'Browser', 'Verify proof and selection'],
       ['doc', 'Reader', 'Checked reply or guide']],
     ['Everyday chat   ·   Only after consent', true,
-      ['tab', 'Screened message', 'Up to three earlier pairs'],
+      ['tab', 'Screened Message', 'Up to three earlier pairs'],
       ['Bedrock', 'Amazon Bedrock', 'Via gee-find-answer'],
-      ['check', 'Screen the reply', 'No rights grade or replay']],
+      ['check', 'Screen The Reply', 'No rights grade or replay']],
     ['POST /answer-metrics   ·   Send counts separately', true,
       ['APIGateway', 'API Gateway', 'Numeric reports'],
       ['Lambda', 'Metrics Lambda', 'Validate fixed fields'],
@@ -100,7 +100,7 @@ const sections = [
       ['Lambda', 'Watch Lambda', 'Check Sonnet availability'],
       ['SES', 'Amazon SES', 'Notification capability']],
     ['DEV tools and recovery', false,
-      ['Lambda', 'App and chat Lambdas', 'DEV app and model trials'],
+      ['Lambda', 'App And Chat Lambdas', 'DEV app and model trials'],
       ['Backup', 'AWS Backup', 'Plan, selection and vault'],
       ['SQS', 'Amazon SQS', 'Operations alerts']],
     ['Synthetic delivery   ·   Source change trigger disabled', true,
@@ -233,7 +233,7 @@ export function renderArchitecture(layout, part = 'system') {
   y-=18
   const title = part==='system'?'Project Gee system architecture':sections.find(row=>row[0]===part)[2]
   const description = part === 'site' || part === 'system'
-    ? 'Routes inspected on 31 December 2026 and source reviewed on 1 January 2027. Four API paths cover pages, answers, numeric reports and public statistics. Rights use codes. Consented chat can send text and up to three recent pairs. See architecture/aws.md for the evidence limits.'
+    ? 'Routes inspected on 31 December 2026 and source reviewed on 1 January 2027. Four API paths cover pages, answers, numeric reports and public statistics. Rights use codes. The gee-find-answer worker drafts the answer and gee-fact-check reviews it. Consented chat can send text and up to three recent pairs. See architecture/aws.md for the evidence limits.'
     : 'Project Gee, 31 December 2026. Follow arrows within a row. Cards without arrows describe related components. The deployed website, AWS operations, development workloads and package designs have separate boundaries. See architecture/aws.md and PACKAGES.md for the text equivalent.'
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y}" viewBox="0 0 ${width} ${y}" role="img" aria-labelledby="title desc">
 <title id="title">${title}</title>

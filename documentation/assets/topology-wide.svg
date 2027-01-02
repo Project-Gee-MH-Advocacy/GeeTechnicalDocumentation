@@ -132,10 +132,10 @@
 <circle cx="36" cy="585" r="4.2" fill="#bfd0e3"/>
 <path fill="none" d="M36 843H125" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <use href="#icon-Lambda" x="132" y="289" width="52" height="52"/>
-<text x="158" y="364" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Page renderer</text>
+<text x="158" y="364" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Page Renderer</text>
 <text x="158" y="388" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">$default</text>
 <use href="#icon-Lambda" x="132" y="424" width="52" height="52"/>
-<text x="158" y="499" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Public stats</text>
+<text x="158" y="499" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Public Stats</text>
 <text x="158" y="523" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">/statistics/summary</text>
 <use href="#icon-Lambda" x="132" y="559" width="52" height="52"/>
 <text x="158" y="634" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Metrics</text>
@@ -167,7 +167,7 @@
 <text x="280" y="740" text-anchor="middle" font-size="28" font-weight="620" fill="#ffd393">AI answers and fact-checking</text>
 <text x="280" y="776" text-anchor="middle" font-size="21" font-weight="450" fill="#bfd0e3">AI checks rights answers against sources.</text>
 <use href="#icon-Lambda" x="132" y="817" width="52" height="52"/>
-<text x="158" y="892" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Revision router</text>
+<text x="158" y="892" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Revision Router</text>
 <text x="158" y="916" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">/gee-answer</text>
 <text x="390" y="846" text-anchor="middle" font-size="22" font-weight="600" fill="#f7fbff">Two Java 21 revisions</text>
 <text x="390" y="876" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">One handles each request.</text>
@@ -181,7 +181,7 @@
 <path fill="none" d="M333 998H420V1046" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round"/>
 <path fill="none" d="M190 1046H218V1081H278" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <use href="#icon-Lambda" x="287" y="1061" width="40" height="40"/>
-<text x="307" y="1124" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Fact check</text>
+<text x="307" y="1124" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Fact Check</text>
 <path fill="none" d="M333 1081H420V1046" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round"/>
 <path fill="none" d="M420 1046H451" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <circle cx="420" cy="1046" r="4.2" fill="#bfd0e3"/>
@@ -200,7 +200,7 @@
 <text x="280" y="93" text-anchor="middle" font-size="22" font-weight="450" fill="#bfd0e3">Public code, service checks and site previews.</text>
 <g id="portal" transform="translate(0 0)">
 <g transform="translate(280 161)" stroke="#afd5ff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-32" y="-26" width="64" height="52" rx="7"/><path d="M-32-12H32M-23-19h1m7 0h1m7 0h1M-11 0l-8 7 8 7M11 0l8 7-8 7M3-2l-6 18"/></g>
-<text x="280" y="221" text-anchor="middle" font-size="23" font-weight="650" fill="#f7fbff">Public portal</text>
+<text x="280" y="221" text-anchor="middle" font-size="23" font-weight="650" fill="#f7fbff">Public Portal</text>
 <text x="280" y="250" text-anchor="middle" font-size="21" font-weight="450" fill="#bfd0e3">developer-platform.projectgee.com</text>
 <path fill="none" d="M280 268V293H132Q116 293 116 309V318" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <path fill="none" d="M280 293H426Q442 293 442 309V318" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
@@ -267,7 +267,7 @@
 <text x="91" y="174" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">EventBridge</text>
 <text x="91" y="198" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">Every 5 min</text>
 <use href="#icon-Lambda" x="254" y="99" width="52" height="52"/>
-<text x="280" y="174" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Health check</text>
+<text x="280" y="174" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Health Check</text>
 <text x="280" y="198" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">Public pages</text>
 <use href="#icon-CloudWatch" x="441" y="99" width="52" height="52"/>
 <text x="467" y="174" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">CloudWatch</text>
@@ -306,7 +306,7 @@
 <text x="102" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Amazon SQS</text>
 <text x="102" y="166" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">4 queues, 4 DLQs</text>
 <use href="#icon-Lambda" x="254" y="67" width="52" height="52"/>
-<text x="280" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">4 workers</text>
+<text x="280" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">4 Workers</text>
 <text x="280" y="166" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">Text &amp; media</text>
 <use href="#icon-DynamoDB" x="432" y="67" width="52" height="52"/>
 <text x="458" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">DynamoDB</text>
@@ -366,16 +366,16 @@
 <text x="352" y="79" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Amazon S3</text>
 <text x="352" y="103" text-anchor="start" font-size="20" font-weight="450" fill="#bfd0e3">Release buckets</text>
 <use href="#icon-Lambda" x="23" y="147" width="46" height="46"/>
-<text x="81" y="167" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Page switch</text>
+<text x="81" y="167" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Page Switch</text>
 <text x="81" y="191" text-anchor="start" font-size="20" font-weight="450" fill="#bfd0e3">Production</text>
 <use href="#icon-CloudFormation" x="294" y="147" width="46" height="46"/>
 <text x="352" y="167" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">CloudFormation</text>
 <text x="352" y="191" text-anchor="start" font-size="20" font-weight="450" fill="#bfd0e3">Stack updates</text>
 <use href="#icon-APIGateway" x="23" y="235" width="46" height="46"/>
-<text x="81" y="255" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Former site</text>
+<text x="81" y="255" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Former Site</text>
 <text x="81" y="279" text-anchor="start" font-size="20" font-weight="450" fill="#bfd0e3">Old hostnames</text>
 <use href="#icon-Lambda" x="294" y="235" width="46" height="46"/>
-<text x="352" y="255" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Move notice</text>
+<text x="352" y="255" text-anchor="start" font-size="21" font-weight="650" fill="#f7fbff">Move Notice</text>
 <text x="352" y="279" text-anchor="start" font-size="20" font-weight="450" fill="#bfd0e3">Retired site</text>
 <path fill="none" d="M224 258H284" stroke="#bfd0e3" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
 </g>
@@ -412,7 +412,7 @@
 <text x="91" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">Amazon S3</text>
 <text x="91" y="166" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">DEV files</text>
 <use href="#icon-Lambda" x="254" y="67" width="52" height="52"/>
-<text x="280" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">DEV app</text>
+<text x="280" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">DEV App</text>
 <text x="280" y="166" text-anchor="middle" font-size="20" font-weight="450" fill="#bfd0e3">IAM access</text>
 <use href="#icon-DynamoDB" x="441" y="67" width="52" height="52"/>
 <text x="467" y="142" text-anchor="middle" font-size="22" font-weight="650" fill="#f7fbff">DynamoDB</text>
