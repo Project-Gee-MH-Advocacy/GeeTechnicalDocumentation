@@ -297,7 +297,7 @@ for (const name of ['project-gee', ...layouts]) {
     for (const [role, label, first, second] of [
       ['patient', 'Involuntary patient', 'Reads our website and talks to our agent, Gee',
         'Finds the knowledge they need to regain their voice'],
-      ['nurse', 'Registered nurse', 'Write, amend, and cancel documents for knowledge base',
+      ['nurse', 'Registered nurse', 'Uploads, amends, or cancels documents for knowledge base',
         'Reviews and updates Gee’s real answers flagged as low-evidence'],
       ['engineer', 'Software engineer', 'Develops and tests the agent Adds website features',
         'Handles end-to-end testing, deployments, and operations']
