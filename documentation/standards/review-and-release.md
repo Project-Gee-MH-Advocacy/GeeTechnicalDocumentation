@@ -83,6 +83,21 @@ Record manual observations separately. For example, follow a saved section link,
 diagram on GitHub at each layout and confirm the order still matches the text. A successful run leaves
 external destinations, visual quality and live AWS behaviour unverified.
 
+### 2.2 Check the pull request revision
+
+[Preview and run the local checks](../LOCAL_DEVELOPMENT.md#preview-the-merge-checks) for the repository under review.
+GitHub Actions is paused. A local pass alone leaves the pull request status unchanged.
+
+1. Inspect the diff, including scripts and dependencies. Use a trusted `GeeTestingPlatform` beside the reviewed
+   checkout. Keep both clean. Fetch the current base and verify that the pull request head includes it.
+2. Compare the full commit from `git rev-parse HEAD` in the candidate checkout with the pull request head.
+   If they differ, check out the reviewed revision before testing.
+3. A maintainer with GitHub CLI status access can use the
+   [merge runner’s publication command](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/README.md#before-merging-into-main).
+   It reruns the checks and posts `Gee / merge tests` for that commit.
+4. Check the status, required reviews and unresolved comments on the current head. If the base or head moves,
+   reconcile the changes and repeat the checks. Keep release approval separate.
+
 ## 3. Prepare an operational change
 
 **REL-01 · Establish readiness.** Identify the owner, release artifact, configuration and environment.

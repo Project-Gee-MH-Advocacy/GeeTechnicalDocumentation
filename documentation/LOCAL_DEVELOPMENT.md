@@ -1,13 +1,14 @@
 # Make your first change to Gee
 
-[Overview](../README.md) · [Where to contribute](PACKAGES.md) · [Preview the source finder](#preview-the-source-finder) · [Test a package](#test-a-package) · [Run the full suite](#run-the-full-suite) · [Check the documentation](#check-the-documentation)
+[Overview](../README.md) · [Where to contribute](PACKAGES.md) · [Preview the source finder](#preview-the-source-finder) · [Test a package](#test-a-package) · [Test the developer portal](#test-the-developer-portal) · [Run the full suite](#run-the-full-suite) · [Check the documentation](#check-the-documentation)
 
 **“Can a lawyer help with my hearing?”** should bring up legal support before a hearing application. You can test that distinction with Git and Node.js 24. The example runs in memory with fictional data. It needs no AWS account, API keys or browser installation.
 
 **Pick the right checkout.** The first example exercises a simulated browser.
 To [choose tests by the tools you have](#choose-a-test-run), start in GeeTestingPlatform. For the actual website,
 [test both rights readers](#test-both-rights-readers). For a change to a shell script or Java code,
-[check the owning repository](#verify-shell-scripts-and-java-coverage). The [verification report](architecture/verification.md)
+[check the owning repository](#verify-shell-scripts-and-java-coverage). Before review,
+[preview the merge checks](#preview-the-merge-checks) for your package. The [verification report](architecture/verification.md)
 records the revisions and results separately.
 
 ## Add one search case
@@ -93,8 +94,8 @@ Clone the repository you want to change, then run the commands in its root. Each
   - **Local command** — `node run.cjs web access` · Node.js 24. [Choose a test run](#choose-a-test-run) for more coverage.
 - **Repository** — [GeeDeveloperTools](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools)
   - **What you can check** — The portal in a browser and its generated AWS template, with simulated replies
-  - **Local command** — Run `npm ci --ignore-scripts` with Node.js 24. Use `GEE_USE_CHROME=1 npm test` with installed Chrome,
-    or run `npx playwright install chromium` and then `npm test`. Neither path needs an AWS login.
+  - **Local command** — Run `npm ci --ignore-scripts` and `npm run test:stack` with Node.js 24.
+    [Test the developer portal](#test-the-developer-portal) for browser setup and the full run.
 - **Repository** — [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)
   - **What you can check** — Search, filtering and record matching
   - **Local command** — `node --test test/*.test.mjs` · Node.js 24
@@ -131,6 +132,41 @@ bash beta/monitoring.sh
 ```
 
 The service runner needs a full JDK 21, including the compiler and release files. It runs [36 service contracts and five operational exercises](examples/GeeTestingPlatform.md) against in-memory fixtures. The public agent check uses a simulated adapter. Maintainers with access to [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService) can run `bash gee check` for offline checks or `bash gee local --smoke` for a disposable loopback preview with Node.js 24. Leave `GEE_SOURCE` and `GEE_TESTING_PLATFORM` unset to use default fixture discovery. Private builds and cloud deployment are separate maintainer tasks.
+
+### Test the developer portal
+
+Start in `GeeDeveloperTools` with Node.js 24 and npm. These tests use local files and simulated replies.
+You need no AWS account or GitHub token. Nothing deploys.
+
+```bash
+npm ci --ignore-scripts
+npm run test:stack
+```
+
+This builds the infrastructure code and tests the generated template and portal assets without a browser.
+For a change to the portal pages, choose one browser in the same checkout.
+Leave `GEE_WEBKIT` unset for both options.
+
+- **Chrome already installed** — Run `GEE_USE_CHROME=1 npm run doctor`, then `GEE_USE_CHROME=1 npm run test:browser`.
+- **Playwright Chromium** — Leave `GEE_USE_CHROME` unset. Run `npx playwright install chromium`, then `npm run doctor` and `npm run test:browser`.
+
+The setup check prints your Node.js version and selected browser. If it fails, follow the printed fix and repeat it.
+
+**Try a change in the offline preview.** From the same checkout, run `npm run preview` for Chromium.
+For Chrome, prefix each preview command with `GEE_USE_CHROME=1`. Look for **Offline Preview** in the header.
+Resize the window until **Menu** appears. Edit the local styles and reload to see your change.
+Close the preview tab to exit.
+
+Run `npm run preview -- --alerts` and open **System Alerts**. Expect two sample failures.
+The home page returns HTTP 503 and GitHub rate limits the task list. Both are simulated.
+Use `npm run preview -- --smoke --alerts` to check this example without a visible window.
+It should pass with those two failures. Run `npm run preview -- --smoke` for the healthy example.
+Neither example checks live services.
+
+The browser tests check the local portal, including keyboard access and recovery when requests fail.
+For a full run, use `GEE_USE_CHROME=1 npm test` with Chrome or `npm test` with Chromium.
+See the [portal contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/main/CONTRIBUTING.md)
+for WebKit and individual tests.
 
 ### Check answer routing and rollback
 
@@ -171,6 +207,33 @@ CI=1 NODE_PATH="$PWD/../GeeTestingPlatform/node_modules" node outputs/AWS/gee-co
 Expect five passing widths. If Chromium is missing, install the browser for the same Playwright version.
 Keep both generated HTML files outside Git and remove them after comparison.
 
+### Preview the merge checks
+
+Start in a trusted `GeeTestingPlatform` checkout with Node.js 24. Preview the steps for a change to this guide.
+You can do this before installing dependencies or cloning the guide.
+
+```bash
+node test/merge.mjs --list
+node test/merge.mjs --plan GeeTechnicalDocumentation
+```
+
+Expect a shell test step followed by a Java coverage step. The name in brackets shows where each step runs.
+Try `node test/merge.mjs --plan GeeDeveloperTools` to see the extra portal tests.
+Use a name from `--list` exactly as printed. A plan runs no tests and posts no GitHub status.
+
+To run the guide checks, put the reviewed `GeeTechnicalDocumentation` checkout beside `GeeTestingPlatform`.
+Follow the [tool setup](#verify-shell-scripts-and-java-coverage) below. Review scripts and dependencies before running them.
+From `GeeTestingPlatform`, run the following command.
+
+```bash
+node test/merge.mjs "$JACOCO_LIB" GeeTechnicalDocumentation
+```
+
+Look for both revisions, two passing shell tests and `N/A` for Java coverage. The guide has no production Java.
+Run the [documentation checks](#check-the-documentation) separately to catch broken links and diagrams.
+If setup stops with exit code 2, check the repository name, sibling directory and JaCoCo files.
+See [how maintainers verify the reviewed commit](standards/review-and-release.md#22-check-the-pull-request-revision).
+
 ### Verify shell scripts and Java coverage
 
 Run from `GeeTestingPlatform` with sibling checkouts named after their repositories. The first check needs
@@ -185,8 +248,8 @@ java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform
 
 Expect two shell tests in this guide. The second command measures the testing platform's Java code.
 Replace the final repository argument with `--all` on either command to check every repository in that runner's list.
-Check the lists in [ScriptTests.java](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/test/ScriptTests.java)
-and [JavaCoverage.java](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/main/test/JavaCoverage.java) before cloning.
+Use `java test/ScriptTests.java --list` and `java test/JavaCoverage.java --list` to check the names before cloning.
+Both lists need only JDK 21. The shell runner takes a checkout path. The coverage runner takes a repository name.
 Keep the prompts and privacy packages and the backend's pinned dependency commits locally. The coverage runner does no fetching.
 [Apply the thresholds per repository](standards/review-and-release.md#2-match-tests-to-risk).
 A missing dependency blocks that check. A successful shell test alone says nothing about branch coverage.
@@ -198,7 +261,7 @@ Use `node run.cjs --matrix` for the same suite names and Chromium flags as JSON.
 
 - **Node.js 24 alone** — Run `node run.cjs web access` for two suites with simulated inputs.
 - **With Bash and JDK 21** — Run `node run.cjs --no-browser` for all six browser-free suites, including the first two.
-- **With npm, OpenSSL and Playwright Chromium too** — Follow the [full setup](#run-the-full-suite) for all 13 suites.
+- **With npm, OpenSSL and a browser too** — Use [installed Chrome or Playwright Chromium](#run-the-full-suite) for all 13 suites.
 
 If a suite fails or is blocked, fix the first reported problem. Copy the final `Rerun` command to check just those suites.
 For example, `node run.cjs contract guidance` retries both report checks. Run the full set again before reporting a full pass.
@@ -206,9 +269,20 @@ The [source finder](#check-several-repositories-together) and [Java coverage](#v
 
 ## Run the full suite
 
-Use the [testing platform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) for changes that span several layers. The 13 contributor suites use Node.js 24, npm, Bash, JDK 21, OpenSSL and Playwright Chromium. Installation requires network access. Some tests bind temporary loopback ports.
+Use the [testing platform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform) for changes that span several layers.
+The 13 contributor suites use Node.js 24, npm, Bash, JDK 21 and OpenSSL. Seven suites also use Playwright.
+Installation requires network access. Some tests bind temporary loopback ports.
 
-Run in `GeeTestingPlatform`. Install the browser with the Playwright version from the lockfile.
+Start in `GeeTestingPlatform`. Choose one setup below. Both install the locked dependencies.
+
+**With installed Chrome**, skip the browser download.
+
+```bash
+npm ci --ignore-scripts
+GEE_USE_CHROME=1 npm test
+```
+
+**With Playwright Chromium**, leave `GEE_USE_CHROME` unset.
 
 ```bash
 npm ci --ignore-scripts
@@ -216,7 +290,11 @@ npx playwright install chromium
 npm test
 ```
 
-On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing. To rerun selected suites, use a command such as `node run.cjs web agent unit`. To run the public service fixtures alone, use `node run.cjs services`.
+On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing.
+To check the setup quickly, run `GEE_USE_CHROME=1 node run.cjs forms` with Chrome or `node run.cjs forms` with Chromium.
+Expect four simulated form flows and one passing suite. The printed retry command keeps Chrome selected when needed.
+If you change browsers, change that flag on the retry too.
+For a focused run without a browser, try `node run.cjs web agent unit` or `node run.cjs services` for the service fixtures alone.
 
 The runner reports `0` for success, `1` for a failed check and `2` for a blocked run or an invalid selection.
 Failures take precedence. Contract and guidance runs replace their JSON files in `reports/`. Keep these files local.
