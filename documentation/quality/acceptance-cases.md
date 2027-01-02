@@ -28,13 +28,15 @@ navigation. Opening a form must never indicate submission.
 
 ### Guide navigation
 
-1. Compare the nine main links, order and destinations on Home, My Story, both topic pages and every
-   [guide view](../architecture/web-experience.md#11-patient-site). On phones, open Menu and press Escape.
+1. Compare the nine patient links and the external **Dev Platform** link on Home, My Story, both topic pages
+   and every [guide view](../architecture/web-experience.md#11-patient-site). Check order and destinations.
+   Verify the external link uses `noreferrer`. At 680, 681 and 960 pixels, open Menu and press Escape.
+   Check focus and the remaining shortcuts. At 961 pixels, expect all ten links without opening Menu.
 2. Use the keyboard to open Answer checks, then Testing. Go Back, Forward and reload. Verify the title,
    visible content and current link each time. Reject a stale heading, a popup or an unexpected model request.
    Open the [technical deep dive](https://projectgee.com/rights/how-it-works#deep-dive) directly and from Overview.
    Check that the heading receives focus and Overview remains selected. Reload and repeat the check.
-3. From Testing, open Privacy and confirm **How Gee Works** stays active. Open **Data Sources (KB)**.
+3. From Testing, open Privacy and confirm **How it Works** stays active. Open **Data Sources (KB)**.
    Verify that search loads, **Knowledge Base** becomes the current main link and only one guide link is current.
    Open **Knowledge Base** directly from the main menu and verify the same catalogue opens with no filter.
    Check 320, 390, 680, 681, 768, 1024 and 1440 pixels, including 200% text.
@@ -87,29 +89,29 @@ five runs or use them as a prediction of live accuracy.
 
 On **31 December 2026 at 14:32:44 UTC**, Canada Central CodeBuild run **296** exercised version
 `badefd54502834ec`. Six sessions repeated ten synthetic questions across the two Project Gee hostnames.
-The runner excluded the eight-second warm-up and measured one minute without automatic retries.
+The runner excluded the 8,000 ms warm-up and measured one minute without automatic retries.
 
 - **Runner** — Mac
   - **Chat version** — `c6b2fd7ca7c937ac`
   - **Responses in one minute** — 242
   - **With citations** — 240
-  - **Median** — 1.42 s
-  - **95th percentile** — 1.82 s
+  - **Median** — 1,420 ms
+  - **95th percentile** — 1,820 ms
 - **Runner** — Mac
   - **Chat version** — `134dc126dd4694c6`
   - **Responses in one minute** — 176
   - **With citations** — 176
-  - **Median** — 1.71 s
-  - **95th percentile** — 2.90 s
+  - **Median** — 1,710 ms
+  - **95th percentile** — 2,900 ms
 - **Runner** — AWS
   - **Chat version** — `badefd54502834ec`
   - **Responses in one minute** — 210
   - **With citations** — 210
-  - **Median** — 1.65 s
-  - **95th percentile** — 2.23 s
+  - **Median** — 1,650 ms
+  - **95th percentile** — 2,230 ms
 
-Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1.39 s to
-1.68 s between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
+Times describe cited replies. The first run withheld two drafts. Mean gateway time rose from 1,390 ms to
+1,680 ms between the Mac runs. Mean time outside the gateway also rose, from 74 ms to 294 ms. Both changes
 reduced the number of questions a fixed number of sessions could complete. Versions and run times differed,
 so the results cannot isolate a single cause. The AWS sample had about 3 ms of mean time outside the gateway.
 
@@ -131,76 +133,114 @@ Fail if both receive the same answer or either opens a document automatically.
 
 ## 4. Privacy before sending
 
-**Everyday chat.** Use a simulated endpoint. Test these branches separately from the hearing fixture.
-Inspect the body and the number of requests. Record only case IDs and verdicts.
+**Public site candidate.** On 2 January 2027 we replayed [GeeBackendService `1628f201`](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/index.html#L234-L267)
+in Chrome at 390 and 1280 CSS pixels with all requests intercepted. These observations apply to the local build.
+Simulate both public hostnames over HTTPS. Inspect requests in memory. Record only case IDs, counts and verdicts.
 
-- **Trigger** — General chat → **No thanks**
-  - **Expected result** — No chat body. The next eligible message needs a new choice.
-- **Trigger** — **Allow for this chat** → five successful turns
-  - **Expected result** — The fifth sends the new message plus pairs two through four. No local greeting, blocked turn or draft.
-- **Trigger** — **Customize** → **Send this message** twice
-  - **Expected result** — Each turn waits for approval. A declined turn stays out of history.
-- **Trigger** — Switch from chat to rights, then return
-  - **Expected result** — No chat history in the rights request or stale pairs in the next chat request.
-- **Trigger** — Close during a pending reply, then reopen
-  - **Expected result** — Draft, history and permission are gone. Ignore the late reply.
-- **Trigger** — Add a fourth pair, remove consent or target a revision without chat
-  - **Expected result** — Reject before model use. No second attempt on another revision.
-- **Trigger** — Combine an immediate safety concern with a fictional identifier
-  - **Expected result** — Local safety help, no echoed detail or model call. A later privacy block must preserve unresolved danger.
+### 4.1 Opening chat and sending a question
 
-**Rights suggestions.** Record the [contract discrepancy](../architecture/verification.md#suggestions-and-consent)
-when testing the implementation below. An observed automatic submission does not resolve the policy question.
+- Open **Chat with Gee AI**. Expect “AI can make mistakes, check all facts.” directly below the heading.
+  Check that `aria-describedby` on **Ask Gee** points to `ask-hint` and the accessible description includes the warning.
+  Fail if the warning is missing, duplicated or disconnected. The separate welcome notice says nobody monitors
+  the chat and Gee cannot contact anyone. Check it when the service is ready.
+- Inspect [requests to the answer service](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L47-L124).
+  Opening chat sends `status` by POST to `/gee-answer` with the catalogue revision in `X-Gee-Answer`.
+  Readiness checks can repeat. They must contain no question. Count `ask/`, `chat/` and reports to `/answer-metrics`
+  separately. Reject cookies or a referrer on answer requests and any message text in reports.
+- Test the [keyboard controls](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ask.js#L577-L601).
+  Enter adds a line. Above 900 CSS pixels with a fine pointer, check for `send-keys ask-hint` in `aria-describedby`.
+  Ctrl+Enter and Command+Enter each submit once. Check both in `aria-keyshortcuts`.
+  Key repeat, composition, Shift or Alt must prevent shortcut submission. At 900 pixels or below, or with a
+  coarse pointer, expect `ask-hint` alone, no advertised shortcut and no submission by either shortcut. Use **Send**.
+- With AI ready, send “How do I request a review hearing?” once. Expect one [coded request](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L488-L514)
+  without a review step. This build sent `ask/0/294/next/0`. Check the intent, topic, style and disabled optional tally.
+  Reject any original wording or chat history in a rights request.
+- After a checked answer, ask for a plain explanation and then a written note on the same topic.
+  Expect the [follow-up field](../architecture/data-boundaries.md#coded-follow-ups) to progress from `p` to `pw`.
+  Withhold a mismatched sequence or repeated answer. Reject unknown codes and sequences over ten letters.
 
-**Website default.** Use a simulated service. With **Customize** off and AI ready, send an eligible
-hearing question. Expect one coded answer request without an extra confirmation. Check that original wording
-and conversation history stay out of the request. Repeat with AI offline and expect no answer request.
+**Open consent question.** Displaying suggestions sends no question. With an empty composer, choosing
+**Why can’t I leave?** [submits immediately](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ask.js#L146-L152)
+and can send topic codes. With a draft, expect unchanged text, focus back in the composer and no send.
+A topic can reveal a sensitive interest. [Contract §4.1](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/Gee-Operating-Contract.md?plain=1#L162-L171)
+defaults to filling the composer. Whether its local preset exception covers a network request remains unresolved.
 
-**Suggested questions on the website.** With AI ready, open a topic. Expect suggestions and no answer request.
-With an empty composer and **Customize** off, tap an eligible suggestion. Expect one coded request.
-Repeat with **Customize** on. The question must wait for **Send this question to AI**.
-Type a draft and tap a suggestion. Expect the same draft and no request.
+### 4.2 General chat and local privacy checks
 
-**Review before sending.** Enable **Customize topics and answer style before sending** or use the offline fixture.
-Ask “How do I request an MHRB hearing?” with optional AI available. Expect a local hearing answer and a Form 7 link.
-Review the selection. Expect only the question-free status check so far. Confirm the hearing topic with the default
-answer style and tally off. Check that the service receives the approved codes once and that the reply includes
-a supported citation. Repeat offline and expect Form 7 without a send control.
+Ask “Why are leaves green?” in a fresh chat. The [consent prompt](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/conversation.js#L169-L246)
+must explain Amazon Bedrock processing in Canada or the United States, future messages and up to three prior exchanges.
+Expect no `chat/` request while the choice is pending. Test each branch separately.
 
-In separate sessions, append a fictional identifier or replace `MHRB` with `MHRBX`. Expect the privacy
-response and no send control. In the [offline regression](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs),
-local files and test builds make no availability request. A simulated eligible host checks availability
-even when the service replies that it is offline.
+- **No thanks** — Expect a local acknowledgement and no send. Ask another eligible question.
+  Require a fresh choice and exclude the refused text from every later request.
+- **Allow for this chat** — Expect one [`chat/` request](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L133-L152)
+  with JSON fields `consent` set to `true`, `message` containing the screened message and `history` initially empty.
+  Continue without another prompt. The fifth successful request carries the new message and only
+  `user` and `assistant` pairs two through four, oldest first.
+  Exclude local acknowledgements, drafts, blocked turns and rights questions.
+- **Change topic** — Switch to rights, then back to general chat. Expect empty general history on return.
+  A fresh greeting, privacy block or safety response also drops general history. Clear or close revokes permission.
+- **Invalid request** — Remove consent, add a fourth pair or target a revision without chat.
+  Check the [router](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/Router.java#L76-L99)
+  and [service screening](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/Answer.java#L221-L239)
+  separately with simulated workers. Require zero model calls and no attempt on another revision.
 
-**Coded follow-ups.** With a simulated website service, request a plain explanation and then a written note
-on the same topic. Inspect the [follow-up field](../architecture/data-boundaries.md#coded-follow-ups).
-Expect `p` followed by `pw` and no earlier message text. Change the returned sequence or repeat the last
-answer. Neither reply should display. Reject a request with an unknown code or an eleven-letter sequence.
+**Open coverage gap.** The reviewed site offers no **Customize** or per-message approval control.
+[Contract §9.2](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/Gee-Operating-Contract.md?plain=1#L738-L754)
+requires a choice for each message in review-before-send mode. An edit invalidates approval.
+Leave that mode unverified here.
 
-**Edited selection.** Ask “How can I see my medical records and correct mistakes?” Remove the access topic,
-keep correction, choose written wording and switch the optional tally on. Before confirmation, expect no
-answer request. After Send, verify that only the final choices leave the browser. Reject original wording
-in requests, URLs, history state or persistent storage.
+**What stays private.** Check each [patient turn](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ask.js#L227-L261)
+for **Patient**, the original local send time and **Message redacted for privacy**. For an eligible starter,
+use **(show)** and **(hide)** to reveal the exact message locally and hide it again. Never show a rewrite.
+Reject message text in URLs, history state, persistent storage, logs or metrics.
+
+Append a fictional health number to the hearing question. Require a local privacy response, no reveal control,
+no consent prompt and no answer request. Check the markup and accessible names for the marker.
+Combine the marker with “I feel threatened.” in both orders. Expect a local safety question. Follow with a blocked
+detail and then “What now?” Expect an urgent alert. Immediate danger with the marker must bring up local help
+at once. [Keep unresolved danger](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ask.js#L416-L434)
+through a privacy block. Require zero searches, content writes and model calls for blocked turns.
+
+### 4.3 Earlier hearing fixture
+
+Run the [pinned simulation](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example)
+at [GeeTestingPlatform `cb03378c`](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L113-L132).
+Ask “How do I request an MHRB hearing?” Expect the prepared answer and Form 7. On the simulated ready host,
+only `status` leaves before **Send this question to AI**. Confirm once with the default style and tally off.
+Expect `ask/7/18/next/0` and a supported citation. Local files and test builds skip readiness.
+An offline service returns only the status result and leaves Form 7 available.
+
+- **Edited selection** — In the [fixture editor](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L149-L165),
+  ask “How can I see my medical records and correct mistakes?” Remove access, choose written wording and enable the tally.
+  Only confirmation sends the final selection, `ask/1/42/written/1`.
+- **Open difference** — The [fixture blocks](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L72-L76)
+  a fictional identifier or the substitution `MHRBX` for `MHRB`. In the public site replay, both spellings sent
+  `ask/0/294/next/0` without the original words. Review the unexpected match separately from identifier blocking.
 
 ## 5. Unavailable AI and malformed replies
 
-Simulate an unavailable service at startup. Ask “Can I request a hearing?”
-Expect a prepared answer with working source details. No AI send control should appear.
-Distinguish a readiness check from an answer request.
+**Public site.** Keep readiness offline and send “How do I request a review hearing?”
+Expect only readiness checks, a prepared guide with Form 7 and **Retry AI connection**.
+Restore readiness and select that control. The [connection check](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L105-L124)
+can send the pending codes once. Clear first and repeat. Only `status` should leave on reconnect.
 
-In a fresh session with AI and **Customize** enabled, submit the hearing question and confirm the selection.
-Return a synthetic reply with duplicate citations.
-Expect an unavailable message, a link to advocacy and the original prepared answer.
-Reject any display of the unverified reply, including in the sentence view.
+In a fresh ready session, ask the same question and return a supported reply. Repeat with a duplicate citation.
+Expect a [verification failure](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/ai/bridge.js#L638-L668),
+**Find an advocate**, no retry button and no unverified answer in any view. The prepared guide reopened
+for the review hearing question. The MHRB wording in §4.3 produced no prepared guide on rejection in the site replay.
+Repeat with “How do I request a hearing?”, “How do I request an MHRB hearing?” and the same
+question with `MHRBX`. Intercept the response and simulate a withheld draft. Check the selected topic
+and the presence of an open guide independently. An advocate link alone does not establish that the guide
+was available. Keep this fallback gap open. Never silently replay a submitted question.
 
-Expect two starts, one local `ready` and one optional `unavailable`. Keeping the prepared answer visible
-cannot change the optional result. Repeat with a cancellation before the reply. Expect `cancelled` for the
-second attempt and no extra count when a late answer arrives.
-
-Hold a valid response until after the deadline. Verify that the client aborts the request, discards the late
-answer, keeps Form 7 and advocacy available and makes no automatic retry. The [target counters](#14-metrics-for-unfinished-attempts)
-should show one local `ready` and one `timed_out` across two starts. The offline fixture tests the interface and
-its numeric reports. Validate the counter batches separately.
+**Earlier fixture.** [Repeat a citation](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L175-L192)
+after confirmation. Withhold the reply and retain the prepared hearing answer.
+[Hold a valid reply](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform/blob/cb03378c2b9bee8b29eb0c411263a1713ef428c9/web/consent.cjs#L222-L249)
+past the deadline. Expect cancellation, Form 7 and advocacy access, no late answer and no automatic retry.
+Repeat with Clear before the reply. Test the [target counters](#14-metrics-for-unfinished-attempts)
+separately. Across two starts expect one local `ready` and one optional `unavailable`, `cancelled` or `timed_out`
+for rejection, clearing or timeout respectively. A late answer adds no count.
 
 ## 6. Frontend performance
 
@@ -211,8 +251,12 @@ Require a measured justification for each new runtime library where a native bro
 
 ## 7. History and clearing
 
-**Website.** For the [phone chat build](../architecture/web-experience.md#2-deep-links-history-and-drafts),
-verify **Latest**, the close warning and clearing on reopen.
+**Public site.** Verify **Latest** returns to the reply. Hold a response and type a new draft.
+Use **Chat options** → **Clear chat**. Expect focus back on **Chat options**. Repeat with
+[**Close** and reopen](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/1628f201399d55efa6b8ff14da4eef562f02e74a/outputs/AWS/gee-com/site.js#L197-L216).
+In both cases, release the delayed reply. Require an empty transcript and composer, no restored safety flag,
+no late answer and a fresh choice before the next general chat request. Check Back and Forward too.
+Clearing cannot recall a request already sent.
 
 **Earlier fixture.** Type “Practice draft” without sending. Open advocacy support, follow a source and return.
 Expect one intact draft. Choose **Clear chat and search**, press Back and Forward, then reopen Ask Gee.
@@ -265,7 +309,7 @@ Recovery must stop before overwriting newer work. Neither rehearsal may alter a 
 ## 14. Metrics for unfinished attempts
 
 Use a fake in-memory counter and controlled clock. Inspect [telemetry](../examples/GeeAgentTelemetry.md)
-at emission, independently of batch delivery. Submit one question or confirm one prepared Send per case.
+at emission, independently of batch delivery. Submit one question per case. Use confirmation only in the earlier fixture.
 
 - **Scenario** — Prepared answer or clarification appears
   - **Starts** — 1

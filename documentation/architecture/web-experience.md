@@ -25,11 +25,14 @@ each host. The companion reference is a separate build. Record the served revisi
 
 Home and Landing share a page. On every public patient page, including My Story, render the same main menu in order.
 
-**My Story · Your Rights · Find an Advocate · Review Hearings · Complaints · Knowledge Base · Why G · How Gee Works · Our Stats**
+**My Story · Your Rights · Find an Advocate · Review Hearings · Complaints · Knowledge Base · Why G? · How it Works · Our Stats · Dev Platform**
 
-Through 680 pixels, the left **Menu** button expands the links inline. Escape closes them and returns focus.
-Above 680 pixels the links stay visible. Keep text sizing available in either layout. Give the current topic its own
-active link. Privacy keeps **How Gee Works** active. On the catalogue, including links to filtered results,
+Through 680 CSS pixels, **Menu** reveals all ten links. From 681 through 960 pixels, **Your Rights**
+and **Find an Advocate** also stay visible when the menu is closed. Escape closes the menu and returns
+focus to its button. Above 960 pixels all ten links stay visible. The final link opens the
+[Developer Platform](https://developer-platform.projectgee.com/) without sending a referrer.
+Keep text sizing available at every width. Give the current topic its own active link.
+Privacy keeps **How it Works** active. On the catalogue, including links to filtered results,
 mark **Knowledge Base** as the current page and keep **Data Sources (KB)** selected in the second bar.
 
 [Our Stats](https://projectgee.com/rights/how-it-works?view=stats) selects a separate view of the existing
