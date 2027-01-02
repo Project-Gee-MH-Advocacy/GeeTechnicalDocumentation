@@ -189,7 +189,7 @@ The chat heading **Source support** shows the **Fact Checker confidence** grade 
 
 ## Packages
 
-The [repository index](#repository-index) lists **13 public repositories** and what each one does. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. Check the [build dependencies](documentation/PACKAGES.md#build-dependencies) to see which packages use it.
+The [repository index](#repository-index) lists **17 public repositories** and what each one does. The [package guide](documentation/PACKAGES.md#follow-the-code) shows where to make a change. Check the [build dependencies](documentation/PACKAGES.md#build-dependencies) to see which packages use it.
 
 Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the-source-finder). The full source finder build uses two public repositories, **GeeLargeLanguageModelPrompts** and **GeePrivacySafeguards**. It copies only their browser modules.
 
@@ -201,12 +201,18 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 - **Repository** — [GeeAgentFactChecker](https://github.com/Project-Gee-MH-Advocacy/GeeAgentFactChecker)
   - **Type** — Java library
   - **What it owns** — Claims, evidence and verdicts
+- **Repository** — [GeeAgentIntegrationTests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentIntegrationTests)
+  - **Type** — Integration tests
+  - **What it owns** — Offline checks of the answer router, gateway, drafting worker and fact-checking worker using fictional requests
 - **Repository** — [GeeAgentMCP](https://github.com/Project-Gee-MH-Advocacy/GeeAgentMCP)
   - **Type** — MCP tool
   - **What it owns** — Metadata for one public ID
 - **Repository** — [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator)
   - **Type** — Java library
   - **What it owns** — Shared deadline and cancellation
+- **Repository** — [GeeAgentPatientJourneyTests](https://github.com/Project-Gee-MH-Advocacy/GeeAgentPatientJourneyTests)
+  - **Type** — End-to-end test suite
+  - **What it owns** — Fictional patient journeys through Chromium and the local Java gateway
 - **Repository** — [GeeAgentTelemetry](https://github.com/Project-Gee-MH-Advocacy/GeeAgentTelemetry)
   - **Type** — Java library
   - **What it owns** — Client and service counts
@@ -216,6 +222,9 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 - **Repository** — [GeeBackendService](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService)
   - **Type** — Backend service
   - **What it owns** — Website API and Java DEV packages
+- **Repository** — [GeeDeveloperTools](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools)
+  - **Type** — Developer portal
+  - **What it owns** — Public repository search, recent open pull requests and service checks
 - **Repository** — [GeeFrontendWebApplication](https://github.com/Project-Gee-MH-Advocacy/GeeFrontendWebApplication)
   - **Type** — Web app
   - **What it owns** — Four-record source finder
@@ -234,6 +243,9 @@ Anyone can run the [search tests](documentation/LOCAL_DEVELOPMENT.md#preview-the
 - **Repository** — [GeeTestingPlatform](https://github.com/Project-Gee-MH-Advocacy/GeeTestingPlatform)
   - **Type** — Test suite
   - **What it owns** — 13 contributor suites and source finder integration
+- **Repository** — [ProjectGeeKiroCrew](https://github.com/Project-Gee-MH-Advocacy/ProjectGeeKiroCrew)
+  - **Type** — HTML dashboards
+  - **What it owns** — Summaries of engineering checks, test results and release evidence
 
 <a name="inside-the-private-backend"></a>
 

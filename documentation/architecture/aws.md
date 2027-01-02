@@ -252,7 +252,7 @@ The diagram above preserves the December build. The [current repository index](.
 - **Website.** GeeBackendService owns the renderer, public API, answer handlers, deployment templates and health monitor. GeeFrontendWebApplication builds the source finder with browser modules from GeeLargeLanguageModelPrompts and GeePrivacySafeguards.
 - **DEV agent.** GeeRpcFormat still lives in the backend. GeeAgentBusinessLogicImpl now has its own repository. The DEV build pins it alongside GeeAgentOrchestrator, GeeAgentFactChecker, GeeAgentTelemetry, the prompts and test fixtures. The build packages the agent libraries into one JAR.
 - **Infrastructure.** GeeAwsInfrastructureCDK defines a private Java DEV agent. The January inventory found the IAM-protected Node.js web function and four Java media workers in DEV. It did not find a separate CDK agent stack.
-- **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools provides the [public portal](#developer--provider-platform).
+- **Outside the request path.** GeeAgentMCP performs local metadata lookups. GeeRemoteProcedureCallContracts is reserved. GeeTestingPlatform and GeeAgentPatientJourneyTests run checks. GeeAgentIntegrationTests is for offline checks of the answer path with fictional requests. GeeTechnicalDocumentation publishes this guide. ProjectGeeKiroCrew contains dashboard files. GeeDeveloperTools provides the [public portal](#developer--provider-platform).
 
 ## Stack inventory
 
