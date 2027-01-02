@@ -12,15 +12,15 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=88a40acf67bb">
-  <img src="documentation/assets/topology-wide.svg?v=a205f4210f38" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). A patient opens the rights guide through API Gateway without needing AI. A developer previews Alpha or reaches Gamma through Preprod. Neither preview changes the live site.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=8dedf01b4da3">
+  <img src="documentation/assets/topology-wide.svg?v=aa1636d46578" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
 
-**Patients can read the guide even when AI is unavailable.** The guide and the answer service share one regional HTTP API. The page renderer reads the site from S3. Only the answer route calls the model workers.
+**Patients and nurses can read the guide without AI.** The page renderer loads the guide from S3. Only the answer route calls the model workers.
 
-**Developers can check pages without changing the live site.** The [read-only previews](documentation/architecture/aws.md#delivery-and-operations) use two snapshots. Preprod opens Gamma’s snapshot. Alpha has its own copy.
+**[Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform)** — Nurses can check whether the public home page responds. Developers can browse public code and proposed changes. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let developers test pages without changing the live site.
 
 **1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. The DEV vector index sits outside the public answer path.
 
