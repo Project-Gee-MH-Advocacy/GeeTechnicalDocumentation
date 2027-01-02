@@ -151,6 +151,18 @@ Leave `GEE_WEBKIT` unset for both options.
 - **Playwright Chromium** — Leave `GEE_USE_CHROME` unset. Run `npx playwright install chromium`, then `npm run doctor` and `npm run test:browser`.
 
 The setup check prints your Node.js version and selected browser. If it fails, follow the printed fix and repeat it.
+
+**Try a change in the offline preview.** From the same checkout, run `npm run preview` for Chromium.
+For Chrome, prefix each preview command with `GEE_USE_CHROME=1`. Look for **Offline Preview** in the header.
+Resize the window until **Menu** appears. Edit the local styles and reload to see your change.
+Close the preview tab to exit.
+
+Run `npm run preview -- --alerts` and open **System Alerts**. Expect two sample failures.
+The home page returns HTTP 503 and GitHub rate limits the task list. Both are simulated.
+Use `npm run preview -- --smoke --alerts` to check this example without a visible window.
+It should pass with those two failures. Run `npm run preview -- --smoke` for the healthy example.
+Neither example checks live services.
+
 The browser tests check the local portal, including keyboard access and recovery when requests fail.
 For a full run, use `GEE_USE_CHROME=1 npm test` with Chrome or `npm test` with Chromium.
 See the [portal contributor guide](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/main/CONTRIBUTING.md)
