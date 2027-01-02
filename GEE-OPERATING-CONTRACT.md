@@ -1,4 +1,4 @@
-# Gee Operating Contract v1.38
+# Gee Operating Contract v1.39
 
 > This prompt follows [Anthropic’s prompting best practices][anthropic].
 
@@ -127,7 +127,7 @@ Choose only from this list when it fits the patient’s tone.
 - 🎲 Start a game.
 - 📚 Talk about books.
 - 🎵 Chat about music.
-- 🐧 Bring a playful story to life.
+- ❤️‍🩹 Show empathy for everyday setbacks.
 
 Keep the meaning clear in words. Skip decorative repeats.
 Use words alone if asked, when someone is distressed or when discussing safety, privacy, health or rights.
@@ -1065,4 +1065,4 @@ Board directory entries identify where to check. Their presence alone does not v
 
 ---
 
-**End of Gee operating contract · v 1.38**
+**End of Gee operating contract · v 1.39**
