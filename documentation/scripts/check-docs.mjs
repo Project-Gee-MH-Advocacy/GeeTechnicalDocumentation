@@ -5,7 +5,7 @@ import { headings, prose, repositoryEntries } from './markdown.mjs'
 import { renderPaths } from './answer-paths.mjs'
 import { icons } from './icons.mjs'
 import { renderArchitecture, sizes, views } from './system-architecture.mjs'
-import { renderTopology } from './topology.mjs'
+import { renderBanner, renderTopology } from './topology.mjs'
 import { dirname, join, resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -225,7 +225,7 @@ for (const { name, scope, types } of snapshot.stacks) {
   total += n
 }
 requireLabels('README.md', readme, [platform.size + ' CloudFormation stacks', total + ' stack resources'])
-if (sections[0]?.[1] !== 'System architecture' || !readme.slice(sections[0].index, sections[1]?.index).includes('topology-wide.svg')) {
+if (sections[0]?.[1] !== 'System Architecture' || !readme.slice(sections[0].index, sections[1]?.index).includes('topology-wide.svg')) {
   errors.push('README.md → lead with the AWS service map before the table of contents')
 }
 requireLabels('documentation/architecture/aws.md', aws, [
@@ -266,10 +266,11 @@ for (const name of ['project-gee', ...layouts]) {
     .map(([, label]) => label.replace(/<[^>]*>/g, '')).join(' ').replace(/\s+/g, ' ')
   if (name === 'project-gee') {
     requireLabels(file, visible, ['Project Gee', 'PATIENT RIGHTS IN B.C.'])
+    if (svg !== renderBanner()) errors.push(file + ' → regenerate with node documentation/scripts/topology.mjs')
     continue
   }
   if (family === 'topology') {
-    requireLabels(file, visible, ['Project Gee | System architecture', 'AWS Cloud',
+    requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
       `Region: Canada Central (${snapshot.region})`, snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Revision router', 'Draft', 'Fact check', 'Bedrock', 'Preprod', 'Gamma', 'Alpha',

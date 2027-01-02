@@ -11,11 +11,11 @@
   <a href="../../README.md#packages">Packages</a>
 </p>
 
-## System architecture
+## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=14bb854dc9e2">
-  <img src="../assets/topology-wide.svg?v=024cce51d320" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=2774dfe8c58a">
+  <img src="../assets/topology-wide.svg?v=5645faf6d606" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). API Gateway routes to page, statistics, metrics and answer functions. Each answer revision has a gateway, draft worker and fact checker. Preprod serves Gamma. Identity and DEV processing are separate.">
 </picture>
 
 [Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)
@@ -324,4 +324,4 @@ until both sites pass the same checks.
 
 ---
 
-[← System architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Web experience →](web-experience.md)
+[← System Architecture](../../README.md#system-architecture) &nbsp;·&nbsp; [Web experience →](web-experience.md)
