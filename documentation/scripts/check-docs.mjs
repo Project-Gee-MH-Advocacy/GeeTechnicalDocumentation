@@ -280,11 +280,14 @@ for (const name of ['project-gee', ...layouts]) {
     const [people, services = ''] = svg.split('<g id="public-site"')
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
-    for (const [role, task] of [['Patient', 'Uses the website'], ['Nurse', 'Reviews low-confidence answers'],
-      ['Engineer', 'Develops and tests the agent']]) {
-      const group = people.split('<g id="' + role.toLowerCase() + '"')[1]?.split('<g id=')[0] ?? ''
+    for (const [role, label, task] of [
+      ['patient', 'Patient', 'Uses the website'],
+      ['nurse', 'Lia, RPN', 'Reviews low-confidence answers'],
+      ['engineer', 'Engineer', 'Develops and tests the agent']
+    ]) {
+      const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const caption = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join(' ')
-      if (caption !== role + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
+      if (caption !== label + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
     }
     requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
       'The rights guide works without AI.'])
