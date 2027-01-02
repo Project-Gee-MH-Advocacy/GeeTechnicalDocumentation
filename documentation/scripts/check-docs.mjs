@@ -279,13 +279,17 @@ for (const name of ['project-gee', ...layouts]) {
     // Both layouts start with the same three people and two public entry points.
     const [people, services = ''] = svg.split('<g id="public-site"')
     const [site, portal = ''] = services.split('<g id="platform"')
-    requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="patient"', '>Patient</text>',
-      'id="nurse"', '>Nurse</text>', 'id="developer"', '>Developer</text>', 'id="public-access"', 'id="platform-access"'])
-    requireLabels(file, people, ['>Read the guide</text>', '>Check site status</text>', '>Preview changes</text>'])
+    requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
+    for (const [role, task] of [['Patient', 'Uses the website'], ['Nurse', 'Reviews low-confidence answers'],
+      ['Engineer', 'Develops and tests the agent']]) {
+      const group = people.split('<g id="' + role.toLowerCase() + '"')[1]?.split('<g id=')[0] ?? ''
+      const caption = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join(' ')
+      if (caption !== role + ' ' + task) errors.push(file + ' → check ' + role + ' and task')
+    }
     requireLabels(file, site, ['>API Gateway</text>', 'id="answer-service"', 'AI answers and fact-checking',
       'The rights guide works without AI.'])
     requireLabels(file, portal, ['>Developer &amp; Provider Platform</text>', 'id="portal"', '>GitHub API</text>',
-      '>API Gateway</text>', '>Live home page</text>', '>Test home page</text>', 'id="previews"', '>Preprod</text>'])
+      '>API Gateway</text>', '>Live site and statistics</text>', '>Test pages</text>', 'id="previews"', '>Preprod</text>'])
     if (visible.includes('Read-only previews')) errors.push(file + ' → label the full platform')
     if (visible.includes('Browser')) errors.push(file + ' → label the person using each service')
     if (svg !== renderTopology(name.split('-')[1])) {
