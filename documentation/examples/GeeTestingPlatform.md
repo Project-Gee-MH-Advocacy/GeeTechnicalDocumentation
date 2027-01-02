@@ -49,10 +49,10 @@ Choose the smallest check that exercises your change. Run these commands from th
   - **Command** — `npm test` with Chromium or `GEE_USE_CHROME=1 npm test` with installed Chrome
   - **What to expect** — Every selected suite passes after setup
 - **Change** — Shell entry points
-  - **Command** — `java test/ScriptTests.java ../GeeTechnicalDocumentation`
+  - **Command** — `java tst/com/projectgee/testing/ScriptTests.java ../GeeTechnicalDocumentation`
   - **What to expect** — Run each script's paired Java test in the named checkout
 - **Change** — Java coverage
-  - **Command** — `java test/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform`
+  - **Command** — `java tst/com/projectgee/testing/JavaCoverage.java "$JACOCO_LIB" GeeTestingPlatform`
   - **What to expect** — Measure application and tool classes for one repository
 
 The [README example](../LOCAL_DEVELOPMENT.md#replay-the-evidence-example) pins just the offline web checks. Those require only
