@@ -12,8 +12,8 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=b3c4bd38e95d">
-  <img src="documentation/assets/topology-wide.svg?v=addd242873d4" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=743a81e6f7f2">
+  <img src="documentation/assets/topology-wide.svg?v=1a648ed65b91" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient and nurse can read the rights guide without AI. The nurse and developer can check site availability on the Developer &amp; Provider Platform. Alpha and Gamma serve separate previews.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
