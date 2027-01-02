@@ -282,9 +282,9 @@ for (const name of ['project-gee', ...layouts]) {
     const [site, portal = ''] = services.split('<g id="platform"')
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     for (const [role, label, task] of [
-      ['patient', 'Involuntary Patient', 'Patient Talks to the Agent'],
-      ['nurse', 'Lia, RPN', 'Reviews low-confidence answers'],
-      ['engineer', 'Engineer', 'Develops and tests the agent']
+      ['patient', 'Patient', 'Reads the website. Talks to our Agent, Gee.'],
+      ['nurse', 'Registered Nurse', 'Amends, cancels, or creates Knowledge Base documents. Reviews and updates Gee’s real answers flagged as low-evidence.'],
+      ['engineer', 'Software Engineer', 'Adds new features to the websites and the Agent. Handles testing and operations.']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const caption = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1]).join(' ')
