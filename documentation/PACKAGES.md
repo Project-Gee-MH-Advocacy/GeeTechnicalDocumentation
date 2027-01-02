@@ -38,7 +38,7 @@ A checkout of the latest code can differ from the version a build selects. Start
   - **What to verify** — Match the frontend, prompts, privacy and telemetry checkouts to the reviewed test revision. Run `bash modules/check.sh` from the testing platform.
 - **Build or check** — Java DEV agent
   - **Where the build reads its inputs** — [Agent dependency lock](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/sources.lock)
-  - **What to verify** — The build pins the orchestrator, Fact Checker, telemetry, prompts and testing platform. The prompts pin selects model instructions independently of the frontend router. The test adapter runs during verification.
+  - **What to verify** — The build pins the business logic, orchestrator, Fact Checker, telemetry, prompts and testing platform. The prompts pin selects model instructions independently of the frontend router. The test adapter runs during verification.
 - **Build or check** — Website release
   - **Where the build reads its inputs** — [Backend release checks](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService#release-verification)
   - **What to verify** — Check the tested website package and the release’s own test revision. A passing DEV agent test covers a simulated model.
@@ -67,7 +67,7 @@ Anyone can run the [source finder search tests](LOCAL_DEVELOPMENT.md#preview-the
 
 ### Public backend source
 
-The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl) and [RPC contracts](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) repositories are new. The [DEV build](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/build.sh) determines which implementation and message formats it uses.
+The [DEV build](https://github.com/Project-Gee-MH-Advocacy/GeeBackendService/blob/main/agent/build.sh) uses a pinned revision of the [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusinessLogicImpl). It still reads GeeRpcFormat from the backend checkout. The separate [RPC contracts repository](https://github.com/Project-Gee-MH-Advocacy/GeeRemoteProcedureCallContracts) is reserved for request and reply formats.
 
 - **Component** — [GeeBackendService](architecture/aws.md#public-website) **Public**
   - **Responsibility** — Owns both rights readers, search, chat, revision routing, the Java answer gateway and separate DEV entry points.
@@ -78,7 +78,7 @@ The [business logic](https://github.com/Project-Gee-MH-Advocacy/GeeAgentBusiness
 
 ### Drafting and verification
 
-The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [private Lambda workers](architecture/aws.md#public-website). `gee-find-answer` drafts a reply and `gee-fact-check` reviews it. The separate Java 21 development build uses fictional inputs and a simulated model. The [two internal Java packages](../README.md#inside-geebackendservice) share a checkout with their host. You can test the following public packages independently.
+The [Java 21 answer gateway](ENGINEERING.md#java-integration-design) calls two [private Lambda workers](architecture/aws.md#public-website). `gee-find-answer` drafts a reply and `gee-fact-check` reviews it. The separate [Java 21 development build](../README.md#inside-geebackendservice) uses fictional inputs and a simulated model. You can test the following public packages independently.
 
 - **Package** — [GeeAgentOrchestrator](https://github.com/Project-Gee-MH-Advocacy/GeeAgentOrchestrator/blob/6dc7b6e6d72df95ed63e9644db5e58695d002d25/src/main/java/com/projectgee/orchestration/AgentOrchestrator.java)
   - **Where the behaviour lives** — Shares one deadline across queueing, lookup, generation and review. Only a transient catalogue read gets a retry. Only `READY` carries a draft.
