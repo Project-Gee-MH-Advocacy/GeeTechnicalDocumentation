@@ -18,8 +18,8 @@ and **302 managed resources** in Canada Central (`ca-central-1`). The map groups
 links a caller to a service or data store. A dashed arrow carries an event or monitoring signal.
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=222e2c795e45">
-  <img src="../assets/topology-wide.svg?v=0ccdbd44eef6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). Patients and nurses can read the guide without AI. AI checks rights answers against sources. Nurses can check the live and test home pages. Developers can review code and preview changes on the Developer &amp; Provider Platform.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=f474a6dac68e">
+  <img src="../assets/topology-wide.svg?v=d57693f1214f" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. The nurse reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 **What changed since [31 December](https://github.com/Project-Gee-MH-Advocacy/GeeTechnicalDocumentation/blob/b5fc1fd3e6dc19b049b9b2be45bc21e04b2cf3bc/documentation/architecture/stack-counts.json).**
@@ -99,9 +99,9 @@ The [Java release planner](https://github.com/Project-Gee-MH-Advocacy/GeeBackend
 
 ## Developer & Provider Platform
 
-A nurse can use the [public portal](https://developer-platform.projectgee.com/) to check whether the Production and Preprod home pages respond. A successful check confirms only that the home page responded. The portal does not show patient records.
+The nurse’s role is to review low-confidence answers. The engineer develops and tests the agent. The [public portal](https://developer-platform.projectgee.com/) shows service checks and public development work. It has no patient records or answer review queue.
 
-The portal reads public repositories and open pull requests directly from GitHub. A regional REST API serves the page and runs two fixed HTTPS checks. The map shows the [portal design](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/307fd1e57849cb4d381e98a25f68df609d583e01/infra/portal.ts) alongside the previews. The dated [stack inventory](#stack-inventory) excludes the portal stack.
+The browser reads public repositories and pull requests directly from GitHub. A regional REST API serves the page, checks Production and Preprod pages and reads public statistics. A page check only confirms that the page responded. The [portal](https://github.com/Project-Gee-MH-Advocacy/GeeDeveloperTools/blob/1aa9a98ae295909e711246f0ed7cf929af9ea078/infra/portal.ts) uses a separate read-only Lambda to identify the Production release. The dated [stack inventory](#stack-inventory) excludes the portal stack.
 
 ## Delivery and operations
 

@@ -12,15 +12,17 @@ The [**Gee operating contract**](GEE-OPERATING-CONTRACT.md) sets the rules for e
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=222e2c795e45">
-  <img src="documentation/assets/topology-wide.svg?v=0ccdbd44eef6" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). Patients and nurses can read the guide without AI. AI checks rights answers against sources. Nurses can check the live and test home pages. Developers can review code and preview changes on the Developer &amp; Provider Platform.">
+  <source media="(max-width: 799px)" srcset="documentation/assets/topology-mobile.svg?v=f474a6dac68e">
+  <img src="documentation/assets/topology-wide.svg?v=d57693f1214f" width="100%" alt="Project Gee on AWS in Canada Central (ca-central-1). The patient uses the website. The nurse reviews low-confidence answers. The engineer develops and tests the agent. The rights guide works without AI. The Developer &amp; Provider Platform shows service checks and public code.">
 </picture>
 
 [**Full size**](documentation/assets/topology-wide.svg) · [Phone](documentation/assets/topology-mobile.svg) · [Text description](documentation/architecture/aws.md#public-website) · [Stack inventory](documentation/architecture/aws.md#stack-inventory) · [Request flows](#request-flows)
 
-**Patients and nurses can read the guide without AI.** The page renderer loads the guide from S3. Only the answer route calls the model workers.
+**The patient uses the website.** The rights guide works without AI. The page renderer loads it from S3. Only the answer route calls the model workers.
 
-**[Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform)** — Nurses can check whether the live and test home pages respond. Developers can browse public code and proposed changes. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let developers test pages without changing the live site.
+**The nurse reviews [low-confidence answers](#what-confidence-means).** This role is separate from the automated fact check. Patient conversations stay off the public portal.
+
+**The engineer develops and tests the agent.** The [Developer & Provider Platform](documentation/architecture/aws.md#developer--provider-platform) shows public code, proposed changes and service checks. The [preview sites](documentation/architecture/aws.md#delivery-and-operations) let engineers test pages without changing the live site.
 
 **1 January 2027 · Canada Central.** The [AWS review](documentation/architecture/aws.md) found **21 CloudFormation stacks and 302 stack resources**. Each box groups related services. The two answer revisions have separate workers. The DEV vector index sits outside the public answer path.
 
