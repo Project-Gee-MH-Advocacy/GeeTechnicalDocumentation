@@ -270,8 +270,8 @@ for (const name of ['project-gee', ...layouts]) {
     continue
   }
   if (family === 'topology') {
-    requireLabels(file, visible, ['Project Gee | System Architecture', 'AWS Cloud',
-      `AWS Region: ${snapshot.region}`, 'Supporting Systems Canada Central &amp; Globalized Services', snapshot.asOf,
+    requireLabels(file, visible, ['Project Gee | System Architecture',
+      'Supporting Systems Canada Central &amp; Globalized Services', snapshot.asOf,
       platform.size + ' stacks', total + ' resources', counts.get('Lambda::Function') + ' Lambda functions',
       'API Gateway', 'Page Renderer', 'Public Stats', 'Revision Router', 'Draft', 'Fact Check', 'Bedrock',
       'Public Portal', 'Health Check', '4 Workers', 'Page Switch', 'Former Site', 'Move Notice', 'DEV App',
@@ -281,7 +281,8 @@ for (const name of ['project-gee', ...layouts]) {
     const [people, services = ''] = svg.split('<g id="public-site"')
     const [site, portal = ''] = services.split('<g id="platform"')
     const legend = people.split('<g id="legend"')[1]?.split('</g>')[0] ?? ''
-    requireLabels(file, legend, ['>Call or access</text>', '>Read</text>', '>Write</text>', '>Event</text>'])
+    requireLabels(file, legend, ['>AWS Cloud</text>', `>Region: Canada Central (${snapshot.region})</text>`,
+      '>Call or access</text>', '>Read</text>', '>Write</text>', '>Event</text>'])
     if (/AWS Lambda|#icon-Lambda/.test(legend) || />(Read|Write|Update|HTTPS checks)<\/text>/.test(services)) {
       errors.push(file + ' → keep arrow labels in the legend and Lambda icons on services')
     }
@@ -295,17 +296,17 @@ for (const name of ['project-gee', ...layouts]) {
     requireLabels(file, people, ['id="people"', 'id="portraits"', 'id="public-access"', 'id="platform-access"'])
     requireLabels(file, name === 'topology-mobile' ? people : site, ['>Public Website</text>'])
     for (const [role, label, first, second] of [
-      ['patient', 'Involuntary patient', 'Reads our website and talks to our agent, Gee',
+      ['patient', 'Patient', 'Reads our website and talks to our agent, Gee',
         'Finds the knowledge they need to regain their voice'],
-      ['nurse', 'Registered nurse', 'Uploads, amends, or cancels a document in the knowledge base',
+      ['nurse', 'Nurse', 'Uploads, amends, or cancels a document in the knowledge base',
         'Reviews and updates Gee’s real answers flagged as low-evidence'],
-      ['engineer', 'Software engineer', 'Develops and tests the agent and adds website features',
+      ['engineer', 'Engineer', 'Develops and tests the agent and adds website features',
         'Handles end-to-end testing, deployments, and operations']
     ]) {
       const group = people.split('<g id="' + role + '"')[1]?.split('<g id=')[0] ?? ''
       const lines = [...group.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(m => m[1])
       if (lines.join(' ') !== [label, first, second].join(' ')) errors.push(file + ' → check ' + role + ' and tasks')
-      if (!lines.some((_, i) => lines.slice(0, i).join(' ') === label)) {
+      if (lines[0] !== label) {
         errors.push(file + ' → start the first ' + role + ' task on a new line')
       }
       if (!lines.some((_, i) => lines.slice(i).join(' ') === second)) {
