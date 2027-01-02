@@ -14,8 +14,8 @@
 ## System Architecture
 
 <picture>
-  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=23c07f1d1b4d">
-  <img src="../assets/topology-wide.svg?v=8e6e7ee21ade" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse writes, amends, and cancels documents for the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
+  <source media="(max-width: 799px)" srcset="../assets/topology-mobile.svg?v=57b98c2c3390">
+  <img src="../assets/topology-wide.svg?v=190416e22922" width="100%" alt="Project Gee in Canada Central. AWS Region: ca-central-1. The involuntary patient reads our website and talks to our agent, Gee. They find the knowledge they need to regain their voice. The registered nurse uploads, amends, or cancels documents for the knowledge base. The nurse reviews and updates Gee’s real answers flagged as low-evidence. The software engineer develops and tests the agent and adds website features. They handle end-to-end testing, deployments, and operations. The rights guide works without AI. The Developer &amp; Provider Platform shows public code and checks Production and Gamma. Gamma and Alpha each serve a separate site snapshot. Supporting systems use both regional and global services. One blue chevron means read. Two amber chevrons mean write or update.">
 </picture>
 
 [Full size](../assets/topology-wide.svg) · [Phone](../assets/topology-mobile.svg) · [Text description and inventory](aws.md) · [Request flows](../../README.md#request-flows)
